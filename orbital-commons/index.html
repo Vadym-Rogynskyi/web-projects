@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the space around Earth in an interactive 3D orbital debris atlas.">
+<meta name="theme-color" content="#090d16">
+<meta property="og:title" content="Orbital Commons — The space we share">
+<meta property="og:description" content="An interactive 3D field guide to the crowded space around Earth.">
+<title>Orbital Commons — The space we share</title>
+<link rel="stylesheet" href="style.css">
+<script src="atlas.js" defer></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="#"><span class="mark" aria-hidden="true">◉</span> ORBITAL<span>COMMONS</span></a><nav><a href="#atlas">Atlas</a><a href="#guide">Field guide</a><a href="#model">Model notes</a></nav></header>
+<main>
+<section class="hero" id="atlas" aria-labelledby="title">
+<div class="scene"><canvas id="space" aria-label="Interactive 3D Earth with simulated orbital trajectories"></canvas></div>
+<div class="intro">
+<p class="eyebrow"><span></span> INTERACTIVE ORBITAL ATLAS</p>
+<h1 id="title">The space<br>we <em>share.</em></h1>
+<p class="lede">Above Earth, working satellites trace the same skies as retired hardware and fragments. Explore the orbits that connect them.</p>
+<a class="primary" href="#controls">Explore the atlas</a>
+</div>
+<div class="scene-meta"><span>EARTH ORBIT</span><span>ILLUSTRATIVE MODEL</span></div>
+<div class="scene-hint">Drag to rotate · Click then scroll to zoom</div>
+</section>
+<section class="console" id="controls" aria-label="Atlas controls">
+<div class="console-top"><div><p class="eyebrow">SIMULATION</p><h2>Orbit controls</h2></div><span class="status" id="status"><i></i> Running</span></div>
+<div class="control-grid">
+<div class="control-block"><h3>Orbital region</h3><div class="segments" id="regions" role="group" aria-label="Orbital region"><button aria-pressed="true" data-region="all">All</button><button aria-pressed="false" data-region="leo">LEO</button><button aria-pressed="false" data-region="meo">MEO</button><button aria-pressed="false" data-region="geo">GEO</button></div><p id="region-note">All three orbital regions</p></div>
+<div class="control-block"><h3>Visible objects</h3><div class="legend"><label><input type="checkbox" value="active" checked><i class="mint"></i>Active</label><label><input type="checkbox" value="rocket" checked><i class="blue"></i>Rocket bodies</label><label><input type="checkbox" value="fragment" checked><i class="amber"></i>Fragments</label></div><p id="count"></p></div>
+<div class="control-block"><h3>Playback</h3><div class="playback"><button id="toggle">Pause</button><label class="sr-only" for="speed">Playback speed</label><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="reset">Reset view</button></div><p>Keyboard on globe: arrows rotate, + / − zoom</p></div>
+</div>
+</section>
+<section id="guide" class="guide">
+<div class="section-head"><p class="eyebrow">FIELD GUIDE</p><h2>Three regions.<br>Different jobs.</h2><p>Altitude changes how fast an object circles Earth and what it can do from orbit.</p></div>
+<div class="cards">
+<article><p class="tag">LEO</p><h3>Low Earth orbit</h3><p class="altitude">Below ~2,000 km</p><p>Earth observation satellites and the International Space Station orbit close to the planet, passing quickly over the surface.</p><button data-jump="leo">Show LEO</button></article>
+<article><p class="tag">MEO</p><h3>Medium Earth orbit</h3><p class="altitude">Between LEO and GEO</p><p>Navigation satellites like GPS use higher orbits to provide broad coverage while moving relative to the ground.</p><button data-jump="meo">Show MEO</button></article>
+<article><p class="tag">GEO</p><h3>Geostationary orbit</h3><p class="altitude">~35,786 km above the equator</p><p>In a circular equatorial orbit at this altitude, a satellite matches Earth’s rotation and appears fixed over one longitude.</p><button data-jump="geo">Show GEO</button></article>
+</div>
+</section>
+<section id="model" class="notes"><div><p class="eyebrow">MODEL NOTES</p><h2>What you’re seeing</h2></div><div><p>The atlas generates 360 illustrative objects and advances their circular orbits automatically. Relative orbital periods follow Kepler’s third law. Altitudes are visually compressed, object sizes are exaggerated, and playback is accelerated. The sample counts represent the model only.</p><p>Orbital debris includes spent rocket bodies and fragments from events such as breakups and collisions. The model shows representative trajectories. It uses no live tracking feed or collision forecasts.</p><div class="sources"><a href="https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits">ESA orbit guide</a><a href="https://orbitaldebris.jsc.nasa.gov/">NASA Orbital Debris Program Office</a></div></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="mark" aria-hidden="true">◉</span> ORBITAL<span>COMMONS</span></a><span>An interactive exhibit about near-Earth space.</span></footer>
+</body>
+</html>

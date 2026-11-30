@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040d15">
+<meta name="description" content="Pilot an interactive 3D dive through Earth’s five ocean depth zones.">
+<meta property="og:title" content="Below the Blue — A dive through Earth’s ocean">
+<meta property="og:description" content="Descend from the surface to the deepest trenches in an interactive Earth science exhibit.">
+<title>Below the Blue — A dive through Earth’s ocean</title>
+<link rel="stylesheet" href="style.css">
+<script src="dive.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="#" class="brand"><span aria-hidden="true">◈</span> BELOW THE BLUE</a><nav aria-label="Main navigation"><a href="#dive">Dive</a><a href="#guide">Depth guide</a><a href="#notes">Sources</a></nav></header>
+<main>
+<section class="hero" id="dive" aria-labelledby="title">
+<div class="view"><canvas id="ocean" tabindex="0" aria-label="Animated underwater scene. Drag or use arrow keys to look around."></canvas></div>
+<div class="front">
+<p class="label">EARTH / OCEAN EXHIBIT</p>
+<h1 id="title">Below<br>the <em>blue.</em></h1>
+<p class="intro">Follow the last of the sunlight down to a world that makes its own.</p>
+<div class="actions"><button id="auto" class="primary" type="button" aria-pressed="false">Start auto dive</button><button id="surface" type="button">Return to surface</button></div>
+</div>
+<div class="readout"><span class="label">DEPTH BELOW SURFACE</span><output id="depth" for="range" aria-live="off"><span id="depth-number">0</span> <small>m</small></output><span id="zone" class="zone">Sunlight zone</span></div>
+<p class="look">Drag to look around</p>
+</section>
+<section class="panel" aria-label="Dive controls">
+<div class="panel-head"><div><p class="label">OCEAN PROFILE</p><h2>Choose a depth</h2></div><label class="speed" for="speed">Auto dive speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+<label for="range" class="sr">Depth in meters</label><input id="range" type="range" min="0" max="11000" step="1" value="0">
+<div class="ticks"><span>0 m</span><span>11,000 m</span></div>
+<div class="zones" id="zones" role="group" aria-label="Jump to a depth zone"><button type="button" data-depth="100" aria-pressed="true">Sunlight</button><button type="button" data-depth="550" aria-pressed="false">Twilight</button><button type="button" data-depth="2500" aria-pressed="false">Midnight</button><button type="button" data-depth="5000" aria-pressed="false">Abyssal</button><button type="button" data-depth="8500" aria-pressed="false">Hadal</button></div>
+<article class="dispatch"><p class="label" id="scientific">EPIPELAGIC</p><h3 id="headline">Life runs on light.</h3><p id="detail">In the upper ocean, sunlight can support photosynthesis. Microscopic phytoplankton turn that light into energy that feeds much of the marine food web.</p></article>
+</section>
+<section id="guide" class="guide"><p class="label">DEPTH GUIDE</p><h2>Five zones, one ocean.</h2><p class="summary">The upper zones are named for how much light reaches them. Farther down, the ocean is divided by depth. The boundaries below are approximate.</p>
+<div class="strata">
+<article><span>0–200 m</span><h3>Sunlight</h3><p>Phytoplankton produce energy from sunlight near the surface.</p></article>
+<article><span>200–1,000 m</span><h3>Twilight</h3><p>Many animals rise toward the surface at night to feed and retreat deeper by day.</p></article>
+<article><span>1,000–4,000 m</span><h3>Midnight</h3><p>Some animals produce their own light to attract prey or communicate.</p></article>
+<article><span>4,000–6,000 m</span><h3>Abyssal</h3><p>Organic particles falling from above feed life in the deep water and on the seafloor.</p></article>
+<article><span>Below 6,000 m</span><h3>Hadal</h3><p>The deepest habitats lie inside trenches, where pressure increases with depth.</p></article>
+</div></section>
+<section id="notes" class="notes"><div><p class="label">MODEL NOTES</p><h2>Reading the dive</h2></div><div><p>The scene is a procedural illustration. Its lighting and terrain change with depth to convey how the ocean feels across zones. Actual light penetration and seafloor depth vary by location. The auto dive uses screen time, and its 11,000 m endpoint rounds the depth of Earth’s deepest known ocean trench.</p><div class="links"><a href="https://oceanexplorer.noaa.gov/facts/light-distributed.html">NOAA · Light in the ocean</a><a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA · Ocean depth</a></div></div></section>
+</main>
+<footer><a href="#" class="brand"><span aria-hidden="true">◈</span> BELOW THE BLUE</a><p>An interactive Earth science exhibit.</p></footer>
+</body>
+</html>

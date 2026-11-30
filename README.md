@@ -12,7 +12,10 @@ Interactive websites by Vadym Rogynskyi.
 | [Settle](settle/) | A buy-vs-rent advisor across 70 US cities, sized to your household, income, down payment and time horizon. |
 | [Savings Atlas](savings-atlas/) | A savings-goal tracker with progress bars, a monthly-amount calculator and a guide to saving well. |
 | [Habit Ledger](habit-ledger/) | A daily habit tracker: check off what you kept and see what's left. |
+| [Orbital Commons](orbital-commons/) | Explore satellites and debris in an interactive 3D model of Earth orbit. |
+| [Below the Blue](below-the-blue/) | Pilot an automated dive through the five ocean depth zones. |
+| [Seismic Lab](seismic-lab/) | Trigger a simulated earthquake and compare P and S waves in a 3D Earth cutaway. |
 
-Each site is a single self-contained `index.html` file with no build step. Open any of them in a browser, or view them live on GitHub Pages.
+The sites have no build step. Open a project's `index.html` in a browser, or view it live on GitHub Pages.
 
 More sites (Basis, Baseline, Speakeasy, Cadence) live in [more-projects](https://github.com/Vadym-Rogynskyi/more-projects).

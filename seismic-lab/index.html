@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trigger an earthquake and watch seismic waves reveal the layers inside Earth.">
+<meta property="og:title" content="Seismic Lab — How earthquakes reveal Earth">
+<meta property="og:description" content="An interactive Earth science exhibit about seismic waves and the planet’s interior.">
+<meta name="theme-color" content="#181614">
+<title>Seismic Lab — How earthquakes reveal Earth</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="#"><span aria-hidden="true">◉</span> SEISMIC LAB</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#science">Earth science</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title" id="experiment">
+  <div class="intro"><p class="eyebrow">INTERACTIVE EARTH SCIENCE</p><h1 id="title">Inside<br>the <em>quake.</em></h1><p class="lede">How do we know what’s inside Earth? Send seismic waves through the planet and see what makes it to the other side.</p><div class="actions"><button class="primary" id="trigger" type="button">Trigger a quake</button><button id="pause" type="button" disabled>Pause</button></div></div>
+  <figure class="stage">
+    <div class="stage-head"><span>EARTH / CROSS SECTION</span><span id="clock">0.0 s model time</span></div>
+    <canvas id="earth" tabindex="0" aria-label="Three-dimensional Earth cutaway. Drag or use the left and right arrow keys to rotate.">Interactive Earth cross section.</canvas>
+    <figcaption><span><i class="p"></i>P wave</span><span><i class="s"></i>S wave</span><span><i class="source"></i>Quake source</span></figcaption>
+  </figure>
+</section>
+<section class="console" aria-label="Simulation controls">
+  <div class="layout">
+    <div class="controls"><p class="eyebrow">EXPERIMENT</p><h2>Compare the signals.</h2><p>Two idealized paths begin at the same quake source. One crosses the core. The other stays in the mantle.</p><div class="fields"><label for="mode">Wave type <select id="mode"><option value="both">P and S waves</option><option value="p">P waves</option><option value="s">S waves</option></select></label><label for="speed">Playback <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><label class="loop"><input type="checkbox" id="loop"> Auto-repeat experiment</label><p id="status" role="status">Ready to run.</p></div>
+    <div class="receivers"><article><p class="eyebrow">FAR-SIDE STATION</p><h3>Core-crossing path</h3><p id="far-p">P wave awaiting launch</p><p id="far-s">S wave awaiting launch</p></article><article><p class="eyebrow">NEAR-SIDE STATION</p><h3>Mantle-only path</h3><p id="near-p">P wave awaiting launch</p><p id="near-s">S wave awaiting launch</p></article></div>
+  </div>
+</section>
+<section class="science" id="science"><div class="science-head"><p class="eyebrow">EARTH SCIENCE</p><h2>The waves give it away.</h2></div><div class="cards">
+  <article><p class="eyebrow">COMPRESSION</p><h3>P waves</h3><p>Primary waves squeeze and stretch material in the direction they travel. They move through solids and liquids, and generally reach a station before S waves.</p></article>
+  <article><p class="eyebrow">SHEAR</p><h3>S waves</h3><p>Secondary waves move material sideways relative to their direction of travel. Liquids cannot sustain the shear needed for a direct S wave to pass through.</p></article>
+  <article><p class="eyebrow">EARTH’S INTERIOR</p><h3>The liquid outer core</h3><p>Patterns in the timing, bending, and absence of seismic waves helped scientists infer a liquid outer core surrounding a solid inner core.</p></article>
+</div></section>
+<section class="notes"><div><p class="eyebrow">MODEL NOTES</p><h2>What the model shows</h2></div><div><p>The cutaway uses approximate Earth, outer-core, and inner-core radii of 6,371 km, 3,480 km, and 1,220 km. The crust is too thin to show at this scale. Paths are simplified straight chords, and model time is illustrative. Real seismic waves bend, reflect, and can convert between wave types. A station can therefore record arrivals beyond the two direct paths shown here.</p><a href="https://www.usgs.gov/programs/earthquake-hazards/science/science-earthquakes">USGS · The science of earthquakes</a> <a href="https://www.earthscope.org/what-is/seismology/">EarthScope · Seismology</a></div></section>
+</main>
+<footer><a class="brand" href="#"><span aria-hidden="true">◉</span> SEISMIC LAB</a><span>An interactive Earth science exhibit.</span></footer>
+</body>
+</html>
