@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-Life — Clocks Inside Atoms</title>
+<meta name="description" content="A live simulation of radioactive decay where every dot is an atom. See half-lives emerge from pure chance and use carbon-14 to date famous archaeological finds.">
+<meta property="og:title" content="Half-Life — Clocks Inside Atoms">
+<meta property="og:description" content="A live simulation of radioactive decay where every dot is an atom. See half-lives emerge from pure chance and use carbon-14 to date famous archaeological finds.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/half-life.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a museum lab bench — calm, factual, quietly amazing that history can be read from atoms
+   IDEA: a detector plate: a field of real random atoms ticking away like a clock you can read
+   PICTURE: thousands of atoms decaying one by one at random, beside the curve they collectively obey
+   COLOUR and TYPE: limestone white with graphite ink; cobalt for decayed atoms; Schibsted Grotesk + IBM Plex Mono numbers
+   LAYOUT: header, detector plate + live curve + readouts, radiocarbon dating calculator with history landmarks, the isotope table, how randomness becomes a clock, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f1f1ed,#0d0f12);--bg2:light-dark(#e6e6e0,#14171b);--card:light-dark(#fbfbf8,#15181d);--ink:light-dark(#16191d,#ecedea);--mut:light-dark(#5b6068,#9aa0a8);--line:light-dark(#d4d4cc,#272b31);--co:light-dark(#2b59c3,#6f95ff);--co2:light-dark(#dbe4f8,#1b2747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(34px,4.8vw,52px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:24px;height:24px}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:700px){.top nav{display:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:14px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.plate{position:relative;aspect-ratio:1/1;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%}
+.clock{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:none}
+.clock b{font:500 clamp(22px,3vw,32px)/1.1 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--card) 85%,transparent);padding:4px 8px;border-radius:8px}
+.clock span{font-size:13px;color:var(--mut);display:block;padding:0 8px}
+.iso{display:flex;flex-direction:column;gap:14px}
+.iso .nm{font:700 clamp(40px,5.4vw,64px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
+.iso .nm small{font-size:.38em;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.read div{background:var(--card);padding:10px 12px}.read span{display:block;font-size:12.5px;color:var(--mut)}.read b{font:500 clamp(17px,2vw,22px)/1.2 "IBM Plex Mono",monospace;white-space:nowrap}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.dating{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:880px){.dating{grid-template-columns:minmax(0,1fr)}}
+.big{font:500 clamp(40px,5.6vw,64px)/1 "IBM Plex Mono",monospace;letter-spacing:-.02em}
+label.sl{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--co);height:34px}
+.marks{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.marks button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;min-height:48px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer;border-radius:8px}
+.marks button:hover{background:var(--bg2)}.marks button[aria-pressed=true]{background:var(--co2)}
+.marks .num{font-size:14px;white-space:nowrap;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.scroll{overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-family:"Schibsted Grotesk",sans-serif}.read b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3.2" fill="currentColor"/><circle cx="17" cy="7" r="3.2" fill="currentColor"/><circle cx="7" cy="17" r="3.2" fill="none" stroke="#2b59c3" stroke-width="1.8"/><circle cx="17" cy="17" r="3.2" fill="none" stroke="#2b59c3" stroke-width="1.8"/></svg>Half-Life</a>
+  <nav aria-label="Sections"><a href="#lab">The atoms</a><a href="#dating">Carbon dating</a><a href="#isotopes">Isotopes</a><a href="#why">Why it works</a></nav>
+</header>
+
+<section class="band" id="lab"><div class="wrap">
+  <h1>Clocks that tick inside atoms</h1>
+  <p class="mut">Every dot is one unstable atom. No one can predict when any single atom will decay; each one is pure chance. Yet together they keep perfect time: after one half-life, half are gone, whatever the isotope. That reliability is how we date mummies, cave paintings and the Earth itself.</p>
+  <div class="chips" id="chips" role="group" aria-label="Isotope"></div>
+  <div class="lab">
+    <div class="plate"><canvas id="pl" aria-label="Grid of atoms decaying at random"></canvas>
+      <div class="clock"><div><span>Time passed</span><b id="cT">—</b></div><div style="text-align:right"><span>Half-lives</span><b id="cH">0.00</b></div></div></div>
+    <div class="iso">
+      <div><div class="nm" id="iN">—</div><div class="mut" id="iD"></div></div>
+      <div class="box"><div class="fig"><svg id="cv" role="img" aria-label="Atoms remaining over time compared with the half-life law"></svg></div></div>
+      <div class="read" aria-live="polite">
+        <div><span>Atoms left</span><b id="rN">—</b></div>
+        <div><span>Law predicts</span><b id="rE">—</b></div>
+        <div><span>Decays this second</span><b id="rA">—</b></div>
+      </div>
+      <div class="row2"><button class="chip" id="auto" aria-pressed="true">Autopilot</button><button class="chip" id="restart">Restart</button><button class="chip" id="click" aria-pressed="false">Geiger clicks off</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dating" style="background:var(--bg2)"><div class="wrap">
+  <h2>Read the age of anything that once lived</h2>
+  <p class="mut">Living things keep topping up their carbon-14 from the air. When they die, the topping-up stops and the clock starts. Measure how much carbon-14 is left, and the half-life gives the age. Slide the amount, or pick a famous find to see how much it should still hold.</p>
+  <div class="dating">
+    <div class="box">
+      <label class="sl" for="pct">Carbon-14 still left <span class="num" id="pOut"></span></label>
+      <input id="pct" type="range" min="0" max="1000" step="1" value="526">
+      <div class="big" id="age">—</div><div class="mut" id="age2" style="margin:6px 0 14px"></div>
+      <div class="fig" style="min-height:200px"><svg id="dc" role="img" aria-label="Carbon-14 remaining against age"></svg></div>
+      <p class="mut" style="font-size:14px;margin-top:10px">Physical age uses today's best half-life, 5,700 ± 30 years. Labs still report a "conventional radiocarbon age" using Willard Libby's original 5,568 years, counted back from 1950. They then calibrate it against tree rings and other records, because carbon-14 in the air has varied over time. Beyond about 50,000 years too little is left to measure.</p>
+    </div>
+    <div class="box"><h3>Famous finds</h3><p class="mut" style="font-size:14px">Ages are rounded, widely cited estimates. Tap one to set the slider.</p><div class="marks" id="marks"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="isotopes"><div class="wrap">
+  <h2>Nine clocks, from microseconds to billions of years</h2>
+  <p class="mut">Half-lives span more than 20 powers of ten, and each one suits a different job. These are standard evaluated values (NNDC/DDEP). The last column is computed: how long until only 1% is left, which is about 6.64 half-lives.</p>
+  <div class="scroll" style="margin-top:12px"><table class="stack" id="isoT"><thead><tr><th>Isotope</th><th>Half-life</th><th>Turns into</th><th>Where you meet it</th><th>Until 1% remains</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="why" style="background:var(--bg2)"><div class="wrap">
+  <h2>How pure chance becomes a precise clock</h2>
+  <div class="grid3">
+    <div><h3>One atom: a coin toss</h3><p>In each instant, every atom has the same small chance of decaying. Over a time step Δt that chance is p = 1 − 2<sup>−Δt / T½</sup>. That's exactly what the plate above does: every frame, every atom rolls its own dice.</p></div>
+    <div><h3>Many atoms: a law</h3><p>Add up millions of coin tosses and the randomness averages out to N(t) = N₀ · 2<sup>−t / T½</sup>. The plate's count wobbles around the law by about √N atoms. Real samples hold around 10²⁰ atoms, so the wobble vanishes and the clock is extremely precise.</p></div>
+    <div><h3>Nothing changes it</h3><p>Heat, pressure and chemistry barely touch the nucleus, so a half-life stays essentially constant for billions of years. That's why the same rule dates a 5,000-year-old cloak, a 4.5-billion-year-old meteorite and the medicine in a hospital scanner.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Half-Life</b> — radioactive decay and radiocarbon dating, simulated live. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>Monte Carlo decay · half-lives from NNDC/DDEP evaluations · C-14 half-life 5,700 ± 30 years.</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const Y=365.25*86400,D=86400,Hh=3600;
+const ISO=[
+ {n:'Carbon-14',s:'¹⁴C',t:5700*Y,tl:'5,700 years',d:'Nitrogen-14',u:'Dating wood, bone, cloth and anything once alive'},
+ {n:'Iodine-131',s:'¹³¹I',t:8.0252*D,tl:'8.03 days',d:'Xenon-131',u:'Thyroid treatment; released in reactor accidents'},
+ {n:'Technetium-99m',s:'⁹⁹ᵐTc',t:6.0067*Hh,tl:'6.01 hours',d:'Technetium-99',u:'The most widely used medical imaging isotope'},
+ {n:'Radon-222',s:'²²²Rn',t:3.8235*D,tl:'3.82 days',d:'Polonium-218',u:'A natural gas that seeps into basements from rock'},
+ {n:'Caesium-137',s:'¹³⁷Cs',t:30.08*Y,tl:'30.08 years',d:'Barium-137m',u:'Fallout from Chernobyl and Fukushima; industrial gauges'},
+ {n:'Plutonium-239',s:'²³⁹Pu',t:24110*Y,tl:'24,110 years',d:'Uranium-235',u:'Reactor fuel and long-lived nuclear waste'},
+ {n:'Potassium-40',s:'⁴⁰K',t:1.248e9*Y,tl:'1.248 billion years',d:'Calcium-40 (89%), argon-40 (11%)',u:'In bananas and your body; dating volcanic rock'},
+ {n:'Uranium-238',s:'²³⁸U',t:4.468e9*Y,tl:'4.468 billion years',d:'Thorium-234 (chain ends at lead-206)',u:'Measuring the age of the Earth'},
+ {n:'Polonium-214',s:'²¹⁴Po',t:164.3e-6,tl:'164.3 microseconds',d:'Lead-210',u:'A fleeting step in uranium\'s decay chain'}];
+function fmtDur(s){const a=Math.abs(s);if(a<1e-3)return(s*1e6).toFixed(1)+' µs';if(a<1)return(s*1e3).toFixed(1)+' ms';if(a<120)return s.toFixed(1)+' s';if(a<7200)return(s/60).toFixed(1)+' min';if(a<3*D)return(s/Hh).toFixed(1)+' h';if(a<400*D)return(s/D).toFixed(1)+' days';
+ const y=s/Y;if(y<1e4)return Math.round(y).toLocaleString()+' years';if(y<1e6)return(y/1e3).toFixed(1)+' thousand years';if(y<1e9)return(y/1e6).toFixed(1)+' million years';return(y/1e9).toFixed(2)+' billion years'}
+/* isotope table */
+$('isoT').tBodies[0].innerHTML=ISO.map(i=>`<tr><td><b>${i.n}</b> <span class="mut">${i.s}</span></td><td class="n">${i.tl}</td><td>${i.d}</td><td>${i.u}</td><td class="n">${fmtDur(i.t*Math.log2(100))}</td></tr>`).join('');
+$('chips').innerHTML=ISO.map((i,k)=>`<button class="chip" data-i="${k}">${i.n}</button>`).join('');
+/* simulation */
+const small=innerWidth<700,G=small?40:56,NA=G*G,HALVES=4,DUR=22;
+let ci=0,state=new Uint8Array(NA),flash=new Float32Array(NA),simT=0,hist=[],alive=NA,auto=true,click=false,ac=null,actHist=[];
+function setIso(i){ci=i;state.fill(0);flash.fill(0);simT=0;hist=[[0,NA]];alive=NA;actHist=[];const s=ISO[i];
+ $('iN').innerHTML=`${s.n}<small>${s.s}</small>`;$('iD').textContent=`Half-life ${s.tl} · becomes ${s.d}. ${s.u}.`;document.querySelectorAll('#chips .chip').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;stopAuto();setIso(+b.dataset.i)});
+function stopAuto(){auto=false;$('auto').setAttribute('aria-pressed','false')}
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto)setIso((ci+1)%ISO.length)};
+$('restart').onclick=()=>setIso(ci);
+$('click').onclick=()=>{click=!click;$('click').setAttribute('aria-pressed',String(click));$('click').textContent=click?'Geiger clicks on':'Geiger clicks off';if(click){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}};
+let lastClick=0;function tick(){if(!click||!ac)return;const now=ac.currentTime;if(now-lastClick<.012)return;lastClick=now;const b=ac.createBuffer(1,220,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<220;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/22);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.25;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}
+const cv=$('pl'),cx=cv.getContext('2d');const tmp=document.createElement('i');document.body.appendChild(tmp);const rgb=v=>{tmp.style.color=`var(${v})`;return getComputedStyle(tmp).color};
+function draw(){const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(devicePixelRatio,2);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const ink=rgb('--ink'),co=rgb('--co'),top=84,pad=16,cell=Math.min((W-2*pad)/G,(H-top-pad)/G),ox=(W-cell*G)/2,oy=top+(H-top-pad-cell*G)/2,r=cell*.32;
+ cx.fillStyle=ink;cx.beginPath();for(let k=0;k<NA;k++)if(!state[k]){const x=ox+(k%G+.5)*cell,y=oy+(Math.floor(k/G)+.5)*cell;cx.moveTo(x+r,y);cx.arc(x,y,r,0,6.2832)}cx.fill();
+ cx.strokeStyle=co;cx.lineWidth=Math.max(1,cell*.1);cx.globalAlpha=.55;cx.beginPath();for(let k=0;k<NA;k++)if(state[k]&&flash[k]<=0){const x=ox+(k%G+.5)*cell,y=oy+(Math.floor(k/G)+.5)*cell;cx.moveTo(x+r*.8,y);cx.arc(x,y,r*.8,0,6.2832)}cx.stroke();cx.globalAlpha=1;
+ for(let k=0;k<NA;k++)if(flash[k]>0){const x=ox+(k%G+.5)*cell,y=oy+(Math.floor(k/G)+.5)*cell,f=flash[k];cx.fillStyle=co;cx.globalAlpha=f;cx.beginPath();cx.arc(x,y,r*(1+2.2*(1-f)),0,6.2832);cx.fill();cx.globalAlpha=1}}
+function curve(){const s=$('cv'),W=s.clientWidth||400,H=s.clientHeight||240,pl=46,pr=10,pt=10,pb=28,X=h=>pl+h/HALVES*(W-pl-pr),Yv=n=>pt+(1-n/NA)*(H-pt-pb);
+ let h='';for(let k=0;k<=4;k++)h+=`<line x1="${pl}" x2="${W-pr}" y1="${Yv(NA/2**k)}" y2="${Yv(NA/2**k)}" stroke="var(--line)"/><text x="${pl-6}" y="${Yv(NA/2**k)+4}" font-size="12" text-anchor="end" fill="var(--mut)">${k?'1/'+2**k:'all'}</text>`;
+ for(let k=0;k<=HALVES;k++)h+=`<text x="${X(k)}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--mut)">${k}</text>`;
+ let d='';for(let k=0;k<=120;k++){const hh=k/120*HALVES;d+=(k?'L':'M')+X(hh).toFixed(1)+','+Yv(NA*2**-hh).toFixed(1)}h+=`<path d="${d}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+ if(hist.length>1)h+=`<path d="${hist.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Yv(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--co)" stroke-width="2.5"/>`;
+ h+=`<text x="${W-pr}" y="${pt+12}" font-size="12" text-anchor="end" fill="var(--mut)">dashed: the law · blue: these atoms</text>`;s.innerHTML=h}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now(),hold=0,uiT=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const s=ISO[ci],hNow=simT/s.t;
+ if(hNow<HALVES){const dh=(reduce?dt*3:dt)*HALVES/DUR,dts=dh*s.t,p=1-Math.pow(2,-dh);let dec=0;
+  for(let k=0;k<NA;k++){if(!state[k]&&Math.random()<p){state[k]=1;flash[k]=1;dec++}}if(dec)tick();alive-=dec;simT+=dts;hist.push([simT/s.t,alive]);actHist.push([now,dec,dts])}
+ else{hold+=dt;if(hold>2.5){hold=0;if(auto)setIso((ci+1)%ISO.length);else setIso(ci)}}
+ for(let k=0;k<NA;k++)if(flash[k]>0)flash[k]-=dt*2.2;
+ draw();
+ if(now-uiT>120){uiT=now;curve();const hh=Math.min(HALVES,simT/s.t);$('cT').textContent=fmtDur(simT);$('cH').textContent=hh.toFixed(2);$('rN').textContent=alive.toLocaleString();$('rE').textContent=Math.round(NA*2**-hh).toLocaleString();
+  actHist=actHist.filter(a=>now-a[0]<1000);const n=actHist.reduce((a,b)=>a+b[1],0),simSpan=actHist.reduce((a,b)=>a+b[2],0);$('rA').textContent=n.toLocaleString();
+  $('rA').title=simSpan?`${fmtDur(simSpan)} of ${s.n} time`:''}
+ requestAnimationFrame(frame)}
+new ResizeObserver(()=>curve()).observe($('cv').parentElement);
+/* radiocarbon dating */
+const T57=5700,T55=5568,NOW=new Date().getFullYear();
+const MARKS=[['Dead Sea Scrolls (oldest)',2200],['Great Pyramid of Giza',4580],['Stonehenge, first stage',5000],['Ötzi the Iceman',5300],['Lascaux cave paintings',17000],['Last Ice Age at its peak',20000],['About the dating limit',50000]];
+const pctFromAge=a=>100*2**(-a/T57),sliderToPct=v=>100*Math.pow(10,-(1000-v)/1000*2.7),pctToSlider=p=>1000+Math.log10(p/100)*1000/2.7;
+$('marks').innerHTML=MARKS.map(([n,a],i)=>`<button data-i="${i}" aria-pressed="false"><span>${n}</span><span class="num">~${a.toLocaleString()} yrs</span><span class="num">${pctFromAge(a).toFixed(a>30000?2:1)}%</span></button>`).join('');
+$('marks').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=MARKS[+b.dataset.i][1];$('pct').value=pctToSlider(pctFromAge(a));dating(+b.dataset.i)});
+$('pct').addEventListener('input',()=>dating(-1));
+function dating(sel){const p=sliderToPct(+$('pct').value),f=p/100,age=-T57*Math.log2(f),conv=-T55*Math.log2(f);
+ document.querySelectorAll('#marks button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sel)));
+ $('pOut').textContent=p>=10?p.toFixed(1)+'%':p.toFixed(2)+'%';
+ $('age').textContent=age<1?'Modern':Math.round(age).toLocaleString()+' yrs';
+ $('age2').textContent=age<1?'Essentially no decay yet.':`Dates to around ${(NOW-age)<0?Math.round(age-NOW).toLocaleString()+' BC':'AD '+Math.round(NOW-age)}. Conventional radiocarbon age: ${Math.round(conv).toLocaleString()} BP. ${age>50000?'Past the practical limit of the method.':''}`;
+ const s=$('dc'),W=s.clientWidth||400,H=s.clientHeight||200,pl=40,pr=10,pt=10,pb=26,amax=60000,X=a=>pl+a/amax*(W-pl-pr),Yp=q=>pt+(1-q/100)*(H-pt-pb);
+ let h='';for(const q of[0,25,50,75,100])h+=`<line x1="${pl}" x2="${W-pr}" y1="${Yp(q)}" y2="${Yp(q)}" stroke="var(--line)"/><text x="${pl-6}" y="${Yp(q)+4}" font-size="12" text-anchor="end" fill="var(--mut)">${q}%</text>`;
+ for(let a=0;a<=amax;a+=W<480?20000:10000)h+=`<text x="${X(a)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--mut)">${a/1000}k</text>`;
+ let d='';for(let k=0;k<=200;k++){const a=k/200*amax;d+=(k?'L':'M')+X(a).toFixed(1)+','+Yp(pctFromAge(a)).toFixed(1)}h+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ if(age<=amax&&age>=0)h+=`<line x1="${X(age)}" x2="${X(age)}" y1="${Yp(p)}" y2="${Yp(0)}" stroke="var(--co)" stroke-dasharray="3 3"/><circle cx="${X(age)}" cy="${Yp(p)}" r="6" fill="var(--co)"/>`;
+ s.innerHTML=h}
+new ResizeObserver(()=>dating(-1)).observe($('dc').parentElement);
+setIso(0);$('pct').value=pctToSlider(pctFromAge(5300));dating(3);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

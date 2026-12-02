@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bell — Markets Live</title>
+<meta name="description" content="Which of the world&#x27;s stock exchanges are trading right now? A live 3D globe lit by the real position of the Sun, with a session timeline and an exchange board.">
+<meta property="og:title" content="Global Bell — Markets Live">
+<meta property="og:description" content="Which of the world&#x27;s stock exchanges are trading right now? A live 3D globe lit by the real position of the Sun, with a session timeline and an exchange board.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/global-bell.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact trading-floor instrument at planetary scale.
+   IDEA: the world clock wall of a trading floor, turned into a living globe.
+   PICTURE: a 3D dot-globe lit by the real Sun, with a beam rising from every exchange that is trading.
+   COLOUR and TYPE: deep sea-teal night, ice-white land, one coral accent for "open". Archivo + Inter, tabular figures.
+   LAYOUT: globe hero with live readout, then a 24-hour session timeline, the exchange board, and the method. */
+:root{color-scheme:dark;--bg:#04171b;--panel:#08252a;--line:#15393e;--ink:#e9f4f2;--mute:#8db0ad;--open:#ff6b4a;--brk:#ffb59f;--shut:#3f6468;--sun:#ffd9a8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--ink)}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(4,23,27,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
+.logo{font:800 19px Archivo,sans-serif;display:flex;gap:9px;align-items:center;margin-right:auto}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--open);box-shadow:0 0 12px var(--open)}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding-top:clamp(16px,2.5vw,36px)}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#gfig{aspect-ratio:1/1;max-height:76vh;width:100%;margin:0 auto}
+#gfig canvas{cursor:grab;touch-action:pan-y}#gfig canvas:active{cursor:grabbing}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:rgba(4,23,27,.82);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.3;white-space:nowrap;transition:opacity .2s;color:var(--ink)}
+.lab b{font-weight:600}.lab span{display:block;color:var(--mute);font-size:13px}.lab.o{border-color:var(--open)}.lab.o span{color:var(--brk)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 22px}
+.big{font:800 clamp(56px,8vw,96px)/1 Archivo,sans-serif;color:var(--open)}.big small{font-size:.32em;color:var(--ink);font-weight:700;margin-left:8px}
+.next{font-size:17px;margin:12px 0 18px;min-height:52px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.clock{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:15px;color:var(--mute)}.clock b{color:var(--ink);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#0c3036;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}button[aria-pressed=true]{background:var(--open);border-color:var(--open);color:#2a0b03}
+button:focus-visible,input:focus-visible,tr:focus-visible,.lab:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--open);height:44px;margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tl{margin-top:18px}.trow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;height:30px;cursor:pointer}
+.trow b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:14px;background:#0a2a2f;border-radius:4px}.seg{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--shut)}.seg.e{background:#6e9ca0}.seg.on{background:var(--open);box-shadow:0 0 10px rgba(255,107,74,.6)}
+.tlwrap{position:relative}.axis{position:relative;height:22px;margin-left:calc(7.5em + 10px);font-size:13px;color:var(--mute)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#now{position:absolute;top:0;bottom:22px;width:2px;background:var(--sun);pointer-events:none;box-shadow:0 0 8px var(--sun)}
+.tlhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--mute);font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr{cursor:pointer}tbody tr:hover{background:#0a2a2f}
+td.n,th.n{text-align:right;white-space:nowrap}.sub{color:var(--mute);font-size:13px;display:block}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:#0d3237;color:var(--mute)}.pill.o{background:var(--open);color:#2a0b03}.pill.b{background:#4a2a22;color:var(--brk)}
+.bar{height:6px;background:#0d3237;border-radius:3px;width:110px;overflow:hidden}.bar i{display:block;height:100%;background:var(--open)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.cols p{color:var(--mute);margin:6px 0 0}.cols h3{margin:0;font:700 18px Archivo,sans-serif}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}#gfig{max-height:none;max-width:640px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}.trow{grid-template-columns:4.2em minmax(0,1fr)}.axis{margin-left:calc(4.2em + 10px)}.lab span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<nav><div class="wrap"><span class="logo"><i></i>Global Bell</span><a href="#globe">Globe</a><a href="#timeline">Timeline</a><a href="#board">Exchanges</a><a href="#method">Method</a></div></nav>
+
+<section class="band" id="globe"><div class="wrap hero">
+  <div class="fig" id="gfig"><canvas id="c" aria-label="3D globe showing daylight and the world's stock exchanges"></canvas></div>
+  <div>
+    <h1 id="h1">Which of the world's stock exchanges are trading right now?</h1>
+    <p class="lede">A live 3D globe lit by the real position of the Sun. Every exchange's official session hours run through its own time zone, so the answer updates itself, second by second. Drag the globe to turn it.</p>
+    <div class="big" id="cnt">–<small>of 17 open</small></div>
+    <div class="next" id="next">Calculating…</div>
+    <div class="card">
+      <div class="clock"><span>Shown: <b id="tshow">–</b></span><span>UTC <b id="tutc">–</b></span></div>
+      <div class="clock" style="margin-top:4px"><span>Sun overhead at <b id="ssp">–</b></span></div>
+      <label for="off" class="sub" style="margin-top:10px">Time travel: <b id="offl" style="color:var(--ink)">Live</b></label>
+      <input type="range" id="off" min="-24" max="72" step="0.25" value="0">
+      <div class="ctl"><button id="live" aria-pressed="true">Live</button><button id="lapse" aria-pressed="false">Time-lapse 1 h/s</button><button id="follow" aria-pressed="true">Follow the Sun</button></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--open)"></i>Trading</span><span><i style="background:var(--brk)"></i>Lunch break</span><span><i style="background:var(--shut)"></i>Closed</span><span><i style="background:var(--sun)"></i>Sun overhead</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="timeline" style="background:var(--panel)"><div class="wrap">
+  <div class="tlhead"><div><h2>The trading day, hour by hour</h2><p class="lede" style="margin:0">Each bar is a regular session on <b id="tlday" style="color:var(--ink)">–</b>. The glowing line is the moment shown on the globe.</p></div>
+  <div class="ctl" role="group" aria-label="Timeline time zone"><button id="tzu" aria-pressed="true">UTC</button><button id="tzl" aria-pressed="false">Your time</button></div></div>
+  <div class="tlwrap tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="board"><div class="wrap">
+  <h2>The exchange board</h2><p class="lede" style="margin-top:0">Local time, session status, how far through the day each market is, and how high the Sun stands over its trading floor. Select a row to fly the globe there.</p>
+  <table class="stack"><thead><tr><th>Exchange</th><th>Local time</th><th>Status</th><th>Session</th><th class="n">Next</th><th class="n">Sun</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<section class="band" id="method" style="background:var(--panel)"><div class="wrap">
+  <h2>How it stays accurate</h2>
+  <div class="cols" style="margin-top:16px">
+    <div><h3>Session hours</h3><p>Regular trading hours as published by each exchange, including midday breaks in Tokyo, Shanghai, Hong Kong and Singapore. Pre-market, after-hours and auction-only periods are excluded. Tadawul trades Sunday to Thursday.</p></div>
+    <div><h3>Time zones and daylight saving</h3><p>Every local time comes from the IANA time-zone database built into your browser, so clock changes in New York, London, Sydney or Auckland are applied automatically on the right date.</p></div>
+    <div><h3>Holidays</h3><p>NYSE and Nasdaq closures and 1:00 p.m. early closes for 2026–2027 follow the NYSE calendar. Holidays at other exchanges are not modelled, so on a local holiday they may show open while closed.</p></div>
+    <div><h3>The Sun</h3><p>The point where the Sun is directly overhead is computed from the date using the standard low-precision solar formulas (as in NOAA's solar calculator), accurate to about a hundredth of a degree. Sun height ignores atmospheric refraction.</p></div>
+  </div>
+  <p class="sub" style="margin-top:22px">Sources: <a href="https://www.nyse.com/markets/hours-calendars">NYSE holidays &amp; trading hours</a> · <a href="https://gml.noaa.gov/grad/solcalc/">NOAA solar calculator</a> · land outlines from the global-land-mask dataset (GLOBE 1 km). Not financial advice; confirm hours with the exchange before trading.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Global Bell · designed and built by Vadym Rogynskyi — MBA, Business Analytics &amp; Information Technology, Lenoir-Rhyne University. Runs entirely in your browser; no data feed needed.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const LAND="AAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAB5wAAAAAAB7/AAAAAAAC7/gAgEAAAAA8/4HAAIAAAAAPf+AYAAIAAAAABv/wCgAAAAAAACA7/+AAAABgAAAACigX/wAABgPgAAAAAe/A/+AAAMA/gPAAAAQAAH/wAAAQB/gAAAAAHCvAf+AAAAgP/zAAAAADezoD/4AAACCv//HABAAAX1XgP9gAAAEH///fgAAcABcT+C/6AAFAEb////+AAP8QfsVwX/gAB+AE/////+PAf//7208D/4AAf8K9f//////4f//8Z7LA/4AAD/6f9///////4P/////x8P8AAAf/r/3////////H/////g/D/BIAD/l//////////mf/////weA/APAA+8f//////////AH/////2XgfgDgAPvn//////////8EP/////iBYHwAAALz////////////4A//////hAQDwAAAH5/////////////wH//////AOIB4AAAD8////////////L4AP6////8AfABwAAAD+f///////////y8ACfQP///4A+QAAAAADvA///////////8IAAD4A////gD5gAAAAAD+P//////////8CMAAAGAB///+AP+AAAAAECcP//////////+AGAAABQAf///8A/4AAAAAYC1///////////8AHgAABAAD////wH/AAAAABAbH///////////4APgAACAAD////+D/wAAAAAYDA////////////AAcAAAAAAA/////n/+AAAAAbAh////////////+ABwAAAAAAC/////z/9gAAAAcwX/////////////6gHAAAAAAAF/////n//gAAAAM8///////////////4AwABgAAAAD/////P/+AAAAAT5///////////////6AIAAAAAAAAv///////oAAAAAHv///////////////6AAAAAAAAAAH//////8DAAAAAAD////////////////0AAAAAAAAAAC//////7DwAAAAAD////////////////+gAAAAAAAAAAF//////+DgAAAAAP/////////////////gAAAAAAAAAAAf//////8BgAAAAAH////9////////////yAAAAAAAAAAAD///////6AAAAAAAP///7P////////////gAAAAAAAAAAAB////////AAAAAAAB/7/+d////////////+AQAAAAAAAAAAD///////sAAAAAAAA/8/+Ef////////////BAAAAAAAAAAAAP//////4gAAAAAABD+M/8Af////////////BwAAAAAAAAAAAH//////+AAAAAAAAP+Bw/wAf///////////0HAAAAAAAAAAAAD///////gAAAAAAAD/wnH8MD///////////+AQAAAAAAAAAAAAH//////4AAAAAAAAD/Ah39//////////////AEAAAAAAAAAAAAA///////AAAAAAAAAf4iCsf////////////58AMAAAAAAAAAAAAA///////AAAAAAAAAH+AgRn////////////8BgBgAAAAAAAAAAAAA//////8AAAAAAAAAH+AAgT/////////////A4AQAAAAAAAAAAAAAH//////gAAAAAAAAAfwAEDH/////////////YYBwAAAAAAAAAAAAAD//////4AAAAAAAAABA/4AATf///////////+DgeAAAAAAAAAAAAAAH//////wAAAAAAAAABH/wAABf///////////+Bg+AAAAAAAAAAAAAAB//////4AAAAAAAAAAP/+AAAD////////////4EPIAAAAAAAAAAAAAAAf/////wAAAAAAAAAAP//gAAB/////////////ANgAAAAAAAAAAAAAAAC/////+AAAAAAAAAAB///QEAD/////////////AEAAAAAAAAAAAAAAAAAf////8AAAAAAAAAAA///+HwB/////////////4BAAAAAAAAAAAAAAAAABP////wAAAAAAAAAAD////H+//////////////8AAAAAAAAAAAAAAAAAAAT///g8AAAAAAAAAAAf////////////////////gAAAAAAAAAAAAAAAAAAAn//xAYAAAAAAAAAAA/////////x///////////wAAAAAAAAAAAAAAAAAAAN//wAGAAAAAAAAAAQf//////3/+P//////////8AgAAAAAAAAAAAAAAAAAAb/+AAMAAAAAAAAAAD///////5//H//////////8AAAAAAAAAAAAAAAAAAAACf/gADAAAAAAAAAAA////////P/8J//////////gAAAAAAAAAAAAAAAAAAAAE//AACAAAAAAAAAAB////////P/8E//////////gAAAAAAAAAAAAAAAAAAAADH/gAAAAAAAAAAAAA////////5//hAB////////5AAAAAAAAAAAAAAAAAAAAAEf+AAAIAAAAAAAAAD////////x///AB////////jAAAAAAAAAAAAAAAAAAAAACP+AAOAAAAAAAAAAD////////4f//8AP///////wgAAAAAAAAAAAAAAAAAAAAAA/wAAMAAAAAAAAAAf////////5///wA///9///4AAAAAAAAAAAAAAAAAAAAAAAB/wHgHIAAAAAAAAAf////////5///wAb//A//8gAAAAAAAAAAAAAAAAAAAAAAAAf8DgA4AAAAAAAAAD////////+P//4AA//4H/+AAAAAAAAAAAAAAAABAAAAAAAAB/weAAOAAAAAAAAAf////////8f//gAB//AP/4wAAAAAAAAAAAAAAAAAAAAAAAAB/58AI/IAAAAAAAAP////////+P//AAB/+AD/8QAQAAAAAAAAAAAAAAAAAAAAAAAH/+AAAAAAAAAAAAH/////////x//gAAP/gAf/gADAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAf/////////D/4AAAf8ABv/gAGAAAAAAAAAAAAAAAAAAAAAAAABP/AAAAAAAAAAAAf/////////j/wAAAfwAAn/wAGAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAP/////////8fwAAAD+AAA//AAgAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAA//////////58AAAAPwAAD/8ADwAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAB//////////7AAAAAPwAAG/4ACQAAAAAAAAAAAAAAAAAAAAAAAAAAeABQCAAAAAAAA//////////+AAAAAHwAABH8AAUAAAAAAAAAAAAAAAAAAAAAAAAAAHADsAAAAAAAAAP//////////A4AAAA8AAAB+AALAAAAAAAAAAAAAAAAAAAAAAAAAAAwB79oAAAAAAAA///////////+AAAAHgAAEDAAQgAAAAAAAAAAAAAAAAAAAAAAAAAABiHv/gAAAAAAAB///////////4AAAAdAAAAEABCQAAAAAAAAAAAAAAAAAAAAAAAAAAA5///AAAAAAAAD///////////wAAAAJAAAYAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAJ///wAAAAAAAB///////////wAAAABgAAIAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAf//////////wAAAAAwAADAACAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAD/8H///////4AAAAAAAAAwABwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////wAAAAAAAOEA///////+AAAAAAAAHHAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////AAAAAAAAAAAf//////gAAAAAAAAc4AHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////4AAAAAAAAAAB//////4AAAAAAAABzAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////gAAAAAAAAAAP//////AAAAAAAAADuAfwAQAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////AAAAAAAAAAA//////wAAAAAAAAAHoP/gRAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////4AAAAAAAAAAH/////+AAAAAAAAAAfA/86EAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAAAAf/////wAAAAAAAAAA8D/wAggAAAAAAAAAAAAAAAAAAAAAAAAIAf/////+AAAAAAAAAB/////+AAAAAAAAAAB4H+LAPAAAAAAAAAAAAAAAAAAAAAAAAAAB//////8AAAAAAAAAD/////4AAAAAAAAAAHgf5wAIcAAAAAAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAAP////+AAAAAAAAAAAfA+NCZ38AIAAAAAAAAAAAAAAAAAAAAAAA///////+AAAAAAAAA/////wAAAAAAAAAAB4AAoAB/8AAAAAAAAAAAAAAAAAAAAAAAAH///////8AAAAAAAAD////+AAAAAAAAAAAHAAEgAD/wAAAAAAAAAAAAAAAAAAAAAAAB////////wAAAAAAAAf////gAAAAAAAAAAAAEAAAUP+cIAAAAAAAAAAAAAAAAAAAAAAP///////8AAAAAAAAP////wAAAAAAAAAAAHMAAACH/gAAAAAAAAAAAAAAAAAAAAAAAD///////+AAAAAAAAH////wAAAAAAAAAAAB+AAAQH/gAQAAAAAAAAAAAAAAAAAAAAAD///////8AAAAAAAAD////wAAAAAAAAAAAAAzxYAB4wAAAAAAAAAAAAAAAAAAAAAAAD///////8AAAAAAAAH////wAAAAAAAAAAAAABDAAAAwAEAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAAAf////gAAAAAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAAAAA///////wAAAAAAAAD////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAAB////8AAAAAAAAAAAAAAAAPgwAAAAAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAAB////+AIAAAAAAAAAAAAAA/gwAAAAAAAAAAAAAAAAAAAAAAAAD//////wAAAAAAAAH////8AwAAAAAAAAAAAAAD+DgAAAIAAAAAAAAAAAAAAAAAAAAP//////AAAAAAAAAf////gPAAAAAAAAAAAAAOfgPAAAAAAAAAAAAAAAAAAAAAAAAA//////wAAAAAAAAP////4HgAAAAAAAAAAAAH/8HgAAAAAAAAAAAAAAAAAAAAAAAAP/////wAAAAAAAAP////wfAAAAAAAAAAAAAf/8PAAAAABAAAAAACAAAAAAAAAAAAP/////AAAAAAAAA////4D8AAAAAAAAAAAAH//78AAAAAQAAAAAAAAAAAAAAAAAAB/////wAAAAAAAAP///8A+AAAAAAAAAAAAD////AAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAH///4A+AAAAAAAAAAAAH////AAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAf///ADwBAAAAAAAAAAH////8AAIAAAAAAAAAAAAAAAAAAAAAf////gAAAAAAAAD///wB8AAAAAAAAAAAP/////AACAAAAAAAAAAAAAAAAAAAAAf////gAAAAAAAAD///wD4AAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAP//+AfAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAAAAH///APAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAB///+AAAAAAAAAAf//8AcAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAP///AAAAAAAAAAH//4AAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAP///AAAAAAAAAAH//4AAAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAB///4AAAAAAAAAA//+AAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAD///wAAAAAAAAAA//8AAAAAAAAAAAAA//////wAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAH/+AAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAH/8AAAAAAAAAAAAAf/////gAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAAB/+AAAAAAAAAAAAAP/////wAAAAAAAAAAAAAAAAAAAAD//8AAAAAAAAAAB/4AAAAAAAAAAAAA//D//+AAAAAAAAAAAAAAAAAAAAA///AAAAAAAAAAA/4AAAAAAAAAAAAAf8A//+AAAAAAAAAAAAAAAAAAAAB//8AAAAAAAAAAB+AAAAAAAAAAAAAD/ADf/gAAAAAAAAAAAAAAAAAAAAf/uAAAAAAAAAAAgAAAAAAAAAAAAADgAC//AAAIAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAACAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAA//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAEAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAB4AAAAAAAAAAAAAAA/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAf2AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAEgAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAYAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAYAAAAAAAAAAAAAAL8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAXgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGAABYgEAAAAAAAAAAAYAAAAAAADgAf/4/8AAAAAAAAAAgAAAAAAB/4f///+AAAAAAAAADAAAAAAJ/+P////4AAAAAAAAMAAAAAB//P////+AAAAAAAB4AAAG2//7/////4AAAAAAGwAAX////f////+AAAAAgFgAA//////////gAAAB8XAAP/////////gAACB/+AAf////////gAA/l/4AD////////wAD///gA////////wAL//4AP///////4A///QB///////4A//+BP//////4Cf/8Ef/////4Af/wz/////4B//w/////4D/+/////wP/3////4//////8//////////////////wA==";
+const US={"2026-01-01":"New Year's Day","2026-01-19":"Martin Luther King Jr. Day","2026-02-16":"Washington's Birthday","2026-04-03":"Good Friday","2026-05-25":"Memorial Day","2026-06-19":"Juneteenth","2026-07-03":"Independence Day (observed)","2026-09-07":"Labor Day","2026-11-26":"Thanksgiving","2026-12-25":"Christmas","2027-01-01":"New Year's Day","2027-01-18":"Martin Luther King Jr. Day","2027-02-15":"Washington's Birthday","2027-03-26":"Good Friday","2027-05-31":"Memorial Day","2027-06-18":"Juneteenth (observed)","2027-07-05":"Independence Day (observed)","2027-09-06":"Labor Day","2027-11-25":"Thanksgiving","2027-12-24":"Christmas (observed)"};
+const USE={"2026-11-27":780,"2026-12-24":780,"2027-11-26":780};
+const W5=[1,2,3,4,5];
+const EX=[
+["NYSE","New York Stock Exchange","New York",40.7069,-74.0113,"America/New_York",[[570,960]],W5,1],
+["Nasdaq","Nasdaq","New York",40.7569,-73.986,"America/New_York",[[570,960]],W5,1],
+["TSX","Toronto Stock Exchange","Toronto",43.6487,-79.3817,"America/Toronto",[[570,960]],W5],
+["LSE","London Stock Exchange","London",51.515,-0.0994,"Europe/London",[[480,990]],W5],
+["Euronext","Euronext Paris","Paris",48.8698,2.3412,"Europe/Paris",[[540,1050]],W5],
+["Xetra","Deutsche Börse Xetra","Frankfurt",50.1109,8.6821,"Europe/Berlin",[[540,1050]],W5],
+["SIX","SIX Swiss Exchange","Zurich",47.3717,8.531,"Europe/Zurich",[[540,1050]],W5],
+["JSE","Johannesburg Stock Exchange","Johannesburg",-26.1076,28.0567,"Africa/Johannesburg",[[540,1020]],W5],
+["Tadawul","Saudi Exchange","Riyadh",24.7136,46.6753,"Asia/Riyadh",[[600,900]],[0,1,2,3,4]],
+["NSE","National Stock Exchange of India","Mumbai",19.0607,72.8656,"Asia/Kolkata",[[555,930]],W5],
+["SGX","Singapore Exchange","Singapore",1.2789,103.8501,"Asia/Singapore",[[540,720],[780,1020]],W5],
+["SSE","Shanghai Stock Exchange","Shanghai",31.2397,121.4998,"Asia/Shanghai",[[570,690],[780,900]],W5],
+["HKEX","Hong Kong Exchanges","Hong Kong",22.2834,114.1585,"Asia/Hong_Kong",[[570,720],[780,960]],W5],
+["KRX","Korea Exchange","Seoul",37.5233,126.9265,"Asia/Seoul",[[540,930]],W5],
+["TSE","Tokyo Stock Exchange","Tokyo",35.6828,139.7795,"Asia/Tokyo",[[540,690],[750,930]],W5],
+["ASX","Australian Securities Exchange","Sydney",-33.865,151.2094,"Australia/Sydney",[[600,960]],W5],
+["NZX","New Zealand Exchange","Wellington",-41.2866,174.7756,"Pacific/Auckland",[[600,1005]],W5]
+].map(a=>({code:a[0],name:a[1],city:a[2],lat:a[3],lon:a[4],tz:a[5],s:a[6],days:a[7],us:!!a[8]}));
+const D2R=Math.PI/180,H=3600e3,DAY=24*H,$=id=>document.getElementById(id);
+const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const fmts={};
+function parts(tz,t){const f=fmts[tz]||(fmts[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}));const o={};for(const p of f.formatToParts(t))o[p.type]=+p.value;if(o.hour===24)o.hour=0;return o}
+function offset(tz,t){const p=parts(tz,t);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(t/1000)*1000}
+function wall(tz,y,m,d,min){const b=Date.UTC(y,m-1,d)+min*6e4;let u=b-offset(tz,b);return b-offset(tz,u)}
+const key=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+function build(ex,t){const p=parts(ex.tz,t-2*DAY),iv=[],off={};
+ for(let k=0;k<13;k++){const dt=new Date(Date.UTC(p.year,p.month-1,p.day+k)),y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate(),wd=dt.getUTCDay(),kk=key(y,m,d);
+  if(!ex.days.includes(wd)){off[kk]=DN[wd];continue}
+  if(ex.us&&US[kk]){off[kk]="Holiday: "+US[kk];continue}
+  const early=ex.us&&USE[kk];
+  for(const[o,c]of ex.s)iv.push({s:wall(ex.tz,y,m,d,o),e:wall(ex.tz,y,m,d,early?Math.min(c,early):c),k:kk,early:!!early})}
+ ex.iv=iv;ex.off=off;ex.from=t-DAY;ex.to=t+8*DAY}
+function status(ex,t){if(!ex.iv||t<ex.from||t>ex.to)build(ex,t);
+ const p=parts(ex.tz,t),kk=key(p.year,p.month,p.day),st={p,kk};
+ const cur=ex.iv.find(i=>t>=i.s&&t<i.e),nx=ex.iv.find(i=>i.s>t),day=ex.iv.filter(i=>i.k===kk);
+ if(day.length){const tot=day.reduce((a,i)=>a+i.e-i.s,0),done=day.reduce((a,i)=>a+Math.max(0,Math.min(t,i.e)-i.s),0);st.prog=done/tot}else st.prog=0;
+ if(cur){st.s="open";st.label=cur.early?"Open · early close":"Open";st.at=cur.e;st.verb="closes"}
+ else{st.at=nx?nx.s:null;st.verb="opens";
+  if(ex.off[kk]){st.s="shut";st.label=ex.off[kk].startsWith("Holiday")?ex.off[kk]:"Weekend"}
+  else if(day.length&&t>day[0].s&&t<day[day.length-1].e){st.s="brk";st.label="Lunch break";st.verb="reopens"}
+  else if(day.length&&t<day[0].s){st.s="shut";st.label="Pre-open"}else{st.s="shut";st.label="Closed"}}
+ return st}
+function dur(ms){const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?d+"d "+h+"h":h?h+"h "+String(mm).padStart(2,"0")+"m":mm+"m"}
+function sun(t){const n=t/864e5+2440587.5-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)*D2R,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2R,eps=(23.439-4e-7*n)*D2R;
+ const dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))/D2R,gm=((18.697374558+24.06570982441908*n)%24)*15;
+ let lon=((ra-gm)%360+540)%360-180;return{lat:dec/D2R,lon}}
+const vec=(lat,lon,r=1)=>new THREE.Vector3(r*Math.cos(lat*D2R)*Math.sin(lon*D2R),r*Math.sin(lat*D2R),r*Math.cos(lat*D2R)*Math.cos(lon*D2R));
+// ---------- scene ----------
+const cv=$("c"),fig=$("gfig"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.z=3.7;
+const G=new THREE.Group();scene.add(G);
+const uSun={value:new THREE.Vector3(1,0,0)},uPx={value:3};
+const bin=atob(LAND),pos=[];let bit=0;
+for(let r=0;r<200;r++){const lat=90-(r+.5)*.9,n=Math.max(1,Math.floor(360*Math.cos(lat*D2R)/.9+.5));for(let i=0;i<n;i++,bit++){if(bin.charCodeAt(bit>>3)>>(7-(bit&7))&1){const v=vec(lat,-180+(i+.5)*360/n);pos.push(v.x,v.y,v.z)}}}
+const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+G.add(new THREE.Points(dg,new THREE.ShaderMaterial({uniforms:{uSun,uPx},transparent:true,depthWrite:false,
+ vertexShader:"uniform vec3 uSun;uniform float uPx;varying float l;void main(){l=dot(normalize(position),uSun);gl_PointSize=uPx;gl_Position=projectionMatrix*modelViewMatrix*vec4(position*1.002,1.);}",
+ fragmentShader:"varying float l;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float day=smoothstep(-.1,.12,l);vec3 n=vec3(.12,.33,.35),dy=vec3(.93,.97,.95);vec3 col=mix(n,dy,day)+vec3(1.,.42,.29)*exp(-pow(l/.07,2.))*.55;gl_FragColor=vec4(col,(1.-smoothstep(.32,.5,d))*mix(.75,1.,day));}"})));
+G.add(new THREE.Mesh(new THREE.SphereGeometry(.995,96,64),new THREE.ShaderMaterial({uniforms:{uSun},
+ vertexShader:"varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+ fragmentShader:"uniform vec3 uSun;varying vec3 p;void main(){float l=dot(p,uSun);vec3 c=mix(vec3(.012,.07,.08),vec3(.07,.27,.3),smoothstep(-.15,.6,l));gl_FragColor=vec4(c,1.);}"})));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.1,64,48),new THREE.ShaderMaterial({uniforms:{uSun},side:THREE.BackSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+ vertexShader:"varying vec3 n;varying vec3 w;void main(){n=normalize(normalMatrix*normal);w=normalize((modelMatrix*vec4(position,1.)).xyz);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+ fragmentShader:"uniform vec3 uSun;varying vec3 n;varying vec3 w;void main(){float f=pow(.72-dot(n,vec3(0.,0.,1.)),3.);gl_FragColor=vec4(vec3(.25,.65,.7)*f*.9,min(f,1.));}"})));
+{const s=[];let q=7;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<900;i++){const v=vec(Math.asin(2*rnd()-1)/D2R,rnd()*360,40);s.push(v.x,v.y,v.z)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.Float32BufferAttribute(s,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x7fa9a6,size:1.2,sizeAttenuation:false,transparent:true,opacity:.6})))}
+const term=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:181},()=>new THREE.Vector3())),new THREE.LineBasicMaterial({color:0xff6b4a,transparent:true,opacity:.55}));G.add(term);
+const sunDot=new THREE.Mesh(new THREE.SphereGeometry(.028,16,12),new THREE.MeshBasicMaterial({color:0xffd9a8}));G.add(sunDot);
+const sunHalo=new THREE.Mesh(new THREE.RingGeometry(.04,.075,48),new THREE.MeshBasicMaterial({color:0xffd9a8,transparent:true,opacity:.5,side:THREE.DoubleSide}));G.add(sunHalo);
+const C={open:new THREE.Color(0xff6b4a),brk:new THREE.Color(0xffb59f),shut:new THREE.Color(0x3f6468)},Y=new THREE.Vector3(0,1,0),ZV=new THREE.Vector3(0,0,1);
+const beamG=new THREE.CylinderGeometry(.0035,.007,1,10,1,true).translate(0,.5,0),ringG=new THREE.RingGeometry(.011,.017,40);
+for(const ex of EX){ex.n=vec(ex.lat,ex.lon);const q=new THREE.Quaternion().setFromUnitVectors(Y,ex.n);
+ ex.beam=new THREE.Mesh(beamG,new THREE.MeshBasicMaterial({color:C.shut,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));ex.beam.position.copy(ex.n);ex.beam.quaternion.copy(q);ex.beam.scale.y=.02;G.add(ex.beam);
+ ex.ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:C.shut,transparent:true,side:THREE.DoubleSide,depthWrite:false}));ex.ring.position.copy(ex.n.clone().multiplyScalar(1.003));ex.ring.lookAt(ex.n.clone().multiplyScalar(2));G.add(ex.ring);
+ const b=document.createElement("button");b.className="lab";b.type="button";b.style.cssText+="min-height:0;font-weight:400";b.onclick=()=>focus(ex);fig.appendChild(b);ex.lab=b;ex.h=.02}
+// ---------- state ----------
+let off=0,lapse=false,follow=true,tzLocal=false,vLon=0,vLat=22,tLon=null,tLat=22,drag=null,idle=0,lastTick=0,lastTL="",T=Date.now(),SS={lat:0,lon:0};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function focus(ex){tLon=ex.lon;tLat=Math.max(-40,Math.min(50,ex.lat));follow=false;idle=performance.now();$("follow").setAttribute("aria-pressed","false");fig.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}
+function size(){const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();uPx.value=Math.max(2,h/260)*R.getPixelRatio()}
+const ro=new ResizeObserver(size);ro.observe(fig);
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,lon:vLon,lat:vLat};tLon=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;vLon=drag.lon-(e.clientX-drag.x)*.35;vLat=Math.max(-70,Math.min(70,drag.lat+(e.clientY-drag.y)*.3));tLat=vLat;idle=performance.now()});
+const up=()=>{drag=null;idle=performance.now()};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+const press=(b,on)=>b.setAttribute("aria-pressed",on);
+$("off").oninput=e=>{off=+e.target.value*H;lapse=false;press($("lapse"),false);press($("live"),off===0)};
+$("live").onclick=()=>{off=0;lapse=false;$("off").value=0;press($("live"),true);press($("lapse"),false)};
+$("lapse").onclick=()=>{lapse=!lapse;press($("lapse"),lapse);press($("live"),false)};
+$("follow").onclick=()=>{follow=!follow;press($("follow"),follow);tLon=null};
+$("tzu").onclick=()=>{tzLocal=false;press($("tzu"),true);press($("tzl"),false);lastTL=""};
+$("tzl").onclick=()=>{tzLocal=true;press($("tzl"),true);press($("tzu"),false);lastTL=""};
+const fT=(t,tz,o={})=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:tz,hour:"numeric",minute:"2-digit"},o)).format(t);
+// ---------- timeline ----------
+function dayStart(t){if(!tzLocal){const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function drawTL(t){const a=dayStart(t),bd=new Date(a);tzLocal?bd.setDate(bd.getDate()+1):bd.setUTCDate(bd.getUTCDate()+1);const b=bd.getTime(),len=b-a,id=a+"|"+tzLocal+"|"+innerWidth;
+ const pct=x=>((x-a)/len*100).toFixed(3)+"%";
+ if(id!==lastTL){lastTL=id;const step=innerWidth<520?6:3,ax=[];
+  for(let h=0;h<=24;h+=step){const x=a+h*H;ax.push(`<span style="left:${(h/24*100).toFixed(2)}%">${tzLocal?fT(x,undefined,{hour:"numeric",minute:undefined}):String(h%24).padStart(2,"0")+":00"}</span>`)}
+  $("tlday").textContent=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:tzLocal?undefined:"UTC"}).format(a+H)+(tzLocal?" (your time)":" (UTC)");
+  $("tl").innerHTML=EX.map((ex,i)=>{status(ex,t);const segs=ex.iv.filter(v=>v.e>a&&v.s<b).map(v=>`<i class="seg${v.early?" e":""}" data-s="${v.s}" data-e="${v.e}" style="left:${pct(Math.max(v.s,a))};width:${((Math.min(v.e,b)-Math.max(v.s,a))/len*100).toFixed(3)}%"></i>`).join("");
+   return `<div class="trow" data-i="${i}" title="${ex.name}"><b>${ex.code}</b><div class="track">${segs||`<span class="sub" style="position:absolute;left:8px;top:-3px">${status(ex,a+12*H).label}</span>`}</div></div>`}).join("")+`<div class="axis">${ax.join("")}</div><div id="now"></div>`;
+  for(const r of $("tl").querySelectorAll(".trow"))r.onclick=()=>focus(EX[+r.dataset.i])}
+ const tr=$("tl").querySelector(".track"),nw=$("now");if(tr&&nw){const L=tr.offsetLeft,Wd=tr.offsetWidth;nw.style.left=(L+(t-a)/len*Wd)+"px";nw.style.display=t>=a&&t<b?"block":"none"}
+ for(const s of $("tl").querySelectorAll(".seg"))s.classList.toggle("on",t>=+s.dataset.s&&t<+s.dataset.e)}
+// ---------- board ----------
+$("tb").innerHTML=EX.map((ex,i)=>`<tr tabindex="0" data-i="${i}"><td><b>${ex.code}</b><span class="sub">${ex.name} · ${ex.city}</span></td><td class="lt"></td><td class="st"></td><td class="pg"></td><td class="n nx"></td><td class="n sn"></td></tr>`).join("");
+for(const r of $("tb").rows){const go=()=>focus(EX[+r.dataset.i]);r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
+function tick(t){SS=sun(t);const sv=vec(SS.lat,SS.lon);let open=0,soon=null;
+ EX.forEach((ex,i)=>{const st=status(ex,t);ex.st=st;if(st.s==="open")open++;
+  if(st.at&&(!soon||st.at<soon.at))soon={ex,at:st.at,verb:st.verb};
+  const el=Math.asin(Math.max(-1,Math.min(1,ex.n.dot(sv))))/D2R,r=$("tb").rows[i];
+  r.querySelector(".lt").innerHTML=`${fT(t,ex.tz)}<span class="sub">${fT(t,ex.tz,{hour:undefined,minute:undefined,weekday:"short"})}</span>`;
+  r.querySelector(".st").innerHTML=`<span class="pill ${st.s==="open"?"o":st.s==="brk"?"b":""}">${st.label}</span>`;
+  r.querySelector(".pg").innerHTML=st.prog>0&&st.prog<1?`<div class="bar" role="img" aria-label="${Math.round(st.prog*100)}% of session done"><i style="width:${(st.prog*100).toFixed(1)}%"></i></div>`:`<span class="sub">${st.prog>=1?"Session done":"—"}</span>`;
+  r.querySelector(".nx").innerHTML=st.at?`${st.verb[0].toUpperCase()+st.verb.slice(1)} in ${dur(st.at-t)}`:"—";
+  r.querySelector(".sn").textContent=el>0?`${el.toFixed(0)}° up`:`Night (${el.toFixed(0)}°)`;
+  ex.lab.innerHTML=`<b>${ex.code}</b><span>${st.s==="open"?"closes in "+dur(st.at-t):st.s==="brk"?"lunch · "+dur(st.at-t):st.at?"opens in "+dur(st.at-t):st.label}</span>`;ex.lab.classList.toggle("o",st.s==="open");
+  ex.lab.setAttribute("aria-label",`${ex.name}: ${st.label}`)});
+ const isLive=off===0&&!lapse;
+ $("cnt").innerHTML=`${open}<small>of ${EX.length} open</small>`;
+ $("h1").textContent=isLive?"Which of the world's stock exchanges are trading right now?":"Which of the world's stock exchanges are trading at this moment?";
+ $("next").innerHTML=soon?`Next bell: <b>${soon.ex.name}</b> ${soon.verb} in <b>${dur(soon.at-t)}</b>, at ${fT(soon.at,undefined)} your time.`:"";
+ $("tshow").textContent=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:isLive?"2-digit":undefined}).format(t)+" your time";
+ $("tutc").textContent=fT(t,"UTC",{hourCycle:"h23"});
+ $("ssp").textContent=`${Math.abs(SS.lat).toFixed(2)}°${SS.lat<0?"S":"N"}, ${Math.abs(SS.lon).toFixed(2)}°${SS.lon<0?"W":"E"}`;
+ const oh=off/H;$("offl").textContent=isLive?"Live":(oh>=0?"+":"−")+dur(Math.abs(off))+(lapse?" · time-lapse":"");
+ drawTL(t)}
+// ---------- loop ----------
+let prev=performance.now();
+function frame(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;
+ if(lapse){off+=dt*H;if(off>72*H)off=0;$("off").value=(off/H).toFixed(2)}
+ T=Date.now()+off;
+ if(now-lastTick>(lapse?120:250)){lastTick=now;tick(T)}
+ const sv=vec(SS.lat,SS.lon);uSun.value.copy(sv);
+ const u=new THREE.Vector3().crossVectors(sv,Math.abs(sv.y)>.9?new THREE.Vector3(1,0,0):Y).normalize(),w=new THREE.Vector3().crossVectors(sv,u),tp=term.geometry.attributes.position;
+ for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;tp.setXYZ(i,(u.x*Math.cos(a)+w.x*Math.sin(a))*1.004,(u.y*Math.cos(a)+w.y*Math.sin(a))*1.004,(u.z*Math.cos(a)+w.z*Math.sin(a))*1.004)}tp.needsUpdate=true;
+ sunDot.position.copy(sv.clone().multiplyScalar(1.01));sunHalo.position.copy(sv.clone().multiplyScalar(1.006));sunHalo.quaternion.setFromUnitVectors(ZV,sv);
+ if(!drag){if(follow&&now-idle>5000&&tLon===null){const want=SS.lon-32;let d=((want-vLon)%360+540)%360-180;vLon+=d*Math.min(1,dt*1.2);vLat+=(12-vLat)*Math.min(1,dt)}
+  else if(tLon!==null){let d=((tLon-vLon)%360+540)%360-180;vLon+=d*Math.min(1,dt*3);vLat+=(tLat-vLat)*Math.min(1,dt*3);if(Math.abs(d)<.05&&now-idle>6000&&follow)tLon=null}
+  else if(!follow&&!reduce&&now-idle>5000)vLon+=dt*3}
+ G.rotation.set(vLat*D2R,-vLon*D2R,0,"XYZ");
+ const pulse=reduce?.5:(Math.sin(now/400)+1)/2,W=fig.clientWidth,Hh=fig.clientHeight,placed=[];G.updateMatrixWorld();
+ const order=EX.slice().sort((a,b)=>(b.st?.s==="open")-(a.st?.s==="open"));
+ for(const ex of order){const s=ex.st?.s||"shut",target=s==="open"?.26:s==="brk"?.1:.025;ex.h+=(target-ex.h)*Math.min(1,dt*4);ex.beam.scale.y=ex.h;
+  ex.beam.material.color.copy(C[s]);ex.ring.material.color.copy(C[s]);const rs=s==="open"?1+pulse*.9:1;ex.ring.scale.set(rs,rs,rs);ex.ring.material.opacity=s==="open"?1-pulse*.6:.8;
+  const wp=ex.n.clone().multiplyScalar(1+ex.h).applyMatrix4(G.matrixWorld),facing=ex.n.clone().applyQuaternion(G.quaternion).z,p=wp.project(cam);
+  const x=(p.x+1)/2*W,y=(1-p.y)/2*Hh,lw=ex.lab.offsetWidth||60,lh=ex.lab.offsetHeight||34,bx={x:x-lw/2,y:y-lh-6,w:lw,h:lh};
+  const hit=placed.some(q=>bx.x<q.x+q.w+4&&bx.x+bx.w+4>q.x&&bx.y<q.y+q.h+3&&bx.y+bx.h+3>q.y);
+  const show=facing>.25&&!hit&&bx.x>0&&bx.x+lw<W;if(show)placed.push(bx);
+  ex.lab.style.transform=`translate(${bx.x.toFixed(1)}px,${bx.y.toFixed(1)}px)`;ex.lab.style.opacity=show?1:0;ex.lab.style.pointerEvents=show?"auto":"none";ex.lab.tabIndex=show?0:-1}
+ R.render(scene,cam);requestAnimationFrame(frame)}
+size();tick(T);vLon=SS.lon-32;vLat=12;requestAnimationFrame(frame);
+}</script>
+</body>
+</html>

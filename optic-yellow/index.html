@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optic Yellow · Tennis Physics Lab</title>
+<meta name="description" content="A self-playing 3D tennis rally with the physics of every shot: gravity, air drag and Magnus spin stepped 1,000 times a second, plus a shot lab and analytics.">
+<meta property="og:title" content="Optic Yellow · Tennis Physics Lab">
+<meta property="og:description" content="A self-playing 3D tennis rally with the physics of every shot: gravity, air drag and Magnus spin stepped 1,000 times a second, plus a shot lab and analytics.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/optic-yellow.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night session on a stadium hard court; precise, calm, a little electric.
+   IDEA: the broadcast tracking graphic: a live court with a ball that leaves its flight path behind.
+   PICTURE: a full-width 3D stadium where rallies play themselves, with every trajectory computed.
+   COLOUR and TYPE: court blue at night, white lines, optic-yellow ball as the one accent; Barlow Condensed scoreboard numerals with Barlow.
+   LAYOUT: modest title, then the stage; shot lab, live analytics and methods in bands below. */
+:root{color-scheme:dark;--bg:#07111f;--deep:#0b1a33;--court:#1d4b8c;--panel:rgba(8,20,40,.78);--line:rgba(255,255,255,.12);--ink:#eef3ff;--muted:#9fb2d4;--ball:#dfff4f;--out:#ff5d6c;--sky:#8fd3ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:.005em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:22px;margin:0 0 6px}
+p{max-width:68ch}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:rgba(7,17,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6ffb0,var(--ball) 45%,#a9c21c);box-shadow:0 0 14px rgba(223,255,79,.55)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro{padding-bottom:20px}
+.intro p{color:var(--muted);margin:0;font-size:17px}
+.stage{position:relative;height:clamp(440px,74vh,820px);background:#06101f;border-block:1px solid var(--line);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:clamp(12px,2vw,24px);top:clamp(12px,2vw,24px);width:300px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px)}
+.hud .type{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);font-weight:600}
+.res{font:700 18px "Barlow Condensed";padding:1px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
+.res.in{background:var(--ball);color:#1a2200}.res.out{background:var(--out);color:#fff}
+.big{font-size:clamp(44px,5vw,58px);line-height:1;margin:6px 0 2px;color:var(--ball);white-space:nowrap}
+.big small{font-size:22px;color:var(--ink);margin-left:4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.grid div{border-top:1px solid var(--line);padding-top:6px}
+.grid span{display:block;color:var(--muted);font-size:13px}
+.grid b{font:600 21px "Barlow Condensed";white-space:nowrap}
+.score{position:absolute;right:clamp(12px,2vw,24px);top:clamp(12px,2vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:210px;backdrop-filter:blur(8px)}
+.score table{border-collapse:collapse;width:100%}
+.score td{padding:3px 6px;font:600 20px "Barlow Condensed";white-space:nowrap}
+.score td:first-child{font:500 15px Barlow;color:var(--muted);padding-left:0}
+.score .srv::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ball);margin-left:6px;vertical-align:middle}
+.score .num{text-align:right}
+.rally{color:var(--muted);font-size:14px;margin-top:4px;border-top:1px solid var(--line);padding-top:6px}
+.bar{position:absolute;left:50%;bottom:clamp(12px,2vw,22px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:calc(100% - 24px)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px;backdrop-filter:blur(8px)}
+button{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.08)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.cta{background:var(--ball);color:#1a2200;min-height:46px;padding:0 22px;font-size:16px}
+.cta:hover{background:#ecff8a}
+.ghost{border:1px solid var(--line)}
+.note{position:absolute;right:clamp(12px,2vw,24px);bottom:clamp(70px,8vw,80px);color:var(--muted);font-size:13px;text-align:right;pointer-events:none}
+.fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ctrl{display:grid;gap:16px;margin-top:18px}
+.ctrl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:600}
+.ctrl output{font:600 20px "Barlow Condensed";color:var(--ball);white-space:nowrap}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ball);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th,.t td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left;white-space:normal}
+.t th{color:var(--muted);font-weight:500;font-size:14px}
+.t td{font-variant-numeric:tabular-nums}
+.verdict{font:600 22px "Barlow Condensed";margin:0 0 12px;line-height:1.2}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.kpi{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi span{color:var(--muted);font-size:14px}
+.kpi b{display:block;font:700 clamp(28px,3vw,38px)/1.1 "Barlow Condensed";white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.insight{font-size:18px;max-width:none;margin:0 0 16px;color:var(--ink)}
+.eq{font:500 19px/1.6 "Barlow Condensed";background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.cols p{color:var(--muted)}
+.scroll{overflow-x:auto}
+ul.lim{color:var(--muted);padding-left:18px}ul.lim li{margin:6px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.lab,.two{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .stage{height:auto;display:flex;flex-direction:column}
+  .stage canvas{position:relative;height:56vh;min-height:340px}
+  .hud,.score,.bar{position:static;transform:none;width:auto;margin:10px 12px 0;max-width:none}
+  .bar{justify-content:flex-start;margin-bottom:12px}
+  .note{position:static;text-align:left;margin:0 14px 12px}
+  .score{order:-1}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#court"><span class="dot"></span>Optic Yellow</a>
+  <nav><a href="#court">Live court</a><a href="#lab">Shot lab</a><a href="#analytics">Analytics</a><a href="#physics">Physics</a></nav>
+</header>
+
+<section class="band intro"><div class="wrap">
+  <h1>A tennis rally that plays itself, with the physics of every shot.</h1>
+  <p>Each ball is stepped 1,000 times per second through gravity, air drag and the Magnus force from spin, then bounced off a hard court with friction. Drag to orbit, slow time down, or hit your own shot in the lab.</p>
+</div></section>
+
+<section class="stage" id="court" aria-label="Live 3D court">
+  <canvas id="c"></canvas>
+  <div class="fallback" id="fallback">Your browser could not start WebGL, so the 3D court can't be shown. The shot lab and physics notes below still work.</div>
+  <div class="hud" aria-live="polite">
+    <div class="type"><span id="hType">Waiting for serve</span><span class="res" id="hRes">—</span></div>
+    <div class="big num"><span id="hSpd">0</span><small>km/h</small></div>
+    <div class="sub" id="hSub">off the racquet</div>
+    <div class="grid">
+      <div><span>Spin</span><b id="hSpin">—</b></div>
+      <div><span>Launch angle</span><b id="hAng">—</b></div>
+      <div><span>Net clearance</span><b id="hClr">—</b></div>
+      <div><span>Peak height</span><b id="hApex">—</b></div>
+      <div><span>Time to bounce</span><b id="hTime">—</b></div>
+      <div><span>Speed at bounce</span><b id="hBounce">—</b></div>
+    </div>
+  </div>
+  <div class="score">
+    <table><tbody>
+      <tr><td></td><td class="num" style="font:500 13px Barlow;color:var(--muted)">Games</td><td class="num" style="font:500 13px Barlow;color:var(--muted)">Points</td></tr>
+      <tr><td id="nA">Player A</td><td class="num" id="gA">0</td><td class="num" id="pA">0</td></tr>
+      <tr><td id="nB">Player B</td><td class="num" id="gB">0</td><td class="num" id="pB">0</td></tr>
+    </tbody></table>
+    <div class="rally" id="rally">Shot 1 of the rally</div>
+  </div>
+  <div class="note">Simulated, not tracking data. Ball drawn 3× actual size.</div>
+  <div class="bar">
+    <div class="seg"><button id="pause" aria-pressed="false">Pause</button></div>
+    <div class="seg" id="speeds" role="group" aria-label="Playback speed">
+      <button data-s="0.1">0.1×</button><button data-s="0.25">0.25×</button><button data-s="0.5">0.5×</button><button data-s="1">1×</button>
+    </div>
+    <div class="seg" id="cams" role="group" aria-label="Camera">
+      <button data-c="broadcast">Broadcast</button><button data-c="side">Side</button><button data-c="player">Player</button><button data-c="follow">Follow</button><button data-c="orbit">Orbit</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lab"><div class="wrap lab">
+  <div>
+    <h2>Hit your own shot</h2>
+    <p style="color:var(--muted)">Set the racquet speed, spin and launch angle, then fire from the near baseline. The court shows your ball in yellow and the same shot with zero spin as a dashed white line, so you can see exactly what spin changes.</p>
+    <div class="ctrl">
+      <label for="lspd">Ball speed off the racquet <output id="ospd"></output><input type="range" id="lspd" min="40" max="230" step="1" value="125"></label>
+      <label for="lspin">Spin (negative is backspin) <output id="ospin"></output><input type="range" id="lspin" min="-4000" max="5000" step="100" value="2800"></label>
+      <label for="lang">Launch angle above horizontal <output id="oang"></output><input type="range" id="lang" min="-10" max="35" step="0.5" value="7"></label>
+      <label for="lh">Contact height <output id="oh"></output><input type="range" id="lh" min="0.3" max="3" step="0.05" value="1"></label>
+      <div class="btns">
+        <button class="cta" id="fire">Hit it</button>
+        <button class="ghost" id="autoaim">Aim 1.5 m inside the baseline</button>
+        <button class="ghost" id="resume">Resume auto rally</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="verdict" id="lv">Fire a shot to see the result.</p>
+    <div class="scroll"><table class="t stack" id="lt">
+      <thead><tr><th>Measure</th><th>Your shot</th><th>Same shot, no spin</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band" id="analytics" style="background:linear-gradient(180deg,var(--bg),var(--deep))"><div class="wrap">
+  <h2>Live analytics from this session</h2>
+  <p style="color:var(--muted)">Every shot the simulation plays is logged here as it happens. Numbers grow as the rally keeps running.</p>
+  <div class="kpis" id="kpis"></div>
+  <p class="insight" id="insight">Collecting shots…</p>
+  <div class="two">
+    <div class="card">
+      <h3>Spin vs. net clearance</h3>
+      <div class="fig" id="scatterBox"><svg id="scatter" role="img" aria-label="Scatter plot of spin against net clearance"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card">
+      <h3>By shot type</h3>
+      <div class="scroll"><table class="t stack" id="byType">
+        <thead><tr><th>Shot</th><th>Shots</th><th>Avg km/h</th><th>Avg rpm</th><th>Avg clearance</th><th>In</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:0">Clearance is the gap between the bottom of the ball and the top of the net as it crosses. Negative means it hit the net.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="physics"><div class="wrap">
+  <h2>How the physics works</h2>
+  <div class="cols">
+    <div>
+      <h3>In the air</h3>
+      <p>Three forces act on the ball. Gravity pulls it down. Drag pushes against its motion and grows with the square of speed. The Magnus force comes from spin: topspin pushes the ball down so it dips into the court, backspin holds it up so it floats.</p>
+      <div class="eq">F<sub>drag</sub> = ½ ρ A C<sub>D</sub> v²</div>
+      <div class="eq">F<sub>Magnus</sub> = ½ ρ A C<sub>L</sub> v², along ω × v</div>
+      <div class="eq">C<sub>L</sub> = 1 / (2 + v ⁄ rω)</div>
+    </div>
+    <div>
+      <h3>At the bounce</h3>
+      <p>The ball keeps 76% of its vertical speed. Friction from the court acts on the bottom of the ball: it slows the ball and changes its spin until the ball either stops sliding and grips, or leaves the court. That is why topspin balls kick up and forward while slices skid low.</p>
+      <div class="eq">v<sub>y</sub>′ = −e · v<sub>y</sub></div>
+      <div class="eq">J ≤ μ (1 + e) m |v<sub>y</sub>|, capped at rolling</div>
+    </div>
+    <div>
+      <h3>The automation</h3>
+      <p>For every shot, the page picks a shot type, speed and spin from typical men's tour ranges, picks a target, then solves for the launch angle that lands the ball there (bisection, 20 test flights). Lines are called from where the ball actually lands, and points are scored with real tennis rules, including deuce.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Constants used</h3>
+  <div class="scroll"><table class="t stack" id="consts">
+    <thead><tr><th>Quantity</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h3 style="margin-top:24px">What this model leaves out</h3>
+  <ul class="lim">
+    <li>Spin is treated as pure topspin or backspin. Real serves and many groundstrokes add sidespin, which curves the ball sideways.</li>
+    <li>Spin does not decay in flight, and the bounce uses a single friction value and a single bounce coefficient; on real courts both vary with impact speed and angle.</li>
+    <li>No wind, altitude or temperature effects. Air density is fixed at 1.21 kg/m³.</li>
+    <li>Players are scripted markers that move to where the ball can be hit. Shot speeds and spins are drawn from approximate ranges, not from a specific player.</li>
+    <li>The net's height between the posts and the centre is approximated with a smooth curve.</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Built by Vadym Rogynskyi · Optic Yellow tennis physics lab</span>
+  <span>Three.js rendering · physics written from scratch in JavaScript</span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+//PHYS-START
+const R=0.0335,M=0.0577,AREA=Math.PI*R*R,RHO=1.21,CD=0.55,G=9.81,I=0.55*M*R*R,E=0.76,MU=0.6;
+const HL=11.885,SW=4.115,DW=5.485,SL=6.40,POST=6.40;
+const netH=x=>0.914+0.156*Math.min(1,(x/POST)**2);
+const RPM=2*Math.PI/60;
+const hyp=(a,b,c=0)=>Math.sqrt(a*a+b*b+c*c);
+function acc(v,w){
+  const s=hyp(v[0],v[1],v[2]);const kd=0.5*RHO*AREA*CD*s/M;
+  let ax=-kd*v[0],ay=-kd*v[1]-G,az=-kd*v[2];
+  const wm=hyp(w[0],w[1],w[2]);
+  if(wm>1e-6&&s>1e-6){
+    const cl=1/(2+s/(R*wm));
+    const cx=w[1]*v[2]-w[2]*v[1],cy=w[2]*v[0]-w[0]*v[2],cz=w[0]*v[1]-w[1]*v[0];
+    const cm=hyp(cx,cy,cz);
+    if(cm>1e-9){const k=0.5*RHO*AREA*cl*s*s/M/cm;ax+=k*cx;ay+=k*cy;az+=k*cz}
+  }
+  return [ax,ay,az];
+}
+function bounceImpulse(v,w){
+  const vy=v[1];
+  const vcx=v[0]+R*w[2],vcz=v[2]-R*w[0];
+  const vt=hyp(vcx,vcz);
+  v[1]=-E*vy;
+  if(vt<1e-6)return;
+  const j=Math.min(MU*M*(1+E)*(-vy),vt/(1/M+R*R/I));
+  const Jx=-j*vcx/vt,Jz=-j*vcz/vt;
+  v[0]+=Jx/M;v[2]+=Jz/M;
+  w[0]+=-R*Jz/I;w[2]+=R*Jx/I;
+}
+function simulate(p0,v0,w0,o={}){
+  const dt=o.dt||0.001,rec=o.record!==false,maxT=o.maxT||5;
+  let p=p0.slice(),v=v0.slice(),w=w0.slice(),t=0,step=0;
+  const pts=rec?[[0,...p,...w]]:null;
+  const ev={apex:p[1],bounces:[],net:null,netHit:false};
+  while(t<maxT){
+    const a1=acc(v,w);
+    const vm=[v[0]+a1[0]*dt/2,v[1]+a1[1]*dt/2,v[2]+a1[2]*dt/2];
+    const a2=acc(vm,w);
+    const np=[p[0]+vm[0]*dt,p[1]+vm[1]*dt,p[2]+vm[2]*dt];
+    const nv=[v[0]+a2[0]*dt,v[1]+a2[1]*dt,v[2]+a2[2]*dt];
+    if(!o.noNet&&!ev.net&&ev.bounces.length===0&&p[2]!==0&&Math.sign(p[2])!==Math.sign(np[2])){
+      const f=p[2]/(p[2]-np[2]);const x=p[0]+(np[0]-p[0])*f,y=p[1]+(np[1]-p[1])*f;
+      const clr=y-R-netH(x);
+      ev.net={x,y,clr,t:t+f*dt};
+      if(Math.abs(x)<=POST&&clr<0){
+        ev.netHit=true;
+        if(rec){
+          const zb=-Math.sign(v[2])*0.06,tf=Math.sqrt(2*Math.max(y-R,0.01)/G),t0=t+f*dt;
+          for(let k=0;k<=12;k++){const tt=tf*k/12;pts.push([t0+tt,x,Math.max(R,y-0.5*G*tt*tt),zb,...w])}
+        }
+        t=t+f*dt;break;
+      }
+    }
+    if(np[1]<=R&&nv[1]<0){
+      const f=(p[1]-R)/(p[1]-np[1]);
+      const bp=[p[0]+(np[0]-p[0])*f,R,p[2]+(np[2]-p[2])*f];
+      const bv=[v[0]+(nv[0]-v[0])*f,v[1]+(nv[1]-v[1])*f,v[2]+(nv[2]-v[2])*f];
+      const tb=t+f*dt,sIn=hyp(...bv),angIn=Math.atan2(-bv[1],hyp(bv[0],bv[2]));
+      bounceImpulse(bv,w);
+      const sOut=hyp(...bv),angOut=Math.atan2(bv[1],hyp(bv[0],bv[2]));
+      p=bp;v=bv;t=tb;
+      if(rec)pts.push([t,...p,...w]);
+      ev.bounces.push({p:bp,t:tb,sIn,sOut,angIn,angOut,i:rec?pts.length-1:0});
+      if(o.stopAtBounce||ev.bounces.length>=2)break;
+      continue;
+    }
+    p=np;v=nv;t+=dt;step++;
+    if(ev.bounces.length===0&&p[1]>ev.apex)ev.apex=p[1];
+    if(rec&&step%4===0)pts.push([t,...p,...w]);
+    if(Math.abs(p[2])>20||Math.abs(p[0])>11)break;
+  }
+  if(rec&&pts[pts.length-1][0]<t)pts.push([t,...p,...w]);
+  ev.t=t;return {pts,ev};
+}
+const vel=(d,s,deg)=>{const a=deg*Math.PI/180;return [d[0]*s*Math.cos(a),s*Math.sin(a),d[1]*s*Math.cos(a)]};
+const spinVec=(d,rpm)=>[d[1]*rpm*RPM,0,-d[0]*rpm*RPM];
+function aim(p0,tx,tz,speed,rpm){
+  const dx=tx-p0[0],dz=tz-p0[2],D=hyp(dx,dz),d=[dx/D,dz/D];
+  let lo=-20,hi=40;
+  for(let k=0;k<20;k++){
+    const mid=(lo+hi)/2;
+    const r=simulate(p0,vel(d,speed,mid),spinVec(d,rpm),{record:false,stopAtBounce:true,noNet:true,dt:0.002});
+    const b=r.ev.bounces[0];const range=b?hyp(b.p[0]-p0[0],b.p[2]-p0[2]):99;
+    if(range<D)lo=mid;else hi=mid;
+  }
+  return {d,theta:(lo+hi)/2};
+}
+//PHYS-END
+
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const fmt=(x,n=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
+const TYPES={
+  flatServe:{name:'Flat serve',spd:[180,212],spin:[600,1500],c:'#ffffff'},
+  kickServe:{name:'Kick serve',spd:[135,160],spin:[2800,4000],c:'#c3b5ff'},
+  topspin:{name:'Topspin drive',spd:[112,138],spin:[2200,3400],c:'#dfff4f'},
+  heavy:{name:'Heavy topspin',spd:[95,118],spin:[3500,4800],c:'#ffb547'},
+  flat:{name:'Flat drive',spd:[130,152],spin:[700,1500],c:'#ff8fb1'},
+  slice:{name:'Backhand slice',spd:[85,108],spin:[-2600,-1400],c:'#8fd3ff'}
+};
+const GROUND=[['topspin',.42],['flat',.18],['slice',.22],['heavy',.18]];
+const pick=list=>{let r=Math.random();for(const [k,w] of list){if((r-=w)<=0)return k}return list[0][0]};
+
+function makeShot(type,p0,tx,tz,hitter,kind){
+  const T=TYPES[type],kmh=rnd(...T.spd),rpm=Math.round(rnd(...T.spin)/10)*10;
+  const a=aim(p0,tx,tz,kmh/3.6,rpm);
+  const sim=simulate(p0,vel(a.d,kmh/3.6,a.theta),spinVec(a.d,rpm),{maxT:5});
+  const s={type,kind,hitter,p0,kmh,rpm,theta:a.theta,sim,dir:Math.sign(a.d[1])||1,tx,tz};
+  s.result=judge(s);return s;
+}
+function judge(s){
+  const ev=s.sim.ev;if(ev.netHit)return 'NET';
+  const b=ev.bounces[0];if(!b)return 'OUT';
+  const [x,,z]=b.p;
+  if(Math.sign(z)!==s.dir)return 'OUT';
+  if(s.kind==='serve'){
+    return (Math.abs(z)<=SL&&Math.abs(x)<=SW&&x*Math.sign(s.tx)>=0)?'IN':'OUT';
+  }
+  return (Math.abs(x)<=SW&&Math.abs(z)<=HL)?'IN':'OUT';
+}
+
+/* ---------- rendering ---------- */
+const canvas=$('c'),stage=$('court');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){renderer=null}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VIS=3;
+let scene,camera,controls,ball,shadow,players=[],markers=[],trails=[];
+const camState={mode:'broadcast'};
+
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);return t}
+function build(){
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color('#050d1a');
+  scene.fog=new THREE.Fog('#050d1a',55,130);
+  camera=new THREE.PerspectiveCamera(42,1,0.05,400);
+  camera.position.set(0,8.5,-23.5);
+  controls=new THREE.OrbitControls(camera,canvas);
+  controls.target.set(0,0.5,1);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=3;controls.maxDistance=70;
+  controls.addEventListener('start',()=>{if(camState.mode!=='orbit')setCam('free')});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+  scene.add(new THREE.HemisphereLight('#a9c8ff','#0b1a33',0.65));
+  const d1=new THREE.DirectionalLight('#ffffff',0.85);d1.position.set(10,25,-8);scene.add(d1);
+  const d2=new THREE.DirectionalLight('#cfe0ff',0.45);d2.position.set(-10,20,12);scene.add(d2);
+
+  const plane=(w,l,color,y,x=0,z=0,basic=false)=>{
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,l),basic?new THREE.MeshBasicMaterial({color}):new THREE.MeshStandardMaterial({color,roughness:.92}));
+    m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m};
+  plane(160,160,'#08142a',-0.01);
+  plane(20.0,38.0,'#1a427c',0);
+  plane(DW*2,HL*2,'#2b66b8',0.001);
+  const L=(x,z,w,l)=>plane(w,l,'#f4f7ff',0.003,x,z,true);
+  for(const s of [-1,1]){
+    L(0,s*(HL-0.05),DW*2,0.10);
+    L(s*(DW-0.025),0,0.05,HL*2);
+    L(s*(SW-0.025),0,0.05,HL*2);
+    L(0,s*(SL-0.025),SW*2,0.05);
+    L(0,s*(HL-0.15),0.05,0.10);
+  }
+  L(0,0,0.05,SL*2);
+
+  // net
+  const N=64,pos=[],uv=[],idx=[];
+  for(let i=0;i<=N;i++){const x=-POST+2*POST*i/N,h=netH(x);pos.push(x,0,0,x,h,0);uv.push((x+POST)/0.045,0,(x+POST)/0.045,h/0.045);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ng.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ng.setIndex(idx);
+  const nt=canvasTex(32,32,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(235,240,255,.85)';g.lineWidth=3;g.strokeRect(0,0,w,h)});
+  nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.anisotropy=4;
+  scene.add(new THREE.Mesh(ng,new THREE.MeshBasicMaterial({map:nt,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false})));
+  const tp=[];for(let i=0;i<=24;i++){const x=-POST+2*POST*i/24;tp.push(new THREE.Vector3(x,netH(x)+0.02,0))}
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp),64,0.028,6),new THREE.MeshBasicMaterial({color:'#ffffff'})));
+  for(const s of [-1,1]){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,1.07,12),new THREE.MeshStandardMaterial({color:'#c9d3e6',metalness:.4,roughness:.4}));p.position.set(s*POST,0.535,0);scene.add(p)}
+  const strap=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.914,0.012),new THREE.MeshBasicMaterial({color:'#ffffff'}));strap.position.set(0,0.457,0);scene.add(strap);
+
+  // stands + crowd
+  const standMat=new THREE.MeshStandardMaterial({color:'#0a1730',roughness:1});
+  const crowd=[],cc=[];const pal=['#5b6f94','#8a97b5','#c4cde0','#3d4f73','#dfe7f5','#7f6a8f','#a7744f'].map(c=>new THREE.Color(c));
+  for(let k=0;k<10;k++){
+    const h=0.6+k*0.75;
+    for(const s of [-1,1]){
+      const a=new THREE.Mesh(new THREE.BoxGeometry(1.2,h,44),standMat);a.position.set(s*(11.2+k*1.2),h/2,0);scene.add(a);
+      const b=new THREE.Mesh(new THREE.BoxGeometry(22.4+k*2.4,h,1.2),standMat);b.position.set(0,h/2,s*(21.2+k*1.2));scene.add(b);
+      for(let n=0;n<120;n++){
+        const c=pal[(Math.random()*pal.length)|0];
+        crowd.push(s*(11.2+k*1.2)+rnd(-.4,.4),h+0.35,rnd(-21,21));cc.push(c.r,c.g,c.b);
+        crowd.push(rnd(-10.5-k*1.2,10.5+k*1.2),h+0.35,s*(21.2+k*1.2)+rnd(-.4,.4));cc.push(c.r,c.g,c.b);
+      }
+    }
+  }
+  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(crowd,3));cg.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));
+  scene.add(new THREE.Points(cg,new THREE.PointsMaterial({size:0.32,vertexColors:true})));
+  const glow=canvasTex(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(220,235,255,.55)');r.addColorStop(1,'rgba(200,220,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.35,28,8),new THREE.MeshStandardMaterial({color:'#1b2c4a'}));pole.position.set(sx*25,14,sz*33);scene.add(pole);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(14,14,1);sp.position.set(sx*25,28.5,sz*33);scene.add(sp);
+  }
+
+  // ball
+  const bt=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#d7f03c';g.fillRect(0,0,w,h);
+    for(let i=0;i<2500;i++){g.fillStyle=`rgba(${Math.random()<.5?'255,255,200':'150,170,20'},.18)`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+    g.strokeStyle='#f7fbef';g.lineWidth=10;g.beginPath();for(let x=0;x<=w;x+=2){const y=h/2+h*0.3*Math.sin(4*Math.PI*x/w);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
+  ball=new THREE.Mesh(new THREE.SphereGeometry(R*VIS,32,20),new THREE.MeshStandardMaterial({map:bt,roughness:.75,emissive:new THREE.Color('#4d5a00'),emissiveIntensity:.6}));
+  ball.position.set(0,-1,0);scene.add(ball);
+  const st=canvasTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(0,0,0,.7)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+  shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+
+  // players
+  for(const [col,z] of [['#8fd3ff',-HL-1],['#ffb547',HL+1]]){
+    const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:col,emissive:new THREE.Color(col),emissiveIntensity:.25,roughness:.6});
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.16,1.15,16),mat);body.position.y=0.95;g.add(body);
+    const legs=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.1,0.5,12),mat);legs.position.y=0.25;g.add(legs);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12),mat);head.position.y=1.68;g.add(head);
+    const rq=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.015,8,24),new THREE.MeshBasicMaterial({color:'#ffffff'}));rq.position.set(0.42,1.05,0.05);rq.rotation.y=Math.PI/2;g.add(rq);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(0.35,0.42,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6}));ring.rotation.x=-Math.PI/2;ring.position.y=0.006;g.add(ring);
+    g.position.set(0,0,z);scene.add(g);players.push({g,tx:0,tz:z});
+  }
+}
+
+function addTrail(pts,color,dashed){
+  const arr=new Float32Array(pts.length*3);pts.forEach((p,i)=>{arr[i*3]=p[1];arr[i*3+1]=p[2];arr[i*3+2]=p[3]});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));
+  const mat=dashed?new THREE.LineDashedMaterial({color,dashSize:.25,gapSize:.18,transparent:true,opacity:.75}):new THREE.LineBasicMaterial({color,transparent:true,opacity:1});
+  const line=new THREE.Line(g,mat);if(dashed)line.computeLineDistances();
+  g.setDrawRange(0,dashed?pts.length:1);scene.add(line);
+  trails.push(line);
+  while(trails.length>9){const o=trails.shift();scene.remove(o);o.geometry.dispose()}
+  trails.forEach((t,i)=>{if(t!==line&&!t.material.dashSize)t.material.opacity=0.12+0.35*(i/trails.length)});
+  return line;
+}
+function addMarker(p,res){
+  const m=new THREE.Mesh(new THREE.RingGeometry(0.09,0.15,28),new THREE.MeshBasicMaterial({color:res==='IN'?'#dfff4f':'#ff5d6c',transparent:true,opacity:.95,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.position.set(p[0],0.007,p[2]);scene.add(m);markers.push(m);
+  while(markers.length>14){const o=markers.shift();scene.remove(o)}
+}
+
+/* ---------- rally engine ---------- */
+const game={pts:[0,0],games:[0,0],server:0,serveNo:1,rally:0,longest:0};
+const log=[];
+let cur=null,simT=0,timescale=reduce?0.25:0.5,paused=false,auto=true,wait=0,nextAction=null;
+
+function planServe(){
+  const s=game.server,dir=s===0?1:-1,total=game.pts[0]+game.pts[1],deuce=total%2===0;
+  const xs=(deuce?1:-1)*(-dir)*rnd(0.5,0.9);
+  const p0=[xs,rnd(2.65,2.85),-dir*(HL+0.1)];
+  const type=game.serveNo===1?(Math.random()<.7?'flatServe':'kickServe'):'kickServe';
+  const fault=Math.random()<(game.serveNo===1?0.36:0.08);
+  let shot;
+  for(let a=0;a<6;a++){
+    let tx=-Math.sign(xs)*rnd(0.4,3.6),tz=dir*rnd(3.6,6.0);
+    if(fault){if(Math.random()<.6)tz=dir*rnd(6.55,7.2);else tx=-Math.sign(xs)*rnd(4.25,4.7)}
+    shot=makeShot(type,p0,tx,tz,s,'serve');
+    if(fault||shot.result==='IN')break;
+  }
+  return shot;
+}
+function planGround(hitter,p0){
+  const dir=hitter===0?1:-1;
+  const err=Math.random()<0.07+0.015*game.rally;
+  const type=pick(GROUND);
+  let shot;
+  for(let a=0;a<6;a++){
+    let tx=rnd(-3.7,3.7),tz=dir*rnd(6.8,11.2);
+    if(err){const r=Math.random();if(r<.45)tx=Math.sign(tx||1)*rnd(4.2,4.9);else if(r<.85)tz=dir*rnd(12.0,12.9);else tz=dir*rnd(0.6,1.6)}
+    shot=makeShot(type,p0,tx,tz,hitter,'ground');
+    if(err||shot.result==='IN')break;
+  }
+  return shot;
+}
+function intercept(shot){
+  const b=shot.sim.ev.bounces[0],pts=shot.sim.pts,hH=rnd(0.8,1.2);
+  let best=-1;
+  for(let i=b.i+1;i<pts.length;i++){
+    if(pts[i][2]<pts[i-1][2]&&pts[i][2]<=hH){best=i;break}
+  }
+  if(best<0){let my=-1;const b2=shot.sim.ev.bounces[1];const end=b2?b2.i:pts.length;for(let i=b.i+1;i<end;i++)if(pts[i][2]>my){my=pts[i][2];best=i}}
+  return best<0?pts.length-1:best;
+}
+function play(shot){
+  shot.end=shot.result==='IN'&&shot.kind!=='lab'?intercept(shot):shot.sim.pts.length-1;
+  cur={shot,i:0,revealed:false,marked:false};simT=0;
+  shot.line=addTrail(shot.sim.pts,TYPES[shot.type]?'#dfff4f':'#dfff4f',false);
+  if(shot.result==='IN'&&shot.kind!=='lab'){
+    const e=shot.sim.pts[shot.end],rp=players[1-shot.hitter];
+    rp.tx=e[1]+0.55*(1-2*shot.hitter);rp.tz=e[3];
+  }
+  if(shot.kind!=='lab'){const hp=players[shot.hitter];hp.tx=0;hp.tz=(shot.hitter===0?-1:1)*(HL+1)}
+  hud(shot);
+}
+function finishShot(){
+  const s=cur.shot;cur=null;
+  if(s.kind==='lab')return;
+  logShot(s);
+  if(s.result==='IN'){
+    game.rally++;
+    const e=s.sim.pts[s.end];
+    play(planGround(1-s.hitter,[e[1],e[2],e[3]]));
+  }else{
+    if(s.kind==='serve'&&game.serveNo===1){game.serveNo=2;schedule(1.1,()=>play(planServe()));return}
+    pointTo(1-s.hitter);
+    schedule(1.8,()=>play(planServe()));
+  }
+}
+function schedule(sec,fn){wait=sec;nextAction=fn}
+function pointTo(w){
+  game.longest=Math.max(game.longest,game.rally+1);
+  game.pts[w]++;game.rally=0;game.serveNo=1;
+  const [a,b]=game.pts;
+  if((a>=4||b>=4)&&Math.abs(a-b)>=2){game.games[a>b?0:1]++;game.pts=[0,0];game.server=1-game.server}
+  score();
+}
+function score(){
+  const [a,b]=game.pts,L=['0','15','30','40'];
+  let la,lb;
+  if(a>=3&&b>=3){la=a===b?'40':a>b?'Ad':'40';lb=a===b?'40':b>a?'Ad':'40'}else{la=L[Math.min(a,3)];lb=L[Math.min(b,3)]}
+  $('pA').textContent=la;$('pB').textContent=lb;$('gA').textContent=game.games[0];$('gB').textContent=game.games[1];
+  $('nA').className=game.server===0?'srv':'';$('nB').className=game.server===1?'srv':'';
+  $('rally').textContent=(a>=3&&b>=3&&a===b?'Deuce · ':'')+`Shot ${game.rally+1} of the rally`+(game.serveNo===2?' · second serve':'');
+}
+function hud(s){
+  const ev=s.sim.ev,b=ev.bounces[0],T=TYPES[s.type];
+  $('hType').textContent=s.kind==='lab'?'Your shot':(T.name+(s.kind==='serve'&&game.serveNo===2?' (2nd)':'')+' · '+(s.hitter===0?'A':'B'));
+  $('hSpd').textContent=fmt(s.kmh);$('hSub').textContent=`${fmt(s.kmh/1.609)} mph off the racquet`;
+  $('hSpin').textContent=`${fmt(Math.abs(s.rpm))} rpm ${s.rpm>=0?'top':'back'}`;
+  $('hAng').textContent=`${s.theta>=0?'+':''}${fmt(s.theta,1)}°`;
+  $('hClr').textContent=ev.net?`${fmt(ev.net.clr,2)} m`:'—';
+  $('hApex').textContent=`${fmt(ev.apex,2)} m`;
+  $('hTime').textContent=b?`${fmt(b.t,2)} s`:'—';
+  $('hBounce').textContent=b?`${fmt(b.sIn*3.6)} km/h`:'—';
+  const r=$('hRes');r.textContent='…';r.className='res';
+}
+function reveal(s){const r=$('hRes');r.textContent=s.result==='IN'?'In':s.result==='NET'?'Net':(s.kind==='serve'?'Fault':'Out');r.className='res '+(s.result==='IN'?'in':'out')}
+
+/* ---------- camera ---------- */
+const camBtns=[...document.querySelectorAll('#cams button')];
+function setCam(m){camState.mode=m;camBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===m));if(controls)controls.autoRotate=m==='orbit';if(controls)controls.autoRotateSpeed=0.6}
+camBtns.forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.c)));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function camTarget(){
+  const m=camState.mode,bp=ball?ball.position:V(0,0,0);
+  if(m==='broadcast')return [V(0,8.5,-23.5),V(0,0.4,1.5)];
+  if(m==='side')return [V(17,4.2,0),V(0,0.8,0)];
+  if(m==='player')return [V(0.4,1.75,-14.2),V(0,1,4)];
+  if(m==='follow'){const dz=cur?cur.shot.dir:1;return [V(bp.x+1.2,bp.y+1.1,bp.z-dz*4.5),V(bp.x,bp.y,bp.z+dz*2)]}
+  return null;
+}
+
+/* ---------- loop ---------- */
+let last=performance.now();
+const q=new THREE.Quaternion(),axis=new THREE.Vector3();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!paused){
+    if(wait>0){wait-=dt;if(wait<=0&&nextAction){const f=nextAction;nextAction=null;if(auto)f()}}
+    if(cur){
+      const ds=dt*timescale;simT+=ds;
+      const pts=cur.shot.sim.pts;
+      while(cur.i<cur.shot.end&&pts[cur.i+1][0]<=simT)cur.i++;
+      const s=cur.shot,ev=s.sim.ev,b=ev.bounces[0];
+      if(!cur.revealed&&((b&&simT>=b.t)||(ev.netHit&&ev.net&&simT>=ev.net.t)||(!b&&!ev.netHit&&cur.i>=s.end))){cur.revealed=true;reveal(s)}
+      if(!cur.marked&&b&&simT>=b.t){cur.marked=true;addMarker(b.p,s.result==='NET'?'OUT':s.result)}
+      if(cur.i>=s.end){const p=pts[s.end];ball.position.set(p[1],p[2],p[3]);s.line.geometry.setDrawRange(0,s.end+1);finishShot()}
+      else{
+        const a=pts[cur.i],c=pts[cur.i+1],f=c[0]>a[0]?(simT-a[0])/(c[0]-a[0]):0;
+        ball.position.set(a[1]+(c[1]-a[1])*f,a[2]+(c[2]-a[2])*f,a[3]+(c[3]-a[3])*f);
+        s.line.geometry.setDrawRange(0,cur.i+2);
+        const wm=hyp(a[4],a[5],a[6]);
+        if(wm>0){axis.set(a[4]/wm,a[5]/wm,a[6]/wm);q.setFromAxisAngle(axis,wm*ds);ball.quaternion.premultiply(q)}
+      }
+    }
+    for(const p of players){const g=p.g,dx=p.tx-g.position.x,dz=p.tz-g.position.z,dist=hyp(dx,dz),stp=Math.min(dist,7*dt*Math.max(timescale,0.25));if(dist>1e-3){g.position.x+=dx/dist*stp;g.position.z+=dz/dist*stp}g.lookAt(ball.position.x,0,ball.position.z)}
+  }
+  const h=Math.max(ball.position.y,0);shadow.position.set(ball.position.x,0.004,ball.position.z);const sc=0.22+h*0.08;shadow.scale.set(sc,sc,1);shadow.material.opacity=Math.max(.15,1-h*0.25);
+  const t=camTarget();
+  if(t){const k=1-Math.exp(-dt*(camState.mode==='follow'?5:2.5));camera.position.lerp(t[0],k);controls.target.lerp(t[1],k)}
+  controls.update();
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:42;camera.updateProjectionMatrix()}
+
+/* ---------- controls ---------- */
+const spdBtns=[...document.querySelectorAll('#speeds button')];
+const setSpeed=v=>{timescale=v;spdBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===v))};
+spdBtns.forEach(b=>b.addEventListener('click',()=>setSpeed(+b.dataset.s)));
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Play':'Pause';$('pause').setAttribute('aria-pressed',paused)});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('pause').click()}});
+
+/* ---------- lab ---------- */
+const lin=['lspd','lspin','lang','lh'].map($);
+function labOut(){
+  $('ospd').textContent=`${lin[0].value} km/h`;
+  const sp=+lin[1].value;$('ospin').textContent=sp===0?'none':`${fmt(Math.abs(sp))} rpm ${sp>0?'top':'back'}`;
+  $('oang').textContent=`${(+lin[2].value).toFixed(1)}°`;$('oh').textContent=`${(+lin[3].value).toFixed(2)} m`;
+}
+lin.forEach(i=>i.addEventListener('input',labOut));labOut();
+function labShot(rpm){
+  const p0=[0,+lin[3].value,-HL],d=[0,1],kmh=+lin[0].value;
+  const sim=simulate(p0,vel(d,kmh/3.6,+lin[2].value),spinVec(d,rpm),{maxT:5});
+  const s={type:'lab',kind:'lab',hitter:0,p0,kmh,rpm,theta:+lin[2].value,sim,dir:1,tx:0};s.result=judge(s);return s;
+}
+function describe(s){
+  const ev=s.sim.ev,b=ev.bounces[0];
+  return {res:s.result==='IN'?'In':s.result==='NET'?'Into the net':'Out',
+    depth:b&&s.result!=='NET'?`${fmt(b.p[2],2)} m past the net`:'—',
+    inside:b&&s.result==='IN'?`${fmt(HL-b.p[2],2)} m`:'—',
+    clr:ev.net?`${fmt(ev.net.clr,2)} m`:'—',apex:`${fmt(ev.apex,2)} m`,
+    time:b?`${fmt(b.t,2)} s`:'—',
+    bin:b?`${fmt(b.sIn*3.6)} km/h`:'—',
+    kick:b?`${fmt(b.angIn*180/Math.PI,1)}° in → ${fmt(b.angOut*180/Math.PI,1)}° out`:'—',
+    bout:b?`${fmt(b.sOut*3.6)} km/h`:'—'};
+}
+function fire(){
+  const s=labShot(+lin[1].value),z=labShot(0);
+  auto=false;wait=0;nextAction=null;cur=null;
+  if(renderer){
+    const ghost=addTrail(z.sim.pts,'#ffffff',true);
+    play(s);setCam('side');
+    const zb=z.sim.ev.bounces[0];if(zb)addMarker(zb.p,z.result==='NET'?'OUT':z.result);
+  }
+  const a=describe(s),b=describe(z);
+  const rows=[['Result','res'],['Landing','depth'],['Inside the baseline','inside'],['Net clearance','clr'],['Peak height','apex'],['Time to bounce','time'],['Speed at bounce','bin'],['Speed after bounce','bout'],['Bounce angle','kick']];
+  $('lt').tBodies[0].innerHTML=rows.map(([l,k])=>`<tr><td>${l}</td><td>${a[k]}</td><td>${b[k]}</td></tr>`).join('');
+  const sb=s.sim.ev.bounces[0],zb=z.sim.ev.bounces[0];
+  let v=`Your shot: ${a.res.toLowerCase()}.`;
+  if(sb&&zb&&s.rpm!==0&&!s.sim.ev.netHit&&!z.sim.ev.netHit){const d=zb.p[2]-sb.p[2];v+=` Spin moved the landing ${fmt(Math.abs(d),1)} m ${d>0?'shorter':'deeper'} than the same shot with no spin.`}
+  $('lv').textContent=v;
+  if(innerWidth<900)$('court').scrollIntoView({behavior:reduce?'auto':'smooth'});
+}
+$('fire').addEventListener('click',fire);
+$('autoaim').addEventListener('click',()=>{
+  const p0=[0,+lin[3].value,-HL];const a=aim(p0,0,HL-1.5,+lin[0].value/3.6,+lin[1].value);
+  lin[2].value=Math.max(-10,Math.min(35,Math.round(a.theta*2)/2));labOut();fire();
+});
+$('resume').addEventListener('click',()=>{auto=true;cur=null;game.rally=0;game.serveNo=1;setCam('broadcast');schedule(0.4,()=>play(planServe()));$('court').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* ---------- analytics ---------- */
+function logShot(s){
+  const ev=s.sim.ev;
+  log.push({type:s.type,kmh:s.kmh,rpm:s.rpm,clr:ev.net?ev.net.clr:null,res:s.result,serve:s.kind==='serve'});
+  renderStats();
+}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+function renderStats(){
+  const n=log.length,inn=log.filter(l=>l.res==='IN').length;
+  const fs=Math.max(0,...log.filter(l=>l.serve).map(l=>l.kmh));
+  const ms=Math.max(0,...log.map(l=>Math.abs(l.rpm)));
+  const k=[['Shots simulated',fmt(n)],['Landed in',n?fmt(100*inn/n)+'%':'—'],['Fastest serve',fs?fmt(fs)+' km/h':'—'],['Most spin',ms?fmt(ms)+' rpm':'—'],['Longest rally',game.longest?fmt(game.longest)+' shots':'—']];
+  $('kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+  $('byType').tBodies[0].innerHTML=Object.keys(TYPES).map(t=>{
+    const L=log.filter(l=>l.type===t);if(!L.length)return `<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TYPES[t].c};margin-right:7px"></i>${TYPES[t].name}</td><td>0</td><td></td><td></td><td></td><td></td></tr>`;
+    const c=L.filter(l=>l.clr!==null).map(l=>l.clr);
+    return `<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TYPES[t].c};margin-right:7px"></i>${TYPES[t].name}</td><td>${L.length}</td><td>${fmt(avg(L.map(l=>l.kmh)))}</td><td>${fmt(avg(L.map(l=>l.rpm)))}</td><td>${c.length?fmt(avg(c),2)+' m':'—'}</td><td>${fmt(100*L.filter(l=>l.res==='IN').length/L.length)}%</td></tr>`}).join('');
+  const clrOf=ts=>log.filter(l=>ts.includes(l.type)&&l.res==='IN'&&l.clr!==null).map(l=>l.clr);
+  const ts=clrOf(['topspin','heavy']),fl=clrOf(['flat']),sl=clrOf(['slice']);
+  let txt='Collecting shots… the comparison appears once a few topspin and flat drives have landed in.';
+  if(ts.length>=3&&fl.length>=3){
+    const a=avg(ts),b=avg(fl);
+    txt=`So far, topspin drives that landed in cleared the net by ${fmt(a,2)} m on average, against ${fmt(b,2)} m for flat drives`+(a>b?` — spin pulls the ball down, so players can aim higher over the net and still land it in.`:'.');
+    if(sl.length>=3)txt+=` Slices crossed ${fmt(avg(sl),2)} m above it.`;
+  }
+  $('insight').textContent=txt;
+  drawScatter();
+}
+$('legend').innerHTML=Object.values(TYPES).map(t=>`<span><i style="background:${t.c}"></i>${t.name}</span>`).join('')+'<span><i style="background:transparent;border:1.5px solid #9fb2d4"></i>Hollow = out or net</span>';
+const sv=$('scatter');
+function drawScatter(){
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const m={l:W<520?34:46,r:12,t:12,b:38},x0=-3000,x1=5000,y0=-0.3,y1=2.6;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s='';
+  const xt=W<520?[-2000,0,2000,4000]:[-3000,-2000,-1000,0,1000,2000,3000,4000,5000];
+  for(const v of xt)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="rgba(255,255,255,.07)"/><text x="${X(v)}" y="${H-m.b+18}" fill="#9fb2d4" font-size="12" text-anchor="middle">${v?v/1000+'k':'0'}</text>`;
+  for(const v of [0,0.5,1,1.5,2,2.5])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'rgba(255,93,108,.6)':'rgba(255,255,255,.07)'}"/><text x="${m.l-6}" y="${Y(v)+4}" fill="#9fb2d4" font-size="12" text-anchor="end">${v}</text>`;
+  s+=`<text x="${W-m.r}" y="${H-4}" fill="#9fb2d4" font-size="12" text-anchor="end">Spin, rpm (backspin ← → topspin)</text>`;
+  s+=`<text x="${m.l+4}" y="${Y(0)-6}" fill="#ff8f9a" font-size="12">Top of net</text>`;
+  for(const l of log){if(l.clr===null)continue;const c=TYPES[l.type].c,cy=Y(Math.max(y0,Math.min(y1,l.clr)));
+    s+=l.res==='IN'?`<circle cx="${X(l.rpm)}" cy="${cy}" r="4" fill="${c}" opacity=".85"/>`:`<circle cx="${X(l.rpm)}" cy="${cy}" r="4" fill="none" stroke="${c}" stroke-width="1.6"/>`}
+  s+=`<text x="${m.l+4}" y="${m.t+12}" fill="#9fb2d4" font-size="12">Net clearance, m</text>`;
+  sv.innerHTML=s;
+}
+const ro=new ResizeObserver(drawScatter);ro.observe($('scatterBox'));
+
+const consts=[['Ball mass','57.7 g','ITF Rules of Tennis, Appendix I: 56.0–59.4 g'],['Ball diameter','6.70 cm','ITF: 6.54–6.86 cm'],['Bounce coefficient (vertical)','0.76','ITF rebound test: 135–147 cm from a 254 cm drop'],['Court friction μ','0.60','Typical medium-pace hard court (Cross & Lindsey, Technical Tennis)'],['Drag coefficient C_D','0.55','Wind-tunnel range 0.5–0.6 for tennis balls (Mehta & Pallis, 2001)'],['Lift coefficient C_L','1 / (2 + v/rω)','Empirical fit for spinning balls, used by Cross & Lindsey'],['Ball moment of inertia','0.55 m r²','Hollow rubber shell (Cross)'],['Court','23.77 × 8.23 m singles, 10.97 m doubles','ITF Rules of Tennis, Rule 1'],['Service line','6.40 m from the net','ITF Rule 1'],['Net height','0.914 m centre, 1.07 m at posts','ITF Rule 1'],['Air density','1.21 kg/m³','Sea level, about 20 °C']];
+$('consts').tBodies[0].innerHTML=consts.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* ---------- start ---------- */
+setSpeed(timescale);setCam(reduce?'broadcast':'broadcast');score();renderStats();
+if(renderer){
+  build();const rro=new ResizeObserver(resize);rro.observe(canvas);resize();
+  requestAnimationFrame(t=>{last=t;frame(t)});
+  schedule(0.8,()=>play(planServe()));
+}else{$('fallback').style.display='grid'}
+}
+</script>
+</body>
+</html>

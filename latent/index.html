@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent — How AI Learns</title>
+<meta name="description" content="An interactive field guide to how neural networks learn, with a real network training live in your browser, a loss landscape and a timeline of AI.">
+<meta property="og:title" content="Latent — How AI Learns">
+<meta property="og:description" content="An interactive field guide to how neural networks learn, with a real network training live in your browser, a loss landscape and a timeline of AI.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/latent.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, exact, a little cinematic — a live lab, not a brochure.
+   IDEA: an observatory for machine learning: every visual is a real computation running in your browser.
+   PICTURE: a 3D neural network firing signals; a live-training classifier; a 3D loss landscape with two optimizers racing.
+   COLOUR and TYPE: night #0b1726 field, sky #4fb3e8 for class 0 / plain SGD, orange #ff7a1a for class 1 / momentum; Outfit 600 + Inter.
+   LAYOUT: full-bleed 3D hero, then lab bands with the working thing large and its controls beside it, a timeline, footer. */
+:root{color-scheme:dark;--bg:#0b1726;--bg2:#0f1f33;--line:#1d3350;--ink:#eaf2fb;--mute:#93a8c2;--sky:#4fb3e8;--org:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--sky)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-top:14px}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);background:rgba(11,23,38,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+nav b{font-family:Outfit;font-size:20px;letter-spacing:.02em;margin-right:auto}
+nav b i{font-style:normal;color:var(--org)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;color:var(--sky)}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+button.on{background:var(--sky);color:#06121f;border-color:var(--sky);font-weight:600}
+.pill{background:var(--org);color:#1a0b00;border-color:var(--org);font-weight:600}
+.pill.on{background:transparent;color:var(--org)}
+/* hero */
+#hero{position:relative;height:min(100svh,920px);min-height:600px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#16365a 0%,var(--bg) 62%)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .copy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:820px;pointer-events:none}
+#hero .copy *{pointer-events:auto}
+#hero h1{font-size:clamp(44px,7.4vw,96px);letter-spacing:-.02em}
+#hero h1 span{display:block;color:var(--mute);font-size:clamp(17px,1.6vw,21px);max-width:560px;font-family:Inter,sans-serif;font-weight:400;letter-spacing:0;margin-top:14px;line-height:1.3}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:rgba(15,31,51,.8)}
+.hint{position:absolute;right:max(5vw,16px);bottom:28px;z-index:2;color:var(--mute);font-size:13px;text-align:right}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.fig{position:relative;min-height:340px;border-radius:18px;overflow:hidden;background:#081220;border:1px solid var(--line)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#cls{aspect-ratio:1/1}
+.panel{display:grid;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat strong{font-family:Outfit;font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--org);min-height:32px}
+#lossc{height:110px;min-height:110px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.note{font-size:14px;color:var(--mute)}
+/* landscape */
+#land{height:clamp(380px,58vh,600px)}
+.readout{position:absolute;left:16px;top:16px;z-index:2;display:grid;gap:6px;font-size:14px;background:rgba(8,18,32,.78);padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.readout b{font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:32px}
+.three p{color:var(--mute);font-size:15px}
+.three h3{margin-bottom:8px}
+/* timeline */
+.alt{background:var(--bg2)}
+ol.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+ol.tl li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+ol.tl time{font-family:Outfit;font-size:30px;font-weight:600;color:var(--org);line-height:1}
+ol.tl h3{margin-bottom:4px}
+ol.tl p{color:var(--mute);margin:0;font-size:15px}
+footer{padding:48px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+footer strong{color:var(--ink);font-family:Outfit;font-size:18px}
+#fallback{display:none;position:absolute;inset:0;place-items:center;color:var(--mute);text-align:center;padding:20px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.hide{display:none}ol.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.hint{display:none}.stats{gap:6px}.stat{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <b>Latent<i>.</i></b>
+  <a href="#learn">Live training</a>
+  <a href="#descent" class="hide">Loss landscape</a>
+  <a href="#history" class="hide">Timeline</a>
+  <button id="auto" class="pill" type="button">▶ Autopilot</button>
+</nav>
+
+<header id="hero">
+  <canvas id="net" aria-label="Animated 3D neural network with signals flowing between layers"></canvas>
+  <div class="copy">
+    <h1>Watch a machine learn.<span>An interactive field guide to how neural networks actually work. Every animation on this page is real math, computed live in your browser.</span></h1>
+    <div class="cta"><a href="#learn">Start the experiment ↓</a><a href="#history">70 years of AI →</a></div>
+  </div>
+  <div class="hint">Move your cursor to steer the network<br>5 layers · 31 neurons · 182 weights</div>
+</header>
+
+<section id="learn" class="band">
+  <div class="wrap">
+    <h2>A neural network, training right now</h2>
+    <p class="lede">This is a real neural network (2 inputs, three hidden layers, 1 output) learning to separate two classes of points. Each frame it runs forward passes, measures its error with cross-entropy loss, and uses backpropagation to nudge every weight. The glowing background is its current belief about every location on the map.</p>
+    <div class="lab">
+      <div class="fig" id="cls"><canvas id="clsc"></canvas></div>
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><small>Training step</small><strong id="sEp">0</strong></div>
+          <div class="stat"><small>Loss</small><strong id="sLoss">–</strong></div>
+          <div class="stat"><small>Accuracy</small><strong id="sAcc">–</strong></div>
+        </div>
+        <div class="fig" id="lossc"><canvas id="lossv"></canvas></div>
+        <div>
+          <label for="dsRow">Dataset</label>
+          <div class="row" id="dsRow" style="margin-top:6px">
+            <button type="button" data-ds="spiral" class="on">Spiral</button>
+            <button type="button" data-ds="circle">Circle</button>
+            <button type="button" data-ds="xor">XOR</button>
+            <button type="button" data-ds="blobs">Clusters</button>
+          </div>
+        </div>
+        <div class="row">
+          <label style="flex:1">Neurons per hidden layer
+            <select id="hid"><option>6</option><option>8</option><option selected>10</option><option>12</option></select>
+          </label>
+          <label style="flex:1">Learning rate <span id="lrV">0.30</span>
+            <input id="lr" type="range" min="0.01" max="0.6" step="0.01" value="0.3">
+          </label>
+        </div>
+        <div class="row"><button type="button" id="pause">Pause</button><button type="button" id="reset">New network</button></div>
+        <div class="legend"><span><i style="background:var(--sky)"></i>Class A</span><span><i style="background:var(--org)"></i>Class B</span><span>Brighter = more confident</span></div>
+      </div>
+    </div>
+    <div class="three">
+      <div><h3>Forward pass</h3><p>Each neuron multiplies its inputs by weights, adds a bias, and squashes the sum with tanh. The final neuron outputs a probability with a sigmoid.</p></div>
+      <div><h3>Loss</h3><p>Binary cross-entropy punishes confident wrong answers hardest. The curve above shows it falling as the model improves.</p></div>
+      <div><h3>Backpropagation</h3><p>The chain rule sends the error backward through every layer, giving each weight a gradient: the direction that would reduce loss fastest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="descent" class="band alt">
+  <div class="wrap">
+    <h2>Gradient descent, in three dimensions</h2>
+    <p class="lede">Training is a search for the lowest point on a loss landscape. Here two optimizers start from the same random spot and roll downhill on a real function with several valleys. Plain gradient descent takes cautious steps; momentum builds speed and can coast past small bumps, or overshoot. A new race starts automatically.</p>
+    <div class="fig" id="land" style="margin-top:32px">
+      <canvas id="landc" aria-label="3D loss surface with two optimizers descending"></canvas>
+      <div class="readout">
+        <span><i style="color:var(--sky)">●</i> Plain GD loss <b id="gA">–</b></span>
+        <span><i style="color:var(--org)">●</i> Momentum loss <b id="gB">–</b></span>
+        <span>Step <b id="gS">0</b> · race <b id="gR">1</b></span>
+      </div>
+      <div id="fallback">3D needs WebGL, which this browser has turned off.</div>
+    </div>
+    <p class="note" style="margin-top:14px">Loss shown is height above the global minimum. Surface: f(x,y) = 0.06(x²+y²) − 1.1·e<sup>−|p−a|²/1.1</sup> − 0.75·e<sup>−|p−b|²/0.7</sup> + 0.12·sin(1.7x)·cos(1.4y). Learning rate 0.05; momentum β = 0.85.</p>
+  </div>
+</section>
+
+<section id="history" class="band">
+  <div class="wrap">
+    <h2>Seventy years to get here</h2>
+    <p class="lede">The ideas running on this page were invented, abandoned and rediscovered over decades. These are the milestones that made them work.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Designed and built by Vadym Rogynskyi</strong><br>MBA candidate, Business Analytics &amp; Information Technology · Lenoir-Rhyne University</div>
+    <div>Built with Three.js and hand-written JavaScript.<br>No pre-trained models: everything learns from scratch on load.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vis={};
+const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting),{threshold:0.05});
+['hero','learn','descent'].forEach(id=>io.observe($(id)));
+
+/* ---------- timeline ---------- */
+const TL=[
+['1950','The imitation game','Alan Turing asks whether machines can think and proposes a test, in “Computing Machinery and Intelligence.”'],
+['1956','A field gets its name','The Dartmouth summer workshop coins the term “artificial intelligence.”'],
+['1958','The perceptron','Frank Rosenblatt builds a machine that learns its own weights from labeled examples.'],
+['1986','Backpropagation','Rumelhart, Hinton and Williams show how to train multilayer networks with the chain rule, the same method used above.'],
+['1997','Deep Blue','IBM’s chess computer defeats world champion Garry Kasparov in a six-game match.'],
+['2012','AlexNet','A deep convolutional network trained on GPUs wins ImageNet by a wide margin and starts the deep-learning boom.'],
+['2016','AlphaGo','DeepMind’s system beats Go champion Lee Sedol 4–1, a decade earlier than many experts expected.'],
+['2017','The Transformer','“Attention Is All You Need” introduces the architecture behind today’s large language models.'],
+['2020','AlphaFold 2','DeepMind’s model predicts protein structures with near-experimental accuracy at the CASP14 assessment.'],
+['2022','ChatGPT','OpenAI releases a conversational model on November 30 and brings generative AI to a mass audience.'],
+['2024','Nobel recognition','Hopfield and Hinton win the Physics prize for neural-network foundations; Baker, Hassabis and Jumper share Chemistry for protein design and prediction.']];
+$('tl').innerHTML=TL.map(([y,h,p])=>`<li><time>${y}</time><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+/* ---------- MLP from scratch ---------- */
+const rnd=(a=1)=>(Math.random()*2-1)*a;
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function makeData(kind){
+  const P=[],N=200;
+  if(kind==='spiral'){for(let c=0;c<2;c++)for(let i=0;i<N/2;i++){const r=i/(N/2)*0.88+0.05,t=1.25*i/(N/2)*2*Math.PI+c*Math.PI;P.push([r*Math.sin(t)+gauss()*0.03,r*Math.cos(t)+gauss()*0.03,c])}}
+  else if(kind==='circle'){for(let i=0;i<N;i++){const c=i%2,r=c?Math.random()*0.4:0.6+Math.random()*0.32,t=Math.random()*2*Math.PI;P.push([r*Math.cos(t),r*Math.sin(t),c])}}
+  else if(kind==='xor'){for(let i=0;i<N;i++){let x=rnd(0.9),y=rnd(0.9);x+=x>0?0.05:-0.05;y+=y>0?0.05:-0.05;P.push([x,y,x*y>0?1:0])}}
+  else{for(let i=0;i<N;i++){const c=i%2,cx=c?0.4:-0.4,cy=c?0.35:-0.35;P.push([cx+gauss()*0.2,cy+gauss()*0.2,c])}}
+  return P;
+}
+function makeNet(sz){const L=[];for(let l=1;l<sz.length;l++){const n=sz[l],m=sz[l-1],s=Math.sqrt(2/(m+n))*1.6;L.push({W:Array.from({length:n},()=>Array.from({length:m},()=>rnd(s))),b:new Array(n).fill(0)})}return L}
+function forward(net,x){const acts=[x];let a=x;for(let i=0;i<net.length;i++){const ly=net[i],last=i===net.length-1,o=new Array(ly.W.length);for(let j=0;j<ly.W.length;j++){const w=ly.W[j];let s=ly.b[j];for(let k=0;k<w.length;k++)s+=w[k]*a[k];o[j]=last?1/(1+Math.exp(-s)):Math.tanh(s)}a=o;acts.push(a)}return acts}
+function trainBatch(net,batch,lr){
+  const gW=net.map(l=>l.W.map(r=>new Array(r.length).fill(0))),gb=net.map(l=>new Array(l.b.length).fill(0));
+  for(const p of batch){const acts=forward(net,[p[0],p[1]]);let d=[acts[acts.length-1][0]-p[2]];
+    for(let l=net.length-1;l>=0;l--){const ly=net[l],ap=acts[l];
+      for(let j=0;j<d.length;j++){gb[l][j]+=d[j];for(let k=0;k<ap.length;k++)gW[l][j][k]+=d[j]*ap[k]}
+      if(l>0){const nd=new Array(ap.length);for(let k=0;k<ap.length;k++){let s=0;for(let j=0;j<d.length;j++)s+=ly.W[j][k]*d[j];nd[k]=s*(1-ap[k]*ap[k])}d=nd}}}
+  const n=batch.length;net.forEach((ly,l)=>{for(let j=0;j<ly.W.length;j++){ly.b[j]-=lr*gb[l][j]/n;for(let k=0;k<ly.W[j].length;k++)ly.W[j][k]-=lr*gW[l][j][k]/n}});
+}
+function evaluate(net,data){let L=0,ok=0;for(const p of data){const y=Math.min(Math.max(forward(net,[p[0],p[1]]).at(-1)[0],1e-7),1-1e-7);L-=p[2]?Math.log(y):Math.log(1-y);if((y>0.5)===(p[2]===1))ok++}return[L/data.length,ok/data.length]}
+
+let ds='spiral',data=makeData(ds),net,epoch=0,hist=[],running=true,lr=0.3;
+const reset=()=>{const h=+$('hid').value;net=makeNet([2,h,h,h,1]);epoch=0;hist=[]};
+reset();
+const cv=$('clsc'),ctx=cv.getContext('2d'),G=64,off=document.createElement('canvas');off.width=off.height=G;const octx=off.getContext('2d'),img=octx.createImageData(G,G);
+const lv=$('lossv'),lctx=lv.getContext('2d');
+const fit=c=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}return d};
+const C0=[79,179,232],C1=[255,122,26],BG=[8,18,32];
+function drawCls(){
+  const d=fit(cv),W=cv.width,H=cv.height;
+  for(let i=0;i<G;i++)for(let j=0;j<G;j++){const x=j/(G-1)*2-1,y=1-i/(G-1)*2,p=forward(net,[x,y]).at(-1)[0],c=p>0.5?C1:C0,k=0.18+0.62*Math.abs(p-0.5)*2,o=(i*G+j)*4;
+    for(let q=0;q<3;q++)img.data[o+q]=BG[q]+(c[q]-BG[q])*k;img.data[o+3]=255}
+  octx.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+  const r=Math.max(3,W/170);
+  for(const p of data){ctx.beginPath();ctx.arc((p[0]+1)/2*W,(1-(p[1]+1)/2)*H,r,0,7);ctx.fillStyle=p[2]?'#ff7a1a':'#4fb3e8';ctx.fill();ctx.lineWidth=1.4*d;ctx.strokeStyle='#06101c';ctx.stroke()}
+}
+function drawLoss(){
+  const d=fit(lv),W=lv.width,H=lv.height;lctx.clearRect(0,0,W,H);if(hist.length<2)return;
+  const mx=Math.max(...hist,0.75),pad=10*d;
+  lctx.beginPath();hist.forEach((v,i)=>{const x=pad+i/(hist.length-1)*(W-2*pad),y=pad+(1-v/mx)*(H-2*pad);i?lctx.lineTo(x,y):lctx.moveTo(x,y)});
+  lctx.strokeStyle='#ff7a1a';lctx.lineWidth=2*d;lctx.stroke();
+  lctx.fillStyle='#93a8c2';lctx.font=`${12*d}px Inter`;lctx.fillText('Training loss',pad,pad+8*d);
+}
+function step(){
+  if(running&&vis.learn){for(let s=0;s<12;s++){const b=[];for(let i=0;i<20;i++)b.push(data[Math.random()*data.length|0]);trainBatch(net,b,lr)}epoch++;
+    if(epoch%3===0){const[L,A]=evaluate(net,data);hist.push(L);if(hist.length>240)hist.shift();$('sLoss').textContent=L.toFixed(3);$('sAcc').textContent=Math.round(A*100)+'%';drawLoss()}
+    $('sEp').textContent=epoch;drawCls()}
+  requestAnimationFrame(step);
+}
+drawCls();requestAnimationFrame(step);
+$('dsRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#dsRow button').forEach(x=>x.classList.toggle('on',x===b));ds=b.dataset.ds;data=makeData(ds);reset();drawCls();drawLoss()});
+$('hid').addEventListener('change',()=>{reset();drawCls();drawLoss()});
+$('lr').addEventListener('input',e=>{lr=+e.target.value;$('lrV').textContent=lr.toFixed(2)});
+$('pause').addEventListener('click',e=>{running=!running;e.target.textContent=running?'Pause':'Resume'});
+$('reset').addEventListener('click',()=>{reset();drawCls();drawLoss()});
+const roC=new ResizeObserver(()=>{drawCls();drawLoss()});roC.observe(cv);roC.observe(lv);
+
+/* ---------- autopilot tour ---------- */
+const stops=['hero','learn','descent','history'];let tour=null,ti=0;
+const stopTour=()=>{if(!tour)return;clearInterval(tour);tour=null;$('auto').textContent='▶ Autopilot';$('auto').classList.remove('on')};
+$('auto').addEventListener('click',()=>{if(tour){stopTour();return}ti=0;const go=()=>{$(stops[ti%stops.length]).scrollIntoView({behavior:RM?'auto':'smooth'});ti++};go();tour=setInterval(go,7000);$('auto').textContent='■ Stop tour';$('auto').classList.add('on')});
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopTour,{passive:true}));
+
+/* ---------- 3D ---------- */
+if(window.THREE){
+  const T=THREE;
+  const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.25,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+  let r1;try{r1=new T.WebGLRenderer({canvas:$('net'),antialias:true,alpha:true})}catch(e){r1=null}
+  if(r1){
+    r1.setPixelRatio(Math.min(devicePixelRatio,2));
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,0.1,100);cam.position.set(0,0,13);
+    const grp=new T.Group();sc.add(grp);
+    const sizes=[4,7,9,7,4],nodes=[];
+    sizes.forEach((n,l)=>{for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2,rad=n*0.32;nodes.push({l,v:new T.Vector3((l-2)*2.6,Math.cos(a)*rad,Math.sin(a)*rad)})}});
+    const edges=[];let base=0;
+    for(let l=0;l<sizes.length-1;l++){const nb=base+sizes[l];for(let i=0;i<sizes[l];i++)for(let j=0;j<sizes[l+1];j++)edges.push([base+i,nb+j]);base=nb}
+    const ep=new Float32Array(edges.length*6);edges.forEach(([a,b],i)=>{nodes[a].v.toArray(ep,i*6);nodes[b].v.toArray(ep,i*6+3)});
+    const eg=new T.BufferGeometry();eg.setAttribute('position',new T.BufferAttribute(ep,3));
+    grp.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:0x4fb3e8,transparent:true,opacity:0.16})));
+    const np=new Float32Array(nodes.length*3),nc=new Float32Array(nodes.length*3);
+    nodes.forEach((n,i)=>{n.v.toArray(np,i*3);const c=new T.Color(n.l===4?0xff7a1a:0x9fd8ff);c.toArray(nc,i*3)});
+    const ng=new T.BufferGeometry();ng.setAttribute('position',new T.BufferAttribute(np,3));ng.setAttribute('color',new T.BufferAttribute(nc,3));
+    const nm=new T.PointsMaterial({size:0.62,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+    grp.add(new T.Points(ng,nm));
+    const PN=90,pulses=[],pp=new Float32Array(PN*3);
+    const newPulse=p=>{p.e=Math.random()*edges.length|0;p.t=0;p.s=0.006+Math.random()*0.014};
+    for(let i=0;i<PN;i++){const p={};newPulse(p);p.t=Math.random();pulses.push(p)}
+    const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+    grp.add(new T.Points(pg,new T.PointsMaterial({size:0.3,map:dot,color:0xff9a4d,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+    const SN=900,sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){sp[i*3]=rnd(30);sp[i*3+1]=rnd(18);sp[i*3+2]=rnd(14)-8}
+    const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));
+    const stars=new T.Points(sg,new T.PointsMaterial({size:0.09,color:0x6f8fb3,transparent:true,opacity:0.7,map:dot,depthWrite:false}));sc.add(stars);
+    let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5},{passive:true});
+    const tmp=new T.Vector3(),cvn=$('net');
+    const size1=()=>{const w=cvn.clientWidth,h=cvn.clientHeight;r1.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?19:13;cam.updateProjectionMatrix()};
+    const roN=new ResizeObserver(size1);roN.observe(cvn);size1();
+    let t0=0;
+    const loop1=t=>{requestAnimationFrame(loop1);if(vis.hero===false)return;const dt=Math.min((t-t0)/16.7,3);t0=t;
+      grp.rotation.y+=(RM?0.0008:0.0025)*dt;grp.rotation.x+=((-my*0.5)-grp.rotation.x)*0.04;grp.position.x+=((mx*1.6+(innerWidth>900?2.4:0))-grp.position.x)*0.04;grp.position.y+=((innerWidth<700?2.6:0)-grp.position.y)*0.04;
+      pulses.forEach((p,i)=>{p.t+=p.s*dt;if(p.t>=1){const end=edges[p.e][1],next=edges.map((e,k)=>e[0]===end?k:-1).filter(k=>k>=0);if(next.length&&Math.random()<0.8){p.e=next[Math.random()*next.length|0];p.t=0}else newPulse(p)}
+        const[a,b]=edges[p.e];tmp.lerpVectors(nodes[a].v,nodes[b].v,p.t).toArray(pp,i*3)});
+      pg.attributes.position.needsUpdate=true;nm.size=0.58+Math.sin(t/600)*0.06;stars.rotation.y=t/90000;r1.render(sc,cam)};
+    requestAnimationFrame(loop1);
+  }
+
+  /* loss landscape */
+  let r2;try{r2=new T.WebGLRenderer({canvas:$('landc'),antialias:true})}catch(e){r2=null}
+  if(!r2){$('fallback').style.display='grid'}else{
+    r2.setPixelRatio(Math.min(devicePixelRatio,2));r2.setClearColor(0x081220);
+    const f=(x,y)=>0.06*(x*x+y*y)-1.1*Math.exp(-((x-1.2)**2+(y-0.9)**2)/1.1)-0.75*Math.exp(-((x+1.3)**2+(y+1)**2)/0.7)+0.12*Math.sin(1.7*x)*Math.cos(1.4*y);
+    const grad=(x,y)=>{const h=1e-4;return[(f(x+h,y)-f(x-h,y))/(2*h),(f(x,y+h)-f(x,y-h))/(2*h)]};
+    const HS=1.4,sc=new T.Scene(),cam=new T.PerspectiveCamera(45,1,0.1,100);
+    sc.add(new T.AmbientLight(0x6f8fb3,0.55));const dl=new T.DirectionalLight(0xffffff,0.9);dl.position.set(4,8,3);sc.add(dl);
+    const S=110,geo=new T.PlaneGeometry(6,6,S,S),pos=geo.attributes.position,col=new Float32Array(pos.count*3);
+    let lo=1e9,hi=-1e9;for(let i=0;i<pos.count;i++){const z=f(pos.getX(i),pos.getY(i));lo=Math.min(lo,z);hi=Math.max(hi,z)}
+    const cLo=new T.Color(0x4fb3e8),cHi=new T.Color(0x13294a),cc=new T.Color();
+    for(let i=0;i<pos.count;i++){const z=f(pos.getX(i),pos.getY(i));pos.setZ(i,z*HS);cc.copy(cLo).lerp(cHi,Math.pow((z-lo)/(hi-lo),0.7));cc.toArray(col,i*3)}
+    geo.setAttribute('color',new T.BufferAttribute(col,3));geo.computeVertexNormals();
+    const surf=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:0.55,metalness:0.1,side:T.DoubleSide}));surf.rotation.x=-Math.PI/2;
+    const wire=new T.Mesh(geo,new T.MeshBasicMaterial({color:0x9fd8ff,wireframe:true,transparent:true,opacity:0.05}));wire.rotation.x=-Math.PI/2;
+    const world=new T.Group();world.add(surf,wire);sc.add(world);
+    const toW=(x,y,v)=>v.set(x,f(x,y)*HS+0.15,-y);
+    const mk=(c)=>{const m=new T.Mesh(new T.SphereGeometry(0.15,24,16),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0.6}));const tp=new Float32Array(600*3),tg=new T.BufferGeometry();tg.setAttribute('position',new T.BufferAttribute(tp,3));tg.setDrawRange(0,0);const ln=new T.Line(tg,new T.LineBasicMaterial({color:c}));world.add(m,ln);return{m,tg,tp,n:0,x:0,y:0,vx:0,vy:0}};
+    const A=mk(0x4fb3e8),B=mk(0xff7a1a);
+    let stepN=0,race=1,hold=0;
+    const start=()=>{const x=rnd(2.6),y=rnd(2.6);[A,B].forEach(o=>{o.x=x;o.y=y;o.vx=o.vy=0;o.n=0;o.tg.setDrawRange(0,0)});stepN=0};
+    start();
+    const lrG=0.05,beta=0.85,v3=new T.Vector3();
+    const upd=(o,mom)=>{const[gx,gy]=grad(o.x,o.y);if(mom){o.vx=beta*o.vx-lrG*gx;o.vy=beta*o.vy-lrG*gy}else{o.vx=-lrG*gx;o.vy=-lrG*gy}
+      o.x=Math.max(-3,Math.min(3,o.x+o.vx));o.y=Math.max(-3,Math.min(3,o.y+o.vy));toW(o.x,o.y,v3);o.m.position.copy(v3);
+      if(o.n<600){v3.toArray(o.tp,o.n*3);o.n++;o.tg.setDrawRange(0,o.n);o.tg.attributes.position.needsUpdate=true}};
+    const cvl=$('landc');
+    const size2=()=>{const w=cvl.clientWidth,h=cvl.clientHeight;r2.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+    const roL=new ResizeObserver(size2);roL.observe(cvl);size2();
+    let ang=0.6;
+    const loop2=()=>{requestAnimationFrame(loop2);if(!vis.descent)return;
+      if(hold>0){hold--;if(!hold){race++;$('gR').textContent=race;start()}}
+      else{for(let k=0;k<(RM?1:2);k++){upd(A,false);upd(B,true);stepN++}
+        $('gA').textContent=(f(A.x,A.y)-lo).toFixed(3);$('gB').textContent=(f(B.x,B.y)-lo).toFixed(3);$('gS').textContent=stepN;
+        const still=Math.hypot(B.vx,B.vy)<2e-4&&Math.hypot(A.vx,A.vy)<2e-4;if(stepN>520||(stepN>60&&still))hold=120}
+      ang+=RM?0.0006:0.0022;const R=cvl.clientWidth<600?9.5:6.8;cam.position.set(Math.cos(ang)*R,4.6,Math.sin(ang)*R);cam.lookAt(0,-0.7,0);r2.render(sc,cam)};
+    requestAnimationFrame(loop2);
+  }
+}else{$('fallback').style.display='grid';$('fallback').textContent='The 3D library could not load. The live training lab above still works.'}
+}
+</script>
+</body>
+</html>

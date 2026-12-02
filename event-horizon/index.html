@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Horizon — A Live Black Hole</title>
+<meta name="description" content="A real-time ray-traced black hole: every pixel is light bent through curved spacetime using Einstein&#x27;s equations. Orbit, fly closer, and compare three real black holes.">
+<meta property="og:title" content="Event Horizon — A Live Black Hole">
+<meta property="og:description" content="A real-time ray-traced black hole: every pixel is light bent through curved spacetime using Einstein&#x27;s equations. Orbit, fly closer, and compare three real black holes.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/event-horizon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an observatory plate at midnight — hushed, exact, enormous
+   IDEA: a telescope eyepiece pointed at a black hole: every pixel is a light ray traced backwards through curved spacetime
+   PICTURE: full-screen live ray-traced black hole with a Doppler-beamed accretion disk over a lensed starfield
+   COLOUR and TYPE: deep space black in both themes; light itself supplies colour (disk white-gold, beamed blue-white); Fraunces + Manrope
+   LAYOUT: full-bleed eyepiece with chapter caption and live readouts, three real black holes, a computed light-bending diagram, the physics, footer */
+:root{color-scheme:dark;--bg:#030306;--bg2:#09090f;--card:#0d0d15;--ink:#f3efe8;--mut:#a29d95;--line:#1f1f2a;--cool:#a9c8ff;--warm:#ffc58a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:linear-gradient(#030306e6,#03030600)}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none}
+.logo i{width:20px;height:20px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #ffd9a8,0 0 14px 3px #ffb46a88}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}.top nav a:hover{background:#ffffff14}
+@media(max-width:700px){.top nav{display:none}}
+.eye{position:relative;height:100vh;min-height:560px;background:#000;overflow:hidden;touch-action:none}
+.eye canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.ov{position:absolute;z-index:2}
+.intro{left:max(5vw,16px);top:84px;max-width:min(520px,88%)}
+.intro p{color:#d7d2ca;text-shadow:0 1px 12px #000}
+.ctl{right:max(5vw,16px);top:84px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.pill{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #ffffff30;background:#0a0a12b3;color:var(--ink);font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);display:inline-flex;gap:8px;align-items:center}
+.pill[aria-pressed=true]{background:var(--ink);color:#05050a;border-color:var(--ink)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#0a0a12b3;border:1px solid #ffffff30;backdrop-filter:blur(8px)}
+.seg button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#05050a}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+.cap{left:max(5vw,16px);bottom:34px;max-width:min(520px,52%)}
+.cap .k{font-size:13px;color:var(--mut);letter-spacing:.02em}
+.cap h3{font-size:clamp(24px,2.6vw,32px);margin:2px 0 6px}
+.cap p{color:#dcd7cf;text-shadow:0 1px 10px #000;margin:0}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:22px;height:3px;border-radius:2px;background:#ffffff33;overflow:hidden}.dots i b{display:block;height:100%;width:0;background:var(--ink)}
+.hud{right:max(5vw,16px);bottom:34px;display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:1px;background:#ffffff1f;border-radius:14px;overflow:hidden;backdrop-filter:blur(8px)}
+.hud div{background:#07070dcc;padding:11px 14px}
+.hud span{display:block;font-size:12.5px;color:var(--mut)}.hud b{display:block;font:600 22px/1.2 Fraunces,Georgia,serif;white-space:nowrap}.hud small{font-size:12.5px;color:#c9c4bb}
+.hint{left:50%;transform:translateX(-50%);bottom:12px;font-size:13px;color:#8d887f;white-space:nowrap}
+@media(max-width:820px){.eye{height:auto;min-height:0;display:flex;flex-direction:column}.eye canvas{position:relative;height:70vh;min-height:420px;flex:none}
+ .ov.flow{position:static;max-width:none;margin:0;padding:16px 16px 0}.intro h1{font-size:32px}.intro p{display:none}
+ .ctl{top:62px;left:12px;right:12px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+ .hud.flow{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px;padding:0;border-radius:12px}.hint{display:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.card .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.card table{width:100%;border-collapse:collapse;font-size:15px}
+.card td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}.card td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+.card .note{font-size:14px;color:#cfc9c0;margin-top:12px}
+.card button{margin-top:auto}
+.go{margin-top:14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#14141e;color:var(--ink);font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.go[aria-pressed=true]{background:var(--ink);color:#05050a}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+input[type=range]{width:100%;accent-color:#ffc58a;height:32px}
+.big{font:600 clamp(44px,6vw,64px)/1 Fraunces,Georgia,serif}
+.eq{font:500 15.5px/1.6 ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0 14px;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+.shade{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,#000000c8,#0000 50%),linear-gradient(0deg,#000000c0,#0000 34%),linear-gradient(180deg,#00000080,#0000 22%)}
+@media(max-width:820px){.shade{display:none}}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#eye"><i></i>Event Horizon</a>
+  <nav aria-label="Sections"><a href="#eye">The view</a><a href="#real">Real black holes</a><a href="#bend">How light bends</a><a href="#physics">The physics</a></nav>
+</header>
+
+<section class="eye" id="eye" aria-label="Live ray-traced black hole">
+  <canvas id="c" aria-label="A ray-traced black hole with a glowing accretion disk. Drag to orbit, scroll or pinch to move closer."></canvas>
+  <div class="shade" aria-hidden="true"></div><div class="nogl" id="nogl">This view needs WebGL. Everything below still works.</div>
+  <div class="ov intro flow"><h1>Look into a black hole</h1><p>Every pixel here is a ray of light traced backwards through curved spacetime, live, using Einstein's equations for a non-spinning black hole. Nothing is a picture: the shadow, the warped disk, and the bent stars all come out of the maths.</p></div>
+  <div class="ov ctl">
+    <div class="seg" role="group" aria-label="Black hole" id="bhSeg"></div>
+    <button class="pill" id="pAuto" aria-pressed="true">Autopilot</button>
+    <button class="pill" id="pDisk" aria-pressed="true">Glowing disk</button>
+    <button class="pill" id="pDop" aria-pressed="true">Relativistic colour</button>
+  </div>
+  <div class="ov cap flow" aria-live="polite"><div class="k" id="capK"></div><h3 id="capT">Warming up the telescope…</h3><p id="capP"></p><div class="dots" id="dots"></div></div>
+  <div class="ov hud flow">
+    <div><span>Your distance</span><b id="hR">—</b><small id="hR2"></small></div>
+    <div><span>Your clock runs at</span><b id="hT">—</b><small id="hT2"></small></div>
+    <div><span>Escape speed here</span><b id="hV">—</b><small>of light speed</small></div>
+    <div><span>Shadow fills your sky</span><b id="hS">—</b><small>across, in degrees</small></div>
+  </div>
+  <div class="ov hint">Drag to orbit · scroll or pinch to fly closer</div>
+</section>
+
+<section class="band" id="real"><div class="wrap">
+  <h2>Three real black holes, measured</h2>
+  <p class="mut">The view above is scaled in Schwarzschild radii (r<sub>s</sub>), the radius of the event horizon. Pick a real black hole and every readout turns into kilometres, minutes and microarcseconds. The numbers below are computed from each one's measured mass and distance.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="bend" style="background:var(--bg2)"><div class="wrap">
+  <h2>How light bends around it</h2>
+  <p class="mut">Parallel rays of light arrive from the left. Each is integrated with the same equation that draws the view above. Rays aimed closer than 2.6 r<sub>s</sub> are swallowed, and that is where the shadow's edge comes from. Rays just outside it can loop around the hole before escaping.</p>
+  <div class="two">
+    <div class="box"><div class="fig" id="bendFig"><svg id="bendSvg" role="img" aria-label="Light rays bending around a black hole"></svg></div></div>
+    <div class="box">
+      <label for="bSl" style="font-weight:600;display:flex;justify-content:space-between;gap:8px">Aim of the highlighted ray <span id="bOut"></span></label>
+      <input id="bSl" type="range" min="2.0" max="10" step="0.005" value="3.2">
+      <div class="big" id="bDef">—</div><div class="mut" id="bDef2" style="margin-bottom:14px"></div>
+      <p class="mut" style="font-size:14px">The aim is the impact parameter b: how far the ray would pass from the centre if space were flat. Far from the hole, the bend approaches Einstein's 1919 eclipse formula, 2r<sub>s</sub>/b. Near 2.6 r<sub>s</sub> it grows without limit, so the ray circles the photon sphere.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="physics"><div class="wrap">
+  <h2>The physics in every pixel</h2>
+  <div class="grid3">
+    <div><h3>Bending light</h3><p>For a Schwarzschild black hole, a light ray's path obeys d²u/dφ² + u = (3/2)·r<sub>s</sub>·u², with u = 1/r. The shader solves the same path as an equivalent central-force problem, stepping each ray up to 420 times:</p><div class="eq">a = −(3/2) · h² · r⃗ / r⁵ &nbsp; (r<sub>s</sub> = 1, h = |r⃗ × v⃗|)</div><p>Rays that fall inside r = r<sub>s</sub> are black. Rays that escape sample a procedural starfield, so lensing of the stars comes for free.</p></div>
+    <div><h3>The glowing disk</h3><p>Gas orbits from the innermost stable circular orbit (3 r<sub>s</sub>) out to 12 r<sub>s</sub> at the Keplerian rate Ω = √(GM/r³). Each hit gets the exact frequency shift for that gas and that photon:</p><div class="eq">g = √(1 − 1.5/r) / (1 − Ω·L<sub>z</sub>)</div><p>Colour follows a blackbody at temperature g·T(r), and brightness scales as g⁴. That's why one side blazes blue-white while the other fades to deep orange.</p></div>
+    <div><h3>Readouts</h3><div class="eq">clock rate = √(1 − r<sub>s</sub>/r)<br>v<sub>esc</sub> = c·√(r<sub>s</sub>/r)<br>sin α<sub>shadow</sub> = (√27/2)(r<sub>s</sub>/r)·√(1 − r<sub>s</sub>/r)</div><p>All three are exact for an observer hovering at a fixed distance.</p></div>
+  </div>
+  <h3 style="margin-top:14px">What's simplified</h3>
+  <p class="mut">The black hole doesn't spin (real ones do, which would make the shadow slightly lopsided). The disk is thin and opaque, with a temperature profile scaled to show visible colour. Real disks around supermassive black holes are hotter and glow mostly in ultraviolet and X-rays. Directions near the camera are treated as for a distant observer. The geometry of the shadow, the photon ring and the lensing is exact.</p>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Event Horizon</b> — a real-time general-relativistic ray tracer. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>WebGL fragment shader · masses and distances from EHT, GRAVITY and Miller-Jones et al. (2021).</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- real black holes ---------- */
+const MSUN=1.98847e30,G=6.6743e-11,C=299792458,PC=3.0857e16,MUAS=Math.PI/180/3600/1e6;
+const BH=[
+ {id:'sgr',name:'Sagittarius A*',short:'Sgr A*',sub:'Centre of our Milky Way',m:4.3e6,d:8.28e3,ring:'51.8 ± 2.3 µas (EHT, 2022)',note:'Its ring, imaged by the Event Horizon Telescope, matches this predicted shadow closely.'},
+ {id:'m87',name:'M87*',short:'M87*',sub:'Heart of galaxy Messier 87',m:6.5e9,d:16.8e6,ring:'42 ± 3 µas (EHT, 2019)',note:'The first black hole ever imaged. Its average density inside the horizon is lower than air at sea level.'},
+ {id:'cyg',name:'Cygnus X-1',short:'Cyg X-1',sub:'A stellar black hole in our galaxy',m:21.2,d:2.22e3,ring:null,note:'Born from a massive star, it orbits a blue supergiant every 5.6 days. Its shadow is far too small for any telescope to image.'}];
+let bh=BH[0];
+const rsM=b=>2*G*b.m*MSUN/(C*C);
+function fmtLen(m){const km=m/1e3;if(km<1e4)return km.toLocaleString(undefined,{maximumFractionDigits:km<100?1:0})+' km';const au=m/1.495978707e11;if(au<0.1)return(km/1e6).toFixed(1)+' million km';if(au<1000)return au.toFixed(au<10?2:1)+' AU';return(au/63241).toFixed(2)+' light-years'}
+function fmtTime(s){if(s<1e-3)return(s*1e6).toFixed(0)+' µs';if(s<1)return(s*1e3).toFixed(1)+' ms';if(s<120)return s.toFixed(1)+' s';if(s<7200)return(s/60).toFixed(1)+' min';if(s<172800)return(s/3600).toFixed(1)+' h';return(s/86400).toFixed(1)+' days'}
+function fmtAng(rad){const u=rad/MUAS;if(u>=1)return u.toFixed(1)+' µas';return(u*1e3).toFixed(3)+' nas'}
+function sci(x){const e=Math.floor(Math.log10(x)),m=x/10**e;return m.toFixed(2)+' × 10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||'⁻').join('')}
+function cards(){$('cards').innerHTML=BH.map(b=>{const rs=rsM(b),D=b.d*PC,GMc2=rs/2,shadow=2*Math.sqrt(27)*GMc2/D,Tisco=2*Math.PI*Math.sqrt((3*rs)**3/(G*b.m*MSUN)),rho=b.m*MSUN/(4/3*Math.PI*rs**3);
+ const rows=[['Mass',(b.m>=1e6?sci(b.m):b.m.toFixed(1))+' Suns'],['Distance from us',b.d>=1e6?(b.d/1e6).toFixed(1)+' million parsecs':(b.d/1e3).toFixed(2)+' kiloparsecs'],['Event horizon radius',fmtLen(rs)],['Photon sphere (1.5 r<sub>s</sub>)',fmtLen(1.5*rs)],['Innermost orbit lap',fmtTime(Tisco)],['Predicted shadow from Earth',fmtAng(shadow)],['Measured ring',b.ring||'Not imageable'],['Density inside horizon',rho>=10?sci(rho)+' kg/m³':rho.toFixed(2)+' kg/m³']];
+ return`<article class="card"><h3>${b.name}</h3><div class="sub">${b.sub}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p class="note">${b.note}</p><button class="go" data-bh="${b.id}" aria-pressed="${b===bh}">${b===bh?'Shown in the view':'Use this black hole'}</button></article>`}).join('');
+ $('bhSeg').innerHTML=BH.map(b=>`<button data-bh="${b.id}" aria-pressed="${b===bh}">${b.short}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bh]');if(!b)return;bh=BH.find(x=>x.id===b.dataset.bh);cards();hud()});
+
+/* ---------- WebGL ray tracer ---------- */
+const cv=$('c');let gl=null;try{gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false})}catch(e){}
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 uRes;uniform float uTime,uFov,uDisk,uDop,uExp,uRc;uniform vec3 uCam;uniform mat3 uRot;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*noise(p);p*=2.03;a*=.5;}return s;}
+vec3 bb(float T){float t=clamp(T,1000.,40000.)/100.;float r,g,b;
+ if(t<=66.){r=1.;g=clamp(.3900816*log(t)-.6318414,0.,1.);}else{r=clamp(1.2929362*pow(t-60.,-.1332048),0.,1.);g=clamp(1.1298909*pow(t-60.,-.0755148),0.,1.);}
+ if(t>=66.)b=1.;else if(t<=19.)b=0.;else b=clamp(.5432068*log(t-10.)-1.1962541,0.,1.);return vec3(r,g,b);}
+vec3 stars(vec3 d){vec3 c=vec3(0.);
+ for(int L=0;L<2;L++){float sc=L==0?60.:140.;vec3 p=d*sc,i=floor(p),f=fract(p)-.5;float h=hash(i+float(L)*17.3);
+  if(h>.965){vec3 o=vec3(hash(i+1.3),hash(i+2.7),hash(i+5.1))-.5;float dd=length(f-o*.55);float b=smoothstep(.09,.0,dd)*(h-.965)/.035*(L==0?1.6:.9);
+   c+=b*mix(vec3(1.,.78,.58),vec3(.72,.82,1.),hash(i+9.));}}
+ float band=exp(-pow(dot(d,normalize(vec3(.35,1.,.18)))*3.2,2.));c+=band*(.004+.016*fbm(d*5.))*vec3(.75,.72,.9);return c;}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+ vec3 dir=normalize(uRot*vec3(uv*uFov,1.));vec3 p=uCam,v=dir;vec3 hv=cross(p,v);float h2=dot(hv,hv);
+ float vinf=sqrt(max(1e-4,1.-h2/(uRc*uRc*uRc)));float Lz=cross(uCam,-dir).y/vinf;float gObs=1./sqrt(1.-1./uRc);
+ vec3 col=vec3(0.);float tr=1.;bool esc=false;
+ for(int i=0;i<420;i++){float r=length(p);if(r<1.){tr=0.;break;}
+  if(r>uRc+30.&&dot(p,v)>0.){esc=true;break;}
+  float dt=clamp(.035*r*r/(r+1.),.01,1.5);vec3 pp=p;vec3 a=-1.5*h2*p/pow(r,5.);v+=a*dt;p+=v*dt;
+  if(uDisk>.01&&pp.y*p.y<0.){float t=pp.y/(pp.y-p.y);vec3 q=mix(pp,p,t);float rq=length(q.xz);
+   if(rq>2.95&&rq<12.5){float Om=sqrt(.5/(rq*rq*rq));
+    float g=uDop>.5?gObs*sqrt(1.-1.5/rq)/(1.-Om*Lz):1.;
+    float F=pow(rq,-3.)*max(0.,1.-sqrt(3./rq));float Fn=F/.0021;float T=3300.*pow(Fn,.25);
+    float ang=-Om*uTime*1.6;float cs=cos(ang),sn=sin(ang);vec2 qr=vec2(cs*q.x-sn*q.z,sn*q.x+cs*q.z);
+    float tex=.55+.9*fbm(vec3(qr*.9,rq*2.2))*smoothstep(.0,.6,fbm(vec3(qr*2.3,rq*.7)));
+    float edge=smoothstep(2.95,3.5,rq)*smoothstep(12.5,8.5,rq);
+    float I=uDop>.5?pow(g,4.):1.;vec3 em=bb(T*g)*Fn*I*tex*edge*.55*uDisk;
+    float al=clamp(edge*(.75+.25*tex),0.,1.)*uDisk;col+=tr*em*al;tr*=1.-al;if(tr<.02)break;}}}
+ if(tr>0.&&esc)col+=tr*stars(normalize(v));
+ col=1.-exp(-col*uExp);float lu=dot(col,vec3(.2126,.7152,.0722));col=max(vec3(0.),mix(vec3(lu),col,1.45));col=pow(col,vec3(.52));gl_FragColor=vec4(col,1.);}`;
+let prog,U={},ok=false;
+if(gl){try{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+ prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ for(const n of['uRes','uTime','uFov','uDisk','uDop','uExp','uRc','uCam','uRot'])U[n]=gl.getUniformLocation(prog,n);ok=true}catch(e){console.error(e);ok=false}}
+if(!ok){$('nogl').style.display='grid'}
+
+/* ---------- camera + autopilot ---------- */
+const D2R=Math.PI/180;
+const TOUR=[
+ {t:'The arrival',p:'Light from the far side of the disk is bent up and over the shadow. You see the back of the disk above the black hole and its underside below it.',rc:30,inc:11,disk:1},
+ {t:'Edge-on',p:'From inside the disk’s plane, the disk itself is a thin line. Yet gravity lifts its hidden far side into a bright halo all the way around the shadow.',rc:24,inc:1.5,disk:1},
+ {t:'The Doppler side',p:'Gas on one side rushes toward you at about half the speed of light, so it looks brighter and bluer. The receding side dims and reddens. Turn off “Relativistic colour” to see the disk without it.',rc:20,inc:22,disk:1},
+ {t:'From above',p:'Looking down the axis, the lensed image of the disk wraps all the way round. A thin photon ring sits just outside the shadow, made of light that has circled the hole.',rc:22,inc:72,disk:1},
+ {t:'A close pass',p:'At this distance the shadow fills a big slice of the sky, and your clock is measurably slower than one far away. Check the readouts.',rc:7.5,inc:9,disk:1},
+ {t:'Nothing but gravity',p:'Remove the gas and only the shadow and a warped sky remain. Stars directly behind the hole are smeared into an Einstein ring.',rc:16,inc:8,disk:0}];
+const S={rc:60,inc:14,az:.6,disk:1,dop:1},T={rc:30,inc:11,disk:1};let auto=true,ti=0,tStart=performance.now(),DW=11,lastUser=-1e9;
+$('dots').innerHTML=TOUR.map(()=>'<i><b></b></i>').join('');
+function setStage(i){ti=i;const s=TOUR[i];T.rc=s.rc;T.inc=s.inc;T.disk=s.disk;tStart=performance.now();
+ $('capK').textContent=`Chapter ${i+1} of ${TOUR.length}`;$('capT').textContent=s.t;$('capP').textContent=s.p;
+ $('pDisk').setAttribute('aria-pressed',String(!!s.disk))}
+function stopAuto(){if(!auto)return;auto=false;$('pAuto').setAttribute('aria-pressed','false');$('capK').textContent='Free flight';$('capT').textContent='You have the controls';$('capP').textContent='Drag to orbit, scroll or pinch to change distance. Press Autopilot to resume the tour.';[...$('dots').children].forEach(d=>d.firstChild.style.width='0')}
+$('pAuto').onclick=()=>{auto=!auto;$('pAuto').setAttribute('aria-pressed',String(auto));if(auto)setStage((ti+1)%TOUR.length);else{auto=true;stopAuto()}};
+$('pDisk').onclick=()=>{T.disk=T.disk>.5?0:1;$('pDisk').setAttribute('aria-pressed',String(T.disk>.5))};
+$('pDop').onclick=()=>{S.dop=S.dop?0:1;$('pDop').setAttribute('aria-pressed',String(!!S.dop))};
+const ptr=new Map();let pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);stopAuto();lastUser=performance.now();
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)T.rc=Math.max(4,Math.min(70,T.rc*pinch/d));pinch=d;return}
+ S.az-=(e.clientX-o[0])*.005;T.inc=Math.max(-80,Math.min(80,T.inc+(e.clientY-o[1])*.25))});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)<1)return;e.preventDefault();stopAuto();T.rc=Math.max(4,Math.min(70,T.rc*(1+e.deltaY*.0012)))},{passive:false});
+
+function hud(){const r=S.rc,rs=rsM(bh),rate=Math.sqrt(1-1/r),sa=Math.sqrt(27)/2/r*Math.sqrt(1-1/r);
+ $('hR').textContent=r.toFixed(1)+' rₛ';$('hR2').textContent=fmtLen(r*rs)+' from the centre';
+ $('hT').textContent=(rate*100).toFixed(rate>.995?2:1)+'%';$('hT2').textContent='1 hour here = '+(1/rate*60).toFixed(1)+' min far away';
+ $('hV').textContent=(Math.sqrt(1/r)*100).toFixed(0)+'%';
+ $('hS').textContent=(2*Math.asin(Math.min(1,sa))/D2R).toFixed(1)+'°'}
+/* ---------- render loop ---------- */
+let q=innerWidth<820?.5:.75,ft=16,last=performance.now(),time=0,hudT=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=reduce?0:dt;
+ if(auto){const f=(now-tStart)/1000/DW;[...$('dots').children].forEach((d,i)=>d.firstChild.style.width=(i<ti?100:i===ti?Math.min(100,f*100):0)+'%');if(f>=1)setStage((ti+1)%TOUR.length)}
+ const k=1-Math.pow(.25,dt);S.rc+=(T.rc-S.rc)*k*.9;S.inc+=(T.inc-S.inc)*k*.9;S.disk+=(T.disk-S.disk)*Math.min(1,dt*1.5);
+ if(!reduce&&now-lastUser>1500)S.az+=dt*.06;
+ if(now-hudT>120){hud();hudT=now}
+ if(ok){const w=cv.clientWidth,h=cv.clientHeight,pr=Math.min(devicePixelRatio,1.5)*q,W=Math.max(2,Math.floor(w*pr)),H=Math.max(2,Math.floor(h*pr));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+  const ci=Math.cos(S.inc*D2R),cam=[S.rc*ci*Math.cos(S.az),S.rc*Math.sin(S.inc*D2R),S.rc*ci*Math.sin(S.az)];
+  const f=cam.map(x=>-x/S.rc),wu=[0,1,0];let rt=[f[1]*wu[2]-f[2]*wu[1],f[2]*wu[0]-f[0]*wu[2],f[0]*wu[1]-f[1]*wu[0]];const rl=Math.hypot(...rt);rt=rt.map(x=>x/rl);
+  const upv=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+  const fov=S.rc<10?1.25:.95;
+  gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uFov,fov);gl.uniform1f(U.uDisk,Math.max(0,Math.min(1,S.disk)));gl.uniform1f(U.uDop,S.dop);gl.uniform1f(U.uExp,S.rc<12.?.8:1.);gl.uniform1f(U.uRc,S.rc);
+  gl.uniform3fv(U.uCam,cam);gl.uniformMatrix3fv(U.uRot,false,[...rt,...upv,...f]);gl.drawArrays(gl.TRIANGLES,0,3);
+  ft=ft*.92+(dt*1000)*.08;if(ft>34&&q>.34)q=Math.max(.34,q-.02);else if(ft<20&&q<.9)q=Math.min(.9,q+.01)}
+ requestAnimationFrame(frame)}
+
+/* ---------- light-bending diagram (same physics, in 2D) ---------- */
+function ray(b){let x=-30,y=b,vx=1,vy=0,turn=0;const h2=b*b,pts=[[x,y]];let cap=false;
+ for(let i=0;i<40000;i++){const r=Math.hypot(x,y);if(r<1){cap=true;break}if(r>40&&x*vx+y*vy>0)break;const dt=Math.min(.6,Math.max(.002,.01*r)),a=-1.5*h2/r**5,a0=Math.atan2(vy,vx);vx+=a*x*dt;vy+=a*y*dt;x+=vx*dt;y+=vy*dt;let da=Math.atan2(vy,vx)-a0;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;turn+=da;if(i%3===0)pts.push([x,y])}
+ pts.push([x,y]);return{pts,cap,ang:turn}}
+function bend(){const s=$('bendSvg'),W=s.clientWidth||700,H=s.clientHeight||360,sc=Math.min(W/26,H/13),cx=W*.55,cy=H/2,X=x=>cx+x*sc,Y=y=>cy-y*sc;
+ let h=`<rect width="${W}" height="${H}" fill="#06060b"/>`;
+ h+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${1.5*sc}" fill="none" stroke="#ffc58a" stroke-dasharray="3 4" opacity=".7"/>`;
+ h+=`<line x1="0" x2="${X(0)}" y1="${Y(2.598)}" y2="${Y(2.598)}" stroke="#a9c8ff" stroke-dasharray="2 5" opacity=".5"/><line x1="0" x2="${X(0)}" y1="${Y(-2.598)}" y2="${Y(-2.598)}" stroke="#a9c8ff" stroke-dasharray="2 5" opacity=".5"/>`;
+ const bs=[];for(let b=-8;b<=8.001;b+=.5)bs.push(b);bs.push(2.62,-2.62,2.7,-2.7);
+ bs.forEach(b=>{const r=ray(b);h+=`<path d="${r.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${r.cap?'#5a5660':'#d9d3ca'}" stroke-width="1" opacity="${r.cap?.6:.55}"/>`});
+ const bb=+$('bSl').value,hr=ray(bb);h+=`<path d="${hr.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="#ffc58a" stroke-width="3" stroke-linecap="round"/>`;
+ h+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="#000" stroke="#ffffff55"/>`;
+ const sm=W<520;h+=`<text x="${X(0)}" y="${Y(-1.5)+18}" font-size="12" fill="#ffc58a" text-anchor="middle">${sm?'photon sphere':'photon sphere, 1.5 rₛ'}</text><text x="10" y="${Y(2.598)-6}" font-size="12" fill="#a9c8ff">${sm?'b = 2.6 rₛ':'shadow edge, b = 2.6 rₛ'}</text><text x="${X(0)}" y="${Y(0)+4}" font-size="11" fill="#8d887f" text-anchor="middle">horizon</text>`;
+ s.innerHTML=h;
+ $('bOut').textContent='b = '+bb.toFixed(3)+' rₛ';
+ if(hr.cap){$('bDef').textContent='Captured';$('bDef2').textContent='This ray crosses the event horizon and never comes back.'}
+ else{let dg=Math.abs(hr.ang)/D2R;const loops=Math.floor(dg/360);$('bDef').textContent=dg.toFixed(1)+'°';$('bDef2').textContent='bent off course'+(loops?` · circles the hole ${loops} time${loops>1?'s':''} first`:'')+` · weak-field estimate 2rₛ/b = ${(2/bb/D2R).toFixed(1)}°`}}
+$('bSl').addEventListener('input',bend);new ResizeObserver(bend).observe($('bendFig'));
+
+cards();setStage(0);hud();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonics — The Physics of a Note</title>
+<meta name="description" content="An interactive vibrating string that shows and plays the harmonic series. Compare instrument timbres, nature&#x27;s scale versus the piano&#x27;s, and the physics of consonance.">
+<meta property="og:title" content="Harmonics — The Physics of a Note">
+<meta property="og:description" content="An interactive vibrating string that shows and plays the harmonic series. Compare instrument timbres, nature&#x27;s scale versus the piano&#x27;s, and the physics of consonance.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/harmonics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a concert hall's backstage — warm, precise, playful with sound
+   IDEA: an oscilloscope bolted to a piano: one string, its waveform and its spectrum, all from the same note
+   PICTURE: a big live string vibrating in its true mode shapes above the waveform and harmonic spectrum, with a playable keyboard
+   COLOUR and TYPE: ivory and ebony from the keyboard, piano-felt red accent; Unbounded + Inter Tight
+   LAYOUT: header, instrument panel (string, wave, spectrum, keyboard), harmonic series table, consonance and beats lab, string formula calculator, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0f0f10);--bg2:light-dark(#ecebe6,#161618);--card:light-dark(#ffffff,#18181b);--ink:light-dark(#141415,#f1efe9);--mut:light-dark(#5f5f66,#a3a3aa);--line:light-dark(#dcdbd4,#2a2a2e);--red:#d22f3c;--blue:light-dark(#2f55d4,#7d9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:600 19px Unbounded,system-ui,sans-serif;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:30px;height:20px}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:700px){.top nav{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:28px;align-items:start}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scope{position:relative;height:clamp(360px,52vh,520px)}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.hud div{padding:12px 16px;border-right:1px solid var(--line)}.hud div:last-child{border:0}
+.hud span{display:block;font-size:13px;color:var(--mut)}.hud b{font:600 clamp(20px,2.2vw,26px)/1.2 Unbounded,system-ui,sans-serif;white-space:nowrap}
+.kb{position:relative;height:150px;border-top:1px solid var(--line);background:var(--bg2);user-select:none;touch-action:manipulation}
+.kb button{position:absolute;top:0;border:1px solid #00000030;cursor:pointer;padding:0;font:500 11px "Inter Tight",sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.kb .w{height:100%;background:#fbfaf6;color:#666;border-radius:0 0 6px 6px}
+.kb .b{height:60%;background:#151516;color:#aaa;z-index:2;border-radius:0 0 5px 5px}
+.kb button[aria-pressed=true]{background:var(--red)!important;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.red[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.desc{min-height:5.5em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sel td{background:color-mix(in srgb,var(--red) 10%,transparent)}
+tbody tr{cursor:pointer}
+.dev{display:inline-block;height:8px;border-radius:4px;background:var(--red);vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:600 clamp(34px,4.4vw,48px)/1.05 Unbounded,system-ui,sans-serif}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.calc input{font:500 16px "Inter Tight",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.hud b{font-size:18px}.kb{height:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#lab"><svg viewBox="0 0 30 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10c3.5-8 7-8 10.5 0s7 8 10.5 0 5-6 7-3"/><path d="M1 10c3.5 4 7 4 10.5 0s7-4 10.5 0" stroke="#d22f3c"/></svg>Harmonics</a>
+  <nav aria-label="Sections"><a href="#lab">The string</a><a href="#series">Harmonic series</a><a href="#consonance">Consonance</a><a href="#formula">The formula</a></nav>
+</header>
+
+<section class="band" id="lab"><div class="wrap hero">
+  <div>
+    <h1>Why a note sounds like itself</h1>
+    <p class="mut">A string never vibrates in just one way. It moves in many patterns at once: the whole length, then halves, thirds, quarters. Each pattern adds a higher pitch called a harmonic. The mix of harmonics is why a violin and a clarinet playing the same A sound nothing alike.</p>
+    <div class="chips" id="timbres" role="group" aria-label="Sound type"></div>
+    <p class="desc" id="tDesc"></p>
+    <div class="chips">
+      <button class="chip red" id="sound" aria-pressed="false">Sound off</button>
+      <button class="chip" id="auto" aria-pressed="true">Autopilot</button>
+    </div>
+    <p class="mut" style="font-size:14px">The string shows the exact solution of the wave equation, slowed down about 900 times. Turn the sound on to hear each timbre, made from the very same harmonic amounts.</p>
+  </div>
+  <div class="panel">
+    <div class="scope"><canvas id="sc" aria-label="Vibrating string, its sound wave and its spectrum of harmonics"></canvas></div>
+    <div class="hud" aria-live="polite"><div><span>Note</span><b id="hN">A4</b></div><div><span>Fundamental</span><b id="hF">440.00 Hz</b></div><div><span>Strongest harmonics</span><b id="hH">—</b></div></div>
+    <div class="kb" id="kb" role="group" aria-label="Piano keyboard, C3 to B4"></div>
+  </div>
+</div></section>
+
+<section class="band" id="series" style="background:var(--bg2)"><div class="wrap">
+  <h2>Nature's scale versus the piano's</h2>
+  <p class="mut">Harmonics sit at exact whole-number multiples of the fundamental. A piano divides the octave into 12 equal steps, so its keys never match most harmonics exactly. Deviations are in cents, hundredths of a semitone; most people notice from about 5 to 10 cents. The 7th harmonic is famously 31 cents flat of any key.</p>
+  <div class="scroll" style="margin-top:14px"><table id="serT"><thead><tr><th>Harmonic</th><th class="n">Frequency</th><th>Nearest key</th><th class="n">Off by</th><th style="width:30%">How far</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="consonance"><div class="wrap">
+  <h2>Why some pairs of notes sound sweet</h2>
+  <p class="mut">Two notes sound smooth when their harmonics line up. A perfect fifth's ratio is 3 : 2, so the 3rd harmonic of the low note meets the 2nd harmonic of the high one. The piano's equal temperament nudges that ratio slightly, and the nearly-matching harmonics then <em>beat</em>, a slow wobble in loudness. Pick an interval to see the clash it trades for being able to play in every key.</p>
+  <div class="two">
+    <div class="box"><div class="scroll"><table id="intT"><thead><tr><th>Interval</th><th class="n">Pure ratio</th><th class="n">Pure</th><th class="n">Piano</th><th class="n">Difference</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="box"><h3 id="bT">—</h3><div class="big" id="bR">—</div><div class="mut" id="bR2" style="margin-bottom:6px"></div>
+      <div class="fig"><svg id="beat" role="img" aria-label="Loudness of two nearly matching harmonics over two seconds"></svg></div>
+      <div class="chips"><button class="chip" id="pEq">Play piano version</button><button class="chip" id="pJust">Play pure version</button></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="formula" style="background:var(--bg2)"><div class="wrap">
+  <h2>Every string obeys one formula</h2>
+  <p class="mut">Mersenne's law: the n-th harmonic of a string is f<sub>n</sub> = (n / 2L) · √(T / μ). Length L, tension T and mass per metre μ are the only three things that set the pitch. Shorten the string by pressing a fret, tighten a tuning peg, or use a heavier string, and the pitch moves exactly as below. Starting values are a typical guitar's high E string.</p>
+  <div class="calc">
+    <label>Vibrating length L (m)<input id="cL" type="number" step="0.001" value="0.648"></label>
+    <label>Tension T (newtons)<input id="cT" type="number" step="0.1" value="73.2"></label>
+    <label>Mass per metre μ (g/m)<input id="cM" type="number" step="0.001" value="0.401"></label>
+  </div>
+  <div style="margin-top:16px"><div class="big" id="cOut">—</div><div class="mut" id="cOut2"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Harmonics</b> — the physics of musical sound, computed live. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>Wave equation solved exactly · Web Audio periodic waves · equal temperament at A4 = 440 Hz.</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),NH=24;
+const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const midiF=m=>440*2**((m-69)/12),nm=m=>NAMES[m%12]+(Math.floor(m/12)-1);
+/* timbres: coefficients of sin(nπx) for the string shape, n = 1..NH */
+const TIM=[
+ {n:'Pure tone',d:'Only the fundamental, like a tuning fork. A single smooth sine wave, and a single bar in the spectrum.',b:n=>n===1?1:0},
+ {n:'Plucked in the middle',d:'Plucking at the centre can\'t excite any harmonic that has a still point there, so every even harmonic vanishes. Amplitudes fall as 1/n². Soft and hollow.',b:n=>Math.sin(n*Math.PI/2)/(n*n)},
+ {n:'Plucked near the bridge',d:'Plucking at 1/8 of the length keeps the high harmonics strong, giving the bright twang of a guitar played near the bridge. Every 8th harmonic is missing.',b:n=>Math.sin(n*Math.PI/8)/(n*n)},
+ {n:'Bowed string',d:'A bow drags the string along and lets it snap back, over and over. The result is a sawtooth with every harmonic at strength 1/n. That rich buzz is the core of a violin.',b:n=>1/n},
+ {n:'Clarinet-like',d:'A clarinet\'s closed tube favours odd harmonics. Idealised, that is a square wave: 1, 3, 5, 7… at strength 1/n, with the even ones missing.',b:n=>n%2?1/n:0}];
+let ti=3,note=69,auto=true,tStart=performance.now(),DW=7;
+$('timbres').innerHTML=TIM.map((t,i)=>`<button class="chip" data-i="${i}">${t.n}</button>`).join('');
+$('timbres').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;stopAuto();setT(+b.dataset.i)});
+function coef(){const t=TIM[ti];const c=[];for(let n=1;n<=NH;n++)c.push(t.b(n));const m=Math.max(...c.map(Math.abs));return c.map(v=>v/m)}
+let C=coef();
+function setT(i,q){ti=i;C=coef();$('tDesc').textContent=TIM[i].d;document.querySelectorAll('#timbres .chip').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));hud();if(snd&&!q)play(midiF(note),C)}
+/* keyboard C3..B4 */
+function kb(){const el=$('kb'),whites=[],blacks=[];for(let m=48;m<72;m++)(NAMES[m%12].includes('♯')?blacks:whites).push(m);const w=100/whites.length;
+ el.innerHTML=whites.map((m,i)=>`<button class="w" data-m="${m}" style="left:${i*w}%;width:${w}%" aria-label="${nm(m)}">${m%12===0?nm(m):''}</button>`).join('')+
+ blacks.map(m=>{const i=whites.indexOf(m-1);return`<button class="b" data-m="${m}" style="left:${(i+1)*w-w*.3}%;width:${w*.6}%" aria-label="${nm(m)}"></button>`}).join('')}
+kb();$('kb').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;stopAuto();setNote(+b.dataset.m)});
+function setNote(m){note=m;document.querySelectorAll('#kb button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));hud();series();if(snd)play(midiF(m),C)}
+function hud(){$('hN').textContent=nm(note);$('hF').textContent=midiF(note).toFixed(2)+' Hz';const top=C.map((v,i)=>[Math.abs(v),i+1]).filter(x=>x[0]>.001).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]).sort((a,b)=>a-b);$('hH').textContent=top.join(', ')}
+function stopAuto(){auto=false;$('auto').setAttribute('aria-pressed','false')}
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));tStart=performance.now()};
+/* audio */
+let ac=null,snd=false,cur=null;
+function ctx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function play(f,c,dur=1.4,when=0){try{const a=ctx(),real=new Float32Array(NH+1),imag=new Float32Array(NH+1);c.forEach((v,i)=>{if((i+1)*f<a.sampleRate/2)imag[i+1]=v});
+ const o=a.createOscillator(),gn=a.createGain();o.setPeriodicWave(a.createPeriodicWave(real,imag));o.frequency.value=f;const t=a.currentTime+when;
+ gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.16,t+.02);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn).connect(a.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+$('sound').onclick=()=>{snd=!snd;$('sound').setAttribute('aria-pressed',String(snd));$('sound').textContent=snd?'Sound on':'Sound off';if(snd){ctx();play(midiF(note),C)}};
+/* scope drawing */
+const cv=$('sc'),cx=cv.getContext('2d');const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let tt=0,last=performance.now();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tmp=document.createElement('i');document.body.appendChild(tmp);const rgb=v=>{tmp.style.color=`var(${v})`;return getComputedStyle(tmp).color};
+function draw(){const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(devicePixelRatio,2);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const ink=rgb('--ink'),mut=rgb('--mut'),line=rgb('--line'),red='#d22f3c',blue=rgb('--blue');
+ const pad=18,sw=W-2*pad,sH=H*.36,sy=pad+sH/2+14,wy=H*.53,wH=H*.12,spY=H-24,spH=H*.19;
+ cx.font='12px "Inter Tight", sans-serif';cx.fillStyle=mut;cx.fillText('The string',pad,pad+6);cx.fillText('The sound wave',pad,wy-wH-8);cx.fillText('The harmonics',pad,spY-spH-10);
+ // string: exact standing-wave solution, slowed
+ const w0=2*Math.PI*.55;let maxA=0;for(let i=0;i<NH;i++)maxA+=Math.abs(C[i]);const amp=sH*.42/Math.max(1,maxA*.55);
+ cx.strokeStyle=line;cx.lineWidth=1;cx.beginPath();cx.moveTo(pad,sy);cx.lineTo(pad+sw,sy);cx.stroke();
+ // mode ghosts
+ for(let i=0;i<Math.min(6,NH);i++){if(Math.abs(C[i])<.02)continue;cx.beginPath();for(let k=0;k<=120;k++){const x=k/120;const y=C[i]*Math.sin((i+1)*Math.PI*x)*Math.cos(w0*(i+1)*tt);k?cx.lineTo(pad+x*sw,sy-y*amp):cx.moveTo(pad+x*sw,sy-y*amp)}cx.strokeStyle=blue;cx.globalAlpha=.22;cx.stroke();cx.globalAlpha=1}
+ cx.beginPath();for(let k=0;k<=300;k++){const x=k/300;let y=0;for(let i=0;i<NH;i++)if(C[i])y+=C[i]*Math.sin((i+1)*Math.PI*x)*Math.cos(w0*(i+1)*tt);k?cx.lineTo(pad+x*sw,sy-y*amp):cx.moveTo(pad+x*sw,sy-y*amp)}
+ cx.strokeStyle=ink;cx.lineWidth=3;cx.lineCap='round';cx.stroke();
+ for(const x of[pad,pad+sw]){cx.fillStyle=ink;cx.fillRect(x-3,sy-12,6,24)}
+ // waveform: 2.5 periods
+ let mx=0;const wv=[];for(let k=0;k<=400;k++){const ph=k/400*2.5;let y=0;for(let i=0;i<NH;i++)if(C[i])y+=C[i]*Math.sin(2*Math.PI*(i+1)*(ph+tt*.25));wv.push(y);mx=Math.max(mx,Math.abs(y))}
+ cx.beginPath();wv.forEach((y,k)=>{const X=pad+k/400*sw,Y=wy-y/mx*wH;k?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.strokeStyle=red;cx.lineWidth=2.2;cx.stroke();
+ // spectrum
+ const bw=sw/NH,f0=midiF(note);for(let i=0;i<NH;i++){const v=Math.abs(C[i]),h=v*spH;cx.fillStyle=v>.001?ink:line;cx.fillRect(pad+i*bw+bw*.18,spY-Math.max(1.5,h),bw*.64,Math.max(1.5,h));
+  if(i<8||(W>700&&i%4===3)){cx.fillStyle=mut;cx.textAlign='center';cx.fillText(String(i+1),pad+i*bw+bw/2,spY+15);cx.textAlign='left'}}
+ cx.fillStyle=mut;cx.textAlign='right';cx.fillText((f0*NH/1000).toFixed(1)+' kHz →',pad+sw,spY-spH-10);cx.textAlign='left'}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)tt+=dt;
+ if(auto&&(now-tStart)/1000>DW){tStart=now;const nt=(ti+1)%TIM.length;const seq=[57,64,69,60,67];setT(nt,true);setNote(seq[nt%seq.length])}
+ draw();requestAnimationFrame(frame)}
+/* harmonic series table */
+function series(){const f0=midiF(note);let h='';for(let n=1;n<=16;n++){const f=f0*n,m=69+12*Math.log2(f/440),r=Math.round(m),c=(m-r)*100;
+ h+=`<tr><td>${n}${n===1?' (fundamental)':''}</td><td class="n">${f.toFixed(1)} Hz</td><td>${nm(r)}</td><td class="n">${c>=0?'+':'−'}${Math.abs(c).toFixed(1)} ¢</td><td><span class="dev" style="width:${Math.min(100,Math.abs(c)*2)}%;background:${Math.abs(c)<5?'var(--mut)':'var(--red)'}"></span></td></tr>`}
+ $('serT').tBodies[0].innerHTML=h}
+/* intervals */
+const INT=[['Octave',2,1,12],['Perfect fifth',3,2,7],['Perfect fourth',4,3,5],['Major third',5,4,4],['Minor third',6,5,3],['Major sixth',5,3,9],['Minor sixth',8,5,8],['Major second',9,8,2],['Minor seventh (harmonic)',7,4,10]];
+let ii=1;
+function intT(){$('intT').tBodies[0].innerHTML=INT.map(([n,p,q,s],i)=>{const jc=1200*Math.log2(p/q),d=s*100-jc;return`<tr data-i="${i}" class="${i===ii?'sel':''}" tabindex="0"><td>${n}</td><td class="n">${p} : ${q}</td><td class="n">${jc.toFixed(1)} ¢</td><td class="n">${s*100} ¢</td><td class="n">${d>=0?'+':'−'}${Math.abs(d).toFixed(1)} ¢</td></tr>`}).join('')}
+$('intT').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(!r)return;ii=+r.dataset.i;intT();beat()});
+$('intT').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-i]');if(r){ii=+r.dataset.i;intT();beat()}}});
+function beat(){const[n,p,q,s]=INT[ii],lo=220,hiE=lo*2**(s/12),fa=p===2&&q===1?lo*2:q*hiE,fb=p*lo,b=Math.abs(q*hiE-p*lo);
+ $('bT').textContent=`${n} above A3 (220 Hz)`;$('bR').textContent=b<.005?'No beats':b.toFixed(2)+' beats/s';
+ $('bR2').textContent=`Piano: harmonic ${q} of the top note is ${(q*hiE).toFixed(2)} Hz, harmonic ${p} of the bottom note is ${(p*lo).toFixed(2)} Hz. Pure tuning makes them identical.`;
+ const sv=$('beat'),W=sv.clientWidth||400,H=sv.clientHeight||260,pad=10,X=t=>pad+t/2*(W-2*pad),Y=v=>H/2-v*(H/2-24);
+ let d='';for(let k=0;k<=600;k++){const t=k/600*2,env=Math.abs(Math.cos(Math.PI*b*t));d+=(k?'L':'M')+X(t).toFixed(1)+','+Y(env).toFixed(1)}
+ let d2='';for(let k=600;k>=0;k--){const t=k/600*2,env=Math.abs(Math.cos(Math.PI*b*t));d2+='L'+X(t).toFixed(1)+','+Y(-env).toFixed(1)}
+ sv.innerHTML=`<path d="${d}${d2}Z" fill="#d22f3c" opacity=".18"/><path d="${d}" fill="none" stroke="#d22f3c" stroke-width="2"/><line x1="${pad}" x2="${W-pad}" y1="${H/2}" y2="${H/2}" stroke="var(--line)"/>
+ <text x="${pad}" y="${H-6}" font-size="12" fill="var(--mut)">0 s</text><text x="${W-pad}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="end">2 s</text><text x="${pad}" y="14" font-size="12" fill="var(--mut)">loudness of the matching harmonics, piano tuning</text>`}
+new ResizeObserver(beat).observe($('beat').parentElement);
+const pairTone=(r)=>{const[n,p,q,s]=INT[ii],lo=220,hi=r?lo*p/q:lo*2**(s/12),saw=[];for(let k=1;k<=NH;k++)saw.push(1/k);play(lo,saw,2.4);play(hi,saw,2.4)};
+$('pEq').onclick=()=>pairTone(false);$('pJust').onclick=()=>pairTone(true);
+/* Mersenne calculator */
+function calc(){const L=+$('cL').value,T=+$('cT').value,mu=+$('cM').value/1000;if(!(L>0&&T>0&&mu>0)){$('cOut').textContent='—';$('cOut2').textContent='Enter positive numbers.';return}
+ const f=1/(2*L)*Math.sqrt(T/mu),m=69+12*Math.log2(f/440),r=Math.round(m),c=(m-r)*100;$('cOut').textContent=f.toFixed(2)+' Hz';
+ $('cOut2').textContent=`Closest key: ${nm(r)} (${midiF(r).toFixed(2)} Hz), ${c>=0?'+':'−'}${Math.abs(c).toFixed(1)} cents. Wave speed on the string: ${Math.sqrt(T/mu).toFixed(0)} m/s.`}
+['cL','cT','cM'].forEach(id=>$(id).addEventListener('input',calc));
+setT(ti);setNote(note);intT();beat();calc();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbitals — The Shape of an Electron</title>
+<meta name="description" content="Hydrogen electron orbitals drawn as 3D probability clouds sampled from the exact Schrödinger solution. Pick quantum numbers and watch photons emitted between orbitals.">
+<meta property="og:title" content="Orbitals — The Shape of an Electron">
+<meta property="og:description" content="Hydrogen electron orbitals drawn as 3D probability clouds sampled from the exact Schrödinger solution. Pick quantum numbers and watch photons emitted between orbitals.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/orbitals.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a physics journal plate lit from inside — calm, exact, quietly astonishing
+   IDEA: a spectroscope bench: the atom glows in the dark, and every quantum jump writes a line on the spectrum
+   PICTURE: full-bleed 3D cloud of up to 90,000 sampled electron positions, coloured by wavefunction phase
+   COLOUR and TYPE: dark lab ground in both themes; hydrogen's own Balmer lines lead — H-alpha red for negative phase, H-beta cyan for positive; Newsreader + IBM Plex Sans
+   LAYOUT: header, full-width 3D stage with readouts, orbital picker, radial chart, live spectrum + photon log, the maths, footer */
+:root{color-scheme:dark;--bg:#06070b;--bg2:#0b0e16;--card:#0e121c;--ink:#eef0f5;--mut:#a1a9ba;--line:#1e2433;--pos:#3fd0e8;--neg:#ff4d3d;--hi:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:22px;margin:0 0 6px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.mut{color:var(--mut)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:#06070bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px Newsreader,serif;text-decoration:none;color:var(--ink)}
+.logo svg{width:26px;height:26px}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}
+.top nav a:hover{background:#ffffff12}
+@media(max-width:640px){.top nav{display:none}}
+.stage{position:relative;height:clamp(520px,84vh,900px);background:radial-gradient(ellipse at 50% 45%,#0d1322 0%,#06070b 65%);overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.ov{position:absolute;pointer-events:none}
+.ov>*{pointer-events:auto}
+.title{left:max(5vw,16px);top:26px;max-width:min(560px,90%)}
+.title p{color:#c9cfdb;font-size:16px;text-shadow:0 1px 8px #000}
+.orb{position:absolute;left:max(5vw,16px);bottom:26px;max-width:60%}
+.orb .nm{font:600 clamp(56px,9vw,112px)/.95 Newsreader,serif;letter-spacing:-.01em}
+.orb .nm sub{font-size:.42em;letter-spacing:0;vertical-align:baseline;position:relative;top:.05em;margin-left:2px;color:#c9cfdb}
+.orb .qn{font:500 15px "IBM Plex Mono",monospace;color:#c9cfdb;margin-top:6px}
+.tools{right:max(5vw,16px);top:26px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tg{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffffff2e;background:#0b0f19cc;color:var(--ink);font:500 14px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:8px}
+.tg[aria-pressed=true]{background:var(--ink);color:#06070b;border-color:var(--ink)}
+.tg i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pos);outline-offset:3px}
+.legend{right:max(5vw,16px);bottom:26px;display:flex;gap:14px;font-size:14px;color:#c9cfdb;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend b{width:11px;height:11px;border-radius:50%;display:inline-block}
+.toast{left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);text-align:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none!important}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast .w{font:600 clamp(40px,6vw,72px)/1 Newsreader,serif;text-shadow:0 0 30px currentColor}
+.toast .d{font-size:15px;color:#dfe3ec;margin-top:6px;text-shadow:0 1px 8px #000}
+.prog{left:0;right:0;bottom:0;height:3px;background:#ffffff12}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pos),var(--neg))}
+@media(max-width:600px){#scaleLab{display:none}.title{top:16px}.title h1{font-size:30px}.title p{display:none}.tools{top:auto;bottom:150px;flex-direction:row;flex-wrap:wrap;left:16px;right:16px;justify-content:flex-start}.orb{max-width:100%;bottom:20px}.legend{bottom:auto;top:110px;right:16px}}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.board div{padding:16px max(2vw,14px);border-right:1px solid var(--line)}
+.board span{display:block;font-size:13px;color:var(--mut)}
+.board b{display:block;font:600 clamp(24px,2.6vw,32px)/1.15 Newsreader,serif;white-space:nowrap}
+.board small{font-size:13px;color:var(--mut)}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;margin-top:18px}
+.pick .lab{font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#06070b;border-color:var(--ink)}
+.chip sub{font-size:.75em}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.spec{min-height:230px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.eq{font:500 15.5px/1.6 "IBM Plex Mono",monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0 14px;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:10px}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#atom"><svg viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="13" rx="11" ry="4.5" fill="none" stroke="#3fd0e8" stroke-width="1.6" transform="rotate(35 13 13)"/><ellipse cx="13" cy="13" rx="11" ry="4.5" fill="none" stroke="#ff4d3d" stroke-width="1.6" transform="rotate(-35 13 13)"/><circle cx="13" cy="13" r="2.4" fill="#fff"/></svg>Orbitals</a>
+  <nav aria-label="Sections"><a href="#atom">The atom</a><a href="#pick">Choose an orbital</a><a href="#radial">Distance</a><a href="#spectrum">Spectrum</a><a href="#maths">The maths</a></nav>
+</header>
+
+<section class="stage" id="atom" aria-label="3D electron orbital">
+  <canvas id="gl" aria-label="Three-dimensional cloud of electron positions. Drag to rotate, scroll or pinch to zoom."></canvas>
+  <div class="ov title"><h1>The shape of an electron</h1><p>Each dot is one place the electron of a hydrogen atom could be found. The positions are drawn at random from the exact solution of the Schrödinger equation. The atom runs on its own: every jump between orbitals releases or absorbs a photon at its true wavelength.</p></div>
+  <div class="ov tools">
+    <button class="tg" id="tTour" aria-pressed="true"><i></i>Autopilot</button>
+    <button class="tg" id="tCut" aria-pressed="false"><i></i>Cut in half</button>
+    <button class="tg" id="tPhase" aria-pressed="true"><i></i>Phase colours</button>
+    <button class="tg" id="tTrue" aria-pressed="false"><i></i>True relative size</button>
+  </div>
+  <div class="ov orb"><div class="nm" id="oName">—</div><div class="qn" id="oQN"></div></div>
+  <div class="ov legend" id="legend"><span><b style="background:var(--pos)"></b>ψ positive</span><span><b style="background:var(--neg)"></b>ψ negative</span><span id="scaleLab"></span></div>
+  <div class="ov toast" id="toast"><div class="w" id="tW"></div><div class="d" id="tD"></div></div>
+  <div class="ov prog"><i id="prog"></i></div>
+</section>
+<div class="board" aria-live="polite">
+  <div><span>Energy</span><b id="bE">—</b><small id="bE2"></small></div>
+  <div><span>Average distance ⟨r⟩</span><b id="bR">—</b><small id="bR2"></small></div>
+  <div><span>Most likely distance</span><b id="bMp">—</b><small id="bMp2"></small></div>
+  <div><span>Nodes (radial + angular)</span><b id="bN">—</b><small id="bN2"></small></div>
+  <div><span>Cloud holds 95% within</span><b id="b95">—</b><small id="b952"></small></div>
+</div>
+
+<section class="band" id="pick"><div class="wrap">
+  <h2>Choose an orbital</h2>
+  <p class="mut">Pick the quantum numbers yourself. This pauses the autopilot. The engine samples a new cloud and moves the electron there, then tells you whether that jump emits light, absorbs it, or isn't allowed.</p>
+  <div class="pick">
+    <span class="lab">Shell n</span><div class="row" id="pn"></div>
+    <span class="lab">Shape l</span><div class="row" id="pl"></div>
+    <span class="lab">Orientation m</span><div class="row" id="pm"></div>
+  </div>
+</div></section>
+
+<section class="band" id="radial" style="padding-top:0"><div class="wrap">
+  <h2>How far from the nucleus?</h2>
+  <div class="two">
+    <div class="box"><div class="fig" id="radFig"><svg id="radSvg" role="img" aria-label="Radial probability chart"></svg></div></div>
+    <div class="box"><h3 id="radT">Probability by distance</h3><p class="mut" id="radP"></p><p class="mut" style="font-size:14px">Distances are in Bohr radii (a₀ = 0.529 Å, about half a ten-billionth of a metre). The curve is P(r) = r²R(r)²: the chance of finding the electron in a thin shell at that distance.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="spectrum" style="background:var(--bg2)"><div class="wrap">
+  <h2>Every jump writes a line of light</h2>
+  <p class="mut">When the electron drops to a lower energy, it releases a photon carrying exactly the difference. When it climbs, it has to absorb one. These are the same lines astronomers use to find hydrogen across the universe. Lines from this visit light up as they happen.</p>
+  <div class="box" style="margin-top:14px"><div class="fig spec" id="specFig"><svg id="specSvg" role="img" aria-label="Hydrogen spectrum from ultraviolet to infrared"></svg></div></div>
+  <h3 style="margin-top:22px">Photon log</h3>
+  <div class="scroll"><table class="stack" id="log"><thead><tr><th>Jump</th><th>Event</th><th>Wavelength</th><th>Energy</th><th>Series</th><th>Light</th></tr></thead><tbody><tr><td colspan="6" class="mut">Photons will appear here as the electron jumps.</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="maths"><div class="wrap">
+  <h2>The maths behind every dot</h2>
+  <p class="mut">Nothing here is a 3D model drawn by hand. Each cloud is computed live in your browser from formulas you could check in any quantum mechanics textbook.</p>
+  <div class="grid3">
+    <div><h3>The wavefunction</h3><div class="eq">ψ<sub>nlm</sub>(r,θ,φ) = R<sub>nl</sub>(r) · Y<sub>lm</sub>(θ,φ)</div>
+      <p>R uses generalised Laguerre polynomials: R<sub>nl</sub> ∝ e<sup>−r/n</sup>(2r/n)<sup>l</sup>L<sup>2l+1</sup><sub>n−l−1</sub>(2r/n). Y is a real spherical harmonic built from associated Legendre polynomials, which is why chemists' p<sub>x</sub>, d<sub>xy</sub> and f<sub>xyz</sub> shapes appear.</p></div>
+    <div><h3>Drawing the cloud</h3><p>Because ψ splits into a radial part and an angular part, the engine samples them separately. Distance comes from the cumulative curve of r²R², inverted on a 6,000-step grid. Direction comes from rejection sampling against |Y|². Each dot takes the sign of ψ at its spot, so the colours show the wave's phase: a sign flip marks a node.</p></div>
+    <div><h3>Energy and light</h3><div class="eq">E<sub>n</sub> = −13.5984 eV / n²<br>1/λ = R<sub>H</sub>(1/n₁² − 1/n₂²)</div><p>R<sub>H</sub> = 10,967,758 m⁻¹ includes the proton's recoil, so H-alpha comes out at 656.47 nm in vacuum (656.28 nm in air). Jumps follow the dipole rule Δl = ±1.</p></div>
+  </div>
+  <h3 style="margin-top:14px">Simplifications</h3>
+  <p class="mut">This is the non-relativistic Schrödinger hydrogen atom. Fine structure, the Lamb shift and spin are left out, so orbitals with the same n share one energy. Wavelengths are vacuum values. "True relative size" keeps one scale for every orbital so you can see how fast the atom grows with n (⟨r⟩ grows roughly as n²).</p>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Orbitals</b> — a live, physically exact 3D hydrogen atom. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>Three.js · WebGL shaders · Schrödinger solution sampled in real time.</div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),A0=0.529177,RH=10967758.34,EH=13.598434,HC=1239.841984;
+const LN='spdfgh',small=innerWidth<700,N=small?50000:90000;
+/* ---------- quantum maths ---------- */
+const fact=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
+function lag(k,a,x){if(k===0)return 1;let l0=1,l1=1+a-x;for(let j=1;j<k;j++){const l2=((2*j+1+a-x)*l1-(j+a)*l0)/(j+1);l0=l1;l1=l2}return l1}
+function legP(l,m,x){let pmm=1;if(m>0){const s=Math.sqrt((1-x)*(1+x));let f=1;for(let i=1;i<=m;i++){pmm*=-f*s;f+=2}}if(l===m)return pmm;let p1=x*(2*m+1)*pmm;if(l===m+1)return p1;let p2=0;for(let ll=m+2;ll<=l;ll++){p2=((2*ll-1)*x*p1-(ll+m-1)*pmm)/(ll-m);pmm=p1;p1=p2}return p1}
+function Yr(l,m,ct,ph){const am=Math.abs(m),Nm=Math.sqrt((2*l+1)/(4*Math.PI)*fact(l-am)/fact(l+am)),P=legP(l,am,ct);return m===0?Nm*P:m>0?Math.SQRT2*Nm*P*Math.cos(am*ph):Math.SQRT2*Nm*P*Math.sin(am*ph)}
+const Ru=(n,l,r)=>Math.exp(-r/n)*Math.pow(2*r/n,l)*lag(n-l-1,2*l+1,2*r/n);
+const NAMES={1:{0:'z',1:'x','-1':'y'},2:{0:'z²',1:'xz','-1':'yz',2:'x²−y²','-2':'xy'},3:{0:'z³',1:'xz²','-1':'yz²',2:'z(x²−y²)','-2':'xyz',3:'x(x²−3y²)','-3':'y(3x²−y²)'}};
+const sub=(l,m)=>l===0?'':(NAMES[l]?NAMES[l][m]:'m='+m);
+const nameHTML=(n,l,m)=>n+LN[l]+(l?'<sub>'+sub(l,m)+'</sub>':'');
+const nameTxt=(n,l,m)=>n+LN[l]+(l?' '+sub(l,m):'');
+function radial(n,l){const rmax=4*n*n+12,M=6000,dr=rmax/M,P=new Float64Array(M+1),C=new Float64Array(M+1);let s=0,mp=0,mpv=-1,nodes=[],prev=Ru(n,l,dr*.5);
+ for(let i=0;i<=M;i++){const r=i*dr,R=Ru(n,l,r);P[i]=r*r*R*R;if(i>0){s+=(P[i]+P[i-1])/2*dr;if(R*prev<0&&r>0)nodes.push(r-dr/2);if(R!==0)prev=R}C[i]=s;if(P[i]>mpv){mpv=P[i];mp=r}}
+ for(let i=0;i<=M;i++){C[i]/=s;P[i]/=s}let r95=rmax;for(let i=0;i<=M;i++)if(C[i]>=.95){r95=i*dr;break}
+ return{P,C,dr,M,rmax,mp,r95,nodes,mean:(3*n*n-l*(l+1))/2}}
+function sample(n,l,m){const rd=radial(n,l),pos=new Float32Array(N*3),sg=new Float32Array(N),rr=new Float32Array(N);
+ let ymax=0;for(let i=0;i<=90;i++)for(let j=0;j<=180;j++){const v=Yr(l,m,Math.cos(Math.PI*i/90),2*Math.PI*j/180)**2;if(v>ymax)ymax=v}ymax*=1.08;
+ const C=rd.C,M=rd.M;
+ for(let k=0;k<N;k++){const u=Math.random();let lo=0,hi=M;while(hi-lo>1){const mid=(lo+hi)>>1;if(C[mid]<u)lo=mid;else hi=mid}
+  const r=(lo+(u-C[lo])/((C[hi]-C[lo])||1))*rd.dr;let ct,ph,y;do{ct=2*Math.random()-1;ph=2*Math.PI*Math.random();y=Yr(l,m,ct,ph)}while(y*y<Math.random()*ymax);
+  const st=Math.sqrt(1-ct*ct),x=r*st*Math.cos(ph),yy=r*st*Math.sin(ph),z=r*ct;
+  rr[k]=r;sg[k]=Math.sign(Ru(n,l,r)*y)||1;pos[k*3]=x;pos[k*3+1]=z;pos[k*3+2]=-yy}
+ const ord=Array.from({length:N},(_,i)=>i).sort((a,b)=>rr[a]-rr[b]),P2=new Float32Array(N*3),S2=new Float32Array(N);
+ ord.forEach((o,i)=>{P2[i*3]=pos[o*3];P2[i*3+1]=pos[o*3+1];P2[i*3+2]=pos[o*3+2];S2[i]=sg[o]});return{pos:P2,sg:S2,rd}}
+const En=n=>-EH/(n*n);
+function photon(a,b){const lo=Math.min(a.n,b.n),hi=Math.max(a.n,b.n);if(lo===hi)return null;const lam=1e9/(RH*(1/lo**2-1/hi**2));
+ return{lam,e:HC/lam,emit:b.n<a.n,series:['Lyman','Balmer','Paschen','Brackett','Pfund','Humphreys'][lo-1],greek:'αβγδεζη'[hi-lo-1]||'',allowed:Math.abs(a.l-b.l)===1}}
+function wlRGB(w){let r=0,g=0,b=0;if(w<380)return[.62,.45,1];if(w>750)return[.75,.12,.1];
+ if(w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else r=1;
+ const f=w<420?.35+.65*(w-380)/40:w>700?.35+.65*(750-w)/50:1;return[r*f+.08,g*f+.08,b*f+.08].map(v=>Math.min(1,v))}
+const css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
+const region=w=>w<380?'Ultraviolet':w>750?'Infrared':'Visible';
+
+/* ---------- 3D ---------- */
+const cv=$('gl'),stage=$('atom');let three=!!window.THREE,ren,scene,cam,grp,pts,geo,mat,ph=null,nuc;
+if(three){try{
+ ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(38,1,.05,200);cam.position.set(0,1.2,9.5);cam.lookAt(0,0,0);
+ grp=new THREE.Group();grp.rotation.x=.32;scene.add(grp);
+ geo=new THREE.BufferGeometry();const z3=new Float32Array(N*3),z1=new Float32Array(N),d=new Float32Array(N);for(let i=0;i<N;i++)d[i]=Math.random();
+ geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));geo.setAttribute('a',new THREE.BufferAttribute(z3.slice(),3));geo.setAttribute('sa',new THREE.BufferAttribute(z1.slice(),1));geo.setAttribute('sb',new THREE.BufferAttribute(z1.slice(),1));geo.setAttribute('d',new THREE.BufferAttribute(d,1));
+ geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e3);
+ mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uT:{value:1},uA:{value:1},uB:{value:1},uSize:{value:.03},uPix:{value:800},uCut:{value:0},uPh:{value:1},uAl:{value:small?.55:.42},cP:{value:new THREE.Color('#3fd0e8')},cN:{value:new THREE.Color('#ff4d3d')}},
+  vertexShader:`attribute vec3 a;attribute float sa;attribute float sb;attribute float d;uniform float uT,uA,uB,uSize,uPix,uCut;varying float vS;varying float vC;varying float vR;
+  void main(){float k=clamp((uT-d*.35)/.65,0.,1.);k=k*k*(3.-2.*k);vec3 p=mix(a*uA,position*uB,k);vS=mix(sa,sb,k);
+  vec4 mv=modelViewMatrix*vec4(p,1.);vec4 c0=modelViewMatrix*vec4(0.,0.,0.,1.);vC=(uCut>.5&&mv.z>c0.z)?1.:0.;vR=length(p);
+  gl_PointSize=max(1.4,uSize*uPix/-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform vec3 cP,cN;uniform float uPh,uAl;varying float vS;varying float vC;varying float vR;
+  void main(){if(vC>.5)discard;vec2 q=gl_PointCoord-.5;float r=length(q);if(r>.5)discard;float a=smoothstep(.5,.05,r);
+  vec3 c=uPh>.5?mix(cN,cP,vS*.5+.5):vec3(.78,.86,1.);gl_FragColor=vec4(c*a*uAl,1.);}`});
+ pts=new THREE.Points(geo,mat);grp.add(pts);
+ const gc=document.createElement('canvas');gc.width=gc.height=128;const gx=gc.getContext('2d'),gr=gx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.2,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=gr;gx.fillRect(0,0,128,128);
+ nuc=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));nuc.scale.set(.22,.22,1);grp.add(nuc);
+ const axM=new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:.13});
+ const lab=t=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.55)';x.font='italic 600 40px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(t,32,32);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(.32,.32,1);return s};
+ for(const[v,t]of[[[3.6,0,0],'x'],[[0,3.6,0],'z'],[[0,0,-3.6],'y']]){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-v[0],-v[1],-v[2]),new THREE.Vector3(...v)]);grp.add(new THREE.Line(g,axM));const s=lab(t);s.position.set(v[0]*1.06,v[1]*1.06,v[2]*1.06);grp.add(s)}
+}catch(e){three=false}}
+if(!three){$('oQN').textContent='3D view needs WebGL — readouts below still work.'}
+
+/* ---------- state ---------- */
+const TOUR=[[1,0,0],[3,1,0],[2,0,0],[4,1,1],[3,2,0],[2,1,-1],[5,2,-2],[4,3,-2],[3,2,2],[2,1,0]];
+let tour=true,ti=4,cur=null,curS=null,trueSize=false,tStart=0,DWELL=6.5,morphT=1,log=[],hits=[];
+const fitScale=s=>(trueSize?3.1/62:3.1/s.rd.r95);
+function go(n,l,m,manual){const prev=cur;cur={n,l,m};const s=sample(n,l,m);
+ if(three){const P=geo.attributes.position,Aa=geo.attributes.a,Sa=geo.attributes.sa,Sb=geo.attributes.sb;
+  if(curS){Aa.array.set(P.array);Sa.array.set(Sb.array);mat.uniforms.uA.value=mat.uniforms.uB.value;morphT=0}else{Aa.array.set(s.pos);Sa.array.set(s.sg);morphT=1}
+  P.array.set(s.pos);Sb.array.set(s.sg);mat.uniforms.uB.value=fitScale(s);if(!curS)mat.uniforms.uA.value=fitScale(s);
+  P.needsUpdate=Aa.needsUpdate=Sa.needsUpdate=Sb.needsUpdate=true}
+ curS=s;tStart=performance.now();readouts();radialChart();syncPick();
+ if(prev&&(prev.n!==n||prev.l!==l||prev.m!==m)){const p=photon(prev,cur);event(prev,cur,p)}}
+function readouts(){const{n,l,m}=cur,rd=curS.rd;$('oName').innerHTML=nameHTML(n,l,m);$('oQN').textContent=`n = ${n}  ·  l = ${l}  ·  m = ${m}`;
+ $('bE').textContent=En(n).toFixed(3)+' eV';$('bE2').textContent=(-En(n)).toFixed(3)+' eV to free the electron';
+ $('bR').textContent=rd.mean.toFixed(1)+' a₀';$('bR2').textContent=(rd.mean*A0).toFixed(2)+' Å';
+ $('bMp').textContent=rd.mp.toFixed(2)+' a₀';$('bMp2').textContent=(rd.mp*A0).toFixed(2)+' Å';
+ $('bN').textContent=(n-l-1)+' + '+l;$('bN2').textContent=(n-1)+' in total (n − 1)';
+ $('b95').textContent=rd.r95.toFixed(1)+' a₀';$('b952').textContent=(rd.r95*A0).toFixed(2)+' Å';
+ $('scaleLab').textContent=trueSize?'One scale for all orbitals':'Scaled to fit · 95% radius '+(rd.r95*A0).toFixed(1)+' Å'}
+let toastT=0;
+function event(a,b,p){let w,d,col='#fff';
+ if(!p){w='No photon';d=`${nameTxt(a.n,a.l,a.m)} → ${nameTxt(b.n,b.l,b.m)}: same energy level, so nothing to emit in this model`}
+ else{col=css(wlRGB(p.lam));w=fmtL(p.lam);const lbl=p.series+(p.greek?'-'+p.greek:'');
+  d=`${p.emit?'Photon emitted':'Photon absorbed'} · ${nameTxt(a.n,a.l,a.m)} → ${nameTxt(b.n,b.l,b.m)} · ${lbl} · ${p.e.toFixed(3)} eV`+(p.allowed?'':' · dipole-forbidden (Δl ≠ ±1)');
+  hits.push({lam:p.lam,emit:p.emit,lbl,t:performance.now()});if(hits.length>40)hits.shift();
+  log.unshift({j:nameTxt(a.n,a.l,a.m)+' → '+nameTxt(b.n,b.l,b.m),ev:(p.emit?'Emitted':'Absorbed')+(p.allowed?'':' (forbidden)'),lam:p.lam,e:p.e,s:lbl,col});log=log.slice(0,8);renderLog();specChart();
+  if(three)firePhoton(p)}
+ $('tW').textContent=w;$('tW').style.color=col;$('tD').textContent=d;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),3400)}
+const fmtL=l=>l>=1000?(l/1000).toFixed(3)+' µm':l.toFixed(2)+' nm';
+function renderLog(){$('log').tBodies[0].innerHTML=log.map(r=>`<tr><td>${r.j}</td><td>${r.ev}</td><td class="n"><span class="sw" style="background:${r.col}"></span>${fmtL(r.lam)}</td><td class="n">${r.e.toFixed(3)} eV</td><td>${r.s}</td><td>${region(r.lam)}</td></tr>`).join('')}
+function firePhoton(p){if(ph){scene.remove(ph.line);ph.line.geometry.dispose()}
+ const c=wlRGB(p.lam),k=Math.max(4,Math.min(26,2600/Math.sqrt(p.lam)/2.2)),pts_=[];for(let i=0;i<=260;i++){const x=i/260*3.2;pts_.push(new THREE.Vector3(x,.13*Math.sin(x*k)*Math.sin(Math.PI*i/260),0))}
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts_),new THREE.LineBasicMaterial({color:new THREE.Color(...c),transparent:true,opacity:1,blending:THREE.AdditiveBlending}));
+ const ang=Math.random()*Math.PI*2;line.rotation.z=.35;line.rotation.y=ang;scene.add(line);ph={line,t:0,emit:p.emit}}
+
+/* ---------- picker ---------- */
+function syncPick(sel){const{n,l,m}=sel||cur;
+ $('pn').innerHTML=[1,2,3,4,5,6].map(v=>`<button class="chip" data-n="${v}" aria-pressed="${v===n}">${v}</button>`).join('');
+ $('pl').innerHTML=Array.from({length:n},(_,v)=>`<button class="chip" data-l="${v}" aria-pressed="${v===l}">${LN[v]}</button>`).join('');
+ $('pm').innerHTML=Array.from({length:2*l+1},(_,i)=>i-l).map(v=>`<button class="chip" data-m="${v}" aria-pressed="${v===m}">${l?LN[l]+'<sub>'+sub(l,v)+'</sub>':'s'}</button>`).join('')}
+function stopTour(){tour=false;$('tTour').setAttribute('aria-pressed','false');$('prog').style.width='0'}
+let pend=null,pendT=0;
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopTour();let{n,l,m}=pend||cur;
+ if(b.dataset.n){n=+b.dataset.n;l=Math.min(l,n-1);m=Math.max(-l,Math.min(l,m))}else if(b.dataset.l){l=+b.dataset.l;m=0}else m=+b.dataset.m;
+ pend={n,l,m};syncPick(pend);clearTimeout(pendT);pendT=setTimeout(()=>{const q=pend;pend=null;go(q.n,q.l,q.m,true)},1000)});
+const tog=(id,fn)=>$(id).addEventListener('click',()=>{const v=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',String(v));fn(v)});
+tog('tTour',v=>{tour=v;if(v){ti=(ti+1)%TOUR.length;go(...TOUR[ti])}});
+tog('tCut',v=>{if(three)mat.uniforms.uCut.value=v?1:0});
+tog('tPhase',v=>{if(three)mat.uniforms.uPh.value=v?1:0;$('legend').style.visibility=v?'visible':'hidden'});
+tog('tTrue',v=>{trueSize=v;if(three){mat.uniforms.uA.value=mat.uniforms.uB.value=fitScale(curS)}readouts()});
+
+/* ---------- charts ---------- */
+const NS=(t,a)=>`<${t} ${Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')}/>`;
+function radialChart(){const s=$('radSvg'),W=s.clientWidth||600,H=s.clientHeight||300,sm=W<520,pl=sm?14:20,pr=14,pt=16,pb=34,rd=curS.rd;
+ const rm=Math.min(rd.rmax,rd.r95*1.35),pk=Math.max(...rd.P),X=r=>pl+r/rm*(W-pl-pr),Y=v=>H-pb-v/pk*(H-pt-pb)*.92;
+ let d='M'+X(0)+','+Y(0),step=Math.max(1,Math.floor(rd.M/600));for(let i=0;i<=rd.M;i+=step){const r=i*rd.dr;if(r>rm)break;d+=' L'+X(r).toFixed(1)+','+Y(rd.P[i]).toFixed(1)}
+ let h=`<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#3fd0e8" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d3d" stop-opacity=".45"/></linearGradient></defs>`;
+ h+=`<path d="${d} L${X(Math.min(rm,rd.rmax))},${Y(0)} Z" fill="url(#rg)"/><path d="${d}" fill="none" stroke="#eef0f5" stroke-width="2"/>`;
+ h+=NS('line',{x1:pl,x2:W-pr,y1:Y(0),y2:Y(0),stroke:'#ffffff55'});
+ const tk=rm>60?20:rm>24?10:rm>10?5:rm>5?2:1;for(let r=0;r<=rm;r+=tk)h+=`<text x="${X(r)}" y="${H-12}" font-size="12" fill="#a1a9ba" text-anchor="middle">${r}</text>`;
+ h+=`<text x="${W-pr}" y="${H-12}" font-size="12" fill="#a1a9ba" text-anchor="end" dy="-14">${sm?'r (a₀)':'distance r (a₀)'}</text>`;
+ rd.nodes.forEach(r=>{h+=`<line x1="${X(r)}" x2="${X(r)}" y1="${pt+10}" y2="${Y(0)}" stroke="#ff4d3d" stroke-dasharray="3 4"/><text x="${X(r)}" y="${pt+4}" font-size="12" fill="#ff8a7e" text-anchor="middle">node</text>`});
+ h+=`<line x1="${X(rd.mean)}" x2="${X(rd.mean)}" y1="${pt+26}" y2="${Y(0)}" stroke="#ffffffaa" stroke-dasharray="1 4"/><text x="${X(rd.mean)+5}" y="${pt+38}" font-size="12" fill="#eef0f5">⟨r⟩</text>`;
+ const pi=Math.round(rd.mp/rd.dr);h+=`<circle cx="${X(rd.mp)}" cy="${Y(rd.P[pi])}" r="5" fill="#3fd0e8" stroke="#06070b" stroke-width="2"/>`;s.innerHTML=h;
+ const{n,l,m}=cur;$('radT').innerHTML='Probability by distance · '+nameHTML(n,l,m);
+ $('radP').textContent=`The electron is most often ${rd.mp.toFixed(2)} a₀ from the nucleus. On average it sits ${rd.mean.toFixed(1)} a₀ away. `+(rd.nodes.length?`The curve touches zero ${rd.nodes.length} time${rd.nodes.length>1?'s':''}: radial nodes, shells where the electron is never found.`:'There are no radial nodes: the probability rises once and fades away.')}
+function specChart(){const s=$('specSvg'),W=s.clientWidth||900,H=s.clientHeight||230,sm=W<560,pl=10,pr=10,lo=Math.log10(88),hi=Math.log10(8000),X=w=>pl+(Math.log10(w)-lo)/(hi-lo)*(W-pl-pr),base=H-62,top=26;
+ let h='';for(let w=380;w<750;w+=4){h+=`<rect x="${X(w)}" y="${top}" width="${X(w+4)-X(w)+.6}" height="${base-top}" fill="${css(wlRGB(w))}" opacity=".16"/>`}
+ h+=`<text x="${(X(380)+X(750))/2}" y="${top-8}" font-size="12" fill="#c9cfdb" text-anchor="middle">Visible</text><text x="${X(160)}" y="${top-8}" font-size="12" fill="#a1a9ba" text-anchor="middle">Ultraviolet</text><text x="${X(2600)}" y="${top-8}" font-size="12" fill="#a1a9ba" text-anchor="middle">Infrared</text>`;
+ const SER=['Lyman','Balmer','Paschen','Brackett','Pfund'];
+ for(let a=1;a<=5;a++)for(let b=a+1;b<=a+7;b++){const lam=1e9/(RH*(1/a**2-1/b**2));if(lam>8000)continue;h+=`<line x1="${X(lam)}" x2="${X(lam)}" y1="${base-38}" y2="${base}" stroke="#ffffff" opacity="${b===a+1?.55:.22}"/>`}
+ SER.forEach((n,i)=>{const a=i+1,la=1e9/(RH*(1/a**2-1/(a+1)**2)),lim=1e9/(RH/a**2);const row=i===3?1:0;h+=`<line x1="${X(lim)}" x2="${X(la)}" y1="${base+12+row*18}" y2="${base+12+row*18}" stroke="#ffffff40"/><text x="${(X(lim)+X(la))/2}" y="${base+26+row*18}" font-size="12" fill="#c9cfdb" text-anchor="middle">${sm&&n.length>6?n.slice(0,4)+'.':n}</text>`});
+ const seen=new Map();hits.forEach(p=>seen.set(p.lam.toFixed(2),p));
+ [...seen.values()].forEach((p,i,arr)=>{const x=X(p.lam),c=css(wlRGB(p.lam)),last=p===hits[hits.length-1];
+  h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${base}" stroke="${c}" stroke-width="${last?4:2.5}" opacity="${last?1:.8}"/>`;
+  if(last)h+=`<text x="${x}" y="${top+16}" font-size="13" font-weight="600" fill="#fff" text-anchor="${x>W*.8?'end':x<W*.2?'start':'middle'}" dx="${x>W*.8?-6:x<W*.2?6:0}">${p.lbl} · ${fmtL(p.lam)}</text>`});
+ h+=NS('line',{x1:pl,x2:W-pr,y1:base,y2:base,stroke:'#ffffff55'});
+ for(const w of[100,200,500,1000,2000,5000])h+=`<text x="${X(w)}" y="${H-6}" font-size="11" fill="#7f889b" text-anchor="middle">${w>=1000?w/1000+' µm':w+' nm'}</text>`;
+ s.innerHTML=h}
+const ro=new ResizeObserver(()=>{if(curS){radialChart();specChart()}});ro.observe($('radFig'));ro.observe($('specFig'));
+
+/* ---------- interaction + loop ---------- */
+const ptr=new Map();let pinch=0,lastDrag=-1e9,zoom=9.5,zT=9.5;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!three)return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);lastDrag=performance.now();
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zT=Math.max(4,Math.min(20,zT*pinch/d));pinch=d;return}
+ grp.rotation.y+=(e.clientX-o[0])*.006;grp.rotation.x=Math.max(-1.4,Math.min(1.4,grp.rotation.x+(e.clientY-o[1])*.006))});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zT=Math.max(4,Math.min(20,zT*(1+e.deltaY*.001)))},{passive:false});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(tour){const f=(now-tStart)/1000/DWELL;$('prog').style.width=Math.min(100,f*100)+'%';if(f>=1){ti=(ti+1)%TOUR.length;go(...TOUR[ti])}}
+ if(three){if(morphT<1){morphT=reduce?1:Math.min(1,morphT+dt/1.9)}mat.uniforms.uT.value=morphT;
+  if(!reduce&&now-lastDrag>2500)grp.rotation.y+=dt*.16;zoom+=(zT-zoom)*Math.min(1,dt*5);const zf=Math.max(1,1.25/Math.max(.4,cam.aspect));cam.position.set(0,zoom*.12*zf,zoom*zf);cam.lookAt(0,0,0);
+  nuc.scale.setScalar(.22+(ph&&ph.t<.6?.5*(1-ph.t/.6):0));
+  if(ph){ph.t+=dt;const k=ph.t/2.4,L=ph.line;if(k>=1){scene.remove(L);L.geometry.dispose();ph=null}else{const dist=ph.emit?k*6:(1-k)*6;L.position.set(Math.cos(L.rotation.y)*dist,0,-Math.sin(L.rotation.y)*dist);L.material.opacity=Math.sin(Math.PI*Math.min(1,k*1.2))}}
+  const w=stage.clientWidth,h=stage.clientHeight,pr=ren.getPixelRatio();if(cv.width!==Math.floor(w*pr)||cv.height!==Math.floor(h*pr)){ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  mat.uniforms.uPix.value=h*pr/(2*Math.tan(cam.fov*Math.PI/360));ren.render(scene,cam)}
+ requestAnimationFrame(frame)}
+go(...TOUR[ti]);specChart();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -31,13 +31,16 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translate
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .go{color:var(--accent);font-weight:600;font-size:.9rem}
 footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+.sec{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;margin:56px 0 18px;letter-spacing:.02em}
+a.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.tags{font-size:.75rem;color:var(--muted)}
 </style>
 </head>
 <body>
 <main class="wrap">
   <span class="lbl">Vadym Rogynskyi</span>
   <h1>Web <span>Projects</span></h1>
-  <p class="intro">Interactive sites I've designed and built: a 10K training plan, a pace-planning model, a 3D dive to the bottom of the ocean, a buy-vs-rent advisor, a savings-goal tracker and a habit tracker.</p>
+  <p class="intro">Interactive sites I've designed and built: personal-finance tools, 3D science explainers, finance and economics models, live market globes and tennis physics labs.</p>
   <div class="grid">
     <a class="card" href="world-table/">
       <div class="swatch" style="background:linear-gradient(90deg,#293824,#e3edaa)"></div>
@@ -110,7 +113,250 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
       <span class="go">Open site →</span>
     </a>
   </div>
-  <footer>Built with HTML, CSS and JavaScript. Ten Kilometres Down uses three.js. More sites: <a href="https://vadym-rogynskyi.github.io/more-projects/" style="color:inherit">More Projects</a>.</footer>
+  <h2 class="sec">Science in 3D</h2>
+  <div class="grid">
+    <a class="card" href="hyperspace-4d/">
+      <img src="screenshots/hyperspace-4d.jpg" alt="Screenshot of Hyperspace" loading="lazy" width="1200" height="630">
+      <h2>Hyperspace</h2>
+      <p>Four-dimensional solids (tesseract, 600-cell, Clifford torus) rotating through hidden W-planes, projected into 3D with glowing trails.</p>
+      <span class="tags">Three.js · WebGL · JavaScript · 4D Geometry</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="tesseract/">
+      <img src="screenshots/tesseract.jpg" alt="Screenshot of Tesseract" loading="lazy" width="1200" height="630">
+      <h2>Tesseract</h2>
+      <p>Rotate a 4D hypercube through the XW, YW and ZW planes and climb the dimension ladder from a point to a tesseract.</p>
+      <span class="tags">Three.js · WebGL · JavaScript · Geometry</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="latent/">
+      <img src="screenshots/latent.jpg" alt="Screenshot of Latent" loading="lazy" width="1200" height="630">
+      <h2>Latent</h2>
+      <p>A field guide to how neural networks learn, with a real network training live in the browser, a loss landscape and a timeline of AI.</p>
+      <span class="tags">JavaScript · Machine Learning · Neural Networks · Data Visualization</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="energy-budget/">
+      <img src="screenshots/energy-budget.jpg" alt="Screenshot of Energy Budget" loading="lazy" width="1200" height="630">
+      <h2>Energy Budget</h2>
+      <p>A 3D planetary energy balance showing why CO₂ warms the Earth, with a calculator that turns CO₂ levels into equilibrium warming.</p>
+      <span class="tags">Three.js · WebGL · Climate Science · Scientific Modeling</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="spike/">
+      <img src="screenshots/spike.jpg" alt="Screenshot of Spike" loading="lazy" width="1200" height="630">
+      <h2>Spike</h2>
+      <p>A live Hodgkin–Huxley simulation of a neuron firing, with a 3D neuron, an oscilloscope and sodium/potassium channel readouts.</p>
+      <span class="tags">Three.js · JavaScript · Simulation · Neuroscience</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="open-ocean/">
+      <img src="screenshots/open-ocean.jpg" alt="Screenshot of Open Ocean" loading="lazy" width="1200" height="630">
+      <h2>Open Ocean</h2>
+      <p>A 3D sea built from 24 wave trains of a real wind spectrum, with wave-speed and Beaufort-scale tools.</p>
+      <span class="tags">Three.js · WebGL · Physics · Simulation</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="interference/">
+      <img src="screenshots/interference.jpg" alt="Screenshot of Interference" loading="lazy" width="1200" height="630">
+      <h2>Interference</h2>
+      <p>A 3D ripple tank of two wave sources plus Young&#x27;s double-slit experiment, recomputed live as you change the settings.</p>
+      <span class="tags">Three.js · WebGL · Physics · Data Visualization</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="murmuration/">
+      <img src="screenshots/murmuration.jpg" alt="Screenshot of Murmuration" loading="lazy" width="1200" height="630">
+      <h2>Murmuration</h2>
+      <p>A 3D starling flock where each bird follows three rules and watches seven neighbours, with a live order meter and falcon attacks.</p>
+      <span class="tags">Three.js · Agent-Based Simulation · JavaScript</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="molecules/">
+      <img src="screenshots/molecules.jpg" alt="Screenshot of Shape of Molecules" loading="lazy" width="1200" height="630">
+      <h2>Shape of Molecules</h2>
+      <p>Ball-and-stick models of nine molecules built from measured bond lengths and angles, plus a molar-mass calculator.</p>
+      <span class="tags">Three.js · WebGL · Chemistry · JavaScript</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="code-of-life/">
+      <img src="screenshots/code-of-life.jpg" alt="Screenshot of The Code of Life" loading="lazy" width="1200" height="630">
+      <h2>The Code of Life</h2>
+      <p>A 3D DNA double helix that unzips, transcribes to RNA and translates to protein. Type your own sequence and mutate it.</p>
+      <span class="tags">Three.js · WebGL · Bioinformatics · JavaScript</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="crystal/">
+      <img src="screenshots/crystal.jpg" alt="Screenshot of Crystal" loading="lazy" width="1200" height="630">
+      <h2>Crystal</h2>
+      <p>Explore six crystal structures in 3D, with a density calculator that lands within half a percent of measured values.</p>
+      <span class="tags">Three.js · WebGL · Materials Science</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="half-life/">
+      <img src="screenshots/half-life.jpg" alt="Screenshot of Half-Life" loading="lazy" width="1200" height="630">
+      <h2>Half-Life</h2>
+      <p>A radioactive-decay simulation where every dot is an atom, plus a carbon-dating tool with famous finds.</p>
+      <span class="tags">JavaScript · Canvas · Simulation · Physics</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="harmonics/">
+      <img src="screenshots/harmonics.jpg" alt="Screenshot of Harmonics" loading="lazy" width="1200" height="630">
+      <h2>Harmonics</h2>
+      <p>A vibrating string solving the wave equation, with its sound wave and spectrum, playable through Web Audio.</p>
+      <span class="tags">JavaScript · Web Audio API · Signal Processing</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="strange-attractors/">
+      <img src="screenshots/strange-attractors.jpg" alt="Screenshot of Strange Attractors" loading="lazy" width="1200" height="630">
+      <h2>Strange Attractors</h2>
+      <p>Thousands of particles drawn into five chaotic attractors in 3D, plus a double pendulum that measures the butterfly effect.</p>
+      <span class="tags">Three.js · WebGL · Numerical Methods</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="event-horizon/">
+      <img src="screenshots/event-horizon.jpg" alt="Screenshot of Event Horizon" loading="lazy" width="1200" height="630">
+      <h2>Event Horizon</h2>
+      <p>A real-time GPU ray tracer that bends light around a black hole, with time-dilation readouts and three real black holes.</p>
+      <span class="tags">WebGL · GLSL Shaders · Ray Tracing · Astrophysics</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="orbitals/">
+      <img src="screenshots/orbitals.jpg" alt="Screenshot of Orbitals" loading="lazy" width="1200" height="630">
+      <h2>Orbitals</h2>
+      <p>Hydrogen electron orbitals as 3D point clouds sampled from the Schrödinger solution; pick n, l and m and see the photon for each jump.</p>
+      <span class="tags">Three.js · WebGL · Quantum Mechanics · Monte Carlo</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="earth-live/">
+      <img src="screenshots/earth-live.jpg" alt="Screenshot of Earth, Live" loading="lazy" width="1200" height="630">
+      <h2>Earth, Live</h2>
+      <p>A live 3D globe with the exact day/night line, a 20-city world clock with sunrise and sunset, and a time machine.</p>
+      <span class="tags">Three.js · WebGL · Astronomical Algorithms</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="solar-system-now/">
+      <img src="screenshots/solar-system-now.jpg" alt="Screenshot of Solar System, Right Now" loading="lazy" width="1200" height="630">
+      <h2>Solar System, Right Now</h2>
+      <p>Every planet placed where it really is right now, computed in the browser from NASA JPL orbital elements.</p>
+      <span class="tags">Three.js · WebGL · Astronomy · JavaScript</span>
+      <span class="go">Open site →</span>
+    </a>
+  </div>
+  <h2 class="sec">Finance &amp; economics</h2>
+  <div class="grid">
+    <a class="card" href="frontier/">
+      <img src="screenshots/frontier.jpg" alt="Screenshot of Frontier" loading="lazy" width="1200" height="630">
+      <h2>Frontier</h2>
+      <p>Thousands of four-asset portfolios in 3D forming the efficient frontier, with an optimiser for minimum-variance and max-Sharpe mixes.</p>
+      <span class="tags">Three.js · Portfolio Theory · Financial Modeling</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="capital-budget/">
+      <img src="screenshots/capital-budget.jpg" alt="Screenshot of Capital Budget" loading="lazy" width="1200" height="630">
+      <h2>Capital Budget</h2>
+      <p>Enter a project&#x27;s cash flows and discount rate and watch NPV, IRR, payback and the accept/reject decision update live in 3D.</p>
+      <span class="tags">Three.js · Capital Budgeting · Financial Modeling</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="duration/">
+      <img src="screenshots/duration.jpg" alt="Screenshot of Duration" loading="lazy" width="1200" height="630">
+      <h2>Duration</h2>
+      <p>A 3D surface of bond prices across yields and maturities, with a calculator for price, duration, convexity and rate shocks.</p>
+      <span class="tags">Three.js · Fixed Income · Financial Modeling</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="black-scholes/">
+      <img src="screenshots/black-scholes.jpg" alt="Screenshot of Black–Scholes" loading="lazy" width="1200" height="630">
+      <h2>Black–Scholes</h2>
+      <p>The Black–Scholes call price as a 3D surface, with an option pricer for calls, puts, the Greeks and implied volatility.</p>
+      <span class="tags">Three.js · Options Pricing · Quantitative Finance</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="thousand-futures/">
+      <img src="screenshots/thousand-futures.jpg" alt="Screenshot of A Thousand Futures" loading="lazy" width="1200" height="630">
+      <h2>A Thousand Futures</h2>
+      <p>1,000 Monte Carlo market histories for a retirement portfolio; set the withdrawal rate and mix to see the plan&#x27;s success rate.</p>
+      <span class="tags">Three.js · Monte Carlo Simulation · Retirement Planning</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="amortize/">
+      <img src="screenshots/amortize.jpg" alt="Screenshot of Amortize" loading="lazy" width="1200" height="630">
+      <h2>Amortize</h2>
+      <p>Every month of a home loan as a 3D bar split into interest and principal, with a full schedule and extra-payment scenarios.</p>
+      <span class="tags">Three.js · Loan Amortization · Personal Finance</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="compound/">
+      <img src="screenshots/compound.jpg" alt="Screenshot of Compound" loading="lazy" width="1200" height="630">
+      <h2>Compound</h2>
+      <p>A 3D chart separating money deposited from money earned, with a compound-growth calculator, the Rule of 72 and fee effects.</p>
+      <span class="tags">Three.js · Time Value of Money · Data Visualization</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="payoff/">
+      <img src="screenshots/payoff.jpg" alt="Screenshot of Payoff" loading="lazy" width="1200" height="630">
+      <h2>Payoff</h2>
+      <p>Snowball vs avalanche debt payoff, run month by month in 3D on your own debts and budget.</p>
+      <span class="tags">Three.js · Personal Finance · Simulation</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="invisible-hand/">
+      <img src="screenshots/invisible-hand.jpg" alt="Screenshot of The Invisible Hand" loading="lazy" width="1200" height="630">
+      <h2>The Invisible Hand</h2>
+      <p>A double-auction market of 30 buyers and 30 sellers whose trades converge to the supply-and-demand price, with shocks and price ceilings.</p>
+      <span class="tags">Three.js · Microeconomics · Agent-Based Simulation</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="the-line/">
+      <img src="screenshots/the-line.jpg" alt="Screenshot of The Line" loading="lazy" width="1200" height="630">
+      <h2>The Line</h2>
+      <p>A live 3D café queue run next to the Erlang C formula, with a staffing calculator for a target wait time.</p>
+      <span class="tags">Three.js · Queueing Theory · Operations</span>
+      <span class="go">Open site →</span>
+    </a>
+  </div>
+  <h2 class="sec">Markets live</h2>
+  <div class="grid">
+    <a class="card" href="global-bell/">
+      <img src="screenshots/global-bell.jpg" alt="Screenshot of Global Bell" loading="lazy" width="1200" height="630">
+      <h2>Global Bell</h2>
+      <p>A live 3D globe lit by the real position of the Sun showing which of the world&#x27;s stock exchanges are open right now.</p>
+      <span class="tags">Three.js · WebGL · Financial Markets · JavaScript</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="dollar-atlas/">
+      <img src="screenshots/dollar-atlas.jpg" alt="Screenshot of Dollar Atlas" loading="lazy" width="1200" height="630">
+      <h2>Dollar Atlas</h2>
+      <p>A 3D globe and analytics lab for 30 major currencies against the US dollar, built on European Central Bank reference rates.</p>
+      <span class="tags">Three.js · Foreign Exchange · Data Visualization</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="lr-trade-simulator/">
+      <img src="screenshots/lr-trade-simulator.jpg" alt="Screenshot of LR Club Trade Simulator" loading="lazy" width="1200" height="630">
+      <h2>LR Club Trade Simulator</h2>
+      <p>A 3D trading floor for the Lenoir-Rhyne Investment Club: trade S&amp;P 500 stocks, futures, Treasuries, FX and crypto with a $1M paper portfolio.</p>
+      <span class="tags">JavaScript · Trading · Portfolio Management · Three.js</span>
+      <span class="go">Open site →</span>
+    </a>
+  </div>
+  <h2 class="sec">Tennis physics</h2>
+  <div class="grid">
+    <a class="card" href="serve-lab/">
+      <img src="screenshots/serve-lab.jpg" alt="Screenshot of Serve Lab" loading="lazy" width="1200" height="630">
+      <h2>Serve Lab</h2>
+      <p>Design a tennis serve and watch gravity, air drag, Magnus spin and the bounce play out millisecond by millisecond in 3D.</p>
+      <span class="tags">Three.js · Physics Engine · Sports Analytics</span>
+      <span class="go">Open site →</span>
+    </a>
+    <a class="card" href="optic-yellow/">
+      <img src="screenshots/optic-yellow.jpg" alt="Screenshot of Optic Yellow" loading="lazy" width="1200" height="630">
+      <h2>Optic Yellow</h2>
+      <p>A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics.</p>
+      <span class="tags">Three.js · Physics Engine · Sports Analytics</span>
+      <span class="go">Open site →</span>
+    </a>
+  </div>
+  <footer>Built with HTML, CSS and JavaScript. The 3D sites use three.js and WebGL. More sites: <a href="https://vadym-rogynskyi.github.io/more-projects/" style="color:inherit">More Projects</a>.</footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperspace 4D Explorer</title>
+<meta name="description" content="Interactive 4D explorer: watch a tesseract and other four-dimensional solids rotate through hidden W-planes, projected into 3D with glowing trails.">
+<meta property="og:title" content="Hyperspace 4D Explorer">
+<meta property="og:description" content="Interactive 4D explorer: watch a tesseract and other four-dimensional solids rotate through hidden W-planes, projected into 3D with glowing trails.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/hyperspace-4d.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: awed, precise — an observatory window into a dimension we can't see
+   IDEA: a planetarium projector that throws 4D solids onto 3D space, then onto your screen
+   PICTURE: full-screen glowing wireframe polytope turning through hidden W-planes, with light trails
+   COLOUR and TYPE: deep plum night, ice-white (near in W) to lilac to coral (far in W); Unbounded + Inter
+   LAYOUT: canvas fills the screen; title + shape facts top-left; control deck along the bottom */
+:root{color-scheme:dark;--bg:#12091a;--ink:#f3ecff;--mut:#b9a9cf;--ice:#cfeeff;--lil:#b49cff;--cor:#ff6f59;--glass:rgba(24,12,36,.72);--line:rgba(207,238,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c.drag{cursor:grabbing}
+header{position:fixed;top:0;left:0;padding:clamp(16px,3vw,36px);max-width:440px;pointer-events:none}
+h1{font:700 clamp(32px,5vw,52px)/1.05 Unbounded,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;font-size:16px;text-wrap:balance}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(10px);pointer-events:auto}
+.card h2{font:600 22px/1.2 Unbounded,sans-serif;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.stats div{text-align:center}
+.stats b{display:block;font:600 20px/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut)}
+.fact{margin:0;font-size:14px;color:var(--mut)}
+.legend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ice),var(--lil),var(--cor))}
+.deck{position:fixed;left:50%;bottom:clamp(10px,2vw,24px);transform:translateX(-50%);width:min(1120px,calc(100% - 20px));display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px 18px;backdrop-filter:blur(12px)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lab{font-size:13px;color:var(--mut);margin-right:4px}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{background:rgba(255,255,255,.12)}
+button[aria-pressed=true]{background:var(--ink);color:#1b0d26;border-color:var(--ink)}
+button.pl{min-width:52px;padding:0 10px;font-family:Unbounded,sans-serif;font-size:13px}
+button.pl.w[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#1b0d26}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+label.sl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+input[type=range]{width:130px;accent-color:var(--cor);height:44px}
+.hint{font-size:13px;color:var(--mut);margin-left:auto}
+#tog{display:none;position:fixed;right:12px;top:12px}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--mut)}
+@media(max-width:760px){
+  header{max-width:100%;right:0;padding:14px}
+  h1{font-size:30px}.sub{display:none}
+  .card{padding:12px 14px}.card h2{font-size:18px;margin-bottom:6px}
+  .fact,.legend{display:none}
+  .stats b{font-size:17px}
+  #tog{display:block}
+  .deck{max-height:52vh;overflow-y:auto;gap:12px}
+  .deck.hide{display:none}
+  .hint{display:none}
+  input[type=range]{width:110px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animated 4D polytope projected into 3D"></canvas>
+<header>
+  <h1>Hyperspace</h1>
+  <p class="sub">Four-dimensional solids turning through planes you can't point to, cast down into 3D like a shadow.</p>
+  <div class="card" aria-live="polite">
+    <h2 id="nm">Tesseract</h2>
+    <div class="stats">
+      <div><b id="sv">16</b><span>vertices</span></div>
+      <div><b id="se">32</b><span>edges</span></div>
+      <div><b id="sf">24</b><span>faces</span></div>
+      <div><b id="sc">8</b><span>cells</span></div>
+    </div>
+    <p class="fact" id="fc"></p>
+    <div class="legend"><span>near in W</span><i></i><span>far in W</span></div>
+  </div>
+</header>
+<button id="tog" aria-expanded="true">Controls</button>
+<nav class="deck" id="deck">
+  <div class="grp" id="shapes"><span class="lab">Shape</span></div>
+  <div class="grp" id="planes"><span class="lab">Rotate</span></div>
+  <div class="grp">
+    <label class="sl">Speed <input id="spd" type="range" min="0" max="2.5" step="0.05" value="1"></label>
+    <label class="sl">4D depth <input id="dep" type="range" min="1.5" max="4" step="0.05" value="2.4"></label>
+  </div>
+  <div class="grp">
+    <button id="trl" aria-pressed="true">Trails</button>
+    <button id="dmode" aria-pressed="false">Drag in 4D</button>
+    <button id="pau" aria-pressed="false">Pause</button>
+  </div>
+  <span class="hint">Keys 1–5 shapes · Space pause · T trails</span>
+</nav>
+<div id="err">WebGL isn't available in this browser, so the 4D view can't be drawn.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const PHI=(1+Math.sqrt(5))/2;
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 4D geometry ---------- */
+function permsIdx(){const out=[];const rec=(a,used,par)=>{if(a.length===4){out.push({p:a.slice(),even:par%2===0});return}
+  for(let i=0;i<4;i++)if(!used[i]){let inv=0;for(const x of a)if(x>i)inv++;used[i]=1;a.push(i);rec(a,used,par+inv);a.pop();used[i]=0}};rec([],[],0);return out}
+const PERMS=permsIdx();
+function signs(v){let r=[v.slice()];for(let i=0;i<4;i++)if(v[i]!==0)r=r.flatMap(u=>{const n=u.slice();n[i]=-n[i];return[u,n]});return r}
+function fromBase(base,evenOnly){const m=new Map();for(const {p,even} of PERMS){if(evenOnly&&!even)continue;
+  for(const s of signs(p.map(i=>base[i]))){m.set(s.map(x=>x.toFixed(4)).join(),s)}}return[...m.values()]}
+function norm(vs){return vs.map(v=>{const l=Math.hypot(...v);return v.map(x=>x/l)})}
+function autoEdges(vs){let d0=1e9;const n=vs.length;const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2],a[3]-b[3]);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)d0=Math.min(d0,d(vs[i],vs[j]));
+  const e=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(d(vs[i],vs[j])<d0*1.01)e.push(i,j);return e}
+function poly(vs){vs=norm(vs);return{v:vs,e:autoEdges(vs)}}
+function torus(N){const v=[],e=[];const r=Math.SQRT1_2;
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=i/N*Math.PI*2,b=j/N*Math.PI*2;v.push([r*Math.cos(a),r*Math.sin(a),r*Math.cos(b),r*Math.sin(b)]);
+    const k=i*N+j;e.push(k,((i+1)%N)*N+j,k,i*N+(j+1)%N)}return{v,e}}
+
+const SHAPES=[
+ {n:'Tesseract',f:[24,8],fact:'The 4D cube. Its 8 cells are cubes; watch the inner cube turn itself inside out as it swings through W.',g:()=>poly(fromBase([1,1,1,1]))},
+ {n:'16-cell',f:[32,16],fact:'The 4D cross-polytope: 16 tetrahedra, with every vertex joined to all but its opposite.',g:()=>poly(fromBase([1,0,0,0]))},
+ {n:'24-cell',f:[96,24],fact:'Built from 24 octahedra, it has no counterpart in any other dimension and is its own dual.',g:()=>poly(fromBase([1,1,0,0]))},
+ {n:'600-cell',f:[1200,600],fact:'600 tetrahedra, five around every edge. Its 120 vertices also form a group of rotations of the icosahedron.',
+  g:()=>poly([...fromBase([.5,.5,.5,.5]),...fromBase([1,0,0,0]),...fromBase([PHI/2,.5,1/(2*PHI),0],true)])},
+ {n:'Clifford torus',f:['—','—'],fact:'A torus that is perfectly flat: zero curvature, yet closed, sitting inside the 3-sphere in 4D.',g:()=>torus(26)}
+];
+SHAPES.forEach(s=>{s.d=s.g()});
+
+/* ---------- three.js setup ---------- */
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,preserveDrawingBuffer:true})}catch(err){$('err').style.display='grid'}
+if(renderer){
+renderer.autoClear=false;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,.1,500);
+const BG=new THREE.Color('#12091a');
+
+const fadeScene=new THREE.Scene(),fadeCam=new THREE.Camera();
+const fadeMat=new THREE.ShaderMaterial({uniforms:{c:{value:BG},a:{value:.16}},transparent:true,depthTest:false,depthWrite:false,
+  vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform vec3 c;uniform float a;void main(){gl_FragColor=vec4(c,a);}'});
+fadeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),fadeMat));
+
+/* stars */
+{const n=1600,p=new Float32Array(n*3);for(let i=0;i<n;i++){const r=40+Math.random()*60,t=Math.random()*Math.PI*2,u=Math.acos(2*Math.random()-1);
+  p.set([r*Math.sin(u)*Math.cos(t),r*Math.cos(u),r*Math.sin(u)*Math.sin(t)],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xd9ccff,size:.18,transparent:true,opacity:.7,depthWrite:false})))}
+
+const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});
+const ptMat=new THREE.ShaderMaterial({uniforms:{pr:{value:renderer.getPixelRatio()}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'attribute float size;attribute vec3 tint;varying vec3 vC;uniform float pr;void main(){vC=tint;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*pr*(260./-mv.z);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*1.5,a);}'});
+/* soft core glow at origin */
+const core=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3)),
+  new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{pr:{value:renderer.getPixelRatio()}},
+  vertexShader:'uniform float pr;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=900.*pr/-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'void main(){float d=length(gl_PointCoord-.5);float a=pow(smoothstep(.5,0.,d),3.)*.22;gl_FragColor=vec4(vec3(.7,.55,1.)*a,a);}'}));
+scene.add(core);
+
+let lines,pts,cur,P3,lp,lc,pp,pc,ps;
+const C1=new THREE.Color('#cfeeff'),C2=new THREE.Color('#b49cff'),C3=new THREE.Color('#ff6f59'),tmp=new THREE.Color();
+function wCol(t){t=Math.min(1,Math.max(0,t));return t<.5?tmp.copy(C1).lerp(C2,t*2):tmp.copy(C2).lerp(C3,(t-.5)*2)}
+
+let t0=0,clock=0;
+function setShape(i){
+  cur=SHAPES[i];const {v,e}=cur.d;
+  if(lines){scene.remove(lines,pts);lines.geometry.dispose();pts.geometry.dispose()}
+  lp=new Float32Array(e.length*3);lc=new Float32Array(e.length*3);
+  pp=new Float32Array(v.length*3);pc=new Float32Array(v.length*3);ps=new Float32Array(v.length);
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));lg.setAttribute('color',new THREE.BufferAttribute(lc,3));
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('tint',new THREE.BufferAttribute(pc,3));pg.setAttribute('size',new THREE.BufferAttribute(ps,1));
+  lines=new THREE.LineSegments(lg,lineMat);pts=new THREE.Points(pg,ptMat);lines.frustumCulled=pts.frustumCulled=false;
+  scene.add(lines,pts);P3=new Float32Array(v.length*4);
+  lineMat.opacity=i===3?.55:.9;
+  $('nm').textContent=cur.n;$('sv').textContent=v.length;$('se').textContent=e.length/2;
+  $('sf').textContent=cur.f[0];$('sc').textContent=cur.f[1];$('fc').textContent=cur.fact;
+  document.querySelectorAll('#shapes button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  t0=clock;
+}
+
+/* ---------- controls ---------- */
+const PL=[['XY',0,1],['XZ',0,2],['YZ',1,2],['XW',0,3],['YW',1,3],['ZW',2,3]];
+const on={XY:true,XZ:false,YZ:false,XW:true,YW:false,ZW:true};
+const rate={XY:.23,XZ:.31,YZ:.27,XW:.5,YW:.41,ZW:.37};
+const ang={XY:0,XZ:0,YZ:0,XW:0,YW:0,ZW:0};
+SHAPES.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>setShape(i);$('shapes').appendChild(b)});
+PL.forEach(([k])=>{const b=document.createElement('button');b.className='pl'+(k.includes('W')?' w':'');b.textContent=k;b.setAttribute('aria-pressed',on[k]);
+  b.title='Rotate in the '+k+' plane';b.onclick=()=>{on[k]=!on[k];b.setAttribute('aria-pressed',on[k])};$('planes').appendChild(b)});
+let speed=RM?.3:1,paused=false,trails=!RM,drag4=false;
+$('spd').value=speed;$('trl').setAttribute('aria-pressed',trails);
+$('spd').oninput=e=>speed=+e.target.value;
+const tg=(id,fn)=>{$(id).onclick=()=>{const v=fn();$(id).setAttribute('aria-pressed',v)}};
+tg('trl',()=>trails=!trails);tg('pau',()=>paused=!paused);tg('dmode',()=>drag4=!drag4);
+$('tog').onclick=()=>{const h=$('deck').classList.toggle('hide');$('tog').setAttribute('aria-expanded',!h)};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=5)setShape(n-1);
+  if(e.code==='Space'){e.preventDefault();$('pau').click()}if(e.key==='t'||e.key==='T')$('trl').click()});
+
+/* camera orbit + drag */
+let th=.6,ph=1.15,rad=7.2,autoSpin=true,dragging=false,lx=0,ly=0,pinch=0;const ptrs=new Map();
+const cv=$('c');
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragging=true;lx=e.clientX;ly=e.clientY;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)rad=Math.min(16,Math.max(3.5,rad*pinch/d));pinch=d;return}
+  const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  if(drag4){ang.XW+=dx*.008;ang.YW+=dy*.008}else{th-=dx*.006;ph=Math.min(2.9,Math.max(.25,ph-dy*.006))}});
+const up=e=>{ptrs.delete(e.pointerId);pinch=0;if(!ptrs.size){dragging=false;cv.classList.remove('drag')}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(16,Math.max(3.5,rad*(1+e.deltaY*.001)))},{passive:false});
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  cam.fov=w<h?68:50;cam.updateProjectionMatrix();renderer.setClearColor(BG,1);renderer.clear()}
+addEventListener('resize',resize);resize();
+
+/* ---------- animation ---------- */
+const easeBack=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){clock+=dt;for(const k in on)if(on[k])ang[k]+=rate[k]*speed*dt;if(!dragging)th+=.04*dt*(RM?.3:1)}
+  const D=+$('dep').value,S=3.4*(D-1)/1.4*.6+1.6;
+  const grow=easeBack(Math.min(1,(clock-t0)/1.1));
+  const {v,e}=cur.d;const cs={},sn={};for(const [k] of PL){cs[k]=Math.cos(ang[k]);sn[k]=Math.sin(ang[k])}
+  for(let i=0;i<v.length;i++){const q=v[i].slice();
+    for(const [k,a,b] of PL){const x=q[a],y=q[b];q[a]=x*cs[k]-y*sn[k];q[b]=x*sn[k]+y*cs[k]}
+    const k4=1/(D-q[3])*S*grow;P3[i*4]=q[0]*k4;P3[i*4+1]=q[1]*k4;P3[i*4+2]=q[2]*k4;P3[i*4+3]=q[3];
+    pp[i*3]=P3[i*4];pp[i*3+1]=P3[i*4+1];pp[i*3+2]=P3[i*4+2];
+    const c=wCol((1-q[3])/2);const br=.6+.6/(D-q[3]);pc[i*3]=c.r*br;pc[i*3+1]=c.g*br;pc[i*3+2]=c.b*br;
+    ps[i]=(cur===SHAPES[4]?.18:cur===SHAPES[3]?.32:.55)*(1.3/(D-q[3]))*grow}
+  for(let j=0;j<e.length;j++){const i=e[j];lp[j*3]=P3[i*4];lp[j*3+1]=P3[i*4+1];lp[j*3+2]=P3[i*4+2];
+    const c=wCol((1-P3[i*4+3])/2);lc[j*3]=c.r*.8;lc[j*3+1]=c.g*.8;lc[j*3+2]=c.b*.8}
+  lines.geometry.attributes.position.needsUpdate=lines.geometry.attributes.color.needsUpdate=true;
+  ['position','tint','size'].forEach(a=>pts.geometry.attributes[a].needsUpdate=true);
+  cam.position.set(rad*Math.sin(ph)*Math.cos(th),rad*Math.cos(ph),rad*Math.sin(ph)*Math.sin(th));cam.lookAt(0,0,0);
+  /* shift the view up a little on wide screens so the deck doesn't cover the shape */
+  fadeMat.uniforms.a.value=trails&&!paused?.14:1;
+  renderer.render(fadeScene,fadeCam);renderer.clearDepth();renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+setShape(0);requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

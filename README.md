@@ -17,6 +17,39 @@ Interactive websites by Vadym Rogynskyi.
 | [Seismic Lab](seismic-lab/) | Trigger a simulated earthquake and compare P and S waves in a 3D Earth cutaway. |
 | [Diet Soda](diet-soda/) | A 3D product landing page: a soda can that tilts toward the cursor, pointer-dodging cherries and a spinning flavor switch. |
 | [Lumen Sparkling](lumen-sparkling/) | A 3D landing page for a citrus sparkling water: glass bottle, floating citrus slices and a lemon/grapefruit switch. |
+| [Hyperspace](hyperspace-4d/) | Four-dimensional solids (tesseract, 600-cell, Clifford torus) rotating through hidden W-planes, projected into 3D with glowing trails. |
+| [Tesseract](tesseract/) | Rotate a 4D hypercube through the XW, YW and ZW planes and climb the dimension ladder from a point to a tesseract. |
+| [Latent](latent/) | A field guide to how neural networks learn, with a real network training live in the browser, a loss landscape and a timeline of AI. |
+| [Energy Budget](energy-budget/) | A 3D planetary energy balance showing why CO₂ warms the Earth, with a calculator that turns CO₂ levels into equilibrium warming. |
+| [Spike](spike/) | A live Hodgkin–Huxley simulation of a neuron firing, with a 3D neuron, an oscilloscope and sodium/potassium channel readouts. |
+| [Open Ocean](open-ocean/) | A 3D sea built from 24 wave trains of a real wind spectrum, with wave-speed and Beaufort-scale tools. |
+| [Interference](interference/) | A 3D ripple tank of two wave sources plus Young's double-slit experiment, recomputed live as you change the settings. |
+| [Murmuration](murmuration/) | A 3D starling flock where each bird follows three rules and watches seven neighbours, with a live order meter and falcon attacks. |
+| [Shape of Molecules](molecules/) | Ball-and-stick models of nine molecules built from measured bond lengths and angles, plus a molar-mass calculator. |
+| [The Code of Life](code-of-life/) | A 3D DNA double helix that unzips, transcribes to RNA and translates to protein. Type your own sequence and mutate it. |
+| [Crystal](crystal/) | Explore six crystal structures in 3D, with a density calculator that lands within half a percent of measured values. |
+| [Half-Life](half-life/) | A radioactive-decay simulation where every dot is an atom, plus a carbon-dating tool with famous finds. |
+| [Harmonics](harmonics/) | A vibrating string solving the wave equation, with its sound wave and spectrum, playable through Web Audio. |
+| [Strange Attractors](strange-attractors/) | Thousands of particles drawn into five chaotic attractors in 3D, plus a double pendulum that measures the butterfly effect. |
+| [Event Horizon](event-horizon/) | A real-time GPU ray tracer that bends light around a black hole, with time-dilation readouts and three real black holes. |
+| [Orbitals](orbitals/) | Hydrogen electron orbitals as 3D point clouds sampled from the Schrödinger solution; pick n, l and m and see the photon for each jump. |
+| [Earth, Live](earth-live/) | A live 3D globe with the exact day/night line, a 20-city world clock with sunrise and sunset, and a time machine. |
+| [Solar System, Right Now](solar-system-now/) | Every planet placed where it really is right now, computed in the browser from NASA JPL orbital elements. |
+| [Frontier](frontier/) | Thousands of four-asset portfolios in 3D forming the efficient frontier, with an optimiser for minimum-variance and max-Sharpe mixes. |
+| [Capital Budget](capital-budget/) | Enter a project's cash flows and discount rate and watch NPV, IRR, payback and the accept/reject decision update live in 3D. |
+| [Duration](duration/) | A 3D surface of bond prices across yields and maturities, with a calculator for price, duration, convexity and rate shocks. |
+| [Black–Scholes](black-scholes/) | The Black–Scholes call price as a 3D surface, with an option pricer for calls, puts, the Greeks and implied volatility. |
+| [A Thousand Futures](thousand-futures/) | 1,000 Monte Carlo market histories for a retirement portfolio; set the withdrawal rate and mix to see the plan's success rate. |
+| [Amortize](amortize/) | Every month of a home loan as a 3D bar split into interest and principal, with a full schedule and extra-payment scenarios. |
+| [Compound](compound/) | A 3D chart separating money deposited from money earned, with a compound-growth calculator, the Rule of 72 and fee effects. |
+| [Payoff](payoff/) | Snowball vs avalanche debt payoff, run month by month in 3D on your own debts and budget. |
+| [The Invisible Hand](invisible-hand/) | A double-auction market of 30 buyers and 30 sellers whose trades converge to the supply-and-demand price, with shocks and price ceilings. |
+| [The Line](the-line/) | A live 3D café queue run next to the Erlang C formula, with a staffing calculator for a target wait time. |
+| [Global Bell](global-bell/) | A live 3D globe lit by the real position of the Sun showing which of the world's stock exchanges are open right now. |
+| [Dollar Atlas](dollar-atlas/) | A 3D globe and analytics lab for 30 major currencies against the US dollar, built on European Central Bank reference rates. |
+| [LR Club Trade Simulator](lr-trade-simulator/) | A 3D trading floor for the Lenoir-Rhyne Investment Club: trade S&P 500 stocks, futures, Treasuries, FX and crypto with a $1M paper portfolio. |
+| [Serve Lab](serve-lab/) | Design a tennis serve and watch gravity, air drag, Magnus spin and the bounce play out millisecond by millisecond in 3D. |
+| [Optic Yellow](optic-yellow/) | A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics. |
 
 The sites have no build step. Open a project's `index.html` in a browser, or view it live on GitHub Pages.
 

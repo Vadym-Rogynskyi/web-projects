@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black–Scholes — The Shape of an Option</title>
+<meta name="description" content="The Black-Scholes formula as a 3D surface with a random stock path riding it, plus an option pricer with the Greeks, put-call parity and implied volatility.">
+<meta property="og:title" content="Black–Scholes — The Shape of an Option">
+<meta property="og:description" content="The Black-Scholes formula as a 3D surface with a random stock path riding it, plus an option pricer with the Greeks, put-call parity and implied volatility.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/black-scholes.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a derivatives desk with the screens turned to teaching mode — sharp, quantitative, elegant
+   IDEA: the pricing surface every trader carries in their head, made solid: value against stock price and time
+   PICTURE: a 3D Black–Scholes surface coloured by delta, with a live stock path riding it to expiry
+   COLOUR and TYPE: clean white trading-floor light; delta runs from cobalt (0) to orange (1); Space Grotesk + IBM Plex
+   LAYOUT: header, stage, pricer with Greeks and implied volatility, what the Greeks mean, footer */
+:root{color-scheme:light;--bg:#f6f7f9;--bg2:#eceef2;--card:#ffffff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#f06a1d;--stage:radial-gradient(ellipse at 55% 40%,#ffffff 0%,#e7eaf0 72%);--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace;--nw:500;--hw:700;--hls:-.02em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw,600);letter-spacing:var(--hls,-.01em)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+h3{font-size:21px;line-height:1.22;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:var(--hw,600) 20px var(--hf);color:var(--ink);text-decoration:none}
+.logo svg{width:26px;height:26px;flex:none}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:760px){.top nav{display:none}}
+.stage{position:relative;height:calc(100vh - 58px);min-height:580px;background:var(--stage);overflow:hidden;touch-action:none;border-bottom:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.ov{position:absolute;z-index:2}
+.intro{left:max(5vw,16px);top:26px;max-width:min(500px,88%)}
+.intro p{color:var(--mut)}
+.ctl{right:max(5vw,16px);top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(420px,46%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--ink);font:500 14px var(--bf);cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.acc[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink,#fff)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cap{left:max(5vw,16px);bottom:28px;max-width:min(520px,50%)}
+.cap .k{font-size:13px;color:var(--mut)}
+.cap h3{font-size:clamp(26px,3vw,36px);margin:2px 0 6px;line-height:1.08}
+.cap p{margin:0;color:var(--ink);opacity:.86}
+.dots{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}.dots i{width:20px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden}.dots i b{display:block;height:100%;width:0;background:var(--ink)}
+.reads{right:max(5vw,16px);bottom:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:min(400px,40%);backdrop-filter:blur(8px)}
+.reads div{background:color-mix(in srgb,var(--card) 88%,transparent);padding:10px 13px}
+.reads span{display:block;font-size:12.5px;color:var(--mut)}.reads b{display:block;font:var(--nw,600) clamp(19px,2vw,24px)/1.2 var(--nf,var(--hf));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reads small{font-size:12px;color:var(--mut)}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+@media(max-width:820px){.stage{height:auto;min-height:0;display:flex;flex-direction:column}.stage canvas{position:relative;order:2;height:62vh;min-height:380px;flex:none}
+ .ov{position:static;max-width:none;width:auto;margin:0;padding:14px 16px 0}.intro{order:1}.intro p{display:none}.ctl{order:3;align-items:flex-start}.chips{justify-content:flex-start}.cap{order:4}.reads{order:5;margin:14px 16px 20px;padding:0;width:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fig{position:relative;min-height:280px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.big{font:var(--nw,600) clamp(36px,5vw,56px)/1.05 var(--nf,var(--hf))}
+.eq{font:500 15px/1.6 ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;overflow-x:auto;margin:8px 0 12px;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+label.sl{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--acc);height:34px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.calc input,.calc select{font:500 16px var(--bf);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,#2a54d6,#9aa6c4,#f06a1d);margin-top:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#stage"><svg viewBox='0 0 26 26' aria-hidden='true' fill='none' stroke-width='2'><path d='M2 22h8l13-17' stroke='#f06a1d'/><path d='M2 22c6 0 9-2 13-7s6-9 9-10' stroke='#2a54d6' opacity='.7'/></svg>Black–Scholes</a>
+  <nav aria-label="Sections"><a href="#stage">The model</a><a href='#pricer'>Option pricer</a><a href='#greeks'>The Greeks</a></nav>
+</header>
+<section class="stage" id="stage" aria-label="Live 3D model">
+  <canvas id="gl" aria-label="A 3D surface showing option value against stock price and time to expiry"></canvas>
+  <div class="nogl" id="nogl">The 3D view needs WebGL. Everything below still works.</div>
+  <div class="ov intro"><h1>What is the right to buy a stock worth?</h1><p>A call option is the right, not the obligation, to buy a stock at a fixed price before a date. In 1973 Fischer Black, Myron Scholes and Robert Merton found a formula for its fair value. This surface is that formula, solid: watch a random stock path ride it to expiry.</p></div>
+  <div class="ov ctl"><div class="chips" id="modes" role="group" aria-label="Scenes"></div><div class="chips" id="xctl"><button class="chip" id="auto" aria-pressed="true">Autopilot</button></div></div>
+  <div class="ov cap" aria-live="polite"><div class="k" id="capK"></div><h3 id="capT">—</h3><p id="capP"></p><div class="dots" id="dots"></div></div>
+  <div class="ov reads" id="reads" aria-live="polite"></div>
+</section>
+<section class="band" id="pricer"><div class="wrap">
+  <h2>Price an option</h2>
+  <p class="mut">Enter the market inputs. The page prices a European call and put (exercise only at expiry, no dividends), computes the Greeks, checks put–call parity, and can work backwards from a market price to the volatility it implies.</p>
+  <div class="box" style="margin-top:14px"><div class="calc">
+    <label>Stock price S<input id="oS" type="number" value="100" step="0.5"></label>
+    <label>Strike K<input id="oK" type="number" value="105" step="0.5"></label>
+    <label>Days to expiry<input id="oT" type="number" value="90" step="1" min="1"></label>
+    <label>Risk-free rate (%)<input id="oR" type="number" value="4" step="0.05"></label>
+    <label>Volatility σ (%)<input id="oV" type="number" value="25" step="0.5" min="1"></label></div>
+   <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Measure</th><th>Call</th><th>Put</th><th>What it tells you</th></tr></thead><tbody id="oG"></tbody></table></div>
+   <p class="mut" id="oP" style="margin-top:12px"></p>
+   <div class="calc" style="margin-top:8px"><label>Market price of the call<input id="oM" type="number" value="4.00" step="0.05" min="0"></label><div style="align-self:end"><div class="big" id="oIV">—</div><div class="mut">implied volatility</div></div></div></div>
+</div></section>
+<section class="band alt" id="greeks"><div class="wrap">
+  <h2>The Greeks, in plain words</h2>
+  <div class="grid3">
+    <div class="box"><h3>Delta Δ</h3><p class="mut">How much the option moves when the stock moves $1. It is also the number of shares a dealer holds to hedge one option. It's the colour of the surface above.</p><div class="ramp" aria-hidden="true"></div><div class="mut" style="font-size:13px;display:flex;justify-content:space-between"><span>Δ = 0</span><span>Δ = 1</span></div></div>
+    <div class="box"><h3>Gamma Γ and theta Θ</h3><p class="mut">Gamma is how fast delta changes: the curvature of the surface. Theta is the value lost each day as time runs out, the surface sinking toward the hockey-stick payoff at expiry.</p></div>
+    <div class="box"><h3>Vega ν</h3><p class="mut">How much value changes if volatility rises one percentage point. Options are bets on movement: more uncertainty means more value. The "High volatility" scene shows it.</p></div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Black–Scholes</b> — option pricing and the Greeks in 3D. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>Three.js · Black–Scholes–Merton formula for European options, no dividends · implied volatility by bisection. <span style="opacity:.8">Educational illustration, not financial advice.</span></div>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),small=innerWidth<820,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};
+const cssv=v=>{const t=document.createElement('i');document.body.appendChild(t);t.style.color=`var(${v})`;const c=getComputedStyle(t).color;t.remove();return c};
+const sup=x=>String(x).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return x.toLocaleString(undefined,{maximumFractionDigits:d});return(x/10**e).toFixed(d)+' × 10'+sup(e)};
+const usd=(x,d=0)=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usdK=x=>{const a=Math.abs(x),s=x<0?'−':'';return a>=1e6?s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M':a>=1e4?s+'$'+(a/1e3).toFixed(0)+'K':s+'$'+Math.round(a).toLocaleString('en-US')};
+const pct=(x,d=1)=>(x*100).toFixed(d)+'%';
+function Bars(THREE,parent,max){const g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({roughness:.45,metalness:.05}),max);const M=new THREE.Matrix4(),C=new THREE.Color('#ffffff');for(let i=0;i<max;i++)m.setColorAt(i,C);m.count=0;parent.add(m);
+ return{mesh:m,n:0,begin(){this.n=0},add(x,y,z,w,h,d,col){if(this.n>=max)return;M.makeScale(w,Math.max(h,1e-4),d);M.setPosition(x,y,z);m.setMatrixAt(this.n,M);m.setColorAt(this.n,C.set(col));this.n++},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}}
+function lights(THREE,scene,k=1){scene.add(new THREE.AmbientLight(0xffffff,.42*k));const d=new THREE.DirectionalLight(0xffffff,.7*k);d.position.set(5,9,7);scene.add(d);const d2=new THREE.DirectionalLight(0xffffff,.3*k);d2.position.set(-6,3,-5);scene.add(d2)}
+const NOTE='Educational illustration, not financial advice.';
+function ncdf(x){const t=1/(1+.2316419*Math.abs(x)),d=.3989422804*Math.exp(-x*x/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p}
+const npdf=x=>.3989422804014327*Math.exp(-x*x/2);
+function bs(S,K,T,r,v){if(T<=1e-9){return{c:Math.max(S-K,0),p:Math.max(K-S,0),dc:S>K?1:0,dp:S<K?-1:0,g:0,tc:0,tp:0,vg:0,rc:0,rp:0}}const sq=v*Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/sq,d2=d1-sq,df=Math.exp(-r*T);
+ return{c:S*ncdf(d1)-K*df*ncdf(d2),p:K*df*ncdf(-d2)-S*ncdf(-d1),dc:ncdf(d1),dp:ncdf(d1)-1,g:npdf(d1)/(S*sq),tc:(-S*npdf(d1)*v/(2*Math.sqrt(T))-r*K*df*ncdf(d2))/365,tp:(-S*npdf(d1)*v/(2*Math.sqrt(T))+r*K*df*ncdf(-d2))/365,vg:S*npdf(d1)*Math.sqrt(T)/100,rc:K*T*df*ncdf(d2)/100,rp:-K*T*df*ncdf(-d2)/100}}
+const K0=100,R0=.04,SC=[{n:'A call option',c:'The right to buy at $100. Far from expiry the surface is a smooth curve; as time runs out it sharpens into a hockey stick: worthless below $100, worth S − 100 above.',put:0,v:.2},
+ {n:'A put option',c:'The right to sell at $100: insurance for a falling stock. The surface mirrors the call, rising to the left as the stock drops.',put:1,v:.2},
+ {n:'High volatility',c:'The same call when the stock swings 45% a year instead of 20%. Every point on the surface rises: more uncertainty means a bigger chance of a big payoff.',put:0,v:.45},
+ {n:'Straddle',c:'A call plus a put at the same strike. It pays off if the stock moves a lot in either direction, so it bets on volatility, not direction.',put:2,v:.25}];
+let G={},mi=0,ph=0,path=[];
+const val=(S,T,s)=>{const b=bs(S,K0,T,R0,s.v);return s.put===1?b.p:s.put===2?b.c+b.p:b.c},del=(S,T,s)=>{const b=bs(S,K0,T,R0,s.v);return s.put===1?-b.dp:s.put===2?Math.abs(b.dc+b.dp):b.dc};
+function mkPath(seed){let s=seed;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const p=[100];for(let k=1;k<=200;k++){let u=0;while(!u)u=rnd();const z=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*rnd());p.push(p[k-1]*Math.exp((R0-.5*.25*.25)/200+.25*Math.sqrt(1/200)*z))}return p}
+const X=S=>(S-100)/50*7,Zt=T=>(T-.5)*8,Y=v=>v/40*5;
+const SITE={dist:17,fov:38,rx:.45,ry:-.7,spin:.04,dwell:12,fitAspect:1.2,
+ reads:[['rS','Stock price'],['rT','Time to expiry'],['rV','Option value'],['rD','Delta Δ']],
+ modes:SC.map(s=>({n:s.n,c:s.c})),
+ init(c){const{THREE,scene,root}=c;lights(THREE,scene,1.1);const nx=70,nz=50;const geo=new THREE.PlaneGeometry(14,8,nx,nz);geo.rotateX(-Math.PI/2);geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array((nx+1)*(nz+1)*3),3));
+  G.geo=geo;G.mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,side:THREE.DoubleSide,flatShading:false}));root.add(G.mesh);
+  G.wire=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:'#11151c',transparent:true,opacity:.08}));root.add(G.wire);
+  G.ball=new THREE.Mesh(new THREE.SphereGeometry(.22,20,14),new THREE.MeshStandardMaterial({color:'#11151c',roughness:.3}));root.add(G.ball);
+  G.trail=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#11151c'}));root.add(G.trail);
+  const ax=new THREE.LineBasicMaterial({color:'#8a93a3'});root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X(100),0,Zt(0)-.1),new THREE.Vector3(X(100),0,Zt(1)+.1)]),ax))},
+ setMode(i,c){mi=i;ph=0;path=mkPath(17+i*31);const s=SC[i];if(!G.geo)return;const P=G.geo.attributes.position,C=G.geo.attributes.color,lo=new c.THREE.Color('#2a54d6'),mid=new c.THREE.Color('#aab3cb'),hi=new c.THREE.Color('#f06a1d'),tc=new c.THREE.Color();
+  for(let k=0;k<P.count;k++){const S=100+P.getX(k)/7*50,T=Math.max(.002,P.getZ(k)/8+.5);P.setY(k,Y(val(S,T,s)));const d=del(S,T,s);d<.5?tc.copy(lo).lerp(mid,d*2):tc.copy(mid).lerp(hi,(d-.5)*2);C.setXYZ(k,tc.r,tc.g,tc.b)}
+  P.needsUpdate=C.needsUpdate=true;G.geo.computeVertexNormals();G.wire.geometry.dispose();G.wire.geometry=new c.THREE.WireframeGeometry(G.geo)},
+ frame(dt,t,c){ph+=dt;const s=SC[mi],k=Math.min(200,Math.floor(ph/9*200)),T=Math.max(0,1-k/200),S=path[k]||100,v=val(S,T,s);
+  if(G.ball){G.ball.position.set(X(S),Y(v)+.2,Zt(Math.max(T,.002)));const pts=[];for(let j=0;j<=k;j++){const Tj=Math.max(.002,1-j/200);pts.push(new c.THREE.Vector3(X(path[j]),Y(val(path[j],Tj,s))+.06,Zt(Tj)))}G.trail.geometry.dispose();G.trail.geometry=new c.THREE.BufferGeometry().setFromPoints(pts)}
+  R('rS','$'+S.toFixed(2));R('rT',Math.round(T*365)+' days');R('rV','$'+v.toFixed(2));R('rD',(s.put===1?-del(S,T||1e-9,s):del(S,T||1e-9,s)).toFixed(3))}};
+SITE.ready=()=>{const run=()=>{const S=+$('oS').value,K=+$('oK').value,T=(+$('oT').value)/365,r=(+$('oR').value)/100,v=(+$('oV').value)/100;if(!(S>0&&K>0&&T>0&&v>0))return;const b=bs(S,K,T,r,v);
+  const f=(x,d=4)=>x.toFixed(d);$('oG').innerHTML=[['Fair value','$'+f(b.c,2),'$'+f(b.p,2),'Black–Scholes price'],['Delta Δ',f(b.dc),f(b.dp),'change per $1 stock move'],['Gamma Γ',f(b.g),f(b.g),'change in delta per $1'],['Theta Θ (per day)',f(b.tc),f(b.tp),'value lost per calendar day'],['Vega ν (per 1 vol point)',f(b.vg),f(b.vg),'per +1% volatility'],['Rho ρ (per 1% rate)',f(b.rc),f(b.rp),'per +1% interest rate']].map(q=>`<tr><td><b>${q[0]}</b></td><td class="n">${q[1]}</td><td class="n">${q[2]}</td><td>${q[3]}</td></tr>`).join('');
+  $('oP').textContent=`Put–call parity check: C − P = ${f(b.c-b.p)} and S − K·e^(−rT) = ${f(S-K*Math.exp(-r*T))}. They match, as they must for any European option.`;
+  const M=+$('oM').value;let lo=.001,hi=5;const cl=bs(S,K,T,r,lo).c,ch=bs(S,K,T,r,hi).c;if(!(M>cl&&M<ch)){R('oIV','—');return}for(let i=0;i<80;i++){const m=(lo+hi)/2;if(bs(S,K,T,r,m).c<M)lo=m;else hi=m}R('oIV',pct((lo+hi)/2,2))};
+ ['oS','oK','oT','oR','oV','oM'].forEach(id=>$(id).addEventListener('input',run));run()};
+/* ---------- shared runner ---------- */
+{
+const cv=$('gl');let three=!!window.THREE,ren,scene,cam,root,ctx;
+$('reads').innerHTML=SITE.reads.map(r=>`<div><span>${r[1]}</span><b id="${r[0]}">—</b>${r[2]?`<small id="${r[0]}s">${r[2]}</small>`:''}</div>`).join('');
+if(three){try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(SITE.fov||42,1,.01,4000);root=new THREE.Group();scene.add(root);
+ ctx={THREE,scene,root,cam,ren,small,reduce,R,$,cssv,sci,sup};SITE.init(ctx)}catch(e){console.error(e);three=false}}
+if(!three){$('nogl').style.display='grid';ctx={small,reduce,R,$,cssv,sci,sup};SITE.init2&&SITE.init2(ctx)}
+const M=SITE.modes;let mi=0,auto=true,tStart=performance.now(),DW=SITE.dwell||12;
+$('modes').innerHTML=M.map((m,i)=>`<button class="chip" data-i="${i}">${m.n}</button>`).join('');
+$('dots').innerHTML=M.map(()=>'<i><b></b></i>').join('');
+if(SITE.extraCtl)$('xctl').insertAdjacentHTML('afterbegin',SITE.extraCtl);
+function setMode(i,user){mi=i;tStart=performance.now();const m=M[i];$('capK').textContent=auto?`Scene ${i+1} of ${M.length}`:'Your pick';$('capT').textContent=m.n;$('capP').textContent=m.c;
+ document.querySelectorAll('#modes .chip').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));SITE.setMode(i,ctx)}
+function stopAuto(){if(!auto)return;auto=false;$('auto').setAttribute('aria-pressed','false');$('capK').textContent='Your pick';[...$('dots').children].forEach(d=>d.firstChild.style.width='0')}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;stopAuto();setMode(+b.dataset.i,true)});
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto)setMode((mi+1)%M.length)};
+SITE.stopAuto=stopAuto;
+/* orbit */
+const ptr=new Map();let pinch=0,rx=SITE.rx??.35,ry=SITE.ry??0,zoom=1,zT=1,lastDrag=-1e9;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);lastDrag=performance.now();
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zT=Math.max(.45,Math.min(2.4,zT*pinch/d));pinch=d;return}
+ ry+=(e.clientX-o[0])*.006;rx=Math.max(-1.45,Math.min(1.45,rx+(e.clientY-o[1])*.006))});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zT=Math.max(.45,Math.min(2.4,zT*(1+e.deltaY*.001)))},{passive:false});
+let last=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=reduce?0:dt;
+ if(auto){const f=(now-tStart)/1000/DW;[...$('dots').children].forEach((d,i)=>d.firstChild.style.width=(i<mi?100:i===mi?Math.min(100,f*100):0)+'%');if(f>=1)setMode((mi+1)%M.length)}
+ if(three){if(SITE.spin!==0&&!reduce&&now-lastDrag>2200)ry+=dt*(SITE.spin||.12);zoom+=(zT-zoom)*Math.min(1,dt*5);
+  if(!SITE.ownRot)root.rotation.set(rx,ry,0);ctx.rx=rx;ctx.ry=ry;
+  const w=cv.clientWidth,h=cv.clientHeight,pr=ren.getPixelRatio();if(cv.width!==Math.floor(w*pr)||cv.height!==Math.floor(h*pr)){ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const zf=Math.max(1,(SITE.fitAspect||1.1)/Math.max(.4,cam.aspect)),d=(SITE.dist||10)*zoom*zf,el=SITE.camEl??.12;
+  cam.position.set(0,d*Math.sin(el),d*Math.cos(el));cam.lookAt(0,SITE.lookY||0,0)}
+ SITE.frame(dt,t,ctx,now);if(three)ren.render(scene,cam);requestAnimationFrame(frame)}
+SITE.ready&&SITE.ready(ctx);setMode(0);requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

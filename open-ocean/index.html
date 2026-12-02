@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Ocean — The Physics of Waves</title>
+<meta name="description" content="The physics of ocean waves: a 3D sea built from a Pierson-Moskowitz wind spectrum of 24 wave trains, with wave-speed and Beaufort-scale tools.">
+<meta property="og:title" content="Open Ocean — The Physics of Waves">
+<meta property="og:description" content="The physics of ocean waves: a 3D sea built from a Pierson-Moskowitz wind spectrum of 24 wave trains, with wave-speed and Beaufort-scale tools.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/open-ocean.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a ship's bridge in heavy weather — vast, rhythmic, quietly scientific
+   IDEA: a wave-rider buoy's view: the sea built from its true energy spectrum, at real speed
+   PICTURE: a full 3D open sea of 24 superimposed wave trains, steepening as the wind rises
+   COLOUR and TYPE: storm-grey sky, deep Atlantic blue-green water, white foam; DM Sans + DM Mono numbers
+   LAYOUT: header, sea stage, spectrum chart, wave calculator, Beaufort table, footer */
+:root{color-scheme:light;--bg:#eef2f4;--bg2:#e2e8ec;--card:#fbfcfd;--ink:#0f2230;--mut:#4f6474;--line:#cfd9e0;--acc:#1f6f8b;--stage:linear-gradient(180deg,#8fa3b3 0%,#b9c7d1 55%,#d6dde2 100%);--hf:"DM Sans",system-ui,sans-serif;--bf:"DM Sans",system-ui,sans-serif;--nf:"DM Mono",ui-monospace,monospace;--nw:500;--hw:700;--hls:-.025em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw,600);letter-spacing:var(--hls,-.01em)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+h3{font-size:21px;line-height:1.22;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:var(--hw,600) 20px var(--hf);color:var(--ink);text-decoration:none}
+.logo svg{width:26px;height:26px;flex:none}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:760px){.top nav{display:none}}
+.stage{position:relative;height:calc(100vh - 58px);min-height:580px;background:var(--stage);overflow:hidden;touch-action:none;border-bottom:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.ov{position:absolute;z-index:2}
+.intro{left:max(5vw,16px);top:26px;max-width:min(500px,88%)}
+.intro p{color:var(--mut)}
+.ctl{right:max(5vw,16px);top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(420px,46%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--ink);font:500 14px var(--bf);cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.acc[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink,#fff)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cap{left:max(5vw,16px);bottom:28px;max-width:min(520px,50%)}
+.cap .k{font-size:13px;color:var(--mut)}
+.cap h3{font-size:clamp(26px,3vw,36px);margin:2px 0 6px;line-height:1.08}
+.cap p{margin:0;color:var(--ink);opacity:.86}
+.dots{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}.dots i{width:20px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden}.dots i b{display:block;height:100%;width:0;background:var(--ink)}
+.reads{right:max(5vw,16px);bottom:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:min(400px,40%);backdrop-filter:blur(8px)}
+.reads div{background:color-mix(in srgb,var(--card) 88%,transparent);padding:10px 13px}
+.reads span{display:block;font-size:12.5px;color:var(--mut)}.reads b{display:block;font:var(--nw,600) clamp(19px,2vw,24px)/1.2 var(--nf,var(--hf));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reads small{font-size:12px;color:var(--mut)}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+@media(max-width:820px){.stage{height:auto;min-height:0;display:flex;flex-direction:column}.stage canvas{position:relative;order:2;height:62vh;min-height:380px;flex:none}
+ .ov{position:static;max-width:none;width:auto;margin:0;padding:14px 16px 0}.intro{order:1}.intro p{display:none}.ctl{order:3;align-items:flex-start}.chips{justify-content:flex-start}.cap{order:4}.reads{order:5;margin:14px 16px 20px;padding:0;width:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fig{position:relative;min-height:280px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.big{font:var(--nw,600) clamp(36px,5vw,56px)/1.05 var(--nf,var(--hf))}
+.eq{font:500 15px/1.6 ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;overflow-x:auto;margin:8px 0 12px;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+label.sl{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--acc);height:34px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.stage .intro h1{color:#0b1d2a}.stage .intro p{color:#203646}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#stage"><svg viewBox='0 0 26 26' aria-hidden='true' fill='none' stroke='#1f6f8b' stroke-width='2.2' stroke-linecap='round'><path d='M2 10c3-3 5-3 8 0s5 3 8 0 4-2 6-1'/><path d='M2 17c3-3 5-3 8 0s5 3 8 0 4-2 6-1' opacity='.55'/></svg>Open Ocean</a>
+  <nav aria-label="Sections"><a href="#stage">The model</a><a href='#spectrum'>Spectrum</a><a href='#calc'>Wave speed</a><a href='#beaufort'>Beaufort scale</a></nav>
+</header>
+<section class="stage" id="stage" aria-label="Live 3D model">
+  <canvas id="gl" aria-label="A 3D open-ocean surface made of many wave trains, at real speed"></canvas>
+  <div class="nogl" id="nogl">The 3D view needs WebGL. Everything below still works.</div>
+  <div class="ov intro"><h1>Every sea is a chord of many waves</h1><p>This ocean is built the way oceanographers describe a real one: an energy spectrum for a given wind, split into 24 wave trains of different lengths and directions, all moving at their true speeds. Raise the wind and watch the sea build around a 40-metre ship, drawn to the same scale. Time runs at 1:1.</p></div>
+  <div class="ov ctl"><div class="chips" id="modes" role="group" aria-label="Scenes"></div><div class="chips" id="xctl"><button class="chip" id="auto" aria-pressed="true">Autopilot</button></div></div>
+  <div class="ov cap" aria-live="polite"><div class="k" id="capK"></div><h3 id="capT">—</h3><p id="capP"></p><div class="dots" id="dots"></div></div>
+  <div class="ov reads" id="reads" aria-live="polite"></div>
+</section>
+<section class="band" id="spectrum"><div class="wrap">
+  <h2>The sea's energy spectrum</h2>
+  <p class="mut">Wind doesn't make one wave; it pumps energy into a whole spread of wavelengths. Pierson and Moskowitz measured that spread for seas that have blown long enough to be "fully developed". The curve below is that spectrum for the current wind, and the bars are the 24 wave trains the 3D sea is built from.</p>
+  <div class="two"><div class="box"><div class="fig" style="min-height:300px" id="spF"><svg id="sp" role="img" aria-label="Wave energy spectrum for the current wind speed"></svg></div></div>
+  <div class="box"><table><tbody id="spT"></tbody></table><p class="mut" style="font-size:14px;margin-top:10px">Significant wave height is the average of the highest third of waves, about what an observer on deck would estimate. A single wave twice as high turns up every few thousand waves.</p></div></div>
+</div></section>
+<section class="band alt" id="calc"><div class="wrap">
+  <h2>Long waves outrun short ones</h2>
+  <p class="mut">In deep water a wave's speed depends only on its period: c = gT / 2π. That's why long swell from a distant storm arrives at a beach days before the short, choppy waves. In shallow water every wave slows to √(g·depth), which is why a tsunami crosses an ocean as fast as a jet airliner but piles up at the coast.</p>
+  <div class="two"><div class="box"><label class="sl" for="cT">Wave period <span id="cTo"></span></label><input id="cT" type="range" min="2" max="25" step=".5" value="12">
+    <div class="big" id="cOut">—</div><div class="mut" id="cOut2" style="margin-bottom:6px"></div></div>
+   <div class="box"><label class="sl" for="cD">Ocean depth (shallow-water wave) <span id="cDo"></span></label><input id="cD" type="range" min="10" max="7000" step="10" value="4000">
+    <div class="big" id="dOut">—</div><div class="mut" id="dOut2"></div></div></div>
+</div></section>
+<section class="band" id="beaufort"><div class="wrap">
+  <h2>The Beaufort scale, then and now</h2>
+  <p class="mut">The scenes follow Beaufort forces 3, 5, 7, 9 and 11. A fully developed sea is the most a wind can build given unlimited distance and time; real seas are usually smaller, closer to the typical heights the World Meteorological Organization lists.</p>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Force</th><th>Name</th><th>Wind (10 m)</th><th>Typical sea (WMO)</th><th>Fully developed (computed)</th><th>Peak period (computed)</th></tr></thead><tbody id="bfT"></tbody></table></div>
+</div></section>
+<footer class="band"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+  <div><b>Open Ocean</b> — wind-driven sea state from the Pierson–Moskowitz spectrum, in real time. Designed and built by <b>Vadym Rogynskyi</b>.</div>
+  <div>Three.js · Gerstner waves in a custom shader · Pierson–Moskowitz (1964) spectrum · deep-water dispersion ω² = gk.</div>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),small=innerWidth<820,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};
+const cssv=v=>{const t=document.createElement('i');document.body.appendChild(t);t.style.color=`var(${v})`;const c=getComputedStyle(t).color;t.remove();return c};
+const sup=x=>String(x).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(x,d=2)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return x.toLocaleString(undefined,{maximumFractionDigits:d});return(x/10**e).toFixed(d)+' × 10'+sup(e)};
+const g=9.81;
+const BF=[{f:3,n:'Gentle breeze',u:4.4,kn:'7–10 kn',wmo:'0.6 m'},{f:5,n:'Fresh breeze',u:9.3,kn:'17–21 kn',wmo:'2 m'},{f:7,n:'Near gale',u:15.5,kn:'28–33 kn',wmo:'4 m'},{f:9,n:'Strong gale',u:22.6,kn:'41–47 kn',wmo:'7 m'},{f:11,n:'Violent storm',u:30.5,kn:'56–63 kn',wmo:'11.5 m'}];
+const PM=(w,U)=>{const w0=g/U;return 8.1e-3*g*g/w**5*Math.exp(-.74*(w0/w)**4)};
+const NW=24;let rs=3;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+function sea(U){const wp=.877*g/U,ws=[],a=[],dirs=[],ph=[];const w1=wp*.55,w2=wp*3.2;for(let i=0;i<NW;i++){const f0=Math.log(w1)+(Math.log(w2)-Math.log(w1))*i/NW,f1=Math.log(w1)+(Math.log(w2)-Math.log(w1))*(i+1)/NW,wa=Math.exp(f0),wb=Math.exp(f1),w=Math.sqrt(wa*wb);
+ ws.push(w);a.push(Math.sqrt(2*PM(w,U)*(wb-wa)));let th;do{th=(rnd()-.5)*Math.PI}while(rnd()>Math.cos(th)**2);dirs.push(th);ph.push(rnd()*6.283)}
+ const m0=a.reduce((s,x)=>s+x*x/2,0);return{wp,Tp:2*Math.PI/wp,Lp:g/(wp*wp)*2*Math.PI,ws,a,dirs,ph,Hs:4*Math.sqrt(m0),Hpm:.21*U*U/g,U}}
+let S=sea(BF[0].u),G={},cur=0;
+const SITE={dist:17,fov:48,rx:0,ry:0,spin:.025,camEl:.3,lookY:-1.5,dwell:14,fitAspect:1.0,ownRot:false,
+ reads:[['rW','Wind'],['rH','Significant wave height'],['rT','Peak wave period'],['rL','Peak wavelength']],
+ modes:BF.map(b=>({n:`Force ${b.f}: ${b.n}`,c:`Wind ${b.u} m/s (${b.kn}). `+({3:'Small wavelets, scattered whitecaps.',5:'Moderate waves taking a longer form, many whitecaps.',7:'Sea heaps up; white foam from breaking waves blown in streaks.',9:'High waves, crests begin to topple and roll over.',11:'Exceptionally high waves; the sea is covered with long white patches of foam.'})[b.f]})),
+ init(c){const{THREE,root,small,scene}=c;const seg=small?110:180;G.seg=seg;const geo=new THREE.PlaneGeometry(40,40,seg,seg);geo.rotateX(-Math.PI/2);
+  G.u={uT:{value:0},uW:{value:Array.from({length:NW},()=>new THREE.Vector4())},uPh:{value:new Array(NW).fill(0)},uQ:{value:.6},uS:{value:.1},uHs:{value:1}};
+  G.mat=new THREE.ShaderMaterial({uniforms:G.u,vertexShader:`uniform float uT,uQ,uS;uniform vec4 uW[${NW}];uniform float uPh[${NW}];varying vec3 vN,vW;varying float vF;
+   void main(){vec2 P=position.xz/uS;vec3 p=vec3(P.x,0.,P.y);vec3 N=vec3(0.,1.,0.);float foam=0.;
+    for(int i=0;i<${NW};i++){vec2 k=uW[i].xy;float a=uW[i].z,w=uW[i].w,kk=length(k);vec2 d=k/kk;float th=dot(k,P)-w*uT+uPh[i],C=cos(th),S=sin(th);
+     p.x+=uQ*a*d.x*C;p.z+=uQ*a*d.y*C;p.y+=a*S;N.x-=d.x*kk*a*C;N.z-=d.y*kk*a*C;N.y-=uQ*kk*a*S;foam+=uQ*kk*a*S;}
+    vN=normalize(N);vF=foam;vec4 wp=modelMatrix*vec4(p*uS,1.);vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+   fragmentShader:`varying vec3 vN,vW;varying float vF;uniform float uS;
+   void main(){vec3 V=normalize(cameraPosition-vW),N=normalize(vN);if(dot(N,V)<0.)N=-N;float fr=.02+.98*pow(1.-max(dot(N,V),0.),5.);
+    vec3 deep=vec3(.02,.13,.18),shallow=vec3(.05,.33,.38),sky=mix(vec3(.62,.70,.76),vec3(.80,.85,.88),clamp(V.y*2.,0.,1.));
+    vec3 L=normalize(vec3(-.4,.55,-.7));float sp=pow(max(dot(reflect(-L,N),V),0.),120.);float sss=pow(max(dot(V,-L)+.3,0.),2.)*max(0.,N.y-.6);
+    vec3 c=mix(mix(deep,shallow,sss*.8+.15),sky,fr)+sp*vec3(1.,.97,.9)*.7;float f=smoothstep(.85,1.4,vF)*smoothstep(7.,13.,length(cameraPosition-vW));c=mix(c,vec3(.93,.96,.97),f*.85);
+    float d=length(vW.xz);float fog=smoothstep(9.,20.,d);c=mix(c,vec3(.80,.84,.87),fog);gl_FragColor=vec4(c,1.-smoothstep(18.,20.,d));}`,transparent:true});
+  G.mesh=new THREE.Mesh(geo,G.mat);root.add(G.mesh);
+  const sh=new THREE.Group(),hm=new THREE.MeshStandardMaterial({color:'#2a2f36',roughness:.6}),wm=new THREE.MeshStandardMaterial({color:'#e9ecef',roughness:.5}),rm=new THREE.MeshStandardMaterial({color:'#9b2c2c',roughness:.6});
+  const hull=new THREE.Mesh(new THREE.BoxGeometry(40,5,8),hm);hull.position.y=1;const keel=new THREE.Mesh(new THREE.BoxGeometry(37,2.5,7),rm);keel.position.y=-3;const bow=new THREE.Mesh(new THREE.ConeGeometry(4,7,4),hm);bow.rotation.z=-Math.PI/2;bow.rotation.x=Math.PI/4;bow.scale.set(1,1,.55);bow.position.set(23.5,1,0);
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(9,7,7),wm);deck.position.set(-12,7,0);const mast=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,10,8),wm);mast.position.set(-12,15,0);sh.add(hull,keel,bow,deck,mast);
+  root.add(sh);G.ship=sh;scene.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(-4,6,-6);scene.add(dl)},
+ setMode(i){cur=i;rs=3+i;S=sea(BF[i].u);if(G.u){const scale=14/(2.2*Math.max(S.Lp,120));G.u.uS.value=scale;const dx=40/scale/G.seg;let sumKA=0;S.ws.forEach((w,k)=>{const kk=w*w/g,th=S.dirs[k],res=2*Math.PI/kk>3.2*dx;G.u.uW.value[k].set(kk*Math.cos(th),kk*Math.sin(th),res?S.a[k]:0,w);G.u.uPh.value[k]=S.ph[k];sumKA+=kk*S.a[k]});G.u.uQ.value=Math.min(.9,.85/Math.max(1e-6,sumKA))}
+  R('rW',BF[i].u.toFixed(1)+' m/s');R('rH',S.Hs.toFixed(2)+' m');R('rT',S.Tp.toFixed(1)+' s');R('rL',Math.round(S.Lp)+' m');spec();},
+ frame(dt,t,c){if(!G.u)return;G.u.uT.value=t;const s=G.u.uS.value;let y=0,sx=0,sz=0;S.ws.forEach((w,k)=>{const kk=w*w/g,th=-w*t+S.ph[k],a=S.a[k];y+=a*Math.sin(th);sx+=kk*a*Math.cos(th)*Math.cos(S.dirs[k]);sz+=kk*a*Math.cos(th)*Math.sin(S.dirs[k])});
+  G.ship.scale.setScalar(s);G.ship.position.set(0,y*s,0);G.ship.rotation.set(Math.atan(sz)*.8,Math.PI/5,Math.atan(sx)*.8)}};
+function spec(){const s=$('sp');if(!s)return;const W=s.clientWidth||500,H=s.clientHeight||300,pl=44,pr=10,pt=12,pb=30,wmax=S.wp*3.4,smax=PM(S.wp,S.U)*1.12,X=w=>pl+w/wmax*(W-pl-pr),Y=v=>pt+(1-v/smax)*(H-pt-pb);
+ let h=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;for(let k=0;k<=4;k++){const w=wmax*k/4;h+=`<text x="${X(w)}" y="${H-8}" font-size="12" fill="var(--mut)" text-anchor="middle">${k?(2*Math.PI/w).toFixed(1)+' s':''}</text>`}
+ h+=`<text x="${pl}" y="${H-8}" font-size="12" fill="var(--mut)">period →</text>`;
+ S.ws.forEach((w,k)=>{const v=S.a[k]**2/2/((S.ws[k+1]||w*1.08)-(S.ws[k-1]||w/1.08))*2;h+=`<rect x="${X(w)-2.5}" y="${Y(Math.min(smax,PM(w,S.U)))}" width="5" height="${Y(0)-Y(Math.min(smax,PM(w,S.U)))}" fill="var(--acc)" opacity=".35"/>`});
+ let d='';for(let k=1;k<=200;k++){const w=wmax*k/200;d+=(k>1?'L':'M')+X(w).toFixed(1)+','+Y(PM(w,S.U)).toFixed(1)}h+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+ h+=`<line x1="${X(S.wp)}" x2="${X(S.wp)}" y1="${pt}" y2="${Y(0)}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".6"/><text x="${X(S.wp)+6}" y="${pt+12}" font-size="12" fill="var(--ink)">peak ${S.Tp.toFixed(1)} s</text>`;s.innerHTML=h;
+ $('spT').innerHTML=[['Wind speed',S.U.toFixed(1)+' m/s'],['Significant height (from the 24 trains)',S.Hs.toFixed(2)+' m'],['Significant height (PM formula 0.21 U²/g)',S.Hpm.toFixed(2)+' m'],['Peak period',S.Tp.toFixed(1)+' s'],['Peak wavelength',Math.round(S.Lp)+' m'],['Peak crest speed',(g*S.Tp/2/Math.PI).toFixed(1)+' m/s']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}
+SITE.ready=()=>{new ResizeObserver(spec).observe($('spF'));
+ const calc=()=>{const T=+$('cT').value,L=g*T*T/2/Math.PI,c=g*T/2/Math.PI;R('cTo',T+' s');R('cOut',Math.round(L)+' m');R('cOut2',`wavelength · travels at ${c.toFixed(1)} m/s (${(c*3.6).toFixed(0)} km/h), covering ${(c*86.4).toFixed(0)} km a day`);
+  const d=+$('cD').value,v=Math.sqrt(g*d);R('cDo',d.toLocaleString()+' m');R('dOut',(v*3.6).toFixed(0)+' km/h');R('dOut2',`${v.toFixed(0)} m/s · crosses 1,000 km in ${(1e6/v/3600).toFixed(1)} hours`)};
+ ['cT','cD'].forEach(id=>$(id).addEventListener('input',calc));calc();
+ $('bfT').innerHTML=BF.map(b=>{const s=sea(b.u);return`<tr><td><b>${b.f}</b></td><td>${b.n}</td><td class="n">${b.u} m/s (${b.kn})</td><td class="n">${b.wmo}</td><td class="n">${s.Hpm.toFixed(1)} m</td><td class="n">${s.Tp.toFixed(1)} s</td></tr>`}).join('')};
+/* ---------- shared runner ---------- */
+{
+const cv=$('gl');let three=!!window.THREE,ren,scene,cam,root,ctx;
+$('reads').innerHTML=SITE.reads.map(r=>`<div><span>${r[1]}</span><b id="${r[0]}">—</b>${r[2]?`<small id="${r[0]}s">${r[2]}</small>`:''}</div>`).join('');
+if(three){try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(SITE.fov||42,1,.01,4000);root=new THREE.Group();scene.add(root);
+ ctx={THREE,scene,root,cam,ren,small,reduce,R,$,cssv,sci,sup};SITE.init(ctx)}catch(e){console.error(e);three=false}}
+if(!three){$('nogl').style.display='grid';ctx={small,reduce,R,$,cssv,sci,sup};SITE.init2&&SITE.init2(ctx)}
+const M=SITE.modes;let mi=0,auto=true,tStart=performance.now(),DW=SITE.dwell||12;
+$('modes').innerHTML=M.map((m,i)=>`<button class="chip" data-i="${i}">${m.n}</button>`).join('');
+$('dots').innerHTML=M.map(()=>'<i><b></b></i>').join('');
+if(SITE.extraCtl)$('xctl').insertAdjacentHTML('afterbegin',SITE.extraCtl);
+function setMode(i,user){mi=i;tStart=performance.now();const m=M[i];$('capK').textContent=auto?`Scene ${i+1} of ${M.length}`:'Your pick';$('capT').textContent=m.n;$('capP').textContent=m.c;
+ document.querySelectorAll('#modes .chip').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));SITE.setMode(i,ctx)}
+function stopAuto(){if(!auto)return;auto=false;$('auto').setAttribute('aria-pressed','false');$('capK').textContent='Your pick';[...$('dots').children].forEach(d=>d.firstChild.style.width='0')}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;stopAuto();setMode(+b.dataset.i,true)});
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto)setMode((mi+1)%M.length)};
+SITE.stopAuto=stopAuto;
+/* orbit */
+const ptr=new Map();let pinch=0,rx=SITE.rx??.35,ry=SITE.ry??0,zoom=1,zT=1,lastDrag=-1e9;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);lastDrag=performance.now();
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zT=Math.max(.45,Math.min(2.4,zT*pinch/d));pinch=d;return}
+ ry+=(e.clientX-o[0])*.006;rx=Math.max(-1.45,Math.min(1.45,rx+(e.clientY-o[1])*.006))});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zT=Math.max(.45,Math.min(2.4,zT*(1+e.deltaY*.001)))},{passive:false});
+let last=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=reduce?0:dt;
+ if(auto){const f=(now-tStart)/1000/DW;[...$('dots').children].forEach((d,i)=>d.firstChild.style.width=(i<mi?100:i===mi?Math.min(100,f*100):0)+'%');if(f>=1)setMode((mi+1)%M.length)}
+ if(three){if(SITE.spin!==0&&!reduce&&now-lastDrag>2200)ry+=dt*(SITE.spin||.12);zoom+=(zT-zoom)*Math.min(1,dt*5);
+  if(!SITE.ownRot)root.rotation.set(rx,ry,0);ctx.rx=rx;ctx.ry=ry;
+  const w=cv.clientWidth,h=cv.clientHeight,pr=ren.getPixelRatio();if(cv.width!==Math.floor(w*pr)||cv.height!==Math.floor(h*pr)){ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const zf=Math.max(1,(SITE.fitAspect||1.1)/Math.max(.4,cam.aspect)),d=(SITE.dist||10)*zoom*zf,el=SITE.camEl??.12;
+  cam.position.set(0,d*Math.sin(el),d*Math.cos(el));cam.lookAt(0,SITE.lookY||0,0)}
+ SITE.frame(dt,t,ctx,now);if(three)ren.render(scene,cam);requestAnimationFrame(frame)}
+SITE.ready&&SITE.ready(ctx);setMode(0);requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
