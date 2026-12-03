@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="An automated 3D double-pendulum experiment about deterministic chaos.">
+<meta property="og:title" content="Chaos Chamber — A small difference changes everything">
+<meta property="og:description" content="Compare two double pendulums and watch their paths diverge in a live 3D physics experiment.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/chaos-chamber/cover.jpg">
+<meta property="og:image:alt" content="Two colorful double pendulum trajectories on a dark grid">
+<meta name="twitter:card" content="summary_large_image">
+<title>Chaos Chamber — A small difference changes everything</title>
+<link rel="stylesheet" href="style.css">
+<script src="lab.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="#">◈ CHAOS CHAMBER</a><nav aria-label="Main"><a href="#experiment">Experiment</a><a href="#physics">The physics</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title" id="experiment">
+<div class="intro"><p class="kicker">A DOUBLE-PENDULUM EXPERIMENT</p><h1 id="title">A small<br>difference<br><em>changes<br>everything.</em></h1><p class="lead">Two double pendulums follow the same laws of motion. Give one a tiny head start and watch their paths split.</p><div class="buttons"><button id="reset" class="primary">Start a new run</button><button id="pause">Pause</button></div></div>
+<figure class="stage"><div class="stage-header"><span>3D SIMULATION</span><span id="status">Running</span></div><canvas id="scene" tabindex="0" aria-label="Two animated double pendulums. Drag or use the arrow keys to rotate the view."></canvas><figcaption><span><i></i> Pendulum A</span><span><i class="pink"></i> Pendulum B</span><span class="hint">Drag to rotate</span></figcaption></figure>
+</section>
+<section class="panel" aria-label="Experiment controls">
+<div class="settings"><p class="kicker">STARTING CONDITIONS</p><h2>Change the experiment</h2><div class="controls"><label for="preset">Release angle <select id="preset"><option value="wild">High-energy release</option><option value="gentle">Gentle release</option></select></label><label for="speed">Playback <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><label for="offset" class="offset">Difference in lower-arm angle <span id="offset-label">0.25°</span></label><input id="offset" type="range" min="0" max="2" step=".01" value=".25"><label class="loop"><input id="loop" type="checkbox"> Repeat each 30-second run</label></div>
+<div class="measurement"><p class="kicker">DISTANCE BETWEEN LOWER BOBS</p><div class="readings"><output id="distance" aria-live="off">0.00 m</output><span id="time">0.0 s elapsed</span></div><canvas id="chart" role="img" aria-label="Time series of separation between lower pendulum bobs"></canvas><div class="axis"><span>Start</span><span>30 s</span></div></div>
+</section>
+<section id="physics" class="physics"><div><p class="kicker">THE PHYSICS</p><h2>Deterministic.<br>Still hard to predict.</h2></div><div class="details"><article><h3>Try it with zero offset.</h3><p>The two runs start with the same angles and remain perfectly aligned in this model. Add a small offset and compare the high-energy and gentle releases. Sensitive dependence on starting conditions is a hallmark of chaos.</p></article><article><h3>What the model measures.</h3><p>Each planar pendulum has two rigid, massless 1 m rods and two 1 kg point masses. There is no friction or air resistance. The simulation integrates the equations of motion in fixed 1/240 s steps with fourth-order Runge–Kutta. The readout is the straight-line distance between the two lower bobs.</p><a href="https://www.myphysicslab.com/pendulum/double-pendulum-en.html">Double pendulum equations and derivation</a></article></div></section>
+</main>
+<footer><a class="brand" href="#">◈ CHAOS CHAMBER</a><span>An interactive experiment in nonlinear motion.</span></footer>
+</body>
+</html>
