@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how the correlation between two assets changes the volatility of a blended portfolio.">
+<meta property="og:title" content="Correlation Gap">
+<meta property="og:description" content="See how the correlation between two assets changes the volatility of a blended portfolio.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/correlation-gap/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Correlation Gap — Portfolio Risk</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="correlation-gap" style="--accent:#f9cc7b">
+<header><a href="#" class="brand">◈ CORRELATION GAP</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">PORTFOLIO RISK</p><h1 id="title">Diversify the movement.</h1><p class="lede">See how the correlation between two assets changes the volatility of a blended portfolio.</p><p class="readout"><strong id="metric">14%</strong><span id="caption">At your chosen allocation</span></p></div>
+<figure><div class="hud"><span>Annual volatility (%)</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Weight in asset A from 0% to 100%. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Weight in asset A from 0% to 100%</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Asset A volatility is 22%; asset B volatility is 12%. Correlation controls how much their movements offset.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Correlation <output id="value-0" for="control-0">0.15</output></label><input id="control-0" type="range" min="-1" max="1" step="0.01" value="0.15"><label for="control-1">Weight in asset A <output id="value-1" for="control-1">55 %</output></label><input id="control-1" type="range" min="0" max="100" step="1" value="55"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>The two assumed annual volatilities are 22% and 12%. Portfolio variance includes both weighted variances and the covariance term. The simulation concerns volatility and makes no prediction about returns.</p><a href="https://www.investor.gov/introduction-investing/getting-started/asset-allocation">Read the background</a><details><summary>View plotted data</summary><table aria-label="Annual volatility (%)"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Correlation Gap · Finance</span></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how temperature and nucleus sampling reshape the odds of a model’s next token.">
+<meta property="og:title" content="Token Thermostat">
+<meta property="og:description" content="See how temperature and nucleus sampling reshape the odds of a model’s next token.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/token-thermostat/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Token Thermostat — Language Model Sampling</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="token-thermostat" style="--accent:#ffc78d">
+<header><a href="#" class="brand">◈ TOKEN THERMOSTAT</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">LANGUAGE MODEL SAMPLING</p><h1 id="title">Turn up the temperature.</h1><p class="lede">See how temperature and nucleus sampling reshape the odds of a model’s next token.</p><p class="readout"><strong id="metric">50.8%</strong><span id="caption">Chance of the leading token</span></p></div>
+<figure><div class="hud"><span>Probability (%)</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Candidate continuations. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Candidate continuations</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">4 of 7 candidate tokens remain after nucleus sampling.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Temperature <output id="value-0" for="control-0">0.75</output></label><input id="control-0" type="range" min="0.1" max="2.5" step="0.05" value="0.75"><label for="control-1">Top-p threshold <output id="value-1" for="control-1">0.9</output></label><input id="control-1" type="range" min="0.1" max="1" step="0.01" value="0.9"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>The logits are fixed teaching examples. Temperature divides each logit before softmax. Top-p keeps the smallest ranked prefix exceeding or reaching the threshold, then renormalizes that prefix.</p><a href="https://arxiv.org/abs/1904.09751">Read the background</a><details><summary>View plotted data</summary><table aria-label="Probability (%)"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Token Thermostat · AI</span></footer>
+</body>
+</html>

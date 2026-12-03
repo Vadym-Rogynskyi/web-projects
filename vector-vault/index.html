@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move a query through a small embedding space and see which example documents a retrieval system would return.">
+<meta property="og:title" content="Vector Vault">
+<meta property="og:description" content="Move a query through a small embedding space and see which example documents a retrieval system would return.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/vector-vault/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Vector Vault — Semantic Retrieval</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="vector-vault" style="--accent:#9bf2dd">
+<header><a href="#" class="brand">◈ VECTOR VAULT</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">SEMANTIC RETRIEVAL</p><h1 id="title">Find the nearest meaning.</h1><p class="lede">Move a query through a small embedding space and see which example documents a retrieval system would return.</p><p class="readout"><strong id="metric">0.97</strong><span id="caption">Battery storage ranks first</span></p></div>
+<figure><div class="hud"><span>Cosine similarity</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Documents ranked by similarity. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Documents ranked by similarity</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Retrieved: Battery storage, Power grids, Wind farms.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Query direction <output id="value-0" for="control-0">32°</output></label><input id="control-0" type="range" min="0" max="360" step="1" value="32"><label for="control-1">Results to retrieve <output id="value-1" for="control-1">3</output></label><input id="control-1" type="range" min="1" max="6" step="1" value="3"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>Each illustrative document is assigned a fixed unit vector in two dimensions. Cosine similarity is the dot product of normalized vectors. Real embedding systems learn their vectors and typically use many more dimensions.</p><a href="https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity">Read the background</a><details><summary>View plotted data</summary><table aria-label="Cosine similarity"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Vector Vault · AI</span></footer>
+</body>
+</html>

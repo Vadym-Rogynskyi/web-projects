@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a floating-point signal with its quantized version and measure the storage–error tradeoff.">
+<meta property="og:title" content="Precision Forge">
+<meta property="og:description" content="Compare a floating-point signal with its quantized version and measure the storage–error tradeoff.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/precision-forge/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Precision Forge — Model Quantization</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="precision-forge" style="--accent:#ffa9d3">
+<header><a href="#" class="brand">◈ PRECISION FORGE</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">MODEL QUANTIZATION</p><h1 id="title">Compress the weights.</h1><p class="lede">Compare a floating-point signal with its quantized version and measure the storage–error tradeoff.</p><p class="readout"><strong id="metric">0.0344</strong><span id="caption">Root-mean-square error</span></p></div>
+<figure><div class="hud"><span>Weight value</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Sample index. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Sample index</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">8× ideal storage reduction versus 32-bit floating point.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Bits per sample <output id="value-0" for="control-0">4 bits</output></label><input id="control-0" type="range" min="2" max="8" step="1" value="4"><label for="control-1">Signal amplitude <output id="value-1" for="control-1">0.9</output></label><input id="control-1" type="range" min="0.25" max="1" step="0.01" value="0.9"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>The model uses uniform affine quantization across the fixed range −1 to 1. Ideal storage assumes packed bits per sample and excludes scales, metadata, alignment, and other runtime overhead.</p><a href="https://huggingface.co/docs/transformers/main/quantization/overview">Read the background</a><details><summary>View plotted data</summary><table aria-label="Weight value"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Precision Forge · AI</span></footer>
+</body>
+</html>

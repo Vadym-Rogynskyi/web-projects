@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare the time to run an AI request locally or send it to a remote inference service.">
+<meta property="og:title" content="Edge Relay">
+<meta property="og:description" content="Compare the time to run an AI request locally or send it to a remote inference service.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/edge-relay/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Edge Relay — Edge Vs Cloud Inference</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="edge-relay" style="--accent:#a4ceff">
+<header><a href="#" class="brand">◈ EDGE RELAY</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">EDGE VS CLOUD INFERENCE</p><h1 id="title">Race the round trip.</h1><p class="lede">Compare the time to run an AI request locally or send it to a remote inference service.</p><p class="readout"><strong id="metric">93 ms</strong><span id="caption">On-device is faster</span></p></div>
+<figure><div class="hud"><span>Latency (ms)</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Execution route. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Execution route</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Cloud and on-device tie when network round-trip latency equals local compute minus 42 ms. A negative result means on-device already leads at zero network latency.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Network round trip <output id="value-0" for="control-0">65 ms</output></label><input id="control-0" type="range" min="0" max="240" step="1" value="65"><label for="control-1">Local compute <output id="value-1" for="control-1">85 ms</output></label><input id="control-1" type="range" min="10" max="240" step="1" value="85"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>This additive latency budget uses a 35 ms cloud inference time, 15 ms cloud serialization and queue allowance, and 8 ms local preparation. These are assumptions. Actual workloads, network jitter, bandwidth, and model quality vary.</p><a href="https://www.ibm.com/think/topics/edge-computing">Read the background</a><details><summary>View plotted data</summary><table aria-label="Latency (ms)"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Edge Relay · Technology</span></footer>
+</body>
+</html>

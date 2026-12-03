@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reprice a coupon bond across different yields and see why longer maturities can amplify rate movements.">
+<meta property="og:title" content="Duration Deck">
+<meta property="og:description" content="Reprice a coupon bond across different yields and see why longer maturities can amplify rate movements.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/duration-deck/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Duration Deck — Fixed-Income Risk</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="duration-deck" style="--accent:#9df0a8">
+<header><a href="#" class="brand">◈ DURATION DECK</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">FIXED-INCOME RISK</p><h1 id="title">Watch bond prices bend.</h1><p class="lede">Reprice a coupon bond across different yields and see why longer maturities can amplify rate movements.</p><p class="readout"><strong id="metric">$92.28</strong><span id="caption">Price at a 5% yield</span></p></div>
+<figure><div class="hud"><span>Price per $100 face</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Yield from 0% to 12%. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Yield from 0% to 12%</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">At a 6% yield the same bond is worth $85.28 per $100 face value.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Maturity <output id="value-0" for="control-0">10 years</output></label><input id="control-0" type="range" min="1" max="30" step="1" value="10"><label for="control-1">Annual coupon <output id="value-1" for="control-1">4 %</output></label><input id="control-1" type="range" min="0" max="10" step="0.25" value="4"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>The bond pays annual coupons and returns $100 at maturity. Price is the sum of discounted cash flows. The model excludes default risk, taxes, call features, and trading costs.</p><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products">Read the background</a><details><summary>View plotted data</summary><table aria-label="Price per $100 face"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Duration Deck · Finance</span></footer>
+</body>
+</html>

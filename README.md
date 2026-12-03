@@ -30,6 +30,16 @@ Interactive websites by Vadym Rogynskyi.
 | [Crystal](crystal/) | Explore six crystal structures in 3D, with a density calculator that lands within half a percent of measured values. |
 | [Half-Life](half-life/) | A radioactive-decay simulation where every dot is an atom, plus a carbon-dating tool with famous finds. |
 | [Harmonics](harmonics/) | A vibrating string solving the wave equation, with its sound wave and spectrum, playable through Web Audio. |
+| [Vector Vault](vector-vault/) | Move a query through a small embedding space and see which example documents a retrieval system would return. |
+| [Token Thermostat](token-thermostat/) | See how temperature and nucleus sampling reshape the odds of a model’s next token. |
+| [Precision Forge](precision-forge/) | Compare a floating-point signal with its quantized version and measure the storage–error tradeoff. |
+| [Descent Studio](descent-studio/) | Adjust the learning rate and see gradient descent converge, oscillate, or run away on a simple loss surface. |
+| [Edge Relay](edge-relay/) | Compare the time to run an AI request locally or send it to a remote inference service. |
+| [Duration Deck](duration-deck/) | Reprice a coupon bond across different yields and see why longer maturities can amplify rate movements. |
+| [Correlation Gap](correlation-gap/) | See how the correlation between two assets changes the volatility of a blended portfolio. |
+| [Purchasing Power](purchasing-power/) | Compare a growing account balance with what that balance could buy after inflation. |
+| [Hedge Crossing](hedge-crossing/) | Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates. |
+| [Cash Runway](cash-runway/) | Stress-test a simple cash forecast by changing monthly expenses and revenue growth. |
 | [Pattern Foundry](pattern-foundry/) | Grow a pattern in a live 3D Gray–Scott reaction–diffusion model. |
 | [Chaos Chamber](chaos-chamber/) | Compare two double pendulums with a live separation graph and controllable starting conditions. |
 | [Strange Attractors](strange-attractors/) | Thousands of particles drawn into five chaotic attractors in 3D, plus a double pendulum that measures the butterfly effect. |

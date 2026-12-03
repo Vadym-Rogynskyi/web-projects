@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates.">
+<meta property="og:title" content="Hedge Crossing">
+<meta property="og:description" content="Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/hedge-crossing/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Hedge Crossing — Currency Exposure</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="hedge-crossing" style="--accent:#adddf3">
+<header><a href="#" class="brand">◈ HEDGE CROSSING</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">CURRENCY EXPOSURE</p><h1 id="title">Lock in part of the rate.</h1><p class="lede">Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates.</p><p class="readout"><strong id="metric">$30,000</strong><span id="caption">Hedged proceeds range</span></p></div>
+<figure><div class="hud"><span>USD proceeds</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Settlement spot from $0.75 to $1.50 per euro. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Settlement spot from $0.75 to $1.50 per euro</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Across the modeled rates, the unhedged proceeds range spans $75,000. A full hedge makes proceeds flat.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Hedge share <output id="value-0" for="control-0">60 %</output></label><input id="control-0" type="range" min="0" max="100" step="1" value="60"><label for="control-1">Forward rate <output id="value-1" for="control-1">1.08 USD/EUR</output></label><input id="control-1" type="range" min="0.8" max="1.4" step="0.01" value="1.08"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>A hypothetical €100,000 payment is converted partly at a contracted forward rate and partly at the settlement spot rate. The illustration excludes fees, collateral, credit risk, and any variation in payment size.</p><a href="https://www.cmegroup.com/education/courses/introduction-to-fx/understanding-fx-forwards.html">Read the background</a><details><summary>View plotted data</summary><table aria-label="USD proceeds"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Hedge Crossing · Finance</span></footer>
+</body>
+</html>

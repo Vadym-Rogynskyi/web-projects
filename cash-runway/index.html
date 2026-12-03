@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stress-test a simple cash forecast by changing monthly expenses and revenue growth.">
+<meta property="og:title" content="Cash Runway">
+<meta property="og:description" content="Stress-test a simple cash forecast by changing monthly expenses and revenue growth.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/cash-runway/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10111a">
+<title>Cash Runway — Cash Flow Scenarios</title>
+<link rel="stylesheet" href="../exhibit-assets/style.css">
+<script src="../exhibit-assets/models.js" defer></script>
+<script src="../exhibit-assets/lab.js" defer></script>
+</head>
+<body data-lab="cash-runway" style="--accent:#e8b9ff">
+<header><a href="#" class="brand">◈ CASH RUNWAY</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">CASH FLOW SCENARIOS</p><h1 id="title">See when cash runs out.</h1><p class="lede">Stress-test a simple cash forecast by changing monthly expenses and revenue growth.</p><p class="readout"><strong id="metric">24+ months</strong><span id="caption">No deficit within the forecast</span></p></div>
+<figure><div class="hud"><span>Ending cash (USD)</span><span id="state">SCANNING</span></div><canvas id="scene" tabindex="0" aria-label="Months from 0 to 24. Drag or use left and right arrow keys to change perspective. Values are also available in the data table."></canvas><figcaption><span>Months from 0 to 24</span><div id="legend"></div></figcaption></figure>
+</section>
+<section class="controls" id="experiment" aria-labelledby="control-title"><div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Month 24 ending cash: $71,652.</p><div class="buttons"><button id="play">Pause scan</button><button id="reset">Reset inputs</button></div><label class="auto-control"><input id="auto" type="checkbox"> Sweep the first input automatically</label></div><div class="ranges"><label for="control-0">Monthly expenses <output id="value-0" for="control-0">40000 USD</output></label><input id="control-0" type="range" min="10000" max="70000" step="1000" value="40000"><label for="control-1">Monthly revenue growth <output id="value-1" for="control-1">4 %</output></label><input id="control-1" type="range" min="-10" max="15" step="0.5" value="4"></div></section>
+<section class="notes" id="method"><div><p class="eyebrow">MODEL NOTES</p><h2>What the numbers mean</h2></div><div><p>The model starts with $250,000 cash and $20,000 in first-month revenue. Expenses are constant while revenue compounds monthly. Negative cash is a financing gap; the model does not assume borrowing.</p><a href="https://www.sba.gov/business-guide/manage-your-business/manage-your-finances">Read the background</a><details><summary>View plotted data</summary><table aria-label="Ending cash (USD)"><thead id="data-head"></thead><tbody id="data-body"></tbody></table></details></div></section>
+</main>
+<footer><a class="brand" href="../">◈ WEB PROJECTS</a><span>Cash Runway · Finance</span></footer>
+</body>
+</html>
