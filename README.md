@@ -30,6 +30,7 @@ Interactive websites by Vadym Rogynskyi.
 | [Crystal](crystal/) | Explore six crystal structures in 3D, with a density calculator that lands within half a percent of measured values. |
 | [Half-Life](half-life/) | A radioactive-decay simulation where every dot is an atom, plus a carbon-dating tool with famous finds. |
 | [Harmonics](harmonics/) | A vibrating string solving the wave equation, with its sound wave and spectrum, playable through Web Audio. |
+| [Pattern Foundry](pattern-foundry/) | Grow a pattern in a live 3D Gray–Scott reaction–diffusion model. |
 | [Chaos Chamber](chaos-chamber/) | Compare two double pendulums with a live separation graph and controllable starting conditions. |
 | [Strange Attractors](strange-attractors/) | Thousands of particles drawn into five chaotic attractors in 3D, plus a double pendulum that measures the butterfly effect. |
 | [Event Horizon](event-horizon/) | A real-time GPU ray tracer that bends light around a black hole, with time-dilation readouts and three real black holes. |

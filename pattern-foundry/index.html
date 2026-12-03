@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211c1a">
+<meta name="description" content="Grow spots, stripes, and mazes in a live 3D reaction–diffusion simulation.">
+<meta property="og:title" content="Pattern Foundry — Grow a pattern">
+<meta property="og:description" content="Paint a seed and watch a 3D reaction–diffusion model grow a pattern.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/pattern-foundry/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Pattern Foundry — Grow a pattern</title>
+<link rel="stylesheet" href="style.css"><script src="lab.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="#">◈ PATTERN FOUNDRY</a><nav aria-label="Main navigation"><a href="#lab">Lab</a><a href="#model">The model</a></nav></header>
+<main>
+<section class="hero" id="lab" aria-labelledby="title">
+<div class="intro"><p class="eyebrow">REACTION–DIFFUSION LAB</p><h1 id="title">Grow a<br><em>pattern.</em></h1><p class="lede">Start with two simulated chemicals. Change how quickly they’re supplied and removed, then watch spots and stripes grow from a single seed.</p><div class="actions"><button id="restart" class="primary">Grow from a new seed</button><button id="pause">Pause</button></div></div>
+<figure class="stage"><div class="hud"><span id="view-label">3D CONCENTRATION SURFACE</span><span id="status">Growing</span></div><canvas id="scene" tabindex="0" aria-label="Reaction-diffusion surface. In 2D view, click or press Enter to plant a seed."></canvas><figcaption><span>Species B concentration</span><span class="key"><i></i> Low to high</span></figcaption></figure>
+</section>
+<section class="controls" aria-labelledby="control-title">
+<div><p class="eyebrow">EXPERIMENT</p><h2 id="control-title">Set the conditions</h2><div class="presets" role="group" aria-label="Pattern presets"><button data-preset="maze" aria-pressed="true">Labyrinth</button><button data-preset="spots" aria-pressed="false">Spots</button><button data-preset="stripes" aria-pressed="false">Stripes</button></div><p id="preset-note">Branching ridges expand from the seeds.</p></div>
+<div class="sliders"><label for="feed">Feed rate <output id="feed-value" for="feed"></output></label><input id="feed" type="range" min=".014" max=".060" step=".001" value=".029"><label for="kill">Removal rate <output id="kill-value" for="kill"></output></label><input id="kill" type="range" min=".043" max=".069" step=".001" value=".057"></div>
+<div class="options"><label for="view">View <select id="view"><option value="3d">3D surface</option><option value="2d">2D concentration map</option></select></label><label><input id="cycle" type="checkbox"> Cycle presets automatically</label><p id="view-note">Switch to 2D to paint new seeds.</p></div>
+</section>
+<section class="model" id="model"><div><p class="eyebrow">THE SCIENCE</p><h2>How order grows</h2></div><div><p>In the Gray–Scott model, species A is supplied and species B is removed. Where B is already present, it helps convert more A into B. Both spread by diffusion, with A spreading twice as fast as B in this simulation.</p><p>The surface height shows how much B is present at each point. The chemistry evolves on a flat grid with wrapping edges, so material crossing one side reappears on the opposite side. The shapes illustrate a mathematical model of pattern formation.</p><a href="https://mrob.com/pub/comp/xmorphia/">Gray–Scott equations and examples</a></div></section>
+</main>
+<footer><a class="brand" href="#">◈ PATTERN FOUNDRY</a><span>A live experiment in emergent patterns.</span></footer>
+</body></html>
