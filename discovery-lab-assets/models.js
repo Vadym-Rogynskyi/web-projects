@@ -39,7 +39,7 @@ const labs={
   title:"Trade speed for torque.",summary:"Mesh two gears and watch the output spin faster or slower as you change the number of teeth.",
   inputs:[["Drive gear teeth",12,36,1,16,""],["Driven gear teeth",12,48,1,32,""]],
   notes:"The gears share a tooth pitch and are shown as schematic pitch circles with teeth. The input speed is fixed at 120 rpm. The driven gear turns in the opposite direction at 120 × drive teeth / driven teeth. Ideal torque scales by the inverse speed ratio.",
-  source:"https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+  source:"https://en.wikipedia.org/wiki/Gear_train",
   run:(a,b)=>({metric:fmt(120*a/b)+" rpm",label:"Driven gear speed",detail:"Ideal torque multiplier: "+fmt(b/a,2)+"×. The gears rotate in opposite directions.",a,b})
  },
  "echo-mapper":{
