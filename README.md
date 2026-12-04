@@ -40,6 +40,7 @@ Interactive websites by Vadym Rogynskyi.
 | [Purchasing Power](purchasing-power/) | Compare a growing account balance with what that balance could buy after inflation. |
 | [Hedge Crossing](hedge-crossing/) | Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates. |
 | [Cash Runway](cash-runway/) | Stress-test a simple cash forecast by changing monthly expenses and revenue growth. |
+| [Sound Suspension](sound-suspension/) | Sweep an ultrasonic standing wave and explore acoustic levitation in 3D. |
 | [Pattern Foundry](pattern-foundry/) | Grow a pattern in a live 3D Gray–Scott reaction–diffusion model. |
 | [Chaos Chamber](chaos-chamber/) | Compare two double pendulums with a live separation graph and controllable starting conditions. |
 | [Strange Attractors](strange-attractors/) | Thousands of particles drawn into five chaotic attractors in 3D, plus a double pendulum that measures the butterfly effect. |

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070c22">
+<meta name="description" content="An interactive 3D exhibit about how standing sound waves can suspend tiny particles.">
+<meta property="og:title" content="Sound Suspension — Held by sound">
+<meta property="og:description" content="Rotate a standing wave in 3D, sweep ultrasonic frequencies, and watch its pressure nodes move.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/sound-suspension/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Sound Suspension — Held by sound</title>
+<link rel="stylesheet" href="style.css"><script src="lab.js" defer></script>
+</head>
+<body>
+<header><a class="wordmark" href="#"><span aria-hidden="true">◈</span> SOUND SUSPENSION</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#science">The physics</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="label">AN ACOUSTIC LEVITATION EXPERIMENT</p><h1 id="title">Held by<br><em>sound.</em></h1><p class="lead">Two sound waves meet. Their pressure pattern stands still. In a real acoustic trap, that pattern can hold a tiny particle in midair.</p><div class="actions"><button class="primary" id="sweep" aria-pressed="true">Pause auto sweep</button><a href="#lab">Adjust the wave</a></div></div>
+<figure class="stage"><div class="instrument"><span>STANDING WAVE / 3D VIEW</span><span id="status">AUTO SWEEP</span></div><canvas id="scene" tabindex="0" aria-label="Three-dimensional standing wave with glowing pressure-node planes. Drag or use arrow keys to change the view."></canvas><figcaption><span><i class="node"></i> Pressure node</span><span><i class="particle"></i> Illustrative particle</span><span class="hint">Drag to rotate</span></figcaption></figure>
+</section>
+<section class="lab" id="lab" aria-labelledby="controls-title">
+<div class="experiment"><p class="label">EXPERIMENT</p><h2 id="controls-title">Tune the standing wave</h2><label for="frequency">Frequency <output id="frequency-value" for="frequency">40.0 kHz</output></label><input id="frequency" type="range" min="24" max="56" step=".1" value="40"><div class="ticks"><span>24 kHz</span><span>56 kHz</span></div><div class="actions secondary"><button id="reset">Reset to 40 kHz</button><label class="toggle"><input id="particles" type="checkbox" checked> Show particles</label></div></div>
+<div class="measurements"><div class="stats"><div><span>Wavelength</span><strong id="wavelength">8.58 mm</strong></div><div><span>Node spacing</span><strong id="spacing">4.29 mm</strong></div><div><span>Nodes in view</span><strong id="count">8</strong></div></div><div class="chart-head"><span>Normalized pressure amplitude</span><span>32 mm window</span></div><canvas id="profile" role="img" aria-label="Pressure amplitude along the axis. Dips to zero mark pressure nodes."></canvas></div>
+</section>
+<section class="science" id="science"><div><p class="label">THE PHYSICS</p><h2>Why the quiet points matter</h2></div><div class="notes"><p>Equal waves traveling in opposite directions form a standing wave. At the pressure nodes, their pressure fluctuations cancel. Neighboring nodes are half a wavelength apart, so raising the frequency brings them closer together.</p><p>Acoustic radiation forces can push small particles with positive acoustic contrast toward pressure nodes. Actual levitation depends on particle properties, sound intensity, gravity, and how the sound field confines motion sideways.</p><p>This model assumes a sound speed of 343 m/s in air and shows an ideal one-dimensional pressure field, with a fixed antinode at its center. The blue surface widens with pressure amplitude. The mint rings and particles mark predicted node positions. The animation slows the sweep for viewing and does not model particle trajectories or a particular device.</p><a href="https://doi.org/10.1063/1.4989995">Read the acoustic levitation research</a></div></section>
+</main>
+<footer><a class="wordmark" href="#">◈ SOUND SUSPENSION</a><span>An interactive exhibit in wave physics.</span></footer>
+</body>
+</html>
