@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-design="arena" data-layout="story">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LR SAAC 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, energetic, student-run varsity program
+   IDEA: a living 3D trophy room for LR's student-athlete council that moves through the season (time = the 4th dimension)
+   PICTURE: WebGL arena: cardinal bear-paw medallion, 22 team orbs, a season ring with a comet that rides the timeline, scroll-driven camera
+   COLOUR and TYPE: three designs (Arena dark, Game Day light, Jersey cardinal) + Auto by time of day; Oswald titles, Source Sans 3 body
+   LAYOUT: three layouts: Story (long scroll), Bento (two-column board), Slides (full-screen snap) */
+:root{--red:#9e1b32;--red2:#c22a45;--acc:#f2c14e;--bg:#121011;--ink:#f4eeee;--mute:#b9adaf;--card:#1d191a;--line:#352c2e;--dk:#0b0809;--dkInk:#f4eeee;--hero:radial-gradient(110% 90% at 70% 30%,#3a0d17,#140a0c 60%,#0b0809);--heroInk:#fff;color-scheme:dark}
+[data-design=gameday]{--bg:#fbf8f6;--ink:#1a1415;--mute:#5e5254;--card:#fff;--line:#e6dcdd;--dk:#141112;--dkInk:#f4eeee;--hero:radial-gradient(110% 90% at 70% 30%,#ffffff,#f6e8ea 55%,#e9d3d7);--heroInk:#1a1415;color-scheme:light}
+[data-design=jersey]{--bg:#9e1b32;--ink:#fff;--mute:#f3d6db;--card:#8a1629;--line:rgba(255,255,255,.22);--dk:#141112;--dkInk:#fff;--hero:radial-gradient(110% 90% at 70% 30%,#c22a45,#8a1629 55%,#5e0f1d);--heroInk:#fff;--red2:#fff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;transition:background .5s,color .5s}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px;font-weight:500}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--dk);color:var(--dkInk)}
+a{color:inherit}.note{font-size:13px;color:var(--mute)}.dark .note{color:#b9adaf}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rv{opacity:0;transform:translateY(40px) rotateX(12deg);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(14,10,11,.86);backdrop-filter:blur(10px);color:#fff;display:flex;gap:4px 16px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav b{font-family:Oswald,sans-serif;font-size:20px;margin-inline-end:auto;flex:none}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;opacity:.8;flex:none;white-space:nowrap}nav a:hover,nav a.on{opacity:1;color:var(--acc)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:30;width:0}
+</style>
+<div id="bar" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <b>LR SAAC</b>
+  <a href="#pillars">Mission</a><a href="#board">Board</a><a href="#members">Members</a><a href="#committees">Committees</a><a href="#rules">How it works</a><a href="#season">Season</a><a href="#cal">Calendar</a><a href="#wish">Make-A-Wish</a><a href="#teams">Team reps</a><a href="#impact">Impact</a><a href="#hours">Service log</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(760px,94vh);background:var(--hero);color:var(--heroInk);overflow:hidden;display:grid;align-items:end;transition:background .6s}
+#arena{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.hero .txt{position:relative;z-index:1;padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:680px;pointer-events:none}
+.hero .txt a{pointer-events:auto}
+.hero h1{font-size:clamp(44px,7.4vw,92px);margin-bottom:.15em}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotateX(70deg)}}
+.hero p{font-size:19px;max-width:38ch;opacity:.92;margin:0 0 18px}
+.chip{display:inline-flex!important;align-items:center;gap:8px;font-size:14px!important;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);margin:0 0 14px!important}.chip i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.3}}
+[data-design=gameday] .chip{background:rgba(158,27,50,.1)}
+.hero .solid{background:var(--heroInk);color:var(--red);border-color:var(--heroInk)}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#fff;color:#140a0c;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.hint{position:absolute;right:max(5vw,16px);bottom:20px;z-index:1;font-size:13px;opacity:.7}
+@media(max-width:600px){.hero{min-height:660px}.hint{display:none}}
+</style>
+<header class="hero" id="top">
+  <canvas id="arena" aria-label="3D scene: SAAC medallion, orbiting team spheres and a ring tracking the season"></canvas>
+  <div class="tip" id="tip"></div>
+  <div class="txt">
+    <h1 id="h1">Student-Athlete Advisory Committee</h1>
+    <p class="chip" id="chip"></p>
+    <p>40 student-athletes, one voice for every Lenoir-Rhyne Bear. Meetings Fridays at 10am.</p>
+    <a class="btn solid" href="#season">Watch the season play</a>
+  </div>
+  <div class="hint">Drag to spin · scroll to fly · hover a sphere</div>
+</header>
+
+<style>
+.next{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:16px;align-items:center;padding-block:24px}
+.next .lbl{font-size:14px;opacity:.88}.next .ev{font-family:Oswald,sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
+.cd{text-align:center;perspective:300px}.cd strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(30px,4vw,50px);line-height:1}.cd span{font-size:13px;opacity:.85}
+.cd strong.flip{animation:flip .45s}@keyframes flip{from{transform:rotateX(-90deg);opacity:.2}}
+.prog{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width 1s}
+.next small{grid-column:1/-1;font-size:14px;opacity:.9}
+@media(max-width:700px){.next{grid-template-columns:repeat(4,minmax(0,1fr))}.next>div:first-child{grid-column:1/-1}}
+</style>
+<section class="band next" aria-live="polite">
+  <div><div class="lbl" id="greet"></div><div class="ev" id="nxName">Loading…</div><div class="lbl" id="nxDate"></div></div>
+  <div class="cd"><strong id="cdD">0</strong><span>days</span></div>
+  <div class="cd"><strong id="cdH">0</strong><span>hours</span></div>
+  <div class="cd"><strong id="cdM">0</strong><span>minutes</span></div>
+  <div class="cd"><strong id="cdS">0</strong><span>seconds</span></div>
+  <div class="prog" aria-hidden="true"><i id="seasonBar" style="width:0"></i></div>
+  <small id="seasonTxt"></small>
+</section>
+<style>
+.tick{background:var(--dk);color:var(--dkInk);overflow:hidden;white-space:nowrap;border-block:1px solid #3a3133}
+.tick div{display:inline-flex;gap:48px;padding:12px 0;animation:mq 60s linear infinite}
+.tick span{font-weight:600}.tick b{color:var(--acc);margin-right:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-label="SAAC highlights"><div id="tickIn"></div></div>
+
+<main id="m">
+
+<style>
+#m{display:block}
+[data-layout=bento] #m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px max(2vw,12px)}
+[data-layout=bento] #m>.band{border-radius:24px;padding:clamp(24px,3vw,44px)}
+[data-layout=bento] #m>.full{grid-column:1/-1}
+[data-layout=bento] .wrap{max-width:none}
+[data-layout=slides]{scroll-snap-type:y mandatory}
+[data-layout=slides] #m>.band,[data-layout=slides] .hero{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+[data-layout=slides] #m>.band>.wrap{width:100%}
+@media(max-width:900px){[data-layout=bento] #m{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;transform-style:preserve-3d;transition:transform .3s}
+.stat strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(34px,4.4vw,56px);color:var(--acc);line-height:1;white-space:nowrap}
+.stat span{font-size:15px;opacity:.9}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px;perspective:1000px}
+.off{background:linear-gradient(160deg,#2a2123,#171213);color:#f4eeee;border:1px solid #3a3133;border-radius:16px;padding:20px;display:grid;gap:8px;transform-style:preserve-3d;transition:transform .2s}
+.off .av{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--red2),#5e0f1d);display:grid;place-items:center;font-family:Oswald,sans-serif;font-size:24px;color:#fff;transform:translateZ(36px);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+[data-design=jersey] .off .av{background:radial-gradient(circle at 35% 30%,#c22a45,#5e0f1d)}
+.off small{color:var(--acc);font-weight:700;font-size:14px;transform:translateZ(20px)}
+.off .nm{font-size:20px;font-weight:700;transform:translateZ(24px)}.off .sp{color:#b9adaf;font-size:15px}
+</style>
+<section class="band dark full" id="glance">
+  <div class="wrap">
+    <h2 class="rv">SAAC at a glance</h2>
+    <div class="stats" id="glanceStats"></div>
+    <p class="note" style="margin-top:14px">Counted live from this year's group chat data.</p>
+  </div>
+</section>
+
+<style>
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;perspective:1100px}
+.pl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;overflow:hidden;transform-style:preserve-3d;transition:transform .4s}
+.pl::before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--red2),transparent 70%);opacity:.25;transition:transform .6s}
+.pl:hover::before{transform:scale(1.6)}
+.pl .cube{width:64px;height:64px;position:relative;transform-style:preserve-3d;animation:cube 9s linear infinite;margin-bottom:18px}
+.pl .cube i{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,var(--red2),#5e0f1d);border:1px solid rgba(255,255,255,.25)}
+.pl .cube i:nth-child(1){transform:translateZ(32px)}.pl .cube i:nth-child(2){transform:rotateY(90deg) translateZ(32px)}.pl .cube i:nth-child(3){transform:rotateY(180deg) translateZ(32px)}.pl .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}.pl .cube i:nth-child(5){transform:rotateX(90deg) translateZ(32px);background:var(--acc)}.pl .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+@keyframes cube{to{transform:rotateX(360deg) rotateY(720deg)}}
+.pl h3{font-size:28px;font-weight:700}.pl p{margin:0;color:var(--mute)}
+.pl small{display:block;margin-top:12px;font-weight:700;color:var(--red2)}
+[data-design=jersey] .pl small{color:var(--acc)}
+@media(max-width:800px){.pil{grid-template-columns:1fr}}
+</style>
+<section class="band full" id="pillars">
+  <div class="wrap">
+    <h2 class="rv">Voice. Service. Community.</h2>
+    <p style="max-width:62ch">SAAC is the student-athlete voice at Lenoir-Rhyne. Here's what that looked like this fall, straight from the group chat.</p>
+    <div class="pil">
+      <div class="pl rv"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Voice</h3><p>Team reps vote on NCAA legislation, meet with SAC commissioners and represent LR at the SAC SAAC Retreat.</p><small>Legislation vote · Oct 9</small></div>
+      <div class="pl rv"><div class="cube" style="animation-delay:-3s"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Service</h3><p>Trunk or Treat for Hickory families, game-day Make-A-Wish buckets and service hours for every team.</p><small>Trunk or Treat · Oct 29</small></div>
+      <div class="pl rv"><div class="cube" style="animation-delay:-6s"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Community</h3><p>Spikeball, Holiday Hoops, fan buses, spirit posters and Bears showing up for Bears.</p><small>Holiday Hoops · Nov 18</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="board">
+  <div class="wrap">
+    <h2 class="rv">2026–27 leadership</h2>
+    <p class="note">President announced in the group on September 9. Committee leads named at the September 21 meeting.</p>
+    <div class="board" id="boardGrid"></div>
+  </div>
+</section>
+
+<style>
+.sph{position:relative;height:460px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.sph>span{position:absolute;left:50%;top:50%;white-space:nowrap;font-weight:700;font-size:16px;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);will-change:transform,opacity}
+.sph>span.ld{background:var(--red);color:#fff;border-color:var(--red)}
+.sph>span.me{background:var(--acc);color:#140a0c;border-color:var(--acc)}
+.sph .core{z-index:50;opacity:.92;position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--red2),#3a0d17);box-shadow:0 0 60px rgba(194,42,69,.5);display:grid;place-items:center;color:#fff;font:700 30px Oswald,sans-serif;text-align:center;line-height:1}
+.sph .core small{display:block;font:600 13px "Source Sans 3",sans-serif;opacity:.85}
+@media(max-width:600px){.sph{height:380px}.sph>span{font-size:13px}}
+</style>
+<section class="band full" id="members">
+  <div class="wrap">
+    <h2 class="rv">The people behind SAAC</h2>
+    <p class="note">Every board member and committee member named in the group chat. Drag to spin; leaders in cardinal.</p>
+    <div class="sph" id="sph"><div class="core"><b id="memN">0</b><small>names</small></div></div>
+  </div>
+</section>
+
+<style>
+.carousel{position:relative;height:420px;perspective:1400px;margin-top:10px}
+.spin{position:absolute;left:50%;top:30px;width:280px;height:340px;margin-left:-140px;transform-style:preserve-3d}
+.cc{position:absolute;inset:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;backface-visibility:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);overflow:auto}
+.cc h3{margin-bottom:4px}.cc p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.cc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.cc li{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--line)}
+.cc li.me{background:var(--acc);color:#140a0c;font-weight:700}
+.cc .n{float:right;font-family:Oswald,sans-serif;font-size:30px;color:var(--red2);line-height:1}
+.cctl{display:flex;gap:10px;justify-content:center;margin-top:8px}
+@media(max-width:700px){.carousel{height:auto;perspective:none}.spin{position:static;width:auto;height:auto;margin:0;transform:none!important;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cc{position:relative;flex:0 0 82%;scroll-snap-align:center;transform:none!important;height:auto}.cctl{display:none}}
+</style>
+<section class="band dark" id="committees">
+  <div class="wrap">
+    <h2 class="rv">Five committees, one council</h2>
+    <p class="note">The wheel turns by itself. Hover to pause, or use the arrows.</p>
+    <div class="carousel" id="car"><div class="spin" id="spin"></div></div>
+    <div class="cctl"><button class="btn" id="prev" type="button" aria-label="Previous committee">◀</button><button class="btn" id="next" type="button" aria-label="Next committee">▶</button></div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.rule{border-left:5px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:16px 18px;transition:transform .3s}
+.rule:hover{transform:translateX(6px)}
+.rule b{display:block;font-size:18px;margin-bottom:4px}
+</style>
+<section class="band full" id="rules">
+  <div class="wrap">
+    <h2 class="rv">How SAAC works</h2>
+    <div class="rules" id="ruleGrid"></div>
+  </div>
+</section>
+
+<style>
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:20px 0 8px}
+.scrub input{width:100%;accent-color:var(--red2);min-height:44px}
+.stage{perspective:1400px;margin-top:18px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;transform-style:preserve-3d}
+.evc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red2);border-radius:0 0 14px 14px;padding:18px;transition:transform .5s,opacity .5s,box-shadow .5s}
+.evc.past{opacity:.4;transform:translateZ(-80px) rotateX(10deg) scale(.95)}
+.evc.now{transform:translateZ(40px) scale(1.03);box-shadow:0 22px 44px rgba(158,27,50,.35);border-top-color:var(--acc)}
+.evc .d{font-size:14px;font-weight:700;color:var(--red2);white-space:nowrap}
+[data-design=jersey] .evc .d{color:var(--acc)}
+.evc h3{margin:4px 0 6px}.evc p{margin:0;font-size:15px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);margin-top:8px}
+</style>
+<section class="band full" id="season">
+  <div class="wrap">
+    <h2 class="rv">The 2026–27 season, through time</h2>
+    <p>Hit play or drag the slider. The 3D ring at the top follows along, and the cards step forward as their date comes up.</p>
+    <div class="scrub"><button class="btn red" id="play" type="button">▶ Play season</button><label for="tl" class="note">Season date: <b id="tlDate"></b><input id="tl" type="range" min="0" max="364" step="1"></label></div>
+    <div class="stage"><div class="deck" id="deck"></div></div>
+    <p class="note">Every event comes from the SAAC 26-27 GroupMe. Spring events will be added once they're announced.</p>
+  </div>
+</section>
+
+<style>
+.calw{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calh b{font:700 26px Oswald,sans-serif}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;perspective:900px}
+.grid7 .dn{font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:4px}
+.dy{aspect-ratio:1;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:6px;font-size:14px;position:relative;animation:dpop .4s both}
+@keyframes dpop{from{opacity:0;transform:rotateX(-80deg)}}
+.dy.o{visibility:hidden}.dy.ev{background:var(--red);color:#fff;border-color:var(--red);cursor:pointer}
+.dy.mt::after{content:"";position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.dy.td{outline:3px solid var(--acc);outline-offset:-3px;font-weight:800}
+.agenda{display:grid;gap:10px}
+.ag{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red2);border-radius:0 12px 12px 0;padding:12px 14px;font-size:15px}
+.ag b{display:block}.ag span{color:var(--mute);font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:800px){.calw{grid-template-columns:1fr}.dy{font-size:12px;padding:4px}}
+</style>
+<section class="band full" id="cal">
+  <div class="wrap">
+    <h2 class="rv">SAAC calendar</h2>
+    <p>Built automatically from the group's events plus the usual Friday 10am meetings. It opens on this month; tap a red day to see what happened.</p>
+    <div class="calw">
+      <div><div class="calh"><button class="btn" id="cPrev" type="button" aria-label="Previous month">◀</button><b id="cTitle"></b><button class="btn" id="cNext" type="button" aria-label="Next month">▶</button></div>
+        <div class="grid7" id="cGrid"></div>
+        <div class="leg"><span><i style="background:var(--red)"></i>SAAC event</span><span><i style="background:var(--acc)"></i>Usual Friday meeting</span><span><i style="outline:2px solid var(--acc)"></i>Today</span></div></div>
+      <div><h3 id="agT">This month</h3><div class="agenda" id="agenda"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wish{background:linear-gradient(135deg,#1d3a6e,#0f2348);color:#fff}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.flip{height:190px;perspective:900px;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.flip:hover>div,.flip:focus-visible>div,.flip.on>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.flip .f strong{font-family:Oswald,sans-serif;font-size:42px;color:var(--acc);line-height:1}
+.flip .b{background:var(--acc);color:#14213d;transform:rotateY(180deg);font-size:15px}
+.wishfacts{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px}
+.wishfacts div strong{display:block;font-family:Oswald,sans-serif;font-size:34px;color:var(--acc);line-height:1}
+.wishfacts span{font-size:14px;opacity:.9}
+</style>
+<section class="band wish full" id="wish">
+  <div class="wrap">
+    <h2 class="rv">Make-A-Wish: Division II's cause</h2>
+    <p style="max-width:62ch">National Division II SAAC started the Make-A-Wish partnership in 2003. This fall LR SAAC raised money four ways. Tap a card to flip it.</p>
+    <div class="flips" id="flips"></div>
+    <div class="wishfacts"><div><strong>2003</strong><span>DII partnership began</span></div><div><strong>795+</strong><span>wishes granted by DII</span></div><div><strong>$7M</strong><span>raised by DII schools</span></div></div>
+    <p><a class="btn" href="https://www.ncaa.org/about/division-ii-make-wish-program" style="margin-top:16px">NCAA DII Make-A-Wish program</a></p>
+  </div>
+</section>
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:18px;perspective:900px}
+.tcard{position:relative;min-height:118px;gap:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotateY(40deg)}}
+.tcard:hover{transform:translateY(-4px) rotateX(10deg);box-shadow:0 14px 26px rgba(0,0,0,.2)}
+.tcard b{font-size:16px;padding-right:20px}.reps{display:flex;flex-wrap:wrap;gap:4px}.reps em{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--red);color:#fff}.reps em.me{background:var(--acc);color:#140a0c}.reps em.tbc{background:none;color:var(--mute);font-weight:600;padding:0}.tcard.open{opacity:.75}.tcard span{font-size:13px;color:var(--mute)}
+.tcard i{position:absolute;right:14px;top:14px;width:14px;height:14px;border-radius:50%}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filt button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+[data-design=jersey] .filt button[aria-pressed=true]{background:#fff;color:var(--red)}
+</style>
+<section class="band" id="teams">
+  <div class="wrap">
+    <h2 class="rv">Who represents your sport</h2>
+    <p>Each program sends its reps to SAAC. Names matched from the group chat to the official 2026–27 LRBears.com rosters.</p>
+    <p class="note" id="repCount"></p>
+    <div class="filt" role="group" aria-label="Filter teams"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="M">Men's</button><button aria-pressed="false" data-f="W">Women's</button><button aria-pressed="false" data-f="Fall">Fall</button><button aria-pressed="false" data-f="Winter">Winter</button><button aria-pressed="false" data-f="Spring">Spring</button></div>
+    <div class="teams" id="teamList"></div>
+    <p class="note">No rep listed yet? Your team's SAAC rep can message Sarah Burton or Patricija Nemanyte to be added.</p>
+  </div>
+</section>
+
+<style>.impact{background:linear-gradient(135deg,#1d1517,#2c0f16);color:#fff}</style>
+<section class="band impact" id="impact">
+  <div class="wrap">
+    <h2 class="rv">Bears show up for Hickory</h2>
+    <p>Before COVID, LR student-athletes logged 6,000+ service hours a year, 18th of 316 Division II schools.</p>
+    <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="stat"><strong data-n="6000" data-s="+">0</strong><span>hours in a year</span></div>
+      <div class="stat"><strong data-n="18" data-p="#">0</strong><span>of 316 DII schools</span></div>
+      <div class="stat"><strong data-n="289">0</strong><span>service opportunities</span></div>
+      <div class="stat"><strong data-n="82">0</strong><span>organizations served</span></div>
+    </div>
+    <p class="note" style="color:#cfc3c5;margin-top:14px">From Lenoir-Rhyne's community service page (pre-pandemic seasons).</p>
+  </div>
+</section>
+
+<style>
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{font-family:Oswald,sans-serif;font-size:clamp(44px,6vw,64px);color:var(--red2);line-height:1}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.hb div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.hb div i{display:block;height:100%;background:var(--red2)}
+.hb em{font-style:normal;text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td.n{text-align:right;white-space:nowrap}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;min-height:36px;font-size:18px}
+@media(max-width:760px){.log{grid-template-columns:1fr}}
+[data-layout=bento] .log{grid-template-columns:1fr}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<section class="band" id="hours">
+  <div class="wrap log">
+    <form id="f">
+      <h2 style="font-size:30px">Log service hours</h2>
+      <label>Event<input id="ev" required placeholder="Trunk or Treat"></label>
+      <div class="row2"><label>Team<select id="tm"></select></label><label>Hours<input id="hr" type="number" min="0.5" step="0.5" required></label></div>
+      <label>Date<input id="dt" type="date" required></label>
+      <button class="btn red" type="submit">Add hours</button>
+      <p class="note" style="margin:0">Saved in this browser, for a quick tally at meetings.</p>
+    </form>
+    <div>
+      <div class="total" id="tot">0</div><p style="margin-top:4px">service hours logged this season</p>
+      <div id="bars"></div>
+      <table class="stack"><thead><tr><th>Date</th><th>Event</th><th>Team</th><th>Hours</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" class="note">No hours yet. Add the first event on the left.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#0b0809;color:#b9adaf;font-size:14px;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.dz{position:fixed;right:16px;bottom:16px;z-index:40}
+.dz>button{width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#140a0c;font:700 14px Oswald,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.panel{position:absolute;right:0;bottom:66px;width:min(320px,calc(100vw - 32px));background:#1d191a;color:#f4eeee;border:1px solid #3a3133;border-radius:18px;padding:16px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.dz.open .panel{display:block;animation:pop .3s both}
+.panel h3{font-size:18px;margin:6px 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{min-height:52px;border-radius:12px;border:2px solid #3a3133;background:#141112;color:#f4eeee;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0 10px}
+.opts button[aria-pressed=true]{border-color:var(--acc)}
+.sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #fff3}
+</style>
+<footer><span>Lenoir-Rhyne University SAAC · Hickory, NC · Go Bears · <a href="https://lrbears.com/sports/2016/12/18/student-athlete-advisory-council">SAAC on LRBears.com</a></span><span>Student-run page, not an official university site.</span></footer>
+
+<div class="dz" id="dz">
+  <div class="panel" role="dialog" aria-label="Design and layout">
+    <h3>Design</h3>
+    <div class="opts" id="dOpts">
+      <button data-d="auto" type="button"><i class="sw" style="background:conic-gradient(#121011 0 50%,#fbf8f6 0)"></i>Auto</button>
+      <button data-d="arena" type="button"><i class="sw" style="background:#121011"></i>Arena</button>
+      <button data-d="gameday" type="button"><i class="sw" style="background:#fbf8f6"></i>Game Day</button>
+      <button data-d="jersey" type="button"><i class="sw" style="background:#9e1b32"></i>Jersey</button>
+    </div>
+    <h3>Layout</h3>
+    <div class="opts" id="lOpts">
+      <button data-l="story" type="button">Story</button>
+      <button data-l="bento" type="button">Bento</button>
+      <button data-l="slides" type="button">Slides</button>
+    </div>
+    <p class="note" style="margin:10px 0 0">Auto switches to Game Day in daylight and Arena after 6pm.</p>
+  </div>
+  <button type="button" id="dzBtn" aria-expanded="false" aria-label="Change design and layout">Style</button>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const START=new Date(2026,7,1),END=new Date(2027,6,31);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data from the SAAC 26-27 GroupMe ---------- */
+const EVENTS=[
+ ['2026-09-04','First SAAC meeting','10am at the pavilion (outside if athletic training is using it)'],
+ ['2026-09-18','Volleyball vs. Wingate: 50/50 raffle','7pm. Make-A-Wish buckets and the raffle kick off'],
+ ['2026-09-19','Football game day: Make-A-Wish buckets','Buckets plus a donation QR code'],
+ ['2026-09-21','Meeting and committee sign-ups','10am. Committees formed; meetings move to Fridays after this'],
+ ['2026-09-24','Aramark Supper Club','6pm four-course dinner for volunteers'],
+ ['2026-09-25','Last day for spirit posters','Poster supplies in Shuford lobby'],
+ ['2026-10-03','SAC SAAC Retreat (Oct 3–4)','Conference-wide retreat for LR volunteers'],
+ ['2026-10-09','Meeting: NCAA legislation vote','In Nichols. Every program needs a rep there to vote'],
+ ['2026-10-15','Spikeball tournament','7pm, grass field behind the stadium. $5 a team for Make-A-Wish'],
+ ['2026-10-29','Trunk or Treat','6:30–7:30pm, grass practice field. Mandatory; counts as 1 service hour'],
+ ['2026-11-06','Friday meeting + WSOC fan bus','Meeting 10am at the pavilion; women’s soccer fan bus, 8pm kickoff'],
+ ['2026-11-18','Holiday Hoops 3v3','6:45pm. $6 a team for Make-A-Wish; winners get gift cards']
+].map(a=>({d:pd(a[0]),n:a[1],x:a[2]}));
+const BOARD=[['President','Sarah Burton','Women’s Basketball'],['Co-President','Patricija Nemanyte','Also leads Social Media'],['Advisor','Katrina D','LR Athletics'],['Community Service head','Henry Stewart',''],['Social Events lead','Cooper Starcke',''],['Social Media lead','Patricija Nemanyte','']];
+const COMMITTEES=[
+ ['Social Events','Runs the Make-A-Wish tournaments and spirit events.',['Cooper Starcke','Sloan Steward','Alexa Allison','Leon Fischer','Sarah Burton','Vitor Ferreira','Aiden Miller','Geoff Turner','Vadym Rogynskyi']],
+ ['Community Service','Plans service projects and tracks hours.',['Henry Stewart (head)','Drew Beard','Mya Rivera','Sam Martin','Shem Sawy','Savannah Hughes']],
+ ['Social Media','Posts SAAC news, game-day promos and recaps.',['Patricija Nemanyte','Jessica Mikesell','Blair Tucker','Olivia Newton']],
+ ['Bears Supporting Bears','Gets teams out to cheer for each other.',['Alise Orent','Kiley Redfern','Scarlett Shuping']],
+ ['Inclusivity','Makes sure every athlete feels welcome.',['Alex Linden','Chase Bryant','Saoirse McNulty']]];
+const RULES=[['Fridays at 10am','The group voted for Fridays (13 votes to Monday’s 10). Usually at the pavilion; sometimes in Nichols.'],['Every program sends a rep','Votes on NCAA legislation need a rep from every team in the room.'],['Game-day sign-ups','Teams in season cover 1 game-day shift, teams out of season cover 2. A teammate can cover for you.'],['Mandatory events','Trunk or Treat is required for every program. If your team can’t make it, talk to an advisor.'],['Everyone helps tear down','If you didn’t set up and you’re not presenting, you help clean up. It’s our event.'],['Service counts','SAAC events like Trunk or Treat count toward your community service hours.']];
+const FUND=[['Buckets','Game-day buckets','Volunteers carry Make-A-Wish buckets at home games, with a QR code for phone donations.'],['50/50','Raffle','Half the pot to the winner, half to Make-A-Wish. First one at volleyball vs. Wingate.'],['$5','Spikeball','Pay $5 a team, play on the grass field behind the stadium, winners get gift cards.'],['$6','Holiday Hoops','3v3 basketball, $6 a team, every dollar to Make-A-Wish.']];
+const TEAMS=[['Football','M','Fall'],['Men\u2019s Soccer','M','Fall'],['Women\u2019s Soccer','W','Fall'],['Volleyball','W','Fall'],['Men\u2019s Cross Country','M','Fall'],['Women\u2019s Cross Country','W','Fall'],['Women\u2019s Triathlon','W','Fall'],['Spirit Team','C','Fall'],['Men\u2019s Basketball','M','Winter'],['Women\u2019s Basketball','W','Winter'],['Men\u2019s Swimming','M','Winter'],['Women\u2019s Swimming','W','Winter'],['Men\u2019s Track & Field','M','Spring'],['Women\u2019s Track & Field','W','Spring'],['Baseball','M','Spring'],['Softball','W','Spring'],['Men\u2019s Lacrosse','M','Spring'],['Women\u2019s Lacrosse','W','Spring'],['Men\u2019s Tennis','M','Spring'],['Women\u2019s Tennis','W','Spring'],['Men\u2019s Golf','M','Spring'],['Women\u2019s Golf','W','Spring'],['Weightlifting (club)','M','Winter']];
+const REPS={'Men\u2019s Soccer':['Addison Parker','Kendall Ingram'],'Women\u2019s Soccer':['Mya Rivera','Savannah Hughes'],'Volleyball':['Kiley Redfern'],'Men\u2019s Cross Country':['Leon Fischer','Chase Bryant'],'Women\u2019s Cross Country':['Saoirse McNulty'],'Women\u2019s Triathlon':['Alex Linden'],'Spirit Team':['Alise Orent'],'Men\u2019s Basketball':['Shem Sawy','Sam Martin'],'Women\u2019s Basketball':['Sarah Burton'],'Men\u2019s Swimming':['Brooks Higginbotham'],'Women\u2019s Swimming':['Blair Tucker'],'Men\u2019s Track & Field':['Leon Fischer'],'Women\u2019s Track & Field':['Patricija Nemanyte','Saoirse McNulty'],'Baseball':['Henry Stewart','Drew Beard'],'Softball':['Avery Kiger','Izzy Wilkins'],'Men\u2019s Lacrosse':['Cooper Starcke','Sloan Steward'],'Women\u2019s Lacrosse':['Jessica Mikesell','Olivia Newton','Jillian Daley'],'Men\u2019s Tennis':['Vitor Ferreira','Vadym Rogynskyi'],'Women\u2019s Tennis':['Alexa Allison'],'Weightlifting (club)':['Aiden Miller','Geoff Turner']};
+const SEASONCOL={Fall:'#e07a3a',Winter:'#6fa8dc',Spring:'#7cc47c'};
+
+/* ---------- design + layout switcher (auto by time of day) ---------- */
+const root=document.documentElement;let pref=store.get('saac-style',{d:'auto',l:'story'});
+function applyStyle(){const h=new Date().getHours();const d=pref.d==='auto'?(h>=7&&h<18?'gameday':'arena'):pref.d;root.dataset.design=d;root.dataset.layout=pref.l;
+ document.querySelectorAll('#dOpts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===pref.d));document.querySelectorAll('#lOpts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===pref.l));
+ window.__recolor&&window.__recolor();layoutCar&&layoutCar()}
+$('dOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pref.d=b.dataset.d;store.set('saac-style',pref);applyStyle()});
+$('lOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pref.l=b.dataset.l;store.set('saac-style',pref);applyStyle()});
+$('dzBtn').addEventListener('click',()=>{const o=$('dz').classList.toggle('open');$('dzBtn').setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('dz').classList.remove('open');$('dzBtn').setAttribute('aria-expanded',false)}});
+
+/* ---------- hero title letters ---------- */
+$('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span style="animation-delay:${i*.12}s">${w}</span>`).join(' ');
+
+/* ---------- glance stats (computed) ---------- */
+const members=COMMITTEES.reduce((a,c)=>a+c[2].length,0),wishN=EVENTS.filter(e=>/Make-A-Wish/.test(e.n+e.x)).length;
+$('glanceStats').innerHTML=[[40,'members in the group'],[COMMITTEES.length,'committees'],[members,'committee seats filled'],[EVENTS.length,'events this fall'],[wishN,'Make-A-Wish events'],[TEAMS.filter(t=>REPS[t[0]]).length,'teams with a named rep'],[EVENTS.filter(e=>/meeting/i.test(e.n)).length,'meetings on the record'],[1,'mandatory event']].map(s=>`<div class="stat rv"><strong data-n="${s[0]}">0</strong><span>${s[1]}</span></div>`).join('');
+
+/* ---------- board with 3D tilt ---------- */
+const ini=n=>n.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+$('boardGrid').innerHTML=BOARD.map(r=>`<div class="off rv"><div class="av">${r[1]==='Open seat'?'+':esc(ini(r[1]))}</div><small>${esc(r[0])}</small><div class="nm">${esc(r[1])}</div><div class="sp">${esc(r[2])}</div></div>`).join('');
+const tilt=sel=>document.querySelectorAll(sel).forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+tilt('.off');tilt('.stat');
+
+/* ---------- committee 3D carousel (auto-rotates) ---------- */
+$('spin').innerHTML=COMMITTEES.map(c=>`<div class="cc"><span class="n">${c[2].length}</span><h3>${c[0]}</h3><p>${c[1]}</p><ul>${c[2].map(n=>`<li class="${n==='Vadym Rogynskyi'?'me':''}">${esc(n)}</li>`).join('')}</ul></div>`).join('');
+let ang=0,target=0,paused=false;const step=360/COMMITTEES.length;
+var layoutCar=function(){const narrow=innerWidth<=700;const R=narrow?0:Math.round(140/Math.tan(Math.PI/COMMITTEES.length))+40;
+ document.querySelectorAll('.cc').forEach((c,i)=>c.style.transform=narrow?'':`rotateY(${i*step}deg) translateZ(${R}px)`);window.__R=R};
+layoutCar();addEventListener('resize',layoutCar);
+$('car').addEventListener('pointerenter',()=>paused=true);$('car').addEventListener('pointerleave',()=>paused=false);
+$('prev').addEventListener('click',()=>target+=step);$('next').addEventListener('click',()=>target-=step);
+setInterval(()=>{if(!paused&&!reduce)target-=step},3800);
+(function spinLoop(){ang+=(target-ang)*.06;if(innerWidth>700)$('spin').style.transform=`translateZ(${-(window.__R||0)}px) rotateY(${ang}deg)`;requestAnimationFrame(spinLoop)})();
+
+/* ---------- rules ---------- */
+$('ruleGrid').innerHTML=RULES.map(r=>`<div class="rule rv"><b>${r[0]}</b>${r[1]}</div>`).join('');
+
+/* ---------- Make-A-Wish flip cards ---------- */
+$('flips').innerHTML=FUND.map(f=>`<button class="flip rv" type="button" aria-label="${esc(f[1])}: ${esc(f[2])}"><div><div class="f"><strong>${f[0]}</strong><b>${f[1]}</b></div><div class="b">${f[2]}</div></div></button>`).join('');
+$('flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('on')});
+let fi=0;setInterval(()=>{if(reduce)return;const fs=document.querySelectorAll('.flip');fs.forEach(f=>f.classList.remove('on'));fs[fi%fs.length]?.classList.add('on');fi++},3000);
+
+/* ---------- hero chip: athletic season + semester phase, by date ---------- */
+function phase(d){const m=d.getMonth(),day=d.getDate();const sea=(m>=7&&m<=10)?'Fall sports season':(m===11||m<=1)?'Winter sports season':'Spring sports season';
+ const sem=(m===11&&day>=12)||(m===0&&day<12)?'Winter break':m===11?'Finals season':(m>=7&&m<=10)?'Fall semester':(m>=0&&m<=4)?'Spring semester':'Summer';return[sea,sem]}
+const ph=phase(new Date());$('chip').innerHTML=`<i></i>${ph[0]} · ${ph[1]}`;
+
+/* ---------- ticker (auto facts) ---------- */
+const facts=[['President','Sarah Burton, Women\u2019s Basketball'],['Co-President','Patricija Nemanyte'],['Meetings','Fridays 10am, usually at the pavilion'],['This fall',EVENTS.length+' SAAC events'],['Make-A-Wish','buckets, 50/50, Spikeball, Holiday Hoops'],['Trunk or Treat','mandatory, counts as 1 service hour'],['Committees',COMMITTEES.map(c=>c[0]).join(' · ')],['Retreat','SAC SAAC Retreat, Oct 3–4'],['Rule','in season 1 sign-up, out of season 2']];
+const tk=facts.map(f=>`<span><b>${esc(f[0])}</b>${esc(f[1])}</span>`).join('');$('tickIn').innerHTML=tk+tk;
+
+/* ---------- 3D member sphere ---------- */
+(function(){const names=[...new Set(BOARD.map(b=>b[1]).filter(n=>n!=='Open seat').concat(...COMMITTEES.map(c=>c[2].map(n=>n.replace(' (head)','')))))];
+ const leaders=new Set(BOARD.map(b=>b[1]));const box=$('sph');$('memN').textContent=names.length;
+ const els=names.map(n=>{const e=document.createElement('span');e.textContent=n;if(n==='Vadym Rogynskyi')e.className='me';else if(leaders.has(n))e.className='ld';box.appendChild(e);return e});
+ const N=names.length,pts=names.map((_,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=i*2.39996;return[Math.cos(t)*r,y,Math.sin(t)*r]});
+ let ax=.3,ay=0,vx=0,vy=.004,drag=null;
+ box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag.x)*.0008;vx=(e.clientY-drag.y)*.0008;drag={x:e.clientX,y:e.clientY}});
+ box.addEventListener('pointerup',()=>drag=null);
+ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(box);
+ (function loop(){requestAnimationFrame(loop);if(!vis)return;if(!reduce){ay+=vy;ax+=vx;if(!drag){vy+=(.004-vy)*.02;vx*=.95}}
+  const R=Math.min(box.clientWidth,box.clientHeight)*.42,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+  pts.forEach((p,i)=>{let x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1]*cx-z*sx;z=p[1]*sx+z*cx;const s=(z+2)/3;
+   els[i].style.transform=`translate(-50%,-50%) translate3d(${x*R*1.25}px,${y*R}px,0) scale(${s})`;els[i].style.opacity=.25+.75*(z+1)/2;els[i].style.zIndex=Math.round((z+1)*50)})})()})();
+
+/* ---------- auto calendar ---------- */
+const SKIP=['2026-10-30','2026-11-20','2026-11-27'];const MEET=[];
+for(let d=new Date(2026,8,25);d<=new Date(2026,11,4);d.setDate(d.getDate()+7)){if(!SKIP.includes(ymd(d))&&!EVENTS.some(e=>ymd(e.d)===ymd(d)))MEET.push(ymd(d))}
+const nowD=new Date();let cm=new Date(nowD.getFullYear(),nowD.getMonth(),1);
+function renderCal(){const y=cm.getFullYear(),m=cm.getMonth();$('cTitle').textContent=cm.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dn">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div class="dy o"></div>';
+ for(let d=1;d<=days;d++){const k=ymd(new Date(y,m,d)),ev=EVENTS.find(e=>ymd(e.d)===k),mt=MEET.includes(k),td=k===ymd(nowD);
+  h+=`<div class="dy ${ev?'ev':''} ${mt?'mt':''} ${td?'td':''}" style="animation-delay:${d*.012}s" ${ev?`title="${esc(ev.n)}"`:''}>${d}</div>`}
+ $('cGrid').innerHTML=h;
+ const list=EVENTS.filter(e=>e.d.getMonth()===m&&e.d.getFullYear()===y).map(e=>({d:e.d,n:e.n,x:e.x})).concat(MEET.filter(k=>{const d=pd(k);return d.getMonth()===m&&d.getFullYear()===y}).map(k=>({d:pd(k),n:'Usual Friday meeting',x:'10am, pavilion (check GroupMe)'}))).sort((a,b)=>a.d-b.d);
+ $('agT').textContent=cm.toLocaleDateString('en-US',{month:'long'})+' at a glance';
+ $('agenda').innerHTML=list.length?list.map(e=>`<div class="ag"><b>${fmt(e.d)} · ${esc(e.n)}</b><span>${esc(e.x)}</span></div>`).join(''):'<div class="ag"><b>Nothing posted yet</b><span>Watch the GroupMe for winter and spring events.</span></div>'}
+$('cPrev').addEventListener('click',()=>{cm.setMonth(cm.getMonth()-1);renderCal()});$('cNext').addEventListener('click',()=>{cm.setMonth(cm.getMonth()+1);renderCal()});
+$('cGrid').addEventListener('click',e=>{const d=e.target.closest('.dy.ev');if(!d)return;const k=ymd(new Date(cm.getFullYear(),cm.getMonth(),+d.textContent));const i=[...$('agenda').children].findIndex(a=>a.textContent.startsWith(fmt(pd(k))));const a=$('agenda').children[i];if(a){a.animate([{transform:'scale(1.04)',background:'var(--acc)'},{transform:'none'}],{duration:800})}});
+renderCal();
+
+/* ---------- teams ---------- */
+let tf='all';
+function renderTeams(){$('teamList').innerHTML=TEAMS.filter(t=>tf==='all'||t[1]===tf||t[2]===tf||(tf!=='all'&&t[1]==='C'&&'MW'.includes(tf))).map((t,i)=>{const rp=REPS[t[0]]||[];return `<div class="tcard ${rp.length?'':'open'}" style="animation-delay:${i*.03}s"><i style="background:${SEASONCOL[t[2]]}"></i><b>${t[0]}</b><div class="reps">${rp.length?rp.map(n=>`<em class="${n==='Vadym Rogynskyi'?'me':''}">${esc(n)}</em>`).join(''):'<em class="tbc">Rep to be confirmed</em>'}</div><span>${t[2]} · ${t[1]==='M'?'Men':t[1]==='W'?'Women':'Co-ed'}</span></div>`}).join('');
+ const n=TEAMS.filter(t=>REPS[t[0]]).length;$('repCount').textContent=`${n} of ${TEAMS.length} programs have a named rep on this page`}
+document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTeams()});
+renderTeams();
+
+/* ---------- countdown: next event, else next Friday 10am meeting ---------- */
+const last={};
+function setN(id,v){if(last[id]!==v){$(id).textContent=v;if(!reduce&&last[id]!==undefined){$(id).classList.remove('flip');void $(id).offsetWidth;$(id).classList.add('flip')}last[id]=v}}
+function tick(){
+ const now=new Date(),h=now.getHours();
+ $('greet').textContent=`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, Bears · ${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · next up`;
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let nx=EVENTS.find(e=>e.d>=today),t,name,info;
+ if(nx){t=new Date(nx.d);t.setHours(18);name=nx.n;info=fmt(nx.d)+' · '+nx.x}
+ else{t=new Date(now);t.setHours(10,0,0,0);let add=(5-t.getDay()+7)%7;if(add===0&&now>t)add=7;t.setDate(t.getDate()+add);name='Friday SAAC meeting';info=fmt(t)+' · 10am, usually at the pavilion. Check GroupMe in case it moves'}
+ let ms=Math.max(0,t-now);$('nxName').textContent=name;$('nxDate').textContent=info;
+ const d=Math.floor(ms/864e5);ms-=d*864e5;const hh=Math.floor(ms/36e5);ms-=hh*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;
+ setN('cdD',d);setN('cdH',hh);setN('cdM',m);setN('cdS',Math.floor(ms/1e3));
+ const p=Math.min(1,Math.max(0,(now-START)/(END-START)));$('seasonBar').style.width=(p*100).toFixed(1)+'%';
+ const done=EVENTS.filter(e=>e.d<today).length,lastEv=[...EVENTS].reverse().find(e=>e.d<today);
+ $('seasonTxt').textContent=`${Math.round(p*100)}% through the 2026–27 year · ${done} of ${EVENTS.length} fall events done`+(lastEv?` · ${Math.round((today-lastEv.d)/864e5)} days since ${lastEv.n}`:'');
+ window.__seasonP=p}
+tick();setInterval(tick,1000);
+
+/* ---------- season scrubber + autoplay (the 4th dimension) ---------- */
+const tl=$('tl'),todayIdx=Math.max(0,Math.min(364,Math.round((new Date()-START)/864e5)));tl.value=todayIdx;
+const dayToDate=i=>{const d=new Date(START);d.setDate(d.getDate()+Number(i));return d};
+function renderDeck(){const cur=dayToDate(tl.value);$('tlDate').textContent=fmt(cur)+', '+cur.getFullYear();const ni=EVENTS.findIndex(e=>e.d>=cur);
+ $('deck').innerHTML=EVENTS.map((e,i)=>`<div class="evc ${e.d<cur?'past':''} ${i===ni?'now':''}"><div class="d">${fmt(e.d)}</div><h3>${esc(e.n)}</h3><p>${esc(e.x)}</p>${e.d<cur?'<span class="tag">Done</span>':i===ni?'<span class="tag" style="background:var(--acc);color:#140a0c">Up next</span>':''}</div>`).join('');
+ window.__scrubP=tl.value/364}
+tl.addEventListener('input',()=>{stopPlay();renderDeck()});renderDeck();
+let playing=null;function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=null;$('play').textContent='▶ Play season'}}
+function play(){if(playing){stopPlay();return}if(reduce){tl.value=todayIdx;renderDeck();return}
+ const from=0,to=Math.max(todayIdx,130),t0=performance.now(),dur=6000;$('play').textContent='❚❚ Pause';
+ const f=t=>{const k=Math.min(1,(t-t0)/dur);tl.value=Math.round(from+(to-from)*k);renderDeck();if(k<1)playing=requestAnimationFrame(f);else stopPlay()};playing=requestAnimationFrame(f)}
+$('play').addEventListener('click',play);
+let autoPlayed=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!autoPlayed){autoPlayed=true;play()}},{threshold:.35}).observe($('season'));
+
+/* ---------- reveal + count-up + nav highlight + progress bar ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%6)*.07+'s';rio.observe(e)});
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);const el=en.target,n=+el.dataset.n,t0=performance.now();
+ const st=t=>{const k=reduce?1:Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=(el.dataset.p||'')+v.toLocaleString()+(k===1?(el.dataset.s||''):'');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(e=>cio.observe(e));
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let cur='';document.querySelectorAll('#m>section').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+/* ---------- service log ---------- */
+const tm=$('tm');tm.innerHTML=TEAMS.map(t=>t[0]).concat('All teams / SAAC').map(t=>`<option>${esc(t)}</option>`).join('');
+$('dt').value=ymd(new Date());let log=store.get('saac-hours',[]);
+function renderLog(){const tot=log.reduce((a,b)=>a+b.h,0);$('tot').textContent=tot%1?tot.toFixed(1):tot;
+ const by={};log.forEach(e=>by[e.t]=(by[e.t]||0)+e.h);const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?.[1]||1;
+ $('bars').innerHTML=top.map(([t,h])=>`<div class="hb"><span>${esc(t)}</span><div><i style="width:${h/mx*100}%"></i></div><em>${h}</em></div>`).join('');
+ $('rows').innerHTML=log.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<tr><td class="n">${esc(e.d)}</td><td>${esc(e.e)}</td><td>${esc(e.t)}</td><td class="n">${e.h}</td><td><button class="x" data-id="${e.id}" aria-label="Remove">×</button></td></tr>`).join('');
+ $('empty').style.display=log.length?'none':'block'}
+$('f').addEventListener('submit',ev=>{ev.preventDefault();const h=parseFloat($('hr').value);if(!(h>0))return;log.push({id:Date.now(),e:$('ev').value.trim(),t:tm.value,h,d:$('dt').value});store.set('saac-hours',log);$('ev').value='';$('hr').value='';renderLog()});
+$('rows').addEventListener('click',ev=>{const b=ev.target.closest('.x');if(!b)return;log=log.filter(e=>String(e.id)!==b.dataset.id);store.set('saac-hours',log);renderLog()});
+renderLog();
+
+applyStyle();setInterval(()=>{if(pref.d==='auto')applyStyle()},60000);
+
+/* ---------- 3D arena ---------- */
+(function(){
+ if(!window.THREE)return;const cv=$('arena');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+ R.setPixelRatio(Math.min(2,devicePixelRatio));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,120);
+ S.add(new THREE.AmbientLight(0xffffff,.5));const kl=new THREE.DirectionalLight(0xffffff,1.1);kl.position.set(5,8,6);S.add(kl);
+ const rl=new THREE.PointLight(0xff3355,1.8,30);rl.position.set(-6,-2,4);S.add(rl);const gl=new THREE.PointLight(0xf2c14e,1.2,25);gl.position.set(6,3,-4);S.add(gl);
+ const G=new THREE.Group();S.add(G);
+ const med=new THREE.Group();G.add(med);
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.35,64),new THREE.MeshStandardMaterial({color:0x9e1b32,metalness:.6,roughness:.3}));disc.rotation.x=Math.PI/2;med.add(disc);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.72,.12,16,80),new THREE.MeshStandardMaterial({color:0xf2c14e,metalness:.9,roughness:.25}));med.add(rim);
+ const pm=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.2,roughness:.4});
+ [[0,-.3,.55,1.15,.9],[-.62,.35,.22,1,1.25],[-.22,.68,.22,1,1.25],[.22,.68,.22,1,1.25],[.62,.35,.22,1,1.25]].forEach(([x,y,r,sx,sy])=>[.2,-.2].forEach(z=>{const t=new THREE.Mesh(new THREE.SphereGeometry(r,24,12),pm);t.scale.set(sx,sy,.35);t.position.set(x,y,z);med.add(t)}));
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.3,.02,8,120),new THREE.MeshBasicMaterial({color:0xf2c14e,transparent:true,opacity:.5}));med.add(halo);
+ const ringR=4.6,base=new THREE.Mesh(new THREE.TorusGeometry(ringR,.04,8,200),new THREE.MeshBasicMaterial({color:0x6a5a5d}));base.rotation.x=Math.PI/2;G.add(base);
+ const p=Math.max(.001,window.__seasonP||0),lit=new THREE.Mesh(new THREE.TorusGeometry(ringR,.09,10,200,Math.PI*2*p),new THREE.MeshBasicMaterial({color:0xf2c14e}));lit.rotation.x=Math.PI/2;G.add(lit);
+ const marks=EVENTS.map(e=>{const q=(e.d-START)/(END-START),a=q*Math.PI*2,m=new THREE.Mesh(new THREE.OctahedronGeometry(.17),new THREE.MeshStandardMaterial({color:0xf2c14e,emissive:0x553300}));m.position.set(Math.cos(a)*ringR,0,-Math.sin(a)*ringR);m.userData={label:fmt(e.d)+' · '+e.n,a};G.add(m);return m});
+ const comet=new THREE.Mesh(new THREE.SphereGeometry(.22,24,16),new THREE.MeshBasicMaterial({color:0xffffff}));G.add(comet);
+ const trailN=24,trail=[];for(let i=0;i<trailN;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.16*(1-i/trailN),12,8),new THREE.MeshBasicMaterial({color:0xf2c14e,transparent:true,opacity:.6*(1-i/trailN)}));G.add(s);trail.push(s)}
+ const orbs=TEAMS.map((t,i)=>{const col=new THREE.Color(SEASONCOL[t[2]]);const m=new THREE.Mesh(new THREE.SphereGeometry(t[0]==='Football'?.34:.26,24,16),new THREE.MeshStandardMaterial({color:col,metalness:.3,roughness:.35,emissive:col.clone().multiplyScalar(.2)}));
+  m.userData={label:t[0]+(REPS[t[0]]?' · '+REPS[t[0]].join(', '):''),r:2.6+(i%3)*.55,sp:.18+(i%5)*.03,ph:i/TEAMS.length*Math.PI*2,tilt:(i%4-1.5)*.35};G.add(m);return m});
+ const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<700;i++)sp.push((Math.random()-.5)*70,(Math.random()-.5)*44,-8-Math.random()*36);sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+ const starM=new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.65});const stars=new THREE.Points(sg,starM);S.add(stars);
+ const cg=new THREE.BufferGeometry(),cp=[],cc=[];const pal=[new THREE.Color(0x9e1b32),new THREE.Color(0xf2c14e),new THREE.Color(0xffffff)];
+ for(let i=0;i<260;i++){cp.push((Math.random()-.5)*16,Math.random()*12-4,(Math.random()-.5)*10);const c=pal[i%3];cc.push(c.r,c.g,c.b)}
+ cg.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));cg.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));
+ const conf=new THREE.Points(cg,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,opacity:.85}));S.add(conf);
+ const seaCol=[0x7cc47c,0x7cc47c,0x7cc47c,0x7cc47c,0x7cc47c,0x7cc47c,0x7cc47c,0xe07a3a,0xe07a3a,0xe07a3a,0xe07a3a,0x6fa8dc][new Date().getMonth()];const sl=new THREE.PointLight(seaCol,1.6,26);sl.position.set(0,6,2);S.add(sl);
+ window.__recolor=()=>{const light=root.dataset.design==='gameday';starM.color.set(light?0x9e1b32:0xffffff);starM.opacity=light?.35:.65;base.material.color.set(light?0xcbb7bb:0x6a5a5d);comet.material.color.set(light?0x9e1b32:0xffffff)};window.__recolor();
+ let rx=.28,ry=0,drag=null,auto=true,mouse=new THREE.Vector2(-9,-9),par=new THREE.Vector2();const ray=new THREE.Raycaster(),tip=$('tip');
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx,ry};auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);par.copy(mouse);tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
+  if(drag){ry=drag.ry+(e.clientX-drag.x)*.008;rx=Math.max(-.6,Math.min(1,drag.rx+(e.clientY-drag.y)*.006))}});
+ cv.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>auto=true,2500)});
+ cv.addEventListener('pointerleave',()=>{mouse.set(-9,-9);tip.style.opacity=0});
+ let baseZ=11;function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;baseZ=w<600?15:11;C.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(cv);size();
+ let t0=performance.now(),comA=0,visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(cv);
+ function loop(t){requestAnimationFrame(loop);if(!visible)return;
+  const dt=reduce?0:Math.min(.05,(t-t0)/1000);t0=t;const T=reduce?0:t/1000;
+  const sc=Math.min(1,scrollY/Math.max(1,cv.clientHeight));
+  if(auto&&!reduce)ry+=dt*.12;G.rotation.set(rx+sc*.6,ry,0);
+  C.position.set(par.x*.6,2.2+par.y*.4+sc*3,baseZ+sc*6);C.lookAt(0,sc*-1,0);
+  med.rotation.y=Math.sin(T*.6)*.5;med.position.y=Math.sin(T*1.2)*.12;halo.rotation.z=T*.4;halo.scale.setScalar(1+Math.sin(T*2)*.04);
+  const sa=(window.__scrubP||0)*Math.PI*2;comA+=(sa-comA)*.08;
+  comet.position.set(Math.cos(comA)*ringR,0,-Math.sin(comA)*ringR);
+  trail.forEach((s,i)=>{const a=comA-i*.035;s.position.set(Math.cos(a)*ringR,0,-Math.sin(a)*ringR)});
+  marks.forEach(m=>{const near=Math.abs(m.userData.a-comA)<.12;m.scale.setScalar(near?1.8:1);m.rotation.y=T*2});
+  orbs.forEach(o=>{const u=o.userData,a=u.ph+T*u.sp+sa*.15;o.position.set(Math.cos(a)*u.r,Math.sin(a*2)*.25+u.tilt,Math.sin(a)*u.r)});
+  const pos=cg.attributes.position;for(let i=0;i<pos.count;i++){let y=pos.getY(i)-dt*(.4+(i%7)*.08);if(y<-5)y=8;pos.setY(i,y);pos.setX(i,pos.getX(i)+Math.sin(T+i)*.002)}pos.needsUpdate=true;
+  stars.rotation.y=T*.01;
+  ray.setFromCamera(mouse,C);const hit=ray.intersectObjects(orbs.concat(marks))[0];
+  if(hit){tip.textContent=hit.object.userData.label;tip.style.opacity=1}else tip.style.opacity=0;
+  R.render(S,C)}
+ requestAnimationFrame(loop);
+})();
+}
+</script>
+</body>
+</html>

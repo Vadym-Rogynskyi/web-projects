@@ -73,6 +73,7 @@ Interactive websites by Vadym Rogynskyi.
 | [LR Club Trade Simulator](lr-trade-simulator/) | A 3D trading floor for the Lenoir-Rhyne Investment Club: trade S&P 500 stocks, futures, Treasuries, FX and crypto with a $1M paper portfolio. |
 | [Serve Lab](serve-lab/) | Design a tennis serve and watch gravity, air drag, Magnus spin and the bounce play out millisecond by millisecond in 3D. |
 | [Optic Yellow](optic-yellow/) | A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics. |
+| [LR SAAC 2026–27](saac-26-27/) | The Lenoir-Rhyne Student-Athlete Advisory Committee in 3D: leadership, committees, team reps, a self-building calendar and a season timeline. |
 
 The sites have no build step. Open a project's `index.html` in a browser, or view it live on GitHub Pages.
 
