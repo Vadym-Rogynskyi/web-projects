@@ -13,7 +13,8 @@ function draw(){let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devi
 for(let k=-32;k<=32;k+=4){line([k,-23,-32],[k,-23,32],'#ffffff12');line([-32,-23,k],[32,-23,k],'#ffffff12')}
 for(let j=0;j<80;j++){const q=(i,r)=>[r*Math.cos(i*PI/40),(i/80-.5)*v*3,r*Math.sin(i*PI/40)];face([q(j,14),q(j,24),q(j+1,24),q(j+1,14)],j%8===0?ink:soft)}
 queue.sort((a,b)=>a[0]-b[0]);for(const [,p,col,weight,fill] of queue){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.stroke()}}
-function refresh(){v=Number(range.value);document.querySelector('#setting').textContent=v+' '+CFG.unit;document.querySelector('#result').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(100*v/(16*Math.PI));draw()}
+function measure(v){return 100*v/(16*Math.PI)}
+function refresh(){v=Number(range.value);document.querySelector('#setting').textContent=v+' '+CFG.unit;document.querySelector('#result').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(measure(v));renderComparison(v);draw()}
 function states(){auto.textContent=sweep?'Pause sweep':'Sweep settings';orbit.textContent=spin?'Pause orbit':'Orbit model';auto.setAttribute('aria-pressed',sweep);orbit.setAttribute('aria-pressed',spin)}
 function animate(ts){if(!document.hidden && ts-last>=48){const dt=Math.min(0.1,(ts-last)/1000);last=ts;if(spin)yaw+=dt*.18;if(sweep){clock+=dt;if(clock>=.7){clock=0;range.value=v+step>Number(range.max)+1e-8?range.min:Math.round((v+step)*100)/100;refresh()}}if(spin)draw()}requestAnimationFrame(animate)}
 range.oninput=()=>{sweep=false;states();refresh()};auto.onclick=()=>{sweep=!sweep;states()};orbit.onclick=()=>{spin=!spin;states()};document.querySelector('#turn').onclick=()=>{yaw+=PI/6;draw()};

@@ -13,7 +13,8 @@ function draw(){let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devi
 for(let k=-32;k<=32;k+=4){line([k,-23,-32],[k,-23,32],'#ffffff12');line([-32,-23,k],[32,-23,k],'#ffffff12')}
 ring(25,0,soft);ring(29,-1,soft);ring(12,-1,soft);for(let k=0;k<v;k++){let a=2*PI*k/v,x=25*Math.cos(a),z=25*Math.sin(a);curve(24,t=>[x+1.5*Math.cos(t*2*PI),0,z+1.5*Math.sin(t*2*PI)],ink,2)}line([25,0,0],[25*Math.cos(2*PI/v),0,25*Math.sin(2*PI/v)],ink,4);
 queue.sort((a,b)=>a[0]-b[0]);for(const [,p,col,weight,fill] of queue){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.stroke()}}
-function refresh(){v=Number(range.value);document.querySelector('#setting').textContent=v+' '+CFG.unit;document.querySelector('#result').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(100*Math.sin(Math.PI/v));draw()}
+function measure(v){return 100*Math.sin(Math.PI/v)}
+function refresh(){v=Number(range.value);document.querySelector('#setting').textContent=v+' '+CFG.unit;document.querySelector('#result').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(measure(v));renderComparison(v);draw()}
 function states(){auto.textContent=sweep?'Pause sweep':'Sweep settings';orbit.textContent=spin?'Pause orbit':'Orbit model';auto.setAttribute('aria-pressed',sweep);orbit.setAttribute('aria-pressed',spin)}
 function animate(ts){if(!document.hidden && ts-last>=48){const dt=Math.min(0.1,(ts-last)/1000);last=ts;if(spin)yaw+=dt*.18;if(sweep){clock+=dt;if(clock>=.7){clock=0;range.value=v+step>Number(range.max)+1e-8?range.min:Math.round((v+step)*100)/100;refresh()}}if(spin)draw()}requestAnimationFrame(animate)}
 range.oninput=()=>{sweep=false;states();refresh()};auto.onclick=()=>{sweep=!sweep;states()};orbit.onclick=()=>{spin=!spin;states()};document.querySelector('#turn').onclick=()=>{yaw+=PI/6;draw()};
