@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Send a bit through a noisy channel and see how repeating it changes the chance of a decoding error.">
+<meta property="og:title" content="Signal Repair">
+<meta property="og:description" content="Send a bit through a noisy channel and see how repeating it changes the chance of a decoding error.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/signal-repair/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Signal Repair — Recover a noisy signal.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="signal-repair" style="--accent:#ffc2e2">
+<header><a class="wordmark" href="#">◈ SIGNAL REPAIR</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">ERROR-CORRECTING CODES</p><h1 id="title">Recover a noisy signal.</h1><p class="lead">Send a bit through a noisy channel and see how repeating it changes the chance of a decoding error.</p><p class="summary"><strong id="metric">4.371%</strong><span id="metric-label">Probability of a wrong majority decision</span></p></div>
+<figure><div class="hud"><span>ERROR-CORRECTING CODES</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Signal Repair diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">One information bit uses 5 channel uses. The display draws one example transmission at a time.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">Bit flip probability <output for="parameter-0" id="value-0">18 %</output></label><input id="parameter-0" type="range" min="0" max="50" step="1" value="18"><label for="parameter-1">Repetition copies <output for="parameter-1" id="value-1">5</output></label><input id="parameter-1" type="range" min="1" max="9" step="2" value="5"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>Each copy flips independently with probability p. Majority decoding fails when more than half the copies flip. The percentage sums those terms of the binomial distribution. Repetition adds redundancy and reduces the information sent per channel use.</p><a href="https://en.wikipedia.org/wiki/Repetition_code">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Signal Repair · Interactive exhibit</span></footer>
+</body>
+</html>

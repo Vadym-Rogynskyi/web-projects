@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Change a classifier’s threshold and see how false alarms and missed positives respond.">
+<meta property="og:title" content="Precision–Recall Studio">
+<meta property="og:description" content="Change a classifier’s threshold and see how false alarms and missed positives respond.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/precision-recall-studio/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Precision–Recall Studio — Move the decision line.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="precision-recall-studio" style="--accent:#d7baff">
+<header><a class="wordmark" href="#">◈ PRECISION–RECALL STUDIO</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">AI MODEL EVALUATION</p><h1 id="title">Move the decision line.</h1><p class="lead">Change a classifier’s threshold and see how false alarms and missed positives respond.</p><p class="summary"><strong id="metric">64.6%</strong><span id="metric-label">Precision at this decision threshold</span></p></div>
+<figure><div class="hud"><span>AI MODEL EVALUATION</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Precision–Recall Studio diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Recall: 65.2%. False-positive rate: 16.8%.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">Decision threshold <output for="parameter-0" id="value-0">59 %</output></label><input id="parameter-0" type="range" min="0" max="100" step="1" value="59"><label for="parameter-1">Positive share <output for="parameter-1" id="value-1">32 %</output></label><input id="parameter-1" type="range" min="1" max="99" step="1" value="32"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>This illustrative scorer uses Beta(2,1) for positive scores and Beta(1,2) for negative scores. Recall is the fraction of positives flagged. Precision is the fraction of flags that are positive. At a threshold of 1 there are no flags, so precision is undefined.</p><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Precision–Recall Studio · Interactive exhibit</span></footer>
+</body>
+</html>

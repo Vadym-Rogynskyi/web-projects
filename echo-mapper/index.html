@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Watch a simplified time-of-flight sensor turn the delay of a returning light pulse into distance.">
+<meta property="og:title" content="Echo Mapper">
+<meta property="og:description" content="Watch a simplified time-of-flight sensor turn the delay of a returning light pulse into distance.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/echo-mapper/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Echo Mapper — Measure with a pulse.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="echo-mapper" style="--accent:#95f4ae">
+<header><a class="wordmark" href="#">◈ ECHO MAPPER</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">SENSING TECHNOLOGY</p><h1 id="title">Measure with a pulse.</h1><p class="lead">Watch a simplified time-of-flight sensor turn the delay of a returning light pulse into distance.</p><p class="summary"><strong id="metric">53.96 m</strong><span id="metric-label">Range inferred from the rounded delay</span></p></div>
+<figure><div class="hud"><span>SENSING TECHNOLOGY</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Echo Mapper diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">True round-trip time: 360.25 ns. Range error: -0.037 m.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">Target range <output for="parameter-0" id="value-0">54 m</output></label><input id="parameter-0" type="range" min="5" max="100" step="1" value="54"><label for="parameter-1">Timing increment <output for="parameter-1" id="value-1">1 ns</output></label><input id="parameter-1" type="range" min="0.1" max="5" step="0.1" value="1"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>The pulse travels to the target and back. Distance is cΔt/2, using c = 299,792,458 m/s. The sensor rounds the round-trip delay to the nearest selected timing increment. Playback is slowed for viewing. Real systems also account for signal strength and sensor noise.</p><a href="https://oceanservice.noaa.gov/facts/lidar.html">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Echo Mapper · Interactive exhibit</span></footer>
+</body>
+</html>

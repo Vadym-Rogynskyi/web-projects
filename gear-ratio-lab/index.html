@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Mesh two gears and watch the output spin faster or slower as you change the number of teeth.">
+<meta property="og:title" content="Gear Ratio Lab">
+<meta property="og:description" content="Mesh two gears and watch the output spin faster or slower as you change the number of teeth.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/gear-ratio-lab/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Gear Ratio Lab — Trade speed for torque.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="gear-ratio-lab" style="--accent:#ffd280">
+<header><a class="wordmark" href="#">◈ GEAR RATIO LAB</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">MECHANICAL ENGINEERING</p><h1 id="title">Trade speed for torque.</h1><p class="lead">Mesh two gears and watch the output spin faster or slower as you change the number of teeth.</p><p class="summary"><strong id="metric">60 rpm</strong><span id="metric-label">Driven gear speed</span></p></div>
+<figure><div class="hud"><span>MECHANICAL ENGINEERING</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Gear Ratio Lab diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Ideal torque multiplier: 2×. The gears rotate in opposite directions.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">Drive gear teeth <output for="parameter-0" id="value-0">16</output></label><input id="parameter-0" type="range" min="12" max="36" step="1" value="16"><label for="parameter-1">Driven gear teeth <output for="parameter-1" id="value-1">32</output></label><input id="parameter-1" type="range" min="12" max="48" step="1" value="32"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>The gears share a tooth pitch and are shown as schematic pitch circles with teeth. The input speed is fixed at 120 rpm. The driven gear turns in the opposite direction at 120 × drive teeth / driven teeth. Ideal torque scales by the inverse speed ratio.</p><a href="https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Gear Ratio Lab · Interactive exhibit</span></footer>
+</body>
+</html>

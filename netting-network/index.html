@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Compare three directed obligations with the smaller set of payments needed to settle the same net positions.">
+<meta property="og:title" content="Netting Network">
+<meta property="og:description" content="Compare three directed obligations with the smaller set of payments needed to settle the same net positions.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/netting-network/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Netting Network — Settle the difference.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="netting-network" style="--accent:#91e5ff">
+<header><a class="wordmark" href="#">◈ NETTING NETWORK</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">PAYMENTS AND CLEARING</p><h1 id="title">Settle the difference.</h1><p class="lead">Compare three directed obligations with the smaller set of payments needed to settle the same net positions.</p><p class="summary"><strong id="metric">81.8%</strong><span id="metric-label">Reduction in gross payment volume</span></p></div>
+<figure><div class="hud"><span>PAYMENTS AND CLEARING</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Netting Network diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Gross: $220k. Net settlement: $40k.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">A owes B <output for="parameter-0" id="value-0">95 $k</output></label><input id="parameter-0" type="range" min="0" max="150" step="1" value="95"><label for="parameter-1">B owes C <output for="parameter-1" id="value-1">70 $k</output></label><input id="parameter-1" type="range" min="0" max="150" step="1" value="70"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>C owes A a fixed $55,000. Each net balance is incoming minus outgoing obligations. The illustration assumes a common currency, simultaneous settlement and permission to net. It omits credit, operational, and legal constraints.</p><a href="https://www.bis.org/cpmi/publ/d00b.htm">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Netting Network · Interactive exhibit</span></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Set inventory for a single selling season and balance the cost of leftovers against missed sales.">
+<meta property="og:title" content="Checkout Stock">
+<meta property="og:description" content="Set inventory for a single selling season and balance the cost of leftovers against missed sales.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/checkout-stock/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Checkout Stock — Order before demand arrives.</title>
+<link rel="stylesheet" href="../discovery-lab-assets/style.css">
+<script src="../discovery-lab-assets/models.js" defer></script>
+<script src="../discovery-lab-assets/scene.js" defer></script>
+</head>
+<body data-project="checkout-stock" style="--accent:#bbecab">
+<header><a class="wordmark" href="#">◈ CHECKOUT STOCK</a><nav aria-label="Main navigation"><a href="#lab">Experiment</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="tag">INVENTORY ANALYTICS</p><h1 id="title">Order before demand arrives.</h1><p class="lead">Set inventory for a single selling season and balance the cost of leftovers against missed sales.</p><p class="summary"><strong id="metric">$732</strong><span id="metric-label">Expected profit at this order quantity</span></p></div>
+<figure><div class="hud"><span>INVENTORY ANALYTICS</span><span id="status">RUNNING</span></div><canvas id="scene" role="img" aria-label="Checkout Stock diagram. The calculated result appears alongside this diagram."></canvas><figcaption>The calculated result appears alongside this diagram.</figcaption></figure>
+</section>
+<section id="lab" class="console" aria-labelledby="control-title"><div><p class="tag">EXPERIMENT</p><h2 id="control-title">Change the inputs</h2><p id="detail">Best whole-unit order in this model: 124 units, with expected profit of $734.</p><div class="buttons"><button id="play">Pause playback</button><button id="reset">Reset inputs</button></div></div><div class="stats"><label for="parameter-0">Units to stock <output for="parameter-0" id="value-0">118</output></label><input id="parameter-0" type="range" min="0" max="220" step="1" value="118"><label for="parameter-1">Salvage per leftover <output for="parameter-1" id="value-1">3 USD</output></label><input id="parameter-1" type="range" min="0" max="9" step="0.25" value="3"><label class="auto"><input type="checkbox" id="auto"> Sweep the first input automatically</label></div></section>
+<section id="method" class="notes"><div><p class="tag">METHOD</p><h2>How the model works</h2></div><div><p>Demand is uniformly distributed over the integers 60 through 180. Each unit costs $10, sells for $18, and earns the selected salvage value if unsold. Expected profit is averaged across all 121 demand outcomes. The illustration assumes no stockout penalties beyond missed revenue.</p><a href="https://en.wikipedia.org/wiki/Newsvendor_model">Read the background</a></div></section>
+</main>
+<footer><a class="wordmark" href="../">◈ WEB PROJECTS</a><span>Checkout Stock · Interactive exhibit</span></footer>
+</body>
+</html>

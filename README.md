@@ -40,6 +40,16 @@ Interactive websites by Vadym Rogynskyi.
 | [Purchasing Power](purchasing-power/) | Compare a growing account balance with what that balance could buy after inflation. |
 | [Hedge Crossing](hedge-crossing/) | Compare unhedged and partially hedged foreign-currency revenue across a range of exchange rates. |
 | [Cash Runway](cash-runway/) | Stress-test a simple cash forecast by changing monthly expenses and revenue growth. |
+| [Qubit Compass](qubit-compass/) | Rotate a pure qubit state on the Bloch sphere and see which changes affect a measurement. |
+| [Refraction Room](refraction-room/) | Send a ray from water into another medium and find the point where refraction gives way to total internal reflection. |
+| [Thermal Bridge](thermal-bridge/) | Change insulation thickness and outdoor temperature to see where the temperature drops in a two-layer wall. |
+| [Gear Ratio Lab](gear-ratio-lab/) | Mesh two gears and watch the output spin faster or slower as you change the number of teeth. |
+| [Echo Mapper](echo-mapper/) | Watch a simplified time-of-flight sensor turn the delay of a returning light pulse into distance. |
+| [Signal Repair](signal-repair/) | Send a bit through a noisy channel and see how repeating it changes the chance of a decoding error. |
+| [Claim Cascade](claim-cascade/) | Allocate an enterprise’s recovery value to senior debt, subordinated debt, and equity in order of priority. |
+| [Checkout Stock](checkout-stock/) | Set inventory for a single selling season and balance the cost of leftovers against missed sales. |
+| [Netting Network](netting-network/) | Compare three directed obligations with the smaller set of payments needed to settle the same net positions. |
+| [Precision–Recall Studio](precision-recall-studio/) | Change a classifier’s threshold and see how false alarms and missed positives respond. |
 | [Sound Suspension](sound-suspension/) | Sweep an ultrasonic standing wave and explore acoustic levitation in 3D. |
 | [Pattern Foundry](pattern-foundry/) | Grow a pattern in a live 3D Gray–Scott reaction–diffusion model. |
 | [Chaos Chamber](chaos-chamber/) | Compare two double pendulums with a live separation graph and controllable starting conditions. |
