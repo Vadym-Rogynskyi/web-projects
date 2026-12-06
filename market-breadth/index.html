@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Breadth Observatory</title>
+<meta name="description" content="Advance/decline line, new highs vs new lows, and percentage of stocks above key moving averages. Classic breadth tools in one view.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.stage{padding:20px max(5vw,16px);background:radial-gradient(ellipse at 50% 10%,#fff,#e8ebf0);border-bottom:1px solid var(--line)}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.reads div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:110px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 18px var(--nf)}
+canvas{width:100%;max-width:900px;height:280px;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Market Breadth Observatory</a></header>
+<section class="stage">
+  <div class="wrap">
+    <h1>Market breadth</h1>
+    <p class="mut">How many stocks are participating in the move? Breadth often diverges from the index before major turns.</p>
+    <div class="reads">
+      <div><span>Advance / Decline</span><b id="ad">—</b></div>
+      <div><span>New Highs – Lows</span><b id="hl">—</b></div>
+      <div><span>% > 50-day MA</span><b id="ma50">—</b></div>
+      <div><span>% > 200-day MA</span><b id="ma200">—</b></div>
+    </div>
+    <div class="chips" id="regimes">
+      <button class="chip" data-r="healthy" aria-pressed="true">Healthy bull</button>
+      <button class="chip" data-r="narrow">Narrow leadership</button>
+      <button class="chip" data-r="deteriorating">Deteriorating</button>
+      <button class="chip" data-r="capitulation">Capitulation</button>
+    </div>
+    <canvas id="adLine" width="900" height="280"></canvas>
+    <canvas id="hlBars" width="900" height="200"></canvas>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  <div class="box"><h3>Why breadth matters</h3><p class="mut">A rising index on falling breadth (fewer stocks making new highs, advance/decline line lagging) is a classic warning. Strong breadth confirms that the advance is broad-based and more sustainable.</p></div>
+</div></section>
+<footer><div class="wrap"><b>Market Breadth Observatory</b> — educational tool by <b>Vadym Rogynskyi</b>. Simulated data, not live market feed.</div></footer>
+<script>
+{
+const regimes = {
+  healthy: {ad:1.4, hl:120, ma50:72, ma200:68, trend:0.8},
+  narrow: {ad:0.6, hl:40, ma50:48, ma200:55, trend:0.3},
+  deteriorating: {ad:-0.4, hl:-30, ma50:38, ma200:42, trend:-0.5},
+  capitulation: {ad:-1.8, hl:-180, ma50:18, ma200:25, trend:-1.2}
+};
+let cur = 'healthy';
+function genSeries(r) {
+  const n=120, ad=[], hl=[];
+  let a=0;
+  for(let i=0;i<n;i++){
+    a += r.trend*0.4 + (Math.random()-0.5)*1.2;
+    ad.push(a);
+    hl.push(r.hl*0.6 + (Math.random()-0.5)*r.hl*0.8 + Math.sin(i/15)*30);
+  }
+  return {ad, hl};
+}
+function drawLine(cv, data, color) {
+  const ctx=cv.getContext('2d'), w=cv.width, h=cv.height;
+  ctx.clearRect(0,0,w,h);
+  const min=Math.min(...data), max=Math.max(...data), pad=(max-min)*0.1||1;
+  ctx.strokeStyle='#e0e3e9';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){const y=20+(h-40)*i/4;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(w-10,y);ctx.stroke();}
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;
+  data.forEach((v,i)=>{const x=40+(w-50)*i/(data.length-1);const y=h-20-(h-40)*((v-(min-pad))/(max-min+2*pad));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+}
+function drawBars(cv, data) {
+  const ctx=cv.getContext('2d'), w=cv.width, h=cv.height;
+  ctx.clearRect(0,0,w,h);
+  const max=Math.max(...data.map(Math.abs),1);
+  const barW=(w-50)/data.length;
+  data.forEach((v,i)=>{
+    const x=40+i*barW;
+    const bh=(h-40)*Math.abs(v)/(max*1.2);
+    ctx.fillStyle=v>=0?'#1a7a3c':'#c0392b';
+    if(v>=0) ctx.fillRect(x, h/2-bh, barW-1, bh);
+    else ctx.fillRect(x, h/2, barW-1, bh);
+  });
+  ctx.strokeStyle='#dbdfe6';ctx.beginPath();ctx.moveTo(40,h/2);ctx.lineTo(w-10,h/2);ctx.stroke();
+}
+function update() {
+  const r=regimes[cur];
+  document.getElementById('ad').textContent=(r.ad>0?'+':'')+r.ad.toFixed(1);
+  document.getElementById('hl').textContent=(r.hl>0?'+':'')+r.hl;
+  document.getElementById('ma50').textContent=r.ma50+'%';
+  document.getElementById('ma200').textContent=r.ma200+'%';
+  const s=genSeries(r);
+  drawLine(document.getElementById('adLine'), s.ad, '#2a54d6');
+  drawBars(document.getElementById('hlBars'), s.hl);
+}
+document.querySelectorAll('#regimes .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#regimes .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');cur=b.dataset.r;update();
+});
+update();
+}
+</script>
+</body>
+</html>
