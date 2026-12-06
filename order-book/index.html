@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Book Heatmap — Live Depth Visualizer</title>
+<meta name="description" content="An animated limit order book. Watch bids and asks stack, orders get filled, and the spread breathe. Educational market-microstructure toy.">
+<meta property="og:title" content="Order Book Heatmap">
+<meta property="og:description" content="An animated limit order book. Watch bids and asks stack, orders get filled, and the spread breathe.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--bid:#1a7a3c;--ask:#c0392b;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.05;margin:0 0 8px}
+h2{font-size:clamp(22px,2.8vw,32px);margin:0 0 10px}
+.mut{color:var(--mut)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:2px}.top nav a{color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:14px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:700px){.top nav{display:none}}
+.stage{padding:24px max(5vw,16px);background:radial-gradient(ellipse at 50% 20%,#fff 0%,#e8ebf0 80%);border-bottom:1px solid var(--line)}
+#book{width:100%;max-width:720px;height:420px;display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.reads{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.reads div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:100px;text-align:center}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 18px var(--nf)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer b{color:var(--ink)}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer;margin:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#stage">Order Book Heatmap</a>
+  <nav><a href="#stage">Book</a><a href="#micro">Microstructure</a></nav>
+</header>
+
+<section class="stage" id="stage">
+  <div class="wrap" style="text-align:center">
+    <h1>The limit order book</h1>
+    <p class="mut" style="max-width:520px;margin:0 auto 12px">Bids on the left (green), asks on the right (red). Depth is shown as horizontal bars. The mid price and spread update as the book breathes.</p>
+    <canvas id="book" width="720" height="420"></canvas>
+    <div class="reads">
+      <div><span>Best bid</span><b id="bb">—</b></div>
+      <div><span>Best ask</span><b id="ba">—</b></div>
+      <div><span>Spread</span><b id="sp">—</b></div>
+      <div><span>Mid</span><b id="mid">—</b></div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="chip" id="pause" aria-pressed="false">Pause</button>
+      <button class="chip" id="shock">Shock the book</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="micro">
+  <div class="wrap">
+    <h2>What you are seeing</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box"><h3>Depth & liquidity</h3><p class="mut">Thicker bars mean more size resting at that price. A thin book is fragile — a single large order can move the mid significantly.</p></div>
+      <div class="box"><h3>Spread</h3><p class="mut">The gap between best bid and best ask is the immediate cost of round-trip liquidity. It widens when volatility rises or market makers pull quotes.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div><b>Order Book Heatmap</b> — educational microstructure toy. Built by <b>Vadym Rogynskyi</b>.</div>
+    <div>Canvas · simulated book · not a real exchange feed.</div>
+  </div>
+</footer>
+
+<script>
+{
+const LEVELS = 18;
+let mid = 100.00;
+let bids = [], asks = [];
+let running = true;
+
+function initBook() {
+  bids = []; asks = [];
+  for (let i = 0; i < LEVELS; i++) {
+    bids.push({p: +(mid - 0.01*(i+1)).toFixed(2), s: 20 + Math.random()*180 + (LEVELS-i)*8});
+    asks.push({p: +(mid + 0.01*(i+1)).toFixed(2), s: 20 + Math.random()*180 + (LEVELS-i)*8});
+  }
+}
+
+function step() {
+  if (!running) return;
+  // random walk mid a little
+  mid += (Math.random() - 0.5) * 0.04;
+  mid = +mid.toFixed(2);
+
+  // refresh sizes with mean reversion
+  bids.forEach((l, i) => {
+    l.p = +(mid - 0.01*(i+1)).toFixed(2);
+    l.s += (40 + (LEVELS-i)*10 - l.s) * 0.08 + (Math.random()-0.5)*12;
+    l.s = Math.max(5, l.s);
+  });
+  asks.forEach((l, i) => {
+    l.p = +(mid + 0.01*(i+1)).toFixed(2);
+    l.s += (40 + (LEVELS-i)*10 - l.s) * 0.08 + (Math.random()-0.5)*12;
+    l.s = Math.max(5, l.s);
+  });
+
+  // occasional large order
+  if (Math.random() < 0.08) {
+    const side = Math.random() < 0.5 ? bids : asks;
+    const idx = Math.floor(Math.random()*6);
+    side[idx].s += 80 + Math.random()*120;
+  }
+}
+
+function shock() {
+  const side = Math.random() < 0.5 ? bids : asks;
+  for (let i = 0; i < 5; i++) side[i].s *= 0.25;
+  mid += (side === bids ? -0.15 : 0.15);
+}
+
+const cv = document.getElementById('book');
+const ctx = cv.getContext('2d');
+
+function draw() {
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  const maxS = Math.max(...bids.map(l=>l.s), ...asks.map(l=>l.s), 1);
+  const rowH = (h - 40) / LEVELS;
+  const midX = w / 2;
+
+  // centre line
+  ctx.strokeStyle = '#dbdfe6'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(midX, 10); ctx.lineTo(midX, h-10); ctx.stroke();
+
+  bids.forEach((l, i) => {
+    const y = 20 + i * rowH;
+    const bw = (l.s / maxS) * (midX - 30);
+    ctx.fillStyle = 'rgba(26,122,60,0.55)';
+    ctx.fillRect(midX - bw, y, bw, rowH - 3);
+    ctx.fillStyle = '#1a7a3c';
+    ctx.font = '12px IBM Plex Mono';
+    ctx.textAlign = 'right';
+    ctx.fillText(l.p.toFixed(2), midX - 6, y + rowH*0.7);
+    ctx.fillStyle = '#59616d';
+    ctx.textAlign = 'left';
+    ctx.fillText(Math.round(l.s), 8, y + rowH*0.7);
+  });
+
+  asks.forEach((l, i) => {
+    const y = 20 + i * rowH;
+    const bw = (l.s / maxS) * (midX - 30);
+    ctx.fillStyle = 'rgba(192,57,43,0.55)';
+    ctx.fillRect(midX, y, bw, rowH - 3);
+    ctx.fillStyle = '#c0392b';
+    ctx.font = '12px IBM Plex Mono';
+    ctx.textAlign = 'left';
+    ctx.fillText(l.p.toFixed(2), midX + 6, y + rowH*0.7);
+    ctx.fillStyle = '#59616d';
+    ctx.textAlign = 'right';
+    ctx.fillText(Math.round(l.s), w - 8, y + rowH*0.7);
+  });
+
+  const bb = bids[0].p, ba = asks[0].p;
+  document.getElementById('bb').textContent = bb.toFixed(2);
+  document.getElementById('ba').textContent = ba.toFixed(2);
+  document.getElementById('sp').textContent = ((ba - bb)*100).toFixed(1) + ' ¢';
+  document.getElementById('mid').textContent = ((bb+ba)/2).toFixed(2);
+}
+
+initBook();
+setInterval(() => { step(); draw(); }, 280);
+draw();
+
+document.getElementById('pause').onclick = function() {
+  running = !running;
+  this.setAttribute('aria-pressed', running ? 'false' : 'true');
+  this.textContent = running ? 'Pause' : 'Resume';
+};
+document.getElementById('shock').onclick = () => { shock(); draw(); };
+}
+</script>
+</body>
+</html>
