@@ -63,6 +63,11 @@ Interactive websites by Vadym Rogynskyi.
 | [Capital Budget](capital-budget/) | Enter a project's cash flows and discount rate and watch NPV, IRR, payback and the accept/reject decision update live in 3D. |
 | [Duration](duration/) | A 3D surface of bond prices across yields and maturities, with a calculator for price, duration, convexity and rate shocks. |
 | [Black–Scholes](black-scholes/) | The Black–Scholes call price as a 3D surface, with an option pricer for calls, puts, the Greeks and implied volatility. |
+| [Vol Surface Lab](vol-surface/) | An interactive 3D implied-volatility surface with regime switches (smile, skew, crash, flat) and live smile / term-structure slices. |
+| [Sector Rotation Radar](sector-radar/) | Animated radar of the 11 GICS sectors showing relative strength under early, mid, late and recession regimes. |
+| [Yield Curve Studio](yield-curve/) | Drag any point on the US Treasury curve; watch 2s10s and 5s30s update and switch between normal, steep, flat, inverted and humped shapes. |
+| [Risk Parity Allocator](risk-parity/) | Three-asset risk-parity portfolio: change volatilities and correlation and see weights and risk contributions rebalance to equal risk. |
+| [Order Book Heatmap](order-book/) | Animated limit-order-book depth visualizer with live mid, spread and the ability to shock the book. |
 | [A Thousand Futures](thousand-futures/) | 1,000 Monte Carlo market histories for a retirement portfolio; set the withdrawal rate and mix to see the plan's success rate. |
 | [Amortize](amortize/) | Every month of a home loan as a 3D bar split into interest and principal, with a full schedule and extra-payment scenarios. |
 | [Compound](compound/) | A 3D chart separating money deposited from money earned, with a compound-growth calculator, the Rule of 72 and fee effects. |
