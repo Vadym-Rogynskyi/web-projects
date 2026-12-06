@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Marquetry Bench</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "DM Sans",Arial,sans-serif}main,header{max-width:1360px;margin:auto;padding:0 clamp(18px,5vw,80px)}header{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:18px;border-bottom:1px solid #8886}header strong{font:700 21px Georgia}header span,.label,figcaption{font:13px/1.6 monospace;letter-spacing:.06em}.hero{margin:32px 0 25px}h1{font:500 clamp(40px,6vw,84px)/1 Georgia;margin:0;letter-spacing:-.055em}.hero p{margin:12px 0;max-width:660px}.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:24px;align-items:start}figure{margin:0;min-width:0}svg{display:block;width:100%;height:auto;background:var(--ink);border-radius:4px}figcaption{padding:10px 0;border-bottom:1px solid #8886}aside{border-top:3px solid var(--ink);padding:15px 0}label{display:block;margin:0 0 19px;font-weight:600}output{float:right;font:16px monospace}input,select,button{font:inherit}select,input[type=text]{display:block;padding:9px;width:100%;margin-top:5px;color:inherit;background:transparent;border:1px solid #777;border-radius:3px}input[type=range]{display:block;width:100%;accent-color:var(--ink);margin:10px 0}button{border:1px solid var(--ink);padding:10px 14px;border-radius:4px;background:transparent;color:inherit;cursor:pointer}button:first-child{background:var(--ink);color:var(--paper)}.actions{display:flex;gap:8px}.flipped .desk{grid-template-columns:minmax(240px,310px) minmax(0,1fr)}.flipped figure{order:2}.poster h1{font-family:"Archivo Black",Arial,sans-serif;font-weight:800}.poster .hero{border-left:7px solid var(--ink);padding-left:20px}table{border-collapse:collapse;margin:20px 0;width:100%;max-width:650px}th,td{border-bottom:1px solid #8886;padding:6px;text-align:left}footer{height:40px}@media(max-width:760px){.desk,.flipped .desk{grid-template-columns:1fr}.flipped figure{order:0}.hero{margin:22px 0}header span{max-width:45%;text-align:right}}
+</style><header><strong id=brand></strong><span id=kind></span></header><main><section class=hero><h1 id=head></h1><p id=desc></p></section><div class=desk><figure><svg id=art viewBox="0 0 720 445" xmlns="http://www.w3.org/2000/svg" role=img></svg><figcaption id=cap></figcaption></figure><aside><label>Style<select id=mode></select></label><label><span id=la></span><output id=oa></output><input id=a type=range></label><label><span id=lb></span><output id=ob></output><input id=b type=range></label><label id=custom hidden><span id=lc></span><input id=word type=text></label><div class=actions><button id=save>Export SVG</button><button id=reset>Reset</button></div></aside></div><section id=extra></section></main><footer></footer><script>const C={"i": 6, "name": "Marquetry Bench", "head": "Lay a veneer panel", "desc": "Arrange contrasting wood tones into a geometric inlay study.", "kind": "Wood inlay", "a": "Tile columns", "b": "Grain angle", "lo": 3, "hi": 15, "v": 8, "l": 0, "h": 89, "w": 28, "m": ["Chevron", "Pinwheel", "Diamond"], "p": ["#362b26", "#c88c5b", "#ecd2a4"], "unit": "veneer columns"};
+const $=id=>document.getElementById(id);
+const [ink,accent,cream]=C.p,inputs=['mode','a','b','word'];let edits={};
+document.body.style.setProperty('--paper',['#f2eee3','#edf2e9','#f3ebe2','#fff0e9','#f4eee8','#f4efdd','#f2e8db','#f2ebfa','#e5f1eb','#edf0df'][C.i]);
+document.body.style.setProperty('--ink',ink);document.body.className=(C.i%3===1?'flipped ':'')+(C.i%3===0?'poster':'');
+for(const [id,value] of Object.entries({brand:C.name,kind:C.kind,head:C.head,desc:C.desc,la:C.a,lb:C.b}))$(id).textContent=value;
+$('art').setAttribute('aria-label',C.kind+' preview');
+C.m.forEach(x=>$('mode').add(new Option(x,x)));
+function defaults(){
+ Object.assign($('a'),{min:C.lo,max:C.hi,value:C.v});Object.assign($('b'),{min:C.l,max:C.h,value:C.w});
+ $('mode').selectedIndex=0;edits={};$('word').value=C.i===5?'FIELD POST':'A';
+}
+if([5,7].includes(C.i)){$('custom').hidden=false;$('lc').textContent=C.i===5?'Inscription':'Character (A–Z)';$('word').maxLength=C.i===5?22:1}
+defaults();
+const esc=s=>s.replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[x]));
+const rect=(x,y,w,h,c,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+c+'"/>';
+const ellipse=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
+const path=(d,f,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const type=(x,y,t,size,c)=>'<text x="'+x+'" y="'+y+'" font-family="Georgia,serif" font-size="'+size+'" fill="'+c+'">'+esc(String(t))+'</text>';
+const pi=Math.PI,cos=Math.cos,sin=Math.sin;
+function render(){let A=+$('a').value,B=+$('b').value,M=$('mode').selectedIndex,g=rect(0,0,720,445,ink),caption='';
+switch(C.i){
+case 6:{
+ let u=600/A,rows=Math.max(2,Math.round(A*.56)),oy=(445-u*rows)/2;
+ g+='<defs>'+['#a26440','#d29c68','#6d4434','#eed3a1'].map((c,k)=>'<pattern id="wood'+k+'" width="7" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate('+B+')">'+rect(0,0,7,11,c)+path('M0 0Q2 5 0 11','none','#4b30273d')+'</pattern>').join('')+'</defs>';
+ for(let j=0;j<rows;j++)for(let k=0;k<A;k++){let x=60+k*u,y=oy+j*u,r=M===0?k%2:M===1?(j+k)%4:(j%2)*2+k%2;g+='<g transform="translate('+x+' '+y+') rotate('+r*90+' '+u/2+' '+u/2+')">'+rect(0,0,u+.2,u+.2,'url(#wood'+((j+k)%2+2)+')')+path('M0 0H'+u+'L0 '+u+'Z','url(#wood'+((j+k)%2)+')')+'</g>'}caption=A+' × '+rows+' tiles · '+B+'° grain';break}
+
+}
+$('art').innerHTML=g;$('cap').textContent=caption;$('oa').textContent=A;$('ob').textContent=B;
+}
+for(const id of inputs)$(id).oninput=()=>{if(id==='mode')edits={};render()};
+function cycle(e){let k=e.target.closest('[data-key]')?.dataset.key;if(k){edits[k]=((edits[k]||0)+1)%3;render();if(e.type==='keydown')$('art').querySelector('[data-key="'+k+'"]').focus()}}
+$('art').onclick=cycle;$('art').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();cycle(e)}};
+$('reset').onclick=()=>{defaults();render()};
+$('save').onclick=()=>{let url=URL.createObjectURL(new Blob([$('art').outerHTML],{type:'image/svg+xml'})),link=document.createElement('a');link.href=url;link.download=C.name.toLowerCase().replaceAll(' ','-')+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+render();
+</script></html>
