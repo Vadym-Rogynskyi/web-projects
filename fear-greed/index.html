@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fear & Greed Gauge</title>
+<meta name="description" content="A composite market-sentiment gauge built from volatility, momentum, breadth and safe-haven flows. Educational illustration of the classic Fear & Greed framework.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.stage{padding:28px max(5vw,16px);background:radial-gradient(ellipse at 50% 30%,#fff,#e8ebf0);border-bottom:1px solid var(--line);text-align:center}
+#gauge{width:min(360px,90vw);height:min(360px,90vw);display:block;margin:0 auto}
+.score{font:700 clamp(48px,8vw,72px)/1 var(--hf);margin:8px 0 4px}
+.label{font-size:20px;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.comp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+.comp span{display:block;font-size:12px;color:var(--mut)}.comp b{font:600 18px var(--nf)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Fear & Greed Gauge</a></header>
+<section class="stage">
+  <h1>Market sentiment</h1>
+  <p class="mut">A composite score from 0 (Extreme Fear) to 100 (Extreme Greed).</p>
+  <canvas id="gauge" width="360" height="360"></canvas>
+  <div class="score" id="score">—</div>
+  <div class="label" id="label">—</div>
+  <div class="chips" id="regimes">
+    <button class="chip" data-r="fear" aria-pressed="false">Extreme Fear</button>
+    <button class="chip" data-r="neutral" aria-pressed="true">Neutral</button>
+    <button class="chip" data-r="greed">Extreme Greed</button>
+  </div>
+  <div class="grid" id="comps"></div>
+</section>
+<section class="band"><div class="wrap">
+  <div class="box"><h3>Components</h3><p class="mut">Volatility (VIX-style), momentum (price vs moving averages), breadth (% of stocks above 50-day), safe-haven demand (bonds/gold preference), and put/call-style risk appetite. The gauge is a simple average for illustration.</p></div>
+</div></section>
+<footer><div class="wrap"><b>Fear & Greed Gauge</b> — educational illustration by <b>Vadym Rogynskyi</b>. Not a live index or investment advice.</div></footer>
+<script>
+{
+const regimes = {
+  fear:    {score:18, comps:{Volatility:12, Momentum:15, Breadth:22, 'Safe-haven':25, 'Risk appetite':16}},
+  neutral: {score:52, comps:{Volatility:48, Momentum:55, Breadth:50, 'Safe-haven':52, 'Risk appetite':55}},
+  greed:   {score:84, comps:{Volatility:78, Momentum:88, Breadth:82, 'Safe-haven':75, 'Risk appetite':90}}
+};
+let cur = 'neutral';
+function label(s){if(s<25)return'Extreme Fear';if(s<45)return'Fear';if(s<55)return'Neutral';if(s<75)return'Greed';return'Extreme Greed';}
+function color(s){if(s<30)return'#c0392b';if(s<45)return'#e67e22';if(s<55)return'#f1c40f';if(s<70)return'#27ae60';return'#1a7a3c';}
+function draw(s){
+  const cv=document.getElementById('gauge'),ctx=cv.getContext('2d'),cx=180,cy=180,R=140;
+  ctx.clearRect(0,0,360,360);
+  // background arc
+  ctx.beginPath();ctx.arc(cx,cy,R,Math.PI,0);ctx.strokeStyle='#e0e3e9';ctx.lineWidth=22;ctx.stroke();
+  // value arc
+  const ang = Math.PI + (s/100)*Math.PI;
+  ctx.beginPath();ctx.arc(cx,cy,R,Math.PI,ang);ctx.strokeStyle=color(s);ctx.lineWidth=22;ctx.lineCap='round';ctx.stroke();
+  // needle
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(ang-Math.PI/2);
+  ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(0,-R+10);ctx.lineTo(6,0);ctx.fillStyle=color(s);ctx.fill();
+  ctx.restore();
+  ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fillStyle='#11151c';ctx.fill();
+}
+function update(){
+  const r=regimes[cur];
+  document.getElementById('score').textContent=r.score;
+  document.getElementById('score').style.color=color(r.score);
+  document.getElementById('label').textContent=label(r.score);
+  draw(r.score);
+  const box=document.getElementById('comps');
+  box.innerHTML='';
+  Object.entries(r.comps).forEach(([k,v])=>{
+    const d=document.createElement('div');d.className='comp';
+    d.innerHTML=`<span>${k}</span><b style="color:${color(v)}">${v}</b>`;
+    box.appendChild(d);
+  });
+}
+document.querySelectorAll('#regimes .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#regimes .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');cur=b.dataset.r;update();
+});
+update();
+}
+</script>
+</body>
+</html>
