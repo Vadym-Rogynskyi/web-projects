@@ -77,6 +77,18 @@ Interactive websites by Vadym Rogynskyi.
 | [Global Bell](global-bell/) | A live 3D globe lit by the real position of the Sun showing which of the world's stock exchanges are open right now. |
 | [Dollar Atlas](dollar-atlas/) | A 3D globe and analytics lab for 30 major currencies against the US dollar, built on European Central Bank reference rates. |
 | [LR Club Trade Simulator](lr-trade-simulator/) | A 3D trading floor for the Lenoir-Rhyne Investment Club: trade S&P 500 stocks, futures, Treasuries, FX and crypto with a $1M paper portfolio. |
+| [DCF Studio](dcf-studio/) | Model a five-year discounted cash flow with terminal-value alternatives, a valuation bridge and WACC/growth sensitivity. |
+| [Comps Board](comps-board/) | Compare synthetic peer-company multiples and explore implied equity-value ranges with clear denominator checks. |
+| [LBO Sandbox](lbo-sandbox/) | Explore a simplified buyout's sources and uses, debt paydown, exit proceeds, MOIC and IRR sensitivities. |
+| [Three-Statement Canvas](three-statement-canvas/) | Link an illustrative income statement, cash-flow forecast and closing balance sheet with an arithmetic balance check. |
+| [Working Capital Clock](working-capital-clock/) | Change DSO, DIO and DPO assumptions to see the cash conversion cycle and estimated working-capital release. |
+| [Credit Loss Lab](credit-loss-lab/) | Calculate scenario expected loss from EAD, PD and LGD across editable hypothetical segments. |
+| [Bond Ladder Studio](bond-ladder-studio/) | Build an illustrative par-bond ladder and inspect annual coupon and maturity cash-flow schedules. |
+| [FX Forward Desk](fx-forward-desk/) | Explore covered-interest-parity forward rates and hedge-ratio outcomes under user-entered FX scenarios. |
+| [Fund Fee Atlas](fund-fee-atlas/) | Compare hypothetical fund expense and trading-cost assumptions across multi-year fee-drag scenarios. |
+| [Portfolio Attribution Lab](portfolio-attribution/) | Decompose synthetic single-period active returns into Brinson–Fachler allocation, selection and interaction effects. |
+| [Cap Table Studio](cap-table-studio/) | Size a pre-financing option-pool top-up and model founder/investor dilution in a hypothetical funding round. |
+| [Project Finance DSCR Lab](project-finance-dscr/) | Explore illustrative project debt sizing, annual repayment schedules and debt-service coverage. |
 | [Serve Lab](serve-lab/) | Design a tennis serve and watch gravity, air drag, Magnus spin and the bounce play out millisecond by millisecond in 3D. |
 | [Optic Yellow](optic-yellow/) | A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics. |
 | [LR SAAC 2026–27](saac-26-27/) | The Lenoir-Rhyne Student-Athlete Advisory Committee in 3D: leadership, committees, team reps, a self-building calendar and a season timeline. |

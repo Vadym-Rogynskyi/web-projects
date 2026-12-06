@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141719">
+  <meta name="description" content="A browser-only educational scenario calculator for expected credit losses by portfolio segment.">
+  <title>Credit Loss Lab — Scenario Console</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="Credit Loss Lab home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 24h22M8 20l5-6 4 3 7-9"/><circle cx="24" cy="8" r="2"/></svg></span>
+      <span><strong>Credit Loss Lab</strong><small>SCENARIO CONSOLE <i>•</i> 01</small></span>
+    </a>
+    <div class="top-meta"><span class="offline-dot" aria-hidden="true"></span><span>LOCAL CALCULATION</span><span class="top-divider"></span><span>EDUCATIONAL TOOL</span></div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO RISK EXPLORER</p>
+        <h1 id="page-title">Credit Loss <span>Lab</span></h1>
+        <p class="hero-intro">Explore how exposure, default likelihood and recovery assumptions combine into a simple expected-loss scenario.</p>
+      </div>
+      <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Not a score. A scenario.</strong><br>There is no universal “good” or “bad” output here. Results are only as meaningful as the assumptions you enter.</p></div>
+    </section>
+
+    <section class="assumptions panel" aria-labelledby="assumptions-title">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / DEFINE YOUR VIEW</p><h2 id="assumptions-title">Scenario assumptions</h2></div>
+        <span class="synthetic-badge"><span aria-hidden="true">◆</span> EXAMPLE VALUES ARE SYNTHETIC</span>
+      </div>
+      <div class="scenario-grid">
+        <label class="field"><span>Scenario name</span><input id="scenario-name" type="text" maxlength="60" value="Illustrative base case" autocomplete="off"><small>Your label for this set of assumptions.</small></label>
+        <label class="field"><span>Horizon definition</span><input id="horizon" type="text" maxlength="80" value="12-month scenario" autocomplete="off"><small>User-defined period; PD must match this horizon.</small></label>
+        <label class="field"><span>Display currency</span><select id="currency" aria-label="Display currency"><option value="USD" selected>USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound sterling</option><option value="CAD">CAD — Canadian dollar</option><option value="AUD">AUD — Australian dollar</option><option value="JPY">JPY — Japanese yen</option></select><small>Formatting only; no conversion is performed.</small></label>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Credit loss scenario inputs and results">
+      <div class="inputs-column">
+        <section class="panel segments-panel" aria-labelledby="segments-title">
+          <div class="section-head segment-head">
+            <div><p class="eyebrow">02 / PORTFOLIO DETAIL</p><h2 id="segments-title">Segments <span class="count-pill" id="segment-count">3</span></h2></div>
+            <button class="button button-quiet" id="add-segment" type="button"><span aria-hidden="true">＋</span> Add segment</button>
+          </div>
+          <p class="section-description">Enter one row per segment. Percentages are entered as percent values, for example <strong>2.5</strong> means 2.5%.</p>
+          <div class="table-wrap">
+            <table class="segment-table">
+              <thead><tr><th scope="col" class="segment-col">SEGMENT</th><th scope="col">EAD <span>currency units</span></th><th scope="col">PD <span>%</span></th><th scope="col">LGD <span>%</span></th><th scope="col" class="loss-col">EXPECTED LOSS</th><th scope="col"><span class="sr-only">Remove segment</span></th></tr></thead>
+              <tbody id="segments-body"></tbody>
+            </table>
+          </div>
+          <div id="validation-message" class="validation-message" role="status" aria-live="polite"></div>
+          <div class="table-foot"><span><span class="foot-dot"></span> All amounts use the selected display currency</span><span>Rates must be between 0% and 100%</span></div>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="section-head chart-head">
+            <div><p class="eyebrow">03 / COMPARE CONTRIBUTIONS</p><h2 id="chart-title">Segment loss profile</h2></div>
+            <span class="chart-unit" id="chart-unit">USD · expected loss</span>
+          </div>
+          <p class="section-description chart-description">Bars compare the calculated expected-loss amounts; length is scaled to the largest segment in this view.</p>
+          <div id="loss-chart" class="loss-chart" role="img" aria-label="Expected loss by segment"></div>
+        </section>
+      </div>
+
+      <aside class="results-column" aria-label="Portfolio results and methodology">
+        <section class="results-card" aria-labelledby="results-title">
+          <div class="results-top"><p class="eyebrow">LIVE OUTPUT</p><span class="live-indicator"><i></i> RECALCULATES ON EDIT</span></div>
+          <h2 id="results-title" class="scenario-result-name">Illustrative base case</h2>
+          <p class="result-horizon">HORIZON <span id="result-horizon">12-month scenario</span></p>
+          <div class="primary-result"><span class="result-label">Total expected loss</span><strong id="total-loss">—</strong><span class="result-sub" id="total-loss-sub">Across all valid segments</span></div>
+          <div class="result-divider"></div>
+          <div class="secondary-result"><div><span class="result-label">Total exposure at default</span><strong id="total-ead">—</strong></div><div class="weighted-rate"><span class="result-label">Weighted loss rate</span><strong id="weighted-rate">—</strong></div></div>
+          <div class="result-caption">Weighted loss rate = total expected loss ÷ total EAD. Undefined when total EAD is zero.</div>
+          <button class="button button-reset" id="reset-example" type="button"><span aria-hidden="true">↺</span> Reset to example</button>
+        </section>
+
+        <section class="panel method-panel" aria-labelledby="method-title">
+          <p class="eyebrow">HOW THE MATH WORKS</p><h2 id="method-title">Methodology</h2>
+          <div class="formula-block"><span class="formula-label">PER SEGMENT</span><code>Expected loss = EAD × PD × LGD</code></div>
+          <div class="formula-block"><span class="formula-label">PORTFOLIO</span><code>Total loss = Σ segment losses</code><code>Weighted rate = total loss ÷ total EAD</code></div>
+          <p class="method-copy">PD and LGD are entered as percentages and converted to decimal rates before multiplication. EAD and loss use the selected currency units. The weighted rate is exposure-weighted; it is not the average of segment rates.</p>
+          <div class="limitation-box"><strong>Important limitation</strong><p>This simplified scenario calculator is educational only. It is <strong>not</strong> a regulatory allowance, credit rating, valuation, or forecast. It does not model discounting, timing, macroeconomic paths, default correlation, commitments, recoveries beyond LGD, or applicable accounting rules.</p></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>Credit Loss Lab <span class="footer-dot">/</span> Browser-only; no data sent to a server</span><span>Educational scenario analysis — not financial, investment, tax, legal, credit or transaction advice.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="A browser-only, editable trading comparables workpaper using fictional sample companies.">
+  <title>Comps Board — Trading Comparables Workpaper</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to analysis</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Comps Board home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>COMPS<span class="brand-light">BOARD</span></span>
+    </a>
+    <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span>LOCAL WORKPAPER</span><span class="meta-separator">/</span><span>NO LIVE DATA</span></div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>VALUATION WORKPAPER <span class="eyebrow-index">01 — 04</span></p>
+        <h1 id="page-title">Trading<br><em>comparables.</em></h1>
+        <p class="hero-dek">A clear-eyed peer set, one assumption at a time. Edit the fictional companies below and watch the multiples and implied value ranges update in your browser.</p>
+      </div>
+      <aside class="hero-note" aria-label="Dataset notice">
+        <span class="note-kicker">WORKPAPER NOTE <span>◆</span></span>
+        <p>Every company, ticker and figure on this page is a <strong>synthetic assumption</strong> for demonstration—not market data.</p>
+        <span class="note-rule"></span>
+        <span class="note-foot">USD MILLIONS, EXCEPT PER-SHARE DATA</span>
+      </aside>
+    </section>
+
+    <div class="section-bar" aria-hidden="true"><span>01</span><span class="section-bar-rule"></span><span>VALUATION SNAPSHOT</span><span class="section-bar-rule"></span><span class="section-bar-end">LIVE CALCULATION</span></div>
+    <section class="snapshot" aria-labelledby="snapshot-title">
+      <div class="section-heading snapshot-heading">
+        <div><p class="eyebrow">THE READ-THROUGH</p><h2 id="snapshot-title">What the peer set implies</h2></div>
+        <span class="snapshot-caption">MEDIANS USE ALL VALID PEERS · RANGES USE SELECTED PEERS</span>
+      </div>
+      <div class="metric-grid" id="metric-grid" aria-live="polite" aria-atomic="false">
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">EV / REVENUE</span><span class="metric-index">A</span></div>
+          <div class="metric-value" id="median-ev-revenue">—</div>
+          <p class="metric-sub">Valid peer median</p>
+          <div class="metric-divider"></div>
+          <span class="range-label">IMPLIED EQUITY VALUE <span class="range-unit">$M</span></span>
+          <div class="range-value" id="range-ev-revenue">—</div>
+          <p class="range-sub" id="range-count-ev-revenue">Selected-peer range</p>
+        </article>
+        <article class="metric-card metric-card-featured">
+          <div class="metric-top"><span class="metric-label">EV / EBITDA</span><span class="metric-index">B</span></div>
+          <div class="metric-value" id="median-ev-ebitda">—</div>
+          <p class="metric-sub">Valid peer median</p>
+          <div class="metric-divider"></div>
+          <span class="range-label">IMPLIED EQUITY VALUE <span class="range-unit">$M</span></span>
+          <div class="range-value" id="range-ev-ebitda">—</div>
+          <p class="range-sub" id="range-count-ev-ebitda">Selected-peer range</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">PRICE / EARNINGS</span><span class="metric-index">C</span></div>
+          <div class="metric-value" id="median-pe">—</div>
+          <p class="metric-sub">Valid peer median</p>
+          <div class="metric-divider"></div>
+          <span class="range-label">IMPLIED EQUITY VALUE <span class="range-unit">$M</span></span>
+          <div class="range-value" id="range-pe">—</div>
+          <p class="range-sub" id="range-count-pe">Selected-peer range</p>
+        </article>
+      </div>
+      <p class="snapshot-disclaimer" id="snapshot-status" role="status">Ranges use the low and high valid multiples among selected peers. Undefined cases are disclosed, not imputed.</p>
+    </section>
+
+    <section class="target-section" aria-labelledby="target-title">
+      <div class="section-bar" aria-hidden="true"><span>02</span><span class="section-bar-rule"></span><span>TARGET ASSUMPTIONS</span><span class="section-bar-rule"></span><span class="section-bar-end">EDIT TO MODEL</span></div>
+      <div class="section-heading target-heading">
+        <div><p class="eyebrow">SUBJECT COMPANY</p><h2 id="target-title">Set the target inputs</h2></div>
+        <button type="button" class="button button-quiet" id="reset-button"><span aria-hidden="true">↺</span> Reset to example</button>
+      </div>
+      <form id="target-form" class="target-form" autocomplete="off" novalidate>
+        <label class="field field-name"><span>Company label</span><input id="target-name" type="text" maxlength="48" value="Northstar Systems" aria-describedby="target-name-help"><small id="target-name-help">Your analysis label only</small></label>
+        <label class="field"><span>Revenue <i>$M</i></span><input id="target-revenue" type="number" step="any" min="0" value="440" inputmode="decimal" aria-label="Target revenue in millions of dollars"><small>Latest illustrative year</small></label>
+        <label class="field"><span>EBITDA <i>$M</i></span><input id="target-ebitda" type="number" step="any" value="88" inputmode="decimal" aria-label="Target EBITDA in millions of dollars"><small>Negative / zero = no EV multiple</small></label>
+        <label class="field"><span>Net income <i>$M</i></span><input id="target-income" type="number" step="any" value="36" inputmode="decimal" aria-label="Target net income in millions of dollars"><small>Negative / zero = no P/E range</small></label>
+        <label class="field"><span>Cash <i>$M</i></span><input id="target-cash" type="number" step="any" min="0" value="95" inputmode="decimal" aria-label="Target cash in millions of dollars"><small>Added back to equity value</small></label>
+        <label class="field"><span>Debt <i>$M</i></span><input id="target-debt" type="number" step="any" min="0" value="210" inputmode="decimal" aria-label="Target debt in millions of dollars"><small>Subtracted from equity value</small></label>
+      </form>
+      <p class="input-note"><span aria-hidden="true">i</span> Enter amounts in USD millions. Use a period for decimals. Blank or invalid target inputs suppress affected outputs.</p>
+    </section>
+
+    <section class="peers-section" aria-labelledby="peers-title">
+      <div class="section-bar" aria-hidden="true"><span>03</span><span class="section-bar-rule"></span><span>SELECTED UNIVERSE</span><span class="section-bar-rule"></span><span class="section-bar-end">EDITABLE · SYNTHETIC</span></div>
+      <div class="section-heading peers-heading">
+        <div><p class="eyebrow">COMPARABLE COMPANIES</p><h2 id="peers-title">The peer board <span id="peer-count" class="count-pill">0 peers</span></h2><p class="section-dek">Check peers to include them in valuation ranges. Medians reflect every valid peer, selected or not.</p></div>
+        <button type="button" class="button button-primary" id="add-peer"><span aria-hidden="true">＋</span> Add a peer</button>
+      </div>
+      <p class="table-instructions" id="table-instructions">Edit a cell directly. Choose a column heading to sort. All values are fictional assumptions in $M.</p>
+      <div class="table-scroll" role="region" aria-label="Editable comparable company data table" tabindex="0" aria-describedby="table-instructions">
+        <table id="peer-table">
+          <thead><tr>
+            <th scope="col" class="select-col"><span class="sr-only">Include</span></th>
+            <th scope="col"><button class="sort-button" data-sort="name" type="button">COMPANY <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="marketCap" type="button">MKT CAP <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="debt" type="button">DEBT <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="cash" type="button">CASH <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="revenue" type="button">REVENUE <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="ebitda" type="button">EBITDA <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="netIncome" type="button">NET INCOME <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="ev" type="button">EV <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="evRevenue" type="button">EV / REV <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="evEbitda" type="button">EV / EBITDA <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button class="sort-button" data-sort="pe" type="button">P / E <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            <th scope="col"><span class="sr-only">Remove</span></th>
+          </tr></thead>
+          <tbody id="peer-body"></tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span><span class="select-demo" aria-hidden="true">✓</span> Selected for valuation range</span><span id="valid-count">Multiples update as you edit</span><span>EV = market cap + debt − cash</span></div>
+      <p class="peer-error" id="peer-error" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="distribution-section" aria-labelledby="distribution-title">
+      <div class="section-bar" aria-hidden="true"><span>04</span><span class="section-bar-rule"></span><span>PEER DISPERSION</span><span class="section-bar-rule"></span><span class="section-bar-end">EV / EBITDA</span></div>
+      <div class="distribution-layout">
+        <div class="distribution-copy"><p class="eyebrow">ONE MULTIPLE, MANY STORIES</p><h2 id="distribution-title">Where peers<br><em>cluster.</em></h2><p>EV / EBITDA distribution for peers with positive EBITDA and positive enterprise value. The cobalt rule marks the valid-peer median.</p><div class="chart-legend"><span class="legend-dot legend-selected"></span><span>Selected peer</span><span class="legend-dot legend-unselected"></span><span>Not selected</span><span class="legend-median"></span><span>Median</span></div></div>
+        <div class="chart-frame"><div id="distribution-chart" class="distribution-chart" aria-live="polite"></div><p class="chart-caption">Multiple (×) · zero and negative EBITDA excluded; shown as NM in the peer board.</p></div>
+      </div>
+    </section>
+
+    <details class="methodology" open>
+      <summary><span class="method-number">A—C</span><span><strong>Methodology &amp; boundaries</strong><small>Formulas, units and what this workpaper leaves out</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="method-content">
+        <div class="method-intro"><p class="eyebrow">CALCULATION BASIS</p><p>All amounts are entered in <strong>USD millions</strong>; multiples are shown as a ratio. Results recalculate locally as inputs change.</p></div>
+        <div class="formula-list">
+          <div><span class="formula-tag">01</span><p><strong>Enterprise value</strong><br><code>EV = market capitalization + debt − cash</code></p></div>
+          <div><span class="formula-tag">02</span><p><strong>Trading multiples</strong><br><code>EV / Revenue</code>, <code>EV / EBITDA</code>, and <code>market capitalization / net income</code> (P/E). Multiples require positive EV and a positive, valid denominator.</p></div>
+          <div><span class="formula-tag">03</span><p><strong>Peer median</strong><br>Middle valid multiple among all peers with that multiple; even-sized sets use the arithmetic mean of the two middle values.</p></div>
+          <div><span class="formula-tag">04</span><p><strong>Implied equity range</strong><br>Lowest to highest eligible selected-peer multiple × target revenue, EBITDA or net income. For EV-based methods, equity value = implied EV − target debt + target cash; P/E directly implies equity value.</p></div>
+        </div>
+        <p class="method-caveat"><strong>Important limitations.</strong> Synthetic assumptions only; no live or verified market data. Peer selection, accounting definitions, capital structures, timing, growth, minority interests, leases, dilution, and one-time items can materially affect comparability. A range is a mechanical scenario, not a forecast, fairness opinion, or recommendation. This educational scenario analysis is not financial, investment, tax, legal, credit, or transaction advice. No broker or exchange integration; no buy/sell recommendations.</p>
+      </div>
+    </details>
+    <footer class="footer"><span>COMPS BOARD <span class="footer-separator">/</span> EDUCATIONAL SCENARIO ANALYSIS</span><span>FICTIONAL DATA · RUNS IN YOUR BROWSER</span></footer>
+  </main>
+</body>
+</html>

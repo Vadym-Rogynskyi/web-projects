@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fb">
+  <title>Cap Table Studio — Financing Round Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Cap Table Studio home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>CAP TABLE <b>STUDIO</b></span>
+    </a>
+    <span class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Scenario workspace <span class="topbar-divider">/</span> Private model</span>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">FINANCING SCENARIO · EQUITY &amp; DILUTION</p>
+        <h1 id="page-title">Model the round.<br><span>See what changes.</span></h1>
+        <p class="hero-copy">A clear, editable view of pre-money option-pool sizing and post-round ownership. Change an assumption to recalculate the ledger instantly.</p>
+      </div>
+      <div class="hero-aside" aria-label="Model status">
+        <span class="aside-label">MODEL BASIS</span>
+        <strong>Fully diluted</strong>
+        <span>Pool top-up before financing</span>
+      </div>
+    </section>
+
+    <div class="illustrative-banner"><span class="banner-icon" aria-hidden="true">i</span><p><strong>Illustrative assumptions only.</strong> All sample values on this page are fictional and synthetic. This is educational scenario analysis, not financial, investment, tax, legal, credit, or transaction advice.</p></div>
+
+    <section class="workspace" aria-label="Cap table simulator">
+      <aside class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 / ASSUMPTIONS</p><h2 id="inputs-title">Set up the round</h2></div>
+          <button type="button" id="reset-button" class="reset-button"><span aria-hidden="true">↺</span> Reset example</button>
+        </div>
+        <p class="section-note">Enter shares as fully diluted share counts. Currency inputs are in USD.</p>
+
+        <fieldset class="field-group">
+          <legend><span class="legend-number">A</span> Current capitalization <span class="legend-unit">SHARES</span></legend>
+          <label class="field" for="founder-shares"><span>Founders</span><span class="input-wrap"><input id="founder-shares" type="number" min="0" step="any" inputmode="decimal" value="7000000" aria-describedby="shares-help"><span class="input-suffix">sh</span></span></label>
+          <label class="field" for="other-shares"><span>Other existing holders</span><span class="input-wrap"><input id="other-shares" type="number" min="0" step="any" inputmode="decimal" value="1000000" aria-describedby="shares-help"><span class="input-suffix">sh</span></span></label>
+          <label class="field" for="pool-shares"><span>Existing option pool</span><span class="input-wrap"><input id="pool-shares" type="number" min="0" step="any" inputmode="decimal" value="500000" aria-describedby="shares-help"><span class="input-suffix">sh</span></span></label>
+          <p id="shares-help" class="field-help">These current shares form the starting fully diluted total.</p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend><span class="legend-number">B</span> New financing <span class="legend-unit">USD</span></legend>
+          <label class="field" for="valuation"><span>Pre-money valuation</span><span class="input-wrap"><span class="input-prefix">$</span><input id="valuation" type="number" min="0" step="any" inputmode="decimal" value="12000000" aria-describedby="currency-help"></span></label>
+          <label class="field" for="investment"><span>New investment</span><span class="input-wrap"><span class="input-prefix">$</span><input id="investment" type="number" min="0" step="any" inputmode="decimal" value="3000000" aria-describedby="currency-help"></span></label>
+          <p id="currency-help" class="field-help">Illustrative scenario amounts; no market data is used.</p>
+        </fieldset>
+
+        <fieldset class="field-group field-group-last">
+          <legend><span class="legend-number">C</span> Option-pool target <span class="legend-unit">PRE-FINANCING</span></legend>
+          <label class="field" for="pool-target"><span>Target pool ownership</span><span class="input-wrap"><input id="pool-target" type="number" min="0" max="99.99" step="any" inputmode="decimal" value="12" aria-describedby="target-help"><span class="input-suffix">%</span></span></label>
+          <p id="target-help" class="field-help">Target is a share of the fully diluted company after the pool top-up and before the new investment.</p>
+        </fieldset>
+        <div class="input-footnote"><span aria-hidden="true">↳</span> The top-up is allocated before the round, so its dilution is borne by current holders.</div>
+      </aside>
+
+      <div class="results-column">
+        <section class="panel result-panel" aria-labelledby="results-title" aria-live="polite">
+          <div class="panel-heading results-heading">
+            <div><p class="eyebrow">02 / ROUND OUTPUT</p><h2 id="results-title">The post-round picture</h2></div>
+            <span class="live-pill"><span class="status-dot" aria-hidden="true"></span> LIVE MODEL</span>
+          </div>
+          <div id="validation" class="validation" role="alert" hidden></div>
+          <div id="results-content">
+            <div class="metric-grid" aria-label="Round summary">
+              <article class="metric-card metric-primary"><span class="metric-label">New investor ownership</span><strong id="investor-ownership">—</strong><span id="investor-detail" class="metric-detail">—</span></article>
+              <article class="metric-card"><span class="metric-label">Price per share</span><strong id="price-per-share">—</strong><span class="metric-detail">USD · calculated pre-money</span></article>
+              <article class="metric-card"><span class="metric-label">Pool top-up</span><strong id="pool-topup">—</strong><span id="pool-detail" class="metric-detail">—</span></article>
+              <article class="metric-card"><span class="metric-label">Post-round fully diluted</span><strong id="post-shares">—</strong><span class="metric-detail">shares · all modeled holders</span></article>
+            </div>
+
+            <div class="chart-section">
+              <div class="subsection-heading"><div><h3>Ownership through the round</h3><p>Each bar totals 100% of the modeled capitalization at that stage.</p></div><span class="chart-unit">PERCENT OF COMPANY</span></div>
+              <div class="chart-frame"><svg id="ownership-chart" viewBox="0 0 880 230" role="img" aria-labelledby="chart-title chart-desc" preserveAspectRatio="xMidYMid meet"><title id="chart-title">Ownership at three financing stages</title><desc id="chart-desc">Stacked percentage bars compare current, pre-money after pool top-up, and post-round ownership.</desc></svg></div>
+              <div class="legend" aria-label="Ownership categories">
+                <span><i class="legend-swatch founder-color"></i>Founders</span><span><i class="legend-swatch existing-color"></i>Other existing</span><span><i class="legend-swatch pool-color"></i>Option pool</span><span><i class="legend-swatch investor-color"></i>New investor</span>
+              </div>
+            </div>
+
+            <div class="ledger-section">
+              <div class="subsection-heading"><div><h3>Post-round ownership ledger</h3><p>Share counts and percentages use the calculated post-round total.</p></div><span class="chart-unit">FULLY DILUTED</span></div>
+              <div class="table-scroll"><table>
+                <thead><tr><th scope="col">Holder group</th><th scope="col" class="numeric">Shares</th><th scope="col" class="numeric">Ownership</th><th scope="col" class="numeric">Change from current</th></tr></thead>
+                <tbody id="ledger-body"></tbody>
+              </table></div>
+            </div>
+          </div>
+          <div id="unavailable" class="unavailable" hidden><span aria-hidden="true">—</span><strong>Results unavailable</strong><p>Correct the assumptions above to calculate this scenario. No prior result is shown for invalid inputs.</p></div>
+        </section>
+
+        <section class="method-panel" aria-labelledby="method-title">
+          <div class="method-icon" aria-hidden="true">ƒx</div>
+          <div><p class="eyebrow">MODEL NOTES</p><h2 id="method-title">How the math works</h2>
+            <div class="formula-grid">
+              <p><b>Pool top-up shares</b><code>max(0, (target × current FD shares − existing pool) ÷ (1 − target))</code></p>
+              <p><b>Pre-money FD shares</b><code>current FD shares + pool top-up</code></p>
+              <p><b>Price per share</b><code>pre-money valuation ÷ pre-money FD shares</code></p>
+              <p><b>Investor &amp; post-round</b><code>investment ÷ price/share; post-round FD = pre-money FD + investor shares</code></p>
+            </div>
+            <p class="method-caveat">The pool target is pre-financing; new-money ownership is calculated after the investment. If the current pool already exceeds the target, no pool shares are removed and the actual pre-money pool may be above target. SAFEs, convertible securities, liquidation preferences, other share classes, vesting, transaction costs and tax effects are not modeled.</p>
+            <p class="units-note">Units: shares are modeled as fully diluted share counts (fractional calculations retained internally); valuation and investment are USD; ownership and target are percentages.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="page-footer"><span>CAP TABLE STUDIO <i>·</i> EDUCATIONAL SCENARIO TOOL</span><span>No broker or exchange connection. No buy / sell recommendations.</span></footer>
+  </main>
+</body>
+</html>

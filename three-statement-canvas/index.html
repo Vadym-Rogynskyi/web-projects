@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="An illustrative, editable one-year three-statement scenario canvas. No live data.">
+  <title>Three-Statement Canvas — Ledgerline</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Ledgerline, home"><span class="brand-mark" aria-hidden="true">L</span><span>LEDGERLINE<span class="brand-sub">A MODELING NOTEBOOK</span></span></a>
+    <div class="masthead-meta"><span class="edition">FIELD NOTE&nbsp; / &nbsp;01</span><span class="illustrative-tag"><span aria-hidden="true">●</span> ILLUSTRATIVE · SYNTHETIC</span></div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> THREE STATEMENTS, ONE CONNECTED STORY</p>
+        <h1 id="page-title">Three-Statement<br><em>Canvas</em></h1>
+        <p class="dek">Change the assumptions. Follow the effects. A one-year scenario, carried from operating results through cash flow to the closing balance sheet.</p>
+      </div>
+      <div class="intro-note"><span class="note-number">01—03</span><p>A compact modeling exercise in linked statements.<br><strong>Every figure below is fictional.</strong></p><span class="note-stamp">SCENARIO<br>STUDY</span></div>
+    </section>
+
+    <section class="control-deck" aria-labelledby="assumptions-title">
+      <div class="deck-head">
+        <div><p class="eyebrow">MODEL INPUTS <span class="muted">/ $ MILLIONS UNLESS NOTED</span></p><h2 id="assumptions-title">Set the scenario</h2></div>
+        <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Reset example</button>
+      </div>
+      <p class="deck-intro">Synthetic starting values are supplied for exploration. Edit any field; linked statements update immediately. Negative values are allowed only where meaningful.</p>
+      <form id="assumptions-form" novalidate>
+        <fieldset class="input-group">
+          <legend><span class="group-index">A</span> Operating case</legend>
+          <label class="field" for="priorRevenue"><span>Prior-year revenue</span><span class="field-control"><input id="priorRevenue" name="priorRevenue" type="number" min="0" max="1000000000" step="any" value="100" required inputmode="decimal"><span class="unit">$m</span></span></label>
+          <label class="field" for="growth"><span>Revenue growth</span><span class="field-control"><input id="growth" name="growth" type="number" min="-100" max="1000" step="any" value="8" required inputmode="decimal"><span class="unit">%</span></span></label>
+          <label class="field" for="opMargin"><span>Operating profit margin</span><span class="field-control"><input id="opMargin" name="opMargin" type="number" min="-1000" max="100" step="any" value="15" required inputmode="decimal"><span class="unit">%</span></span></label>
+          <label class="field" for="daRate"><span>Depreciation / revenue</span><span class="field-control"><input id="daRate" name="daRate" type="number" min="0" max="100" step="any" value="4" required inputmode="decimal"><span class="unit">%</span></span></label>
+          <label class="field" for="capexRate"><span>Capital expenditure / revenue</span><span class="field-control"><input id="capexRate" name="capexRate" type="number" min="0" max="1000" step="any" value="5" required inputmode="decimal"><span class="unit">%</span></span></label>
+        </fieldset>
+        <fieldset class="input-group">
+          <legend><span class="group-index">B</span> Working capital</legend>
+          <p class="group-caption">Days applied to the respective year’s revenue.</p>
+          <label class="field" for="arDays"><span>Receivables days</span><span class="field-control"><input id="arDays" name="arDays" type="number" min="0" max="3650" step="any" value="45" required inputmode="decimal"><span class="unit">days</span></span></label>
+          <label class="field" for="inventoryDays"><span>Inventory days</span><span class="field-control"><input id="inventoryDays" name="inventoryDays" type="number" min="0" max="3650" step="any" value="35" required inputmode="decimal"><span class="unit">days</span></span></label>
+          <label class="field" for="apDays"><span>Payables days</span><span class="field-control"><input id="apDays" name="apDays" type="number" min="0" max="3650" step="any" value="40" required inputmode="decimal"><span class="unit">days</span></span></label>
+        </fieldset>
+        <fieldset class="input-group">
+          <legend><span class="group-index">C</span> Funding &amp; policy</legend>
+          <label class="field" for="taxRate"><span>Illustrative tax rate</span><span class="field-control"><input id="taxRate" name="taxRate" type="number" min="0" max="100" step="any" value="25" required inputmode="decimal"><span class="unit">%</span></span></label>
+          <label class="field" for="interestRate"><span>Interest rate on average debt</span><span class="field-control"><input id="interestRate" name="interestRate" type="number" min="0" max="100" step="any" value="6" required inputmode="decimal"><span class="unit">%</span></span></label>
+          <label class="field" for="netBorrowing"><span>Net borrowing / (repayment)</span><span class="field-control"><input id="netBorrowing" name="netBorrowing" type="number" min="-1000000000" max="1000000000" step="any" value="4" required inputmode="decimal"><span class="unit">$m</span></span></label>
+          <label class="field" for="distributions"><span>Owner distributions</span><span class="field-control"><input id="distributions" name="distributions" type="number" min="0" max="1000000000" step="any" value="2" required inputmode="decimal"><span class="unit">$m</span></span></label>
+        </fieldset>
+        <fieldset class="input-group opening-group">
+          <legend><span class="group-index">D</span> Opening position</legend>
+          <p class="group-caption">Prior-year working capital is derived from the same days assumptions.</p>
+          <label class="field" for="openingCash"><span>Opening cash</span><span class="field-control"><input id="openingCash" name="openingCash" type="number" min="-1000000000" max="1000000000" step="any" value="18" required inputmode="decimal"><span class="unit">$m</span></span></label>
+          <label class="field" for="openingDebt"><span>Opening debt</span><span class="field-control"><input id="openingDebt" name="openingDebt" type="number" min="0" max="1000000000" step="any" value="30" required inputmode="decimal"><span class="unit">$m</span></span></label>
+          <label class="field" for="openingPPE"><span>Opening net PP&amp;E</span><span class="field-control"><input id="openingPPE" name="openingPPE" type="number" min="0" max="1000000000" step="any" value="42" required inputmode="decimal"><span class="unit">$m</span></span></label>
+        </fieldset>
+      </form>
+      <div id="validation-message" class="validation-message" role="alert" aria-live="assertive" hidden></div>
+      <p class="input-footnote">No external data, connections, or recommendations. Input bounds keep this educational model within ordinary numeric ranges; all editable values remain scenario assumptions.</p>
+    </section>
+
+    <div class="bridge-heading"><span>THE LINK</span><span class="bridge-line" aria-hidden="true"></span><span>ONE-YEAR FORECAST</span></div>
+    <section class="kpi-rail" aria-label="Scenario highlights">
+      <article class="kpi"><span class="kpi-label">Forecast revenue</span><strong id="kpi-revenue">—</strong><span class="kpi-foot">Income statement · $m</span></article>
+      <article class="kpi"><span class="kpi-label">Net income</span><strong id="kpi-netincome">—</strong><span class="kpi-foot">After simplified tax · $m</span></article>
+      <article class="kpi"><span class="kpi-label">Closing cash</span><strong id="kpi-cash">—</strong><span class="kpi-foot">Cash-flow roll-forward · $m</span></article>
+      <article class="kpi check-kpi"><span class="kpi-label">Balance check</span><strong id="kpi-check">—</strong><span class="kpi-foot" id="kpi-check-caption">Assets less liabilities &amp; equity</span></article>
+    </section>
+
+    <section class="statement-area" aria-labelledby="statements-title">
+      <div class="section-heading"><div><p class="eyebrow">THREE STATEMENTS <span class="muted">/ $ MILLIONS</span></p><h2 id="statements-title">A connected close</h2></div><p class="section-aside">Forecast period: one illustrative year<br>Ending balances shown at year-end.</p></div>
+      <div class="flow-route" aria-hidden="true"><svg viewBox="0 0 1000 52" preserveAspectRatio="none"><path d="M110 10 H337 C385 10 385 42 433 42 H574 C622 42 622 10 670 10 H890" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="110" cy="10" r="4"/><circle cx="500" cy="42" r="4"/><circle cx="890" cy="10" r="4"/><path d="M328 5l10 5-10 5M661 5l10 5-10 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="flow-caption flow-a">EARNINGS → CASH</span><span class="flow-caption flow-b">CASH → POSITION</span></div>
+      <div class="statements-grid">
+        <article class="statement-card ink-card" aria-labelledby="income-title">
+          <div class="statement-top"><span class="statement-index">01</span><span class="statement-kind">PERFORMANCE</span></div>
+          <h3 id="income-title">Income statement</h3><p class="statement-sub">Illustrative forecast year</p>
+          <div id="income-table" class="table-wrap" aria-live="polite"></div>
+          <p class="card-note">Operating profit is modeled as a margin of sales; D&amp;A is separately estimated for cash flow and PP&amp;E.</p>
+        </article>
+        <article class="statement-card ink-card" aria-labelledby="cashflow-title">
+          <div class="statement-top"><span class="statement-index">02</span><span class="statement-kind">MOVEMENT</span></div>
+          <h3 id="cashflow-title">Cash-flow statement</h3><p class="statement-sub">One-year sources &amp; uses</p>
+          <div id="cashflow-table" class="table-wrap" aria-live="polite"></div>
+          <p class="card-note">Ending cash carries directly to the closing balance sheet.</p>
+        </article>
+        <article class="statement-card ink-card" aria-labelledby="balance-title">
+          <div class="statement-top"><span class="statement-index">03</span><span class="statement-kind">POSITION</span></div>
+          <h3 id="balance-title">Balance sheet</h3><p class="statement-sub">Closing year-end position</p>
+          <div id="balance-table" class="table-wrap" aria-live="polite"></div>
+          <p class="card-note">Opening equity is the balancing plug; closing equity rolls forward net income less distributions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-labelledby="visual-title">
+      <div class="visual-copy"><p class="eyebrow">THE SHAPE OF THE SCENARIO</p><h2 id="visual-title">From sales to cash</h2><p>Bars share one scale; values are the same model outputs shown above. The zero line remains visible when a result is negative.</p></div>
+      <div class="chart-card"><div class="chart-title-row"><span>Selected annual flows</span><span class="chart-unit">$m · SAME SCALE</span></div><div id="flow-chart" class="chart-holder"></div><p id="chart-caption" class="chart-caption">Live visual summary of forecast revenue, operating profit, net income and change in cash.</p></div>
+    </section>
+
+    <section class="methodology" aria-labelledby="method-title">
+      <div class="method-heading"><p class="eyebrow">READ THE MODEL</p><h2 id="method-title">Method, in brief</h2><p class="method-lede">An intentionally compact teaching model—not a full set of audited or transaction-ready accounts.</p></div>
+      <div class="method-columns">
+        <div><h3>Linking logic</h3><ul><li><strong>Revenue</strong> = prior-year revenue × (1 + growth rate). Operating profit = forecast revenue × assumed operating margin.</li><li><strong>Working capital</strong> = annual revenue × relevant days ÷ 365. Net working capital = receivables + inventory − payables.</li><li><strong>Net income</strong> = operating profit − interest − taxes. Interest = average opening/closing debt × assumed rate. Taxes = max(0, pre-tax profit) × assumed rate.</li><li><strong>Cash flow</strong> = net income + D&amp;A − capex − change in net working capital + net borrowing − owner distributions. Ending cash = opening cash + net change.</li><li><strong>Closing balance sheet</strong> includes cash, receivables, inventory, net PP&amp;E, payables and debt. Closing equity = opening equity + net income − owner distributions.</li></ul></div>
+        <div><h3>Boundaries &amp; conventions</h3><ul><li>All figures are fictional, synthetic assumptions in $ millions; percentages are entered as percent points and days use a 365-day year.</li><li>Prior-year receivables, inventory and payables are inferred from prior-year revenue and the same days assumptions; other opening assets and liabilities are omitted.</li><li>Opening equity is a plug to balance the simplified opening position; this is a modeling convenience, not a reported equity figure.</li><li>Taxes are a simplified positive-taxable-income estimate; no loss benefit, timing, deferred tax, tax payable, or cash-tax timing is modeled.</li><li>Interest uses average debt; no fees, cash interest, compounding, or detailed debt schedule is modeled. Requested repayment is capped at opening debt.</li><li>D&amp;A is based on revenue and capped at available opening net PP&amp;E plus capex. Equity only rolls forward net income less the specified owner distributions; no new equity is issued.</li><li>No other current assets/liabilities, leases, working-capital categories, FX, OCI, or noncash financing are included. A balancing residual can reveal omitted effects; it is displayed, not concealed.</li></ul></div>
+      </div>
+      <div class="balance-strip"><div class="balance-icon" aria-hidden="true">≋</div><div><strong>Balance-check convention</strong><p>Closing total assets − (closing total liabilities + closing equity). A zero result indicates arithmetic balance within rounding; it does not validate the assumptions or completeness of this simplified model.</p></div><div class="balance-result" id="method-check">—</div></div>
+    </section>
+
+    <aside class="disclosure" aria-label="Educational use disclosure"><span class="disclosure-mark" aria-hidden="true">i</span><p><strong>Educational scenario analysis only.</strong> Not financial, investment, tax, legal, credit, or transaction advice. No live market data, broker or exchange integration, or buy/sell recommendations. Forecast outcomes are uncertain and depend entirely on the assumptions entered.</p></aside>
+  </main>
+  <footer class="footer"><a class="footer-brand" href="#top">LEDGERLINE</a><span>THREE-STATEMENT CANVAS <span class="footer-dot">·</span> FICTIONAL SCENARIO MODEL</span><a href="#assumptions-title">BACK TO ASSUMPTIONS ↑</a></footer>
+</body>
+</html>

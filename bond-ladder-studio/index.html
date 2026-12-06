@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="An educational par-bond cash-flow ladder planner. Build a fictional scenario and inspect annual coupon and maturity principal cash flows.">
+  <title>Bond Ladder Studio — Cash-flow planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Bond Ladder Studio home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M6 27.5h24M8 23V17h5v6m3 0V11h5v12m3 0V7h5v16"/><path d="m7 12 7-4 6 2 9-6"/></svg></span>
+        <span><strong>Bond Ladder</strong><small>STUDIO</small></span>
+      </a>
+      <div class="topbar-meta"><span class="local-indicator"><i></i> Local scenario</span><span class="meta-divider"></span><span>Cash-flow planner <span aria-hidden="true">·</span> v1.0</span></div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BUILD A MATURITY CALENDAR</p>
+          <h1 id="page-title">See your ladder<br><span>year by year.</span></h1>
+          <p class="intro-text">Map scheduled coupon income and principal return across a set of par-bond assumptions. Shape the rungs; the cash-flow calendar updates as you go.</p>
+          <div class="intro-tags"><span><b>01</b> Define rungs</span><span><b>02</b> Map cash flows</span><span><b>03</b> Review the schedule</span></div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="art-axis"><span>NOW</span><span>MATURITY</span></div>
+          <div class="art-bars"><i style="--h:24%"></i><i style="--h:40%"></i><i style="--h:32%"></i><i style="--h:60%"></i><i style="--h:49%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:94%"></i></div>
+          <div class="art-glow"></div><span class="art-caption">A clearer view<br>of what comes due.</span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Ladder summary">
+        <article class="metric-card metric-primary"><div class="metric-top"><span>Total face value</span><span class="metric-icon" aria-hidden="true">Σ</span></div><strong id="metric-face">—</strong><div class="metric-foot">Par amount across all rungs</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Weighted maturity</span><span class="metric-symbol" aria-hidden="true">WAM</span></div><strong id="metric-wam">—</strong><div class="metric-foot">Years, weighted by face value</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Next-year cash flow</span><span class="metric-symbol" aria-hidden="true">01</span></div><strong id="metric-next">—</strong><div class="metric-foot">Coupons + principal in year 1</div></article>
+        <article class="metric-card"><div class="metric-top"><span>First maturity</span><span class="metric-symbol" aria-hidden="true">↗</span></div><strong id="metric-first">—</strong><div class="metric-foot">Earliest rung maturity</div></article>
+      </section>
+
+      <section class="workspace-grid" aria-label="Ladder builder and cash-flow chart">
+        <article class="panel editor-panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <div><p class="section-kicker">YOUR SCENARIO</p><h2 id="editor-title">Ladder rungs</h2></div>
+            <span class="rung-count" id="rung-count">0 rungs</span>
+          </div>
+          <p class="panel-description">Set a face amount, annual coupon rate, payment frequency and years to maturity for each hypothetical bond.</p>
+          <div class="table-scroll editor-scroll">
+            <table class="editor-table">
+              <caption class="sr-only">Editable bond ladder assumptions</caption>
+              <thead><tr><th scope="col">Rung</th><th scope="col">Face value <span>USD</span></th><th scope="col">Coupon <span>% / yr</span></th><th scope="col">Pays <span>per yr</span></th><th scope="col">Matures <span>years</span></th><th scope="col">Per payment <span>USD</span></th><th scope="col"><span class="sr-only">Remove rung</span></th></tr></thead>
+              <tbody id="rung-list"></tbody>
+            </table>
+          </div>
+          <div class="editor-actions"><button class="button button-add" id="add-rung" type="button"><span aria-hidden="true">＋</span> Add rung</button><button class="button button-quiet" id="reset-example" type="button">↺ <span>Reset example</span></button></div>
+          <p class="limit-note" id="editor-status" aria-live="polite">Illustrative, synthetic assumptions · USD · par purchase</p>
+        </article>
+
+        <article class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading chart-heading">
+            <div><p class="section-kicker">ANNUAL CASH-FLOW CALENDAR</p><h2 id="chart-title">What arrives, and when?</h2></div>
+            <span class="chart-units">USD / year</span>
+          </div>
+          <p class="panel-description">Annual coupon totals stack with principal returned at maturity. Hover or focus a year for the breakdown.</p>
+          <div class="chart-legend" aria-label="Chart legend"><span><i class="legend-coupon"></i>Coupons</span><span><i class="legend-principal"></i>Principal</span></div>
+          <div class="chart-frame" id="chart-frame"><svg id="cashflow-chart" role="img" aria-labelledby="svg-title svg-desc"></svg></div>
+          <div class="chart-summary"><span class="summary-dot"></span><span id="chart-note" aria-live="polite">Annual scheduled cash flows from year 1 through the final maturity.</span></div>
+        </article>
+      </section>
+
+      <section class="panel schedule-panel" aria-labelledby="schedule-title">
+        <div class="panel-heading schedule-heading">
+          <div><p class="section-kicker">SCHEDULE DETAIL</p><h2 id="schedule-title">Annual cash flows</h2></div>
+          <span class="schedule-units">USD · scheduled amounts</span>
+        </div>
+        <div class="table-scroll schedule-scroll">
+          <table class="schedule-table">
+            <caption class="sr-only">Annual coupon, maturity principal and total scheduled cash flow by year</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Coupons</th><th scope="col">Principal returned</th><th scope="col">Total scheduled cash flow</th><th scope="col">Maturing rungs</th></tr></thead>
+            <tbody id="schedule-body"></tbody>
+            <tfoot id="schedule-foot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="method-grid" aria-label="Methodology and limitations">
+        <article class="method-card formula-card">
+          <div class="method-heading"><span class="method-icon" aria-hidden="true">ƒx</span><div><p class="section-kicker">HOW IT ADDS UP</p><h2>Methodology</h2></div></div>
+          <div class="formula-list">
+            <p><span>Periodic coupon</span><code>Face value × annual coupon rate ÷ payments per year</code></p>
+            <p><span>Annual coupon flow</span><code>Periodic coupon × payments per year</code></p>
+            <p><span>Maturity principal</span><code>Face value returned in the maturity year</code></p>
+            <p><span>Weighted-average maturity</span><code>Σ(face value × years to maturity) ÷ Σ(face value)</code></p>
+          </div>
+          <p class="method-footnote">Annual buckets assume regular coupon payments through the maturity year; the final coupon is included in that year's total. Amounts are nominal USD, rounded for display.</p>
+        </article>
+        <aside class="method-card limits-card">
+          <div class="method-heading"><span class="method-icon shield-icon" aria-hidden="true">i</span><div><p class="section-kicker">READ BEFORE USING</p><h2>Scenario, not a quote.</h2></div></div>
+          <p>This educational tool assumes par purchase and uses only the values you enter. It does not estimate price, yield, duration, credit quality, taxes or reinvestment. Coupon timing is shown in annual buckets, not by specific calendar date.</p>
+          <p><strong>Not financial, investment, tax, legal, credit or transaction advice.</strong> No live market data, broker or exchange connection, or buy/sell recommendation. Sample values are fictional and illustrative.</p>
+        </aside>
+      </section>
+    </main>
+    <footer class="footer"><span>Bond Ladder Studio</span><span>Educational scenario analysis <i>·</i> Runs entirely in your browser</span></footer>
+  </div>
+  <noscript><div class="noscript">JavaScript must be enabled in your browser for calculations and live updates.</div></noscript>
+</body>
+</html>

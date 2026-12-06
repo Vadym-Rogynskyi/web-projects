@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a67">
+  <title>FX Forward Desk — Scenario calculator</title>
+  <meta name="description" content="A browser-only educational covered-interest-parity forward and receivable hedge scenario calculator using fictional assumptions.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="FX Forward Desk home">
+      <span class="brand-mark" aria-hidden="true"><span>F</span><span>X</span></span>
+      <span class="brand-name">FX <strong>Forward Desk</strong></span>
+    </a>
+    <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span> Offline scenario tool <span class="topbar-divider" aria-hidden="true">/</span> No market feed</div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TREASURY LAB <span>·</span> COVERED INTEREST PARITY</p>
+        <h1 id="page-title">A clearer view<br>of your <em>forward.</em></h1>
+        <p class="intro-copy">Model the implied rate, then compare how a future foreign-currency receivable could translate under different hedge choices.</p>
+      </div>
+      <div class="intro-stamp" aria-label="Educational scenario analysis; values are synthetic">
+        <svg viewBox="0 0 104 104" role="img" aria-label="Cross-border exchange motif">
+          <circle cx="52" cy="52" r="43" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <path d="M20 42h54m0 0-9-9m9 9-9 9M84 62H30m0 0 9-9m-9 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="26" r="3" fill="#c6f15a"/><circle cx="78" cy="78" r="3" fill="#c6f15a"/>
+        </svg>
+        <span>SCENARIO<br>ONLY</span>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="notice-mark" aria-hidden="true">i</span>
+      <p><strong>Illustrative, synthetic assumptions.</strong> Educational scenario analysis only—not financial, investment, tax, legal, credit or transaction advice. Rates are entered by you; this page has no live quotes and does not provide executable pricing.</p>
+    </div>
+
+    <section class="workspace" aria-label="Forward and hedge calculator">
+      <section class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-heading">
+          <div><p class="section-index">01 <span>· INPUTS</span></p><h2 id="inputs-title">Set the scenario</h2></div>
+          <button class="text-button" id="reset-button" type="button">Reset example <span aria-hidden="true">↺</span></button>
+        </div>
+
+        <div class="pair-card">
+          <div class="pair-side">
+            <span class="tile-label">BASE CURRENCY</span>
+            <label class="visually-hidden" for="base-code">Base currency code</label>
+            <input id="base-code" class="code-input" type="text" value="EUR" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="pair-help">
+            <span class="pair-caption">1 unit received</span>
+          </div>
+          <div class="pair-arrow" aria-hidden="true"><span>→</span><small>QUOTE</small></div>
+          <div class="pair-side pair-side-quote">
+            <span class="tile-label">QUOTE CURRENCY</span>
+            <label class="visually-hidden" for="quote-code">Quote currency code</label>
+            <input id="quote-code" class="code-input" type="text" value="USD" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="pair-help">
+            <span class="pair-caption">units per base unit</span>
+          </div>
+        </div>
+        <p class="field-hint" id="pair-help">Convention: quote-currency units for one base-currency unit.</p>
+
+        <div class="field-grid">
+          <div class="field field-wide">
+            <label for="spot">Spot rate <span class="unit">QUOTE / BASE</span></label>
+            <div class="input-wrap"><input id="spot" type="number" inputmode="decimal" step="any" min="0" value="1.0800" required><span class="input-suffix" id="spot-unit">USD per EUR</span></div>
+            <small>Illustrative spot assumption at the scenario start.</small>
+          </div>
+          <div class="field">
+            <label for="base-rate">Base rate <span class="unit">% / YEAR</span></label>
+            <div class="input-wrap"><input id="base-rate" type="number" inputmode="decimal" step="any" value="3.00" required><span class="input-suffix">%</span></div>
+            <small>Simple annual money-market rate.</small>
+          </div>
+          <div class="field">
+            <label for="quote-rate">Quote rate <span class="unit">% / YEAR</span></label>
+            <div class="input-wrap"><input id="quote-rate" type="number" inputmode="decimal" step="any" value="4.00" required><span class="input-suffix">%</span></div>
+            <small>Simple annual money-market rate.</small>
+          </div>
+          <div class="field">
+            <label for="term">Term <span class="unit">YEARS</span></label>
+            <div class="input-wrap"><input id="term" type="number" inputmode="decimal" step="any" min="0" value="0.50" required><span class="input-suffix">yr</span></div>
+            <small>Fraction of a year; entered directly.</small>
+          </div>
+          <div class="field">
+            <label for="amount">Receivable <span class="unit" id="amount-unit">EUR</span></label>
+            <div class="input-wrap"><input id="amount" type="number" inputmode="decimal" step="any" min="0" value="1000000" required><span class="input-suffix" id="amount-suffix">EUR</span></div>
+            <small>Future cash flow in the base currency.</small>
+          </div>
+          <div class="field">
+            <label for="future-spot">Future spot scenario <span class="unit">QUOTE / BASE</span></label>
+            <div class="input-wrap"><input id="future-spot" type="number" inputmode="decimal" step="any" min="0" value="1.1000" required><span class="input-suffix" id="future-spot-unit">USD per EUR</span></div>
+            <small>Hypothetical conversion rate at receipt—not a forecast.</small>
+          </div>
+          <div class="field">
+            <label for="hedge-ratio">Chosen hedge ratio <span class="unit">OF RECEIVABLE</span></label>
+            <div class="input-wrap"><input id="hedge-ratio" type="number" inputmode="decimal" step="any" min="0" max="100" value="60" required><span class="input-suffix">%</span></div>
+            <small>Share converted at the implied forward rate.</small>
+          </div>
+        </div>
+        <div id="validation" class="validation" role="alert" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="panel forward-panel" aria-labelledby="forward-title">
+        <div class="panel-heading">
+          <div><p class="section-index">02 <span>· IMPLIED RATE</span></p><h2 id="forward-title">Forward snapshot</h2></div>
+          <span class="synthetic-tag"><span aria-hidden="true">◆</span> MODELLED</span>
+        </div>
+        <div class="forward-main">
+          <div class="forward-rate-block"><span class="result-kicker" id="forward-pair-label">EUR / USD · 6M</span><p class="forward-value" id="forward-value" aria-live="polite">1.0853</p><span class="result-unit" id="forward-display-unit">USD per EUR</span></div>
+          <div class="point-badge"><span>FORWARD<br>DIFFERENCE</span><strong id="forward-difference">+0.0053</strong><small id="forward-percent">+0.49% vs spot</small></div>
+        </div>
+        <div class="ruler-wrap">
+          <div class="ruler-caption"><span>SPOT → IMPLIED FORWARD</span><span>Rate scale</span></div>
+          <svg id="rate-ruler" class="rate-ruler" viewBox="0 0 600 105" role="img" aria-labelledby="ruler-title ruler-desc">
+            <title id="ruler-title">Spot to implied forward rate ruler</title><desc id="ruler-desc">A visual scale comparing the illustrative spot assumption to the calculated implied forward rate.</desc>
+            <line x1="50" y1="45" x2="550" y2="45" class="ruler-line"/><line x1="50" y1="45" x2="550" y2="45" class="ruler-track"/>
+            <line id="ruler-connector" x1="250" x2="350" y1="45" y2="45" class="ruler-connect"/>
+            <circle id="spot-marker" cx="250" cy="45" r="8" class="ruler-spot"/><circle id="forward-marker" cx="350" cy="45" r="9" class="ruler-forward"/>
+            <text id="spot-ruler-label" x="250" y="80" text-anchor="middle" class="ruler-label">Spot 1.0800</text>
+            <text id="forward-ruler-label" x="350" y="22" text-anchor="middle" class="ruler-label ruler-label-forward">Forward 1.0853</text>
+            <text x="50" y="100" class="ruler-end">LOWER</text><text x="550" y="100" text-anchor="end" class="ruler-end">HIGHER</text>
+          </svg>
+          <p class="ruler-note" id="ruler-note">Illustrative spot to modelled forward; not a market quote.</p>
+        </div>
+        <div class="rate-factors" aria-label="Accrual factors used in forward calculation">
+          <div><span>Base accrual factor</span><strong id="base-factor">1.0150</strong></div>
+          <div><span>Quote accrual factor</span><strong id="quote-factor">1.0200</strong></div>
+        </div>
+        <div class="formula-chip"><span class="formula-icon" aria-hidden="true">ƒ</span><span><strong>Simple CIP model</strong><small>Spot × quote accrual ÷ base accrual</small></span><span class="formula-arrow" aria-hidden="true">↗</span></div>
+      </section>
+    </section>
+
+    <section class="panel outcomes-panel" aria-labelledby="outcomes-title">
+      <div class="panel-heading outcomes-heading">
+        <div><p class="section-index">03 <span>· RECEIVABLE AT MATURITY</span></p><h2 id="outcomes-title">Compare conversion outcomes</h2></div>
+        <div class="outcome-context"><span class="outcome-dot" aria-hidden="true"></span><span>Scenario conversion amounts in <strong id="outcome-currency">USD</strong></span></div>
+      </div>
+      <div class="outcome-grid">
+        <div class="chart-column">
+          <svg id="outcome-chart" class="outcome-chart" viewBox="0 0 760 270" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Receivable conversion outcome comparison</title>
+            <desc id="chart-desc">Horizontal bars compare unhedged, fully hedged, and chosen hedge-ratio conversion amounts under the entered future spot scenario.</desc>
+          </svg>
+          <p class="chart-caption">Longer bars indicate larger quote-currency scenario amounts; amounts are illustrative arithmetic, not expected returns.</p>
+        </div>
+        <div class="outcome-table-wrap">
+          <table class="outcome-table">
+            <thead><tr><th scope="col">Strategy</th><th scope="col" class="amount-col">Converted amount</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="row-indicator floating"></span>Unhedged</th><td id="unhedged-result">1,100,000.00 USD</td></tr>
+              <tr><th scope="row"><span class="row-indicator locked"></span>Fully hedged</th><td id="fully-hedged-result">1,085,295.57 USD</td></tr>
+              <tr class="chosen-row"><th scope="row"><span class="row-indicator chosen"></span>Chosen <span id="chosen-ratio-label">60%</span></th><td id="chosen-result">1,091,176.34 USD</td></tr>
+            </tbody>
+          </table>
+          <div class="outcome-delta"><span>Chosen vs fully hedged</span><strong id="chosen-delta">+5,880.18 USD</strong></div>
+          <p class="outcome-detail" id="outcome-detail">600,000 EUR at forward · 400,000 EUR at scenario spot</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="methodology" aria-labelledby="method-title">
+      <div class="method-title"><p class="section-index">04 <span>· MODEL NOTES</span></p><h2 id="method-title">Method &amp; assumptions</h2></div>
+      <div class="method-content">
+        <div class="method-block"><span class="method-number">01</span><div><h3>Implied forward</h3><p><code>F = S × (1 + r<sub>quote</sub> × T) / (1 + r<sub>base</sub> × T)</code>. Spot <code>S</code> is quote units per one base unit. Rates are annual decimals; term <code>T</code> is in years.</p></div></div>
+        <div class="method-block"><span class="method-number">02</span><div><h3>Receivable outcomes</h3><p>Unhedged = amount × future spot scenario. Fully hedged = amount × implied forward. Chosen mix = amount × [hedge ratio × forward + remaining share × future spot scenario].</p></div></div>
+        <div class="method-block"><span class="method-number">03</span><div><h3>What is left out</h3><p>Simple annual money-market accrual; no compounding, cross-currency basis, bid/ask, fees, collateral, credit, settlement, timing or operational effects. The future spot is only an editable scenario, never a prediction.</p></div></div>
+      </div>
+      <p class="disclaimer">For education and scenario exploration only. Not financial, investment, tax, legal, credit or transaction advice. No broker or exchange integration, live market data, recommendations or executable pricing.</p>
+    </section>
+
+    <footer class="footer"><span>FX FORWARD DESK <span class="footer-separator">/</span> SYNTHETIC SCENARIO TOOL</span><span>All sample inputs are fictional and illustrative.</span></footer>
+  </main>
+</body>
+</html>

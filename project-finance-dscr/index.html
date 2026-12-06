@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b20">
+  <meta name="description" content="An educational, illustrative project finance debt sizing and DSCR scenario calculator.">
+  <title>Project Finance DSCR Lab — Northline / Infrastructure Finance</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Northline infrastructure finance home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 25V8l11 10V7l11 10v8H5Z"/><path d="M5 25h22"/></svg></span>
+        <span class="brand-name">NORTHLINE <span>INFRASTRUCTURE FINANCE</span></span>
+      </a>
+      <div class="mast-meta"><span class="status-dot" aria-hidden="true"></span><span>SCENARIO WORKSPACE</span><span class="mast-divider"></span><span>MODEL 01 / DSCR</span></div>
+    </header>
+
+    <main id="main">
+      <section class="intro" id="top" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">PROJECT FINANCE / DEBT SIZING</p>
+          <h1 id="page-title">Project Finance<br><span>DSCR Lab</span></h1>
+          <p class="intro-lede">Explore how operating cash flow, a coverage covenant and repayment tenor shape illustrative debt capacity.</p>
+        </div>
+        <aside class="project-stamp" aria-label="Scenario descriptor"><span class="stamp-label">WORKING SCENARIO</span><strong>North Estuary<br>Wind Link</strong><span class="stamp-sub">Fictional infrastructure case<br>All figures in USD millions</span><span class="stamp-index">PF—001 / ILLUSTRATIVE</span></aside>
+      </section>
+
+      <section class="timeline-panel" aria-labelledby="timeline-heading">
+        <div class="section-heading timeline-heading"><div><p class="eyebrow">MODEL HORIZON</p><h2 id="timeline-heading">From build to operations</h2></div><span class="timeline-note">Debt schedule begins at commercial operation</span></div>
+        <div class="timeline-track" aria-label="Illustrative construction period followed by debt amortization operating period">
+          <div class="phase construction-phase"><span class="phase-kicker">01 / BUILD</span><strong id="construction-label">2 years</strong><span>Construction · no operating CFADS modeled</span></div>
+          <div class="phase-arrow" aria-hidden="true"><span>COD</span><i></i></div>
+          <div class="phase operations-phase"><span class="phase-kicker">02 / REPAY</span><strong id="operation-label">18 annual periods</strong><span>Operating period · level annual debt service</span></div>
+        </div>
+        <div class="timeline-caption"><span>FINANCIAL CLOSE</span><span>COMMERCIAL OPERATION</span><span>END OF AMORTIZATION</span></div>
+      </section>
+
+      <div class="workspace">
+        <section class="assumptions card" aria-labelledby="assumptions-heading">
+          <div class="card-heading"><div><p class="eyebrow">EDITABLE ASSUMPTIONS</p><h2 id="assumptions-heading">Set your case</h2></div><span class="edit-icon" aria-hidden="true">↗</span></div>
+          <p class="card-intro">Change an assumption to recalculate debt capacity and the operating schedule.</p>
+          <form id="assumptions-form" novalidate>
+            <div class="field">
+              <label for="cfads">Year 1 CFADS <span class="unit">USD M / year</span></label>
+              <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="cfads" name="cfads" type="number" inputmode="decimal" min="0" max="1000000000" step="0.1" value="48" aria-describedby="cfads-help cfads-error"><span class="input-suffix">M</span></div>
+              <small id="cfads-help" class="field-help">Cash flow available for debt service, before financing payments.</small><small class="field-error" id="cfads-error" aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <label for="growth">Annual CFADS growth <span class="unit">% / year</span></label>
+              <div class="input-wrap"><input id="growth" name="growth" type="number" inputmode="decimal" min="-100" max="100" step="0.1" value="1" aria-describedby="growth-error"><span class="input-suffix">%</span></div>
+              <small class="field-help">Applied to the prior year's CFADS; synthetic assumption.</small><small class="field-error" id="growth-error" aria-live="polite"></small>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="target-dscr">Target DSCR <span class="unit">×</span></label>
+                <div class="input-wrap"><input id="target-dscr" name="targetDscr" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="1.35" aria-describedby="target-dscr-help target-dscr-error"><span class="input-suffix">×</span></div>
+                <small id="target-dscr-help" class="field-help">Sizing covenant assumption.</small><small class="field-error" id="target-dscr-error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="rate">Annual interest rate <span class="unit">% / year</span></label>
+                <div class="input-wrap"><input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="6.25" aria-describedby="rate-error"><span class="input-suffix">%</span></div>
+                <small class="field-help">Periodic rate; fixed across periods.</small><small class="field-error" id="rate-error" aria-live="polite"></small>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="tenor">Amortization tenor <span class="unit">years</span></label>
+                <div class="input-wrap"><input id="tenor" name="tenor" type="number" inputmode="numeric" min="1" max="40" step="1" value="18" aria-describedby="tenor-error"><span class="input-suffix">yr</span></div>
+                <small class="field-help">Annual repayment periods (1–40).</small><small class="field-error" id="tenor-error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="construction">Construction phase <span class="unit">years</span></label>
+                <div class="input-wrap"><input id="construction" name="construction" type="number" inputmode="numeric" min="0" max="10" step="1" value="2" aria-describedby="construction-error"><span class="input-suffix">yr</span></div>
+                <small class="field-help">Timeline only; not included in pricing.</small><small class="field-error" id="construction-error" aria-live="polite"></small>
+              </div>
+            </div>
+            <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Reset illustrative assumptions</button>
+          </form>
+          <div class="assumption-footnote"><span class="footnote-mark" aria-hidden="true">i</span><p><strong>CFADS is not accounting profit.</strong> It is a modeled cash-flow measure. Taxes, reserves and fees are excluded unless entered in your CFADS assumption.</p></div>
+        </section>
+
+        <section class="results card" aria-labelledby="results-heading" aria-live="polite">
+          <div class="card-heading results-title"><div><p class="eyebrow">LIVE MODEL OUTPUT</p><h2 id="results-heading">Debt capacity</h2></div><span class="result-tag"><span class="status-dot" aria-hidden="true"></span> ANNUAL / USD M</span></div>
+          <div id="global-error" class="global-error" role="alert" hidden></div>
+          <div class="hero-metrics">
+            <div class="debt-total"><span class="metric-label">ILLUSTRATIVE SIZED DEBT</span><div class="money-value"><span class="money-sign">$</span><output id="debt-size" aria-label="Illustrative sized debt">—</output><span class="money-unit">M</span></div><span class="metric-caption">At modeled financial close · before fees</span></div>
+            <div class="service-capacity"><span class="metric-label">YEAR 1 SERVICE CAPACITY</span><strong><output id="capacity">—</output><span> M / year</span></strong><span class="metric-caption">CFADS ÷ target DSCR</span></div>
+          </div>
+
+          <div class="results-lower">
+            <div class="gauge-block">
+              <div class="subhead-row"><h3>Minimum DSCR</h3><span class="tiny-label">OPERATING LIFE</span></div>
+              <div class="gauge-layout">
+                <div class="gauge" id="dscr-gauge" role="img" aria-label="Minimum DSCR unavailable" style="--gauge-progress: 0deg"><div class="gauge-center"><output id="min-dscr">—</output><span>×</span><small>MINIMUM</small></div><span class="gauge-needle" aria-hidden="true"></span></div>
+                <div class="gauge-legend"><span><i class="legend-dot teal"></i>Year 1</span><strong id="year1-dscr">— ×</strong><span><i class="legend-dot rust"></i>Minimum</span><strong id="min-period-label">—</strong></div>
+              </div>
+              <p class="gauge-note" id="gauge-note">Coverage depends on modeled cash flow and scheduled debt service.</p>
+            </div>
+            <div class="chart-block">
+              <div class="subhead-row"><h3>Cash flow vs service</h3><span class="tiny-label">USD M / YEAR</span></div>
+              <div class="chart-legend"><span><i class="legend-dot teal"></i>CFADS</span><span><i class="legend-dot rust"></i>Debt service</span></div>
+              <div id="service-chart" class="service-chart" role="img" aria-label="Annual CFADS and debt service chart unavailable"></div>
+              <div class="chart-range"><span>YEAR 1</span><span id="chart-end-label">YEAR 18</span></div>
+            </div>
+          </div>
+
+          <div class="schedule-wrap">
+            <div class="subhead-row schedule-heading"><h3>Annual repayment schedule</h3><span class="tiny-label">LEVEL-PAYMENT / END-OF-PERIOD</span></div>
+            <div class="table-scroll" tabindex="0" aria-label="Scrollable annual repayment schedule">
+              <table>
+                <caption class="visually-hidden">Illustrative annual debt amortization, CFADS and DSCR schedule</caption>
+                <thead><tr><th scope="col">Period</th><th scope="col">CFADS</th><th scope="col">Opening debt</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Debt service</th><th scope="col">DSCR</th></tr></thead>
+                <tbody id="schedule-body"><tr><td colspan="7" class="empty-cell">Enter valid assumptions to view the schedule.</td></tr></tbody>
+              </table>
+            </div>
+            <p class="schedule-footnote">Amounts in USD millions; debt service equals scheduled principal plus interest. Totals may vary slightly due to rounding.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="methodology" aria-labelledby="method-heading">
+        <div class="method-heading"><p class="eyebrow">READ THE MODEL</p><h2 id="method-heading">Method &amp; boundaries</h2><p>A compact, deterministic illustration—not a project appraisal.</p></div>
+        <div class="method-grid">
+          <article class="method-item"><span class="method-index">01</span><h3>Cash available</h3><p>DSCR is CFADS divided by scheduled principal plus interest. Year 1 CFADS is grown at the entered rate each operating year. CFADS is not net income or accounting profit.</p></article>
+          <article class="method-item"><span class="method-index">02</span><h3>Debt sizing</h3><p>Annual service capacity equals Year 1 CFADS ÷ target DSCR. Sized debt is that level payment discounted at the periodic rate over the amortization tenor.</p></article>
+          <article class="method-item"><span class="method-index">03</span><h3>Model boundaries</h3><p>Annual end-of-period payments; constant nominal rate; no construction-period drawdown, sculpting, balloon, fees, taxes, reserves or refinancing modeled. Include applicable cash items in CFADS separately.</p></article>
+        </div>
+        <div class="formula-strip"><span>DSCR <b>=</b> CFADS <b>÷</b> (principal <b>+</b> interest)</span><i></i><span>CAPACITY <b>=</b> CFADS <b>÷</b> target DSCR</span><i></i><span>DEBT <b>=</b> capacity <b>×</b> annuity factor</span></div>
+      </section>
+
+      <aside class="disclaimer" aria-label="Educational-use notice"><span class="disclaimer-icon" aria-hidden="true">!</span><p><strong>Educational scenario analysis only.</strong> All displayed sample values are illustrative, synthetic assumptions—not live, verified market values or forecasts. This calculator is not financial, investment, tax, legal, credit or transaction advice. No assurance of accuracy, financing availability or project performance is offered.</p></aside>
+    </main>
+    <footer class="footer"><span>NORTHLINE / PROJECT FINANCE DSCR LAB</span><span>ILLUSTRATIVE TOOL · NO LIVE DATA</span><span>© <span id="footer-year">2026</span> · FOR SCENARIO EXPLORATION</span></footer>
+  </div>
+  <noscript><div class="noscript-notice">JavaScript is required for live calculations. Enable JavaScript in your browser to use this local calculator.</div></noscript>
+</body>
+</html>

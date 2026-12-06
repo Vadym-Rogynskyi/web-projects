@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182b">
+  <meta name="description" content="A browser-only working-capital scenario simulator for exploring the cash conversion cycle.">
+  <title>Working Capital Clock — Operations Console</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Working Capital Clock home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>WCC<span class="brand-dot">.</span></strong><small>OPERATIONS CONSOLE</small></span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span>SCENARIO MODE</span><span class="meta-divider"></span><span>NO LIVE DATA</span></div>
+    </header>
+
+    <section class="intro" id="main" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TREASURY / LIQUIDITY LAB <span class="eyebrow-line"></span> 01</p>
+        <h1 id="page-title">Working Capital <span>Clock</span></h1>
+        <p class="intro-copy">See how operating days and balance targets shape the cash tied up in your cycle.</p>
+      </div>
+      <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Reset to example</button>
+    </section>
+
+    <section class="dashboard" aria-label="Working capital scenario dashboard">
+      <section class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-heading">
+          <div><p class="section-index">01 / SCENARIO INPUTS</p><h2 id="inputs-title">Set the operating picture</h2></div>
+          <span class="assumption-tag">ILLUSTRATIVE ONLY</span>
+        </div>
+        <p class="panel-subtitle">All amounts are fictional assumptions. Enter annual flow and period-end balances in the same currency.</p>
+
+        <fieldset class="field-group">
+          <legend><span class="legend-icon" aria-hidden="true">↗</span> Annual activity <span class="unit-note">CURRENCY / YEAR</span></legend>
+          <div class="field-grid">
+            <div class="field"><label for="revenue">Revenue</label><div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="revenue" name="revenue" type="number" min="0" step="any" inputmode="decimal" value="12000000" aria-describedby="revenue-hint"><span class="input-suffix">/ yr</span></div><small id="revenue-hint">Annual sales</small></div>
+            <div class="field"><label for="cogs">Cost of goods sold</label><div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="cogs" name="cogs" type="number" min="0" step="any" inputmode="decimal" value="7200000" aria-describedby="cogs-hint"><span class="input-suffix">/ yr</span></div><small id="cogs-hint">Annual operating cost base</small></div>
+            <div class="field field-days"><label for="year-days">Days per year</label><div class="input-wrap"><input id="year-days" name="year-days" type="number" min="0.000001" step="any" inputmode="decimal" value="365" aria-describedby="days-hint"><span class="input-suffix">days</span></div><small id="days-hint">Use one consistent convention</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group balance-group">
+          <legend><span class="legend-icon" aria-hidden="true">◫</span> Current balances <span class="unit-note">CURRENCY / SNAPSHOT</span></legend>
+          <div class="field-grid">
+            <div class="field"><label for="receivables">Accounts receivable</label><div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="receivables" name="receivables" type="number" min="0" step="any" inputmode="decimal" value="1800000" aria-describedby="receivables-hint"><span class="input-suffix">AR</span></div><small id="receivables-hint">Open customer invoices</small></div>
+            <div class="field"><label for="inventory">Inventory</label><div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="inventory" name="inventory" type="number" min="0" step="any" inputmode="decimal" value="1250000" aria-describedby="inventory-hint"><span class="input-suffix">INV</span></div><small id="inventory-hint">On-hand operating stock</small></div>
+            <div class="field"><label for="payables">Accounts payable</label><div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="payables" name="payables" type="number" min="0" step="any" inputmode="decimal" value="900000" aria-describedby="payables-hint"><span class="input-suffix">AP</span></div><small id="payables-hint">Open supplier invoices</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group target-group">
+          <legend><span class="legend-icon target-icon" aria-hidden="true">◎</span> Target operating days <span class="unit-note">SCENARIO GOALS</span></legend>
+          <div class="field-grid target-grid">
+            <div class="field"><label for="target-dso">Target DSO</label><div class="input-wrap"><input id="target-dso" name="target-dso" type="number" min="0" step="any" inputmode="decimal" value="45"><span class="input-suffix">days</span></div><small>Receivables goal</small></div>
+            <div class="field"><label for="target-dio">Target DIO</label><div class="input-wrap"><input id="target-dio" name="target-dio" type="number" min="0" step="any" inputmode="decimal" value="50"><span class="input-suffix">days</span></div><small>Inventory goal</small></div>
+            <div class="field"><label for="target-dpo">Target DPO</label><div class="input-wrap"><input id="target-dpo" name="target-dpo" type="number" min="0" step="any" inputmode="decimal" value="55"><span class="input-suffix">days</span></div><small>Payables goal</small></div>
+          </div>
+        </fieldset>
+        <p class="input-error" id="input-error" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="panel cycle-panel" aria-labelledby="cycle-title">
+        <div class="panel-heading cycle-heading"><div><p class="section-index">02 / CASH CONVERSION CYCLE</p><h2 id="cycle-title">The operating loop</h2></div><span class="cycle-unit">DAYS</span></div>
+        <div class="cycle-layout">
+          <div class="clock-wrap">
+            <svg class="cycle-svg" viewBox="0 0 260 260" role="img" aria-labelledby="clock-title clock-desc">
+              <title id="clock-title">Cash conversion cycle timeline</title>
+              <desc id="clock-desc">A circular timeline showing DSO and DIO as operating time, DPO as supplier financing, and the resulting cash conversion cycle.</desc>
+              <circle class="track track-outer" cx="130" cy="130" r="105"></circle>
+              <circle class="track track-mid" cx="130" cy="130" r="84"></circle>
+              <circle class="track track-inner" cx="130" cy="130" r="63"></circle>
+              <circle id="arc-dso" class="arc arc-dso" cx="130" cy="130" r="105"></circle>
+              <circle id="arc-dio" class="arc arc-dio" cx="130" cy="130" r="105"></circle>
+              <circle id="arc-dpo" class="arc arc-dpo" cx="130" cy="130" r="84"></circle>
+              <g id="ccc-marker" class="ccc-marker"><line x1="130" y1="23" x2="130" y2="39"></line><circle cx="130" cy="23" r="4.5"></circle></g>
+              <circle class="clock-core" cx="130" cy="130" r="47"></circle>
+              <text x="130" y="122" class="clock-label" text-anchor="middle">NET CCC</text>
+              <text id="clock-value" x="130" y="151" class="clock-number" text-anchor="middle">—</text>
+              <text x="130" y="170" class="clock-unit" text-anchor="middle">DAYS</text>
+            </svg>
+            <div class="clock-caption"><span class="orange-key"></span> Net cash cycle marker <span class="caption-muted">· angular scale is relative</span></div>
+          </div>
+          <div class="cycle-readout" aria-label="Cycle day metrics">
+            <div class="cycle-metric"><span class="metric-key key-dso"></span><div><span class="metric-name">Days sales outstanding <abbr title="Days sales outstanding">DSO</abbr></span><span class="metric-definition">Receivables / daily revenue</span></div><strong id="dso-value">—</strong></div>
+            <div class="cycle-metric"><span class="metric-key key-dio"></span><div><span class="metric-name">Days inventory outstanding <abbr title="Days inventory outstanding">DIO</abbr></span><span class="metric-definition">Inventory / daily COGS</span></div><strong id="dio-value">—</strong></div>
+            <div class="cycle-metric"><span class="metric-key key-dpo"></span><div><span class="metric-name">Days payable outstanding <abbr title="Days payable outstanding">DPO</abbr></span><span class="metric-definition">Payables / daily COGS</span></div><strong id="dpo-value">—</strong></div>
+            <div class="cycle-metric ccc-row"><span class="metric-key key-ccc"></span><div><span class="metric-name">Cash conversion cycle <abbr title="Cash conversion cycle">CCC</abbr></span><span class="metric-definition">DSO + DIO − DPO</span></div><strong id="ccc-value">—</strong></div>
+          </div>
+        </div>
+        <p class="chart-note" id="chart-note">DSO and DIO accumulate along the outer track; DPO offsets the operating cycle on the middle track.</p>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-heading results-heading"><div><p class="section-index">03 / LIQUIDITY SNAPSHOT</p><h2 id="results-title">Cash tied up &amp; opportunity</h2></div><span class="result-stamp">LIVE SCENARIO</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><span class="kpi-label">NET OPERATING WORKING CAPITAL <span class="kpi-info" title="Receivables plus inventory minus payables">i</span></span><strong id="nowc-value">—</strong><small>AR + inventory − AP</small></article>
+          <article class="kpi-card cash-card"><span class="kpi-label">EST. CASH RELEASE / (USE) <span class="kpi-info" title="Current net operating working capital minus target net operating working capital">i</span></span><strong id="release-value">—</strong><small id="release-subtitle">Target balance scenario</small><span class="cash-spark" aria-hidden="true">↘</span></article>
+          <article class="kpi-card target-card"><span class="kpi-label">TARGET NET OPERATING WC</span><strong id="target-nowc-value">—</strong><small id="target-nowc-detail">Built from target days</small></article>
+        </div>
+        <div class="bridge-wrap">
+          <div class="bridge-title"><strong>Balance bridge</strong><span>Illustrative currency amounts</span></div>
+          <div class="bridge-table-wrap">
+            <table class="bridge-table">
+              <thead><tr><th scope="col">Component</th><th scope="col">Current</th><th scope="col">Target</th><th scope="col">Cash effect</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="table-key ar-key"></span>Receivables</th><td id="bridge-ar-current">—</td><td id="bridge-ar-target">—</td><td id="bridge-ar-effect">—</td></tr>
+                <tr><th scope="row"><span class="table-key inv-key"></span>Inventory</th><td id="bridge-inv-current">—</td><td id="bridge-inv-target">—</td><td id="bridge-inv-effect">—</td></tr>
+                <tr><th scope="row"><span class="table-key ap-key"></span>Payables</th><td id="bridge-ap-current">—</td><td id="bridge-ap-target">—</td><td id="bridge-ap-effect">—</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Net operating WC</th><td id="bridge-nowc-current">—</td><td id="bridge-nowc-target">—</td><td id="bridge-net-effect">—</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="effect-key"><span class="positive-mark">+</span> Positive cash effect = less cash tied up <span class="negative-mark">−</span> Negative = additional cash tied up</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="method-panel" aria-labelledby="method-title">
+      <div class="method-head"><span class="method-icon" aria-hidden="true">ƒx</span><div><p class="section-index">READ THE MODEL</p><h2 id="method-title">Methodology &amp; boundaries</h2></div><span class="method-tag">SIMPLIFIED ESTIMATES</span></div>
+      <div class="method-grid">
+        <div class="method-item"><h3>Cycle days</h3><p><strong>DSO</strong> = accounts receivable ÷ annual revenue × days per year. <strong>DIO</strong> = inventory ÷ annual COGS × days per year. <strong>DPO</strong> = accounts payable ÷ annual COGS × days per year. <strong>CCC</strong> = DSO + DIO − DPO.</p></div>
+        <div class="method-item"><h3>Balance &amp; cash estimate</h3><p><strong>Net operating working capital</strong> = receivables + inventory − payables. Target balances are implied by each target day count × the related annual flow ÷ days per year. Estimated cash release = current NOWC − target NOWC; negative means more cash tied up.</p></div>
+        <div class="method-item"><h3>Units &amp; limitations</h3><p>Flows are annual currency amounts; balances are same-currency snapshots; day counts use the selected year basis. This simplified model assumes a steady daily sales/COGS run rate and comparable periods; it excludes seasonality, taxes, other current assets/liabilities, write-offs, purchase-vs-COGS timing, and execution costs. Targets are scenarios, not forecasts.</p></div>
+      </div>
+    </section>
+
+    <footer class="disclaimer"><span class="disclaimer-mark" aria-hidden="true">!</span><p><strong>Educational scenario analysis only.</strong> Sample values are illustrative, synthetic assumptions—not company data. Outputs are approximate and depend entirely on inputs. This tool is not financial, investment, tax, legal, credit, or transaction advice. No broker or exchange connection; no buy/sell recommendations.</p><span class="footer-code">WCC / 001</span></footer>
+  </main>
+</body>
+</html>

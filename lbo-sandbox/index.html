@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121613">
+  <meta name="description" content="An educational, browser-only simplified single-tranche LBO scenario model.">
+  <title>LBO Sandbox — Deal scenario model</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LBO Sandbox home"><span class="brand-mark" aria-hidden="true">L</span><span>LBO <b>SANDBOX</b></span></a>
+      <div class="top-meta"><span class="status-dot" aria-hidden="true"></span><span>OFFLINE MODEL</span><span class="meta-divider" aria-hidden="true"></span><span>USD · $MM</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">PRIVATE MARKETS / SCENARIO WORKBENCH</p>
+          <h1 id="page-title">One deal. <span>Five years.</span></h1>
+          <p class="hero-copy">A simplified single-tranche LBO sandbox. Shape an operating case, then see how entry, paydown and exit assumptions flow through to sponsor returns.</p>
+        </div>
+        <div class="hero-side"><span class="case-label">OPERATING CASE</span><label class="sr-only" for="case-select">Choose a prefilled operating case</label><select id="case-select" aria-label="Operating case"><option value="base">Base case · illustrative</option><option value="upside">Upside case · illustrative</option><option value="downside">Downside case · illustrative</option><option value="custom">Custom assumptions</option></select><span class="case-footnote">Synthetic assumptions only</span></div>
+      </section>
+
+      <section class="notice" aria-label="Important educational use notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Educational scenario analysis only.</strong> Not financial, investment, tax, legal, credit or transaction advice. All sample values are fictional and illustrative—not market data or a forecast.</p></section>
+
+      <section class="metric-grid" aria-label="Key scenario outputs" aria-live="polite">
+        <article class="metric-card lead-metric"><div class="metric-label">SPONSOR EQUITY / ENTRY</div><div class="metric-value" id="metric-equity">—</div><div class="metric-sub">Uses less debt sources</div><span class="metric-accent" aria-hidden="true"></span></article>
+        <article class="metric-card"><div class="metric-label">GROSS MOIC</div><div class="metric-value" id="metric-moic">—</div><div class="metric-sub">Exit proceeds / sponsor equity</div></article>
+        <article class="metric-card"><div class="metric-label">ANNUALIZED IRR</div><div class="metric-value" id="metric-irr">—</div><div class="metric-sub">MOIC^(1 / holding years) − 1</div></article>
+        <article class="metric-card"><div class="metric-label">EXIT EQUITY PROCEEDS</div><div class="metric-value" id="metric-proceeds">—</div><div class="metric-sub">Exit EV less exit net debt</div></article>
+      </section>
+
+      <div class="workspace">
+        <section class="panel assumptions" aria-labelledby="assumptions-title">
+          <div class="panel-heading"><div><p class="eyebrow">01 / INPUTS</p><h2 id="assumptions-title">Deal assumptions</h2></div><button type="button" class="reset-button" id="reset-button"><span aria-hidden="true">↺</span> Reset example</button></div>
+          <form id="assumptions-form" novalidate>
+            <fieldset><legend>Entry &amp; financing</legend>
+              <label class="field" for="entry-ebitda"><span>Entry EBITDA <small>$MM</small></span><span class="input-wrap"><input id="entry-ebitda" name="entryEbitda" type="number" min="0" max="1000000" step="0.1" inputmode="decimal" value="50" aria-describedby="entry-ebitda-error"><span class="unit">$MM</span></span><span class="field-error" id="entry-ebitda-error"></span></label>
+              <label class="field" for="entry-multiple"><span>Entry EV / EBITDA <small>×</small></span><span class="input-wrap"><input id="entry-multiple" name="entryMultiple" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="8" aria-describedby="entry-multiple-error"><span class="unit">×</span></span><span class="field-error" id="entry-multiple-error"></span></label>
+              <label class="field" for="debt-sources"><span>Debt sources <small>$MM</small></span><span class="input-wrap"><input id="debt-sources" name="debtSources" type="number" min="0" max="1000000" step="0.1" inputmode="decimal" value="250" aria-describedby="debt-sources-error"><span class="unit">$MM</span></span><span class="field-error" id="debt-sources-error"></span></label>
+            </fieldset>
+            <fieldset><legend>Operating case &amp; exit</legend>
+              <label class="field" for="fcf-conversion"><span>EBITDA → FCF conversion <small>%</small></span><span class="input-wrap"><input id="fcf-conversion" name="fcfConversion" type="number" min="0" max="100" step="1" inputmode="decimal" value="55" aria-describedby="fcf-conversion-error"><span class="unit">%</span></span><span class="field-error" id="fcf-conversion-error"></span></label>
+              <label class="field" for="ebitda-growth"><span>Annual EBITDA growth <small>%</small></span><span class="input-wrap"><input id="ebitda-growth" name="ebitdaGrowth" type="number" min="-100" max="100" step="0.5" inputmode="decimal" value="5" aria-describedby="ebitda-growth-error"><span class="unit">%</span></span><span class="field-error" id="ebitda-growth-error"></span></label>
+              <label class="field" for="holding-years"><span>Holding period <small>years · whole number</small></span><span class="input-wrap"><input id="holding-years" name="holdingYears" type="number" min="1" max="10" step="1" inputmode="numeric" value="5" aria-describedby="holding-years-error"><span class="unit">yrs</span></span><span class="field-error" id="holding-years-error"></span></label>
+              <label class="field" for="exit-multiple"><span>Exit EV / EBITDA <small>×</small></span><span class="input-wrap"><input id="exit-multiple" name="exitMultiple" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="8" aria-describedby="exit-multiple-error"><span class="unit">×</span></span><span class="field-error" id="exit-multiple-error"></span></label>
+            </fieldset>
+            <p class="form-hint">Entry uses include entry enterprise value only. Fees, taxes, interest, amortization, dividends and other financing are not modeled.</p>
+          </form>
+        </section>
+
+        <section class="panel bridge-panel" aria-labelledby="bridge-title">
+          <div class="panel-heading"><div><p class="eyebrow">02 / CAPITALIZATION</p><h2 id="bridge-title">Sources &amp; uses</h2></div><span class="unit-chip">$MM</span></div>
+          <div class="bridge-total"><span>Entry enterprise value</span><strong id="entry-ev">—</strong></div>
+          <div class="bridge-viz" aria-label="Sources and uses bridge"><div class="bridge-column"><h3>USES</h3><div class="bridge-row"><span>Entry EV</span><span id="uses-ev">—</span></div><div class="stack-bar use-bar"><span id="uses-bar" title="Entry EV"></span></div><div class="bridge-row total-row"><span>Total uses</span><strong id="uses-total">—</strong></div></div><div class="bridge-link" aria-hidden="true">↔</div><div class="bridge-column"><h3>SOURCES</h3><div class="bridge-row"><span>Debt</span><span id="sources-debt">—</span></div><div class="stack-bar source-bar"><span id="source-debt-bar" title="Debt sources"></span><span id="source-equity-bar" title="Sponsor equity"></span></div><div class="bridge-row"><span>Sponsor equity</span><span id="sources-equity">—</span></div><div class="bridge-row total-row"><span>Total sources</span><strong id="sources-total">—</strong></div></div></div>
+          <p class="bridge-caption" id="balance-caption">Illustrative entry capitalization · fees excluded</p>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading"><div><p class="eyebrow">03 / DELEVERAGING</p><h2 id="chart-title">Cash sweep path</h2></div><span class="unit-chip">$MM</span></div>
+          <div class="legend"><span><i class="legend-dot ebitda-dot"></i> EBITDA</span><span><i class="legend-dot debt-dot"></i> Ending debt</span></div>
+          <div class="chart-wrap"><svg id="path-chart" viewBox="0 0 620 230" role="img" aria-labelledby="path-chart-title path-chart-desc"><title id="path-chart-title">Annual EBITDA and ending debt</title><desc id="path-chart-desc">Chart updates with the selected assumptions.</desc><g id="chart-content"></g></svg></div>
+          <div class="table-wrap"><table><caption>Annual operating and debt schedule · $MM</caption><thead><tr><th scope="col">Year</th><th scope="col">EBITDA</th><th scope="col">FCF sweep</th><th scope="col">Debt repayment</th><th scope="col">Ending debt</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+          <p class="panel-note" id="sweep-note">All modeled FCF is swept against debt; repayment is capped at outstanding balance.</p>
+        </section>
+
+        <section class="panel exit-panel" aria-labelledby="exit-title">
+          <div class="panel-heading"><div><p class="eyebrow">04 / REALIZATION</p><h2 id="exit-title">Exit waterfall</h2></div><span class="unit-chip">$MM</span></div>
+          <div class="waterfall" role="img" aria-label="Exit enterprise value less exit debt equals sponsor equity proceeds"><div class="waterfall-line"><span>Exit enterprise value</span><strong id="exit-ev">—</strong></div><div class="wf-bar-wrap"><span class="wf-bar ev-bar" id="exit-ev-bar"></span></div><div class="waterfall-line deduction"><span>Less: exit net debt</span><strong id="exit-debt">—</strong></div><div class="wf-bar-wrap"><span class="wf-bar debt-wf-bar" id="exit-debt-bar"></span></div><div class="wf-rule"></div><div class="waterfall-line proceeds-line"><span>Equity proceeds</span><strong id="exit-equity">—</strong></div><div class="wf-bar-wrap proceeds-track"><span class="wf-bar proceeds-bar" id="proceeds-bar"></span></div></div>
+          <div class="return-readout"><div><span>Gross MOIC</span><strong id="exit-moic">—</strong></div><div><span>Annualized IRR</span><strong id="exit-irr">—</strong></div></div>
+          <p class="panel-note" id="return-note">Gross sponsor-level returns; timing is simplified to one entry and one exit.</p>
+        </section>
+      </div>
+
+      <details class="method-panel" open><summary><span class="eyebrow">METHODOLOGY &amp; LIMITATIONS</span><span class="summary-title">What this sandbox assumes <span aria-hidden="true">＋</span></span></summary><div class="method-grid"><div><h3>Core formulas</h3><ul><li>Entry EV = entry EBITDA × entry multiple.</li><li>Sponsor equity = uses − debt sources; uses equal entry EV.</li><li>Year t EBITDA = prior-year EBITDA × (1 + annual growth).</li><li>Annual FCF sweep = modeled EBITDA × FCF conversion; debt repayment is the lesser of sweep and opening debt.</li><li>Exit EV = exit-year EBITDA × exit multiple. Exit equity proceeds = exit EV − exit net debt.</li><li>Gross MOIC = equity proceeds ÷ sponsor equity. Annualized IRR = MOIC^(1 / holding years) − 1.</li></ul></div><div><h3>Units &amp; guardrails</h3><p>Enterprise value, debt and EBITDA are in fictional USD millions ($MM); multiples are x, conversion and growth are percentages, and holding period is whole years. A positive sponsor equity contribution and non-negative proceeds are needed for meaningful MOIC; annualized IRR is unavailable if the resulting multiple is not mathematically meaningful.</p><h3>Deliberate simplifications</h3><p>No fees, taxes, interest expense, scheduled amortization, minimum cash, working-capital changes, capex build, dividends, refinancing, dilution, management incentives or transaction costs. Cash above debt is not accumulated; debt is floored at zero. Operating and financing assumptions are not forecasts.</p></div></div><p class="disclaimer">Educational scenario analysis only—not financial, investment, tax, legal, credit or transaction advice. No broker/exchange connection, live market data or buy/sell recommendation.</p></details>
+      <footer><span>LBO SANDBOX</span><span>LOCAL-ONLY · NO DATA LEAVES THIS PAGE</span></footer>
+      <div class="sr-only" id="validation-summary" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>

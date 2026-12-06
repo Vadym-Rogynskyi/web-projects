@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Compare fictional fund-cost scenarios with an editable, educational fee and trading-drag calculator.">
+  <title>Fund Fee Atlas — Scenario Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Fund Fee Atlas home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 28.5 15 19l6 5 12-14"/><path d="M24 10h9v9"/><circle cx="9" cy="10" r="2"/><circle cx="9" cy="10" r="2" transform="translate(0 20)"/></svg></span>
+      <span>FUND FEE <b>ATLAS</b><small>SCENARIO LAB · 01</small></span>
+    </a>
+    <div class="masthead-right"><span class="offline-dot"></span><span>Illustrative model</span><span class="masthead-rule"></span><span>Not market data</span></div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="intro-copy"><div class="eyebrow">PORTFOLIO COST EXPLORER <span>—</span> 2026</div>
+        <h1>Small costs.<br><em>Long shadows.</em></h1>
+        <p>Build a like-for-like cost scenario. Adjust the assumptions, then see how annual fund expenses and estimated trading drag could change an illustrative ending value over time.</p>
+      </div>
+      <aside class="intro-note"><span class="note-index">01 / PURPOSE</span><p>A transparent calculator for <strong>your assumptions</strong>—not a fund screener, forecast, or recommendation.</p><span class="note-stamp">EDUCATIONAL<br>SCENARIO ANALYSIS</span></aside>
+    </section>
+
+    <section class="assumption-band" aria-labelledby="assumption-heading">
+      <div class="section-heading"><div><span class="eyebrow">MODEL INPUTS</span><h2 id="assumption-heading">Set the playing field</h2></div><button class="reset-button" id="resetButton" type="button"><span aria-hidden="true">↺</span> Reset example</button></div>
+      <p class="sample-label"><span class="sample-dot"></span> All prefilled values are illustrative, fictional assumptions—not actual fund data.</p>
+      <div class="global-inputs">
+        <label class="field"><span>Starting assets</span><span class="input-wrap"><span class="prefix">$</span><input id="assets" type="number" min="0" step="1000" value="100000" inputmode="decimal" aria-describedby="assetsHint"></span><small id="assetsHint">USD · starting portfolio value</small></label>
+        <label class="field"><span>Assumed gross return</span><span class="input-wrap"><input id="grossReturn" type="number" min="-99.9" max="1000" step="0.1" value="6" inputmode="decimal"><span class="suffix">%</span></span><small>Annual, before modeled costs</small></label>
+        <label class="field"><span>Cost per traded dollar</span><span class="input-wrap"><input id="costBps" type="number" min="0" max="10000" step="0.1" value="5" inputmode="decimal"><span class="suffix">bps</span></span><small>1 bp = $0.0001 per $1 traded</small></label>
+        <label class="field"><span>Time horizon</span><span class="input-wrap"><input id="horizon" type="number" min="1" max="50" step="1" value="20" inputmode="numeric"><span class="suffix">years</span></span><small>Whole years · 1 to 50</small></label>
+      </div>
+      <div id="globalError" class="error-message" role="alert" hidden></div>
+    </section>
+
+    <section class="fund-section" aria-labelledby="fund-heading">
+      <div class="section-heading section-heading-tight"><div><span class="eyebrow">SCENARIO BUILDER</span><h2 id="fund-heading">Compare hypothetical profiles</h2></div><span class="unit-tag">Annualized inputs · editable</span></div>
+      <div class="fund-grid" id="fundGrid">
+        <article class="fund-card card-a" data-fund="0"><div class="fund-top"><span class="fund-index">A</span><span class="fund-tag">YOUR BASELINE</span></div><label class="field name-field"><span>Scenario label</span><input data-key="name" type="text" maxlength="32" value="Core profile" aria-label="Scenario A label"></label><div class="fund-input-row"><label class="field"><span>Expense ratio</span><span class="input-wrap"><input data-key="expense" type="number" min="0" max="100" step="0.01" value="0.20" inputmode="decimal" aria-label="Scenario A expense ratio"><span class="suffix">%</span></span></label><label class="field"><span>Gross turnover</span><span class="input-wrap"><input data-key="turnover" type="number" min="0" max="10000" step="1" value="35" inputmode="decimal" aria-label="Scenario A gross turnover"><span class="suffix">%</span></span></label></div><small class="turnover-hint">Gross annual turnover · not one-way turnover</small><div class="card-result" aria-live="polite"><span>Estimated annual drag</span><strong data-output="annual">—</strong><small data-output="split">Expense — · trading —</small></div></article>
+        <article class="fund-card card-b" data-fund="1"><div class="fund-top"><span class="fund-index">B</span><span class="fund-tag">ALTERNATIVE PROFILE</span></div><label class="field name-field"><span>Scenario label</span><input data-key="name" type="text" maxlength="32" value="Lean profile" aria-label="Scenario B label"></label><div class="fund-input-row"><label class="field"><span>Expense ratio</span><span class="input-wrap"><input data-key="expense" type="number" min="0" max="100" step="0.01" value="0.08" inputmode="decimal" aria-label="Scenario B expense ratio"><span class="suffix">%</span></span></label><label class="field"><span>Gross turnover</span><span class="input-wrap"><input data-key="turnover" type="number" min="0" max="10000" step="1" value="15" inputmode="decimal" aria-label="Scenario B gross turnover"><span class="suffix">%</span></span></label></div><small class="turnover-hint">Gross annual turnover · not one-way turnover</small><div class="card-result" aria-live="polite"><span>Estimated annual drag</span><strong data-output="annual">—</strong><small data-output="split">Expense — · trading —</small></div></article>
+        <article class="fund-card card-c" data-fund="2"><div class="fund-top"><span class="fund-index">C</span><span class="fund-tag">ALTERNATIVE PROFILE</span></div><label class="field name-field"><span>Scenario label</span><input data-key="name" type="text" maxlength="32" value="Active profile" aria-label="Scenario C label"></label><div class="fund-input-row"><label class="field"><span>Expense ratio</span><span class="input-wrap"><input data-key="expense" type="number" min="0" max="100" step="0.01" value="0.65" inputmode="decimal" aria-label="Scenario C expense ratio"><span class="suffix">%</span></span></label><label class="field"><span>Gross turnover</span><span class="input-wrap"><input data-key="turnover" type="number" min="0" max="10000" step="1" value="80" inputmode="decimal" aria-label="Scenario C gross turnover"><span class="suffix">%</span></span></label></div><small class="turnover-hint">Gross annual turnover · not one-way turnover</small><div class="card-result" aria-live="polite"><span>Estimated annual drag</span><strong data-output="annual">—</strong><small data-output="split">Expense — · trading —</small></div></article>
+      </div>
+      <p class="turnover-explainer"><strong>Turnover convention:</strong> gross turnover is the sum of purchases and sales divided by average portfolio assets. The trading-cost assumption applies to each gross traded dollar; do not halve turnover unless your source specifically defines a one-way measure.</p>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="section-heading"><div><span class="eyebrow">LIVE RESULTS</span><h2 id="results-heading">Where the dollars go</h2></div><span id="resultStatus" class="live-status"><span></span> Recalculates as you edit</span></div>
+      <div class="results-grid">
+        <article class="panel waterfall-panel"><div class="panel-heading"><div><span class="panel-kicker">ANNUAL COST BREAKDOWN</span><h3>From gross return to net</h3></div><span class="panel-unit">Illustrative $ / year</span></div>
+          <div class="chart-wrap"><svg id="waterfallChart" viewBox="0 0 700 264" role="img" aria-labelledby="waterfallTitle waterfallDesc"><title id="waterfallTitle">Annual cost breakdown</title><desc id="waterfallDesc">A bar chart comparing estimated expense cost, trading drag, and their total for each scenario.</desc></svg></div>
+          <div class="legend"><span><i class="legend-dot legend-expense"></i>Expense cost</span><span><i class="legend-dot legend-trading"></i>Estimated trading drag</span></div>
+          <p class="chart-footnote">Annual dollar estimates use starting assets as the average-asset proxy for year one. Gross turnover is applied directly; these are estimates, not observed costs.</p>
+        </article>
+        <article class="panel ending-panel"><div class="panel-heading"><div><span class="panel-kicker">AT YOUR HORIZON</span><h3>Hypothetical ending value</h3></div><span id="horizonBadge" class="horizon-badge">— years</span></div>
+          <div class="baseline-readout"><span>Gross, before costs</span><strong id="grossEnding">—</strong></div>
+          <div id="endingCards" class="ending-cards"></div>
+          <div class="difference-callout"><span>Difference vs. gross scenario</span><strong id="differenceText">—</strong><small>Illustrative dollar gap at selected horizon; not a loss forecast.</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chart-section panel" aria-labelledby="chart-heading"><div class="panel-heading"><div><span class="panel-kicker">COMPOUNDED COST GAP</span><h3 id="chart-heading">A longer lens</h3></div><div class="chart-legend-inline" id="lineLegend"></div></div><p class="section-subtitle">Gross-scenario ending value minus each cost-adjusted scenario’s ending value. Lines show scenario differences at each year; no fee or trading cost is treated as a guaranteed charge.</p><div class="chart-wrap line-wrap"><svg id="horizonChart" viewBox="0 0 900 330" role="img" aria-labelledby="horizonTitle horizonDesc"><title id="horizonTitle">Illustrative ending-value difference by year</title><desc id="horizonDesc">A line chart showing the difference between gross and cost-adjusted ending values across the selected time horizon.</desc></svg></div><div id="chartEmpty" class="empty-note" hidden>Enter valid assumptions and positive starting assets to display the chart.</div></section>
+
+    <section class="table-section" aria-labelledby="table-heading"><div class="section-heading section-heading-tight"><div><span class="eyebrow">HORIZON CHECKPOINTS</span><h2 id="table-heading">Cost gap by year</h2></div><span class="unit-tag">USD · rounded to nearest dollar</span></div><div class="table-scroll"><table><thead id="checkpointHead"></thead><tbody id="checkpointBody"></tbody></table></div><p class="table-note">Checkpoint values are differences relative to the gross-before-cost scenario; they are not direct comparisons among the three profiles.</p></section>
+
+    <section class="method-section" aria-labelledby="method-heading"><div class="method-title"><span class="eyebrow">READ THE MODEL</span><h2 id="method-heading">Methodology &amp; limits</h2><p>Simple assumptions in. Transparent estimates out.</p></div><div class="method-content"><div class="formula-grid"><div><span class="formula-num">01</span><h3>Expense cost</h3><p><code>average assets × expense ratio</code><br>Annual expense ratio is entered as a percent and converted to a decimal.</p></div><div><span class="formula-num">02</span><h3>Estimated trading drag</h3><p><code>average assets × gross turnover × cost per traded dollar</code><br>Trading cost is entered in basis points: 1 bp = 0.0001 per dollar traded.</p></div><div><span class="formula-num">03</span><h3>Ending value</h3><p>Each year: grow assets by the gross return, estimate costs using the average of beginning and gross-grown assets, then subtract costs. Repeat annually; compare against the same gross path with zero modeled costs.</p></div></div><div class="limit-note"><strong>Important limitations</strong><p>Yearly costs are approximated from a gross-growth average-asset proxy, not actual daily balances. Expense ratios and turnover are held constant; return and trading-cost assumptions are constant; taxes, cash flows, tracking difference, bid–ask spread variation, commissions, market impact, and changing holdings are not modeled. If modeled costs exceed the gross-grown assets in any year, that scenario is marked unavailable rather than allowing negative wealth. Past or assumed returns do not indicate future results.</p></div></div></section>
+
+    <footer><div class="footer-brand">FUND FEE <b>ATLAS</b> <span>· SCENARIO LAB</span></div><p>Educational scenario analysis only—not financial, investment, tax, legal, credit, or transaction advice. No real funds, live market data, broker integration, or buy/sell recommendations.</p><a href="#top">Back to top ↑</a></footer>
+  </main>
+</body>
+</html>

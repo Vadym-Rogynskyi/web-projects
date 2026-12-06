@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b2c">
+  <meta name="description" content="An educational, editable single-period Brinson–Fachler sector return attribution lab.">
+  <title>Portfolio Attribution Lab — A sector performance study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Portfolio Attribution Lab home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>FIELDNOTE <span class="brand-divider">/</span> PERFORMANCE LAB</span>
+    </a>
+    <span class="period-tag"><span class="status-dot"></span> SINGLE-PERIOD STUDY</span>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PORTFOLIO RESEARCH · STUDY NO. 01</p>
+      <h1 id="page-title">Where did the<br><span>difference come from?</span></h1>
+      <div class="intro-bottom">
+        <p class="lede">A hands-on Brinson–Fachler lab. Adjust sector weights and returns to see how allocation and security selection shaped a portfolio’s active return.</p>
+        <div class="period-note"><span class="note-rule"></span><span>ONE PERIOD<br>ARITHMETIC RETURNS</span></div>
+      </div>
+      <p class="illustrative-banner"><span aria-hidden="true">✳</span> Every starting value is a fictional, illustrative assumption—not market data.</p>
+    </section>
+
+    <section class="scorecard" aria-label="Portfolio and benchmark summary">
+      <article class="score-card">
+        <span class="card-label">PORTFOLIO RETURN <span>R<sub>p</sub></span></span>
+        <strong id="portfolio-return" class="metric">—</strong>
+        <span id="portfolio-weight-total" class="metric-caption">Portfolio weights —</span>
+      </article>
+      <article class="score-card">
+        <span class="card-label">BENCHMARK RETURN <span>R<sub>b</sub></span></span>
+        <strong id="benchmark-return" class="metric">—</strong>
+        <span id="benchmark-weight-total" class="metric-caption">Benchmark weights —</span>
+      </article>
+      <article class="score-card score-active">
+        <span class="card-label">ACTIVE RETURN <span>R<sub>p</sub> − R<sub>b</sub></span></span>
+        <strong id="active-return" class="metric">—</strong>
+        <span id="reconciliation-caption" class="metric-caption">Waiting for valid inputs</span>
+      </article>
+    </section>
+
+    <div id="validation-message" class="validation-message" role="status" aria-live="polite"></div>
+
+    <section class="workspace" aria-label="Editable assumptions and attribution results">
+      <div class="assumptions-panel panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / ASSUMPTIONS</p><h2>Set the scene</h2></div>
+          <button id="reset-button" class="text-button" type="button">↺ &nbsp;Reset example</button>
+        </div>
+        <p class="section-copy">Enter weights as percentages of capital and sector returns as percentages. For comparable portfolio returns, each weight column must total 100%.</p>
+        <div class="table-wrap">
+          <table class="input-table">
+            <caption class="sr-only">Editable illustrative portfolio and benchmark sector weights and arithmetic returns.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="sector-head">SECTOR</th>
+                <th scope="col"><span class="col-head">PORTFOLIO</span><span class="col-sub">Weight %</span></th>
+                <th scope="col"><span class="col-head">PORTFOLIO</span><span class="col-sub">Return %</span></th>
+                <th scope="col"><span class="col-head">BENCHMARK</span><span class="col-sub">Weight %</span></th>
+                <th scope="col"><span class="col-head">BENCHMARK</span><span class="col-sub">Return %</span></th>
+              </tr>
+            </thead>
+            <tbody id="input-rows"></tbody>
+            <tfoot>
+              <tr><th scope="row">TOTAL WEIGHT</th><td id="total-pw">—</td><td class="total-empty">—</td><td id="total-bw">—</td><td class="total-empty">—</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="table-footnote"><span class="small-dot"></span> Inputs update the study as you type. Sample values are synthetic.</div>
+      </div>
+
+      <aside class="method-card" aria-labelledby="method-title">
+        <p class="eyebrow">FIELD GUIDE / METHOD</p>
+        <h2 id="method-title">Three effects.<br>One active return.</h2>
+        <p class="method-intro">The Brinson–Fachler decomposition attributes active return to sector positioning and within-sector return differences.</p>
+        <div class="formula-list">
+          <div class="formula-item"><span class="formula-key allocation-key">A</span><div><strong>Allocation</strong><code>(w<sub>p</sub> − w<sub>b</sub>) × (r<sub>b</sub> − R<sub>b</sub>)</code></div></div>
+          <div class="formula-item"><span class="formula-key selection-key">S</span><div><strong>Selection</strong><code>w<sub>b</sub> × (r<sub>p</sub> − r<sub>b</sub>)</code></div></div>
+          <div class="formula-item"><span class="formula-key interaction-key">I</span><div><strong>Interaction</strong><code>(w<sub>p</sub> − w<sub>b</sub>) × (r<sub>p</sub> − r<sub>b</sub>)</code></div></div>
+        </div>
+        <div class="method-note"><strong>Read the units.</strong> Weights are entered in %, returns in %. Effects are shown in percentage points (pp), with weights converted to decimals for calculation.</div>
+        <p class="limitations">Single period · arithmetic returns · no currency or fees assumptions. Assumes sector weights sum to 100% in both portfolios. No compounding or causal claims.</p>
+      </aside>
+    </section>
+
+    <section class="results-section" aria-labelledby="effects-title">
+      <div class="section-heading results-heading">
+        <div><p class="eyebrow">02 / DECOMPOSITION</p><h2 id="effects-title">The shape of active return</h2></div>
+        <span class="unit-pill">PERCENTAGE POINTS <span>·</span> PP</span>
+      </div>
+      <div class="results-grid">
+        <article class="panel heatmap-panel">
+          <div class="subhead-row"><div><h3>Sector effect map</h3><p>Contribution by sector · deeper color means larger magnitude</p></div></div>
+          <div class="table-wrap heatmap-wrap">
+            <table class="heatmap-table">
+              <caption class="sr-only">Sector-level allocation, selection, and interaction effects in percentage points.</caption>
+              <thead><tr><th scope="col">SECTOR</th><th scope="col">ALLOCATION</th><th scope="col">SELECTION</th><th scope="col">INTERACTION</th><th scope="col">NET EFFECT</th></tr></thead>
+              <tbody id="effect-rows"></tbody>
+              <tfoot id="effect-totals"></tfoot>
+            </table>
+          </div>
+          <div class="legend"><span><i class="legend-swatch positive"></i> Positive contribution</span><span><i class="legend-swatch negative"></i> Negative contribution</span></div>
+        </article>
+        <article class="panel waterfall-panel">
+          <div class="subhead-row"><div><h3>Contribution waterfall</h3><p>Sector net effects accumulate to active return</p></div></div>
+          <div id="waterfall-chart" class="chart-box">
+            <p class="chart-empty">Valid, fully invested weights are needed to draw the attribution waterfall.</p>
+          </div>
+          <div class="chart-caption"><span class="chart-key benchmark-key"></span> Starting point <span class="chart-key contribution-key"></span> Sector contribution <span class="chart-key active-key"></span> Active return</div>
+        </article>
+      </div>
+      <p id="rounding-note" class="rounding-note">Displayed values are rounded; reconciliation is checked on unrounded calculations.</p>
+    </section>
+
+    <section class="disclaimer" aria-labelledby="disclaimer-title">
+      <div class="disclaimer-mark" aria-hidden="true">i</div>
+      <div><h2 id="disclaimer-title">An educational exercise, not advice.</h2><p>This browser-only tool is educational scenario analysis using editable, fictional assumptions. It is not financial, investment, tax, legal, credit, or transaction advice. It makes no forecasts, recommendations, or claims about actual market values. No broker, exchange, or external data service is connected.</p></div>
+    </section>
+  </main>
+  <footer><span>FIELDNOTE / PERFORMANCE LAB</span><span>MADE FOR EXPLORATION, NOT PREDICTION</span></footer>
+</body>
+</html>

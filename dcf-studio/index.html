@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191b">
+  <meta name="description" content="A browser-only discounted cash-flow scenario analysis studio using fictional assumptions.">
+  <title>DCF Studio — Valuation notebook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to valuation workspace</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="DCF Studio home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 21.5h20M6.5 18V12m5 6V8m5 10V5m5 13v-4"/><circle cx="6.5" cy="12" r="1"/><circle cx="11.5" cy="8" r="1"/><circle cx="16.5" cy="5" r="1"/><circle cx="21.5" cy="14" r="1"/></svg></span>
+      <span class="brand-copy"><strong>DCF <span>STUDIO</span></strong><small>Independent valuation notebook</small></span>
+    </a>
+    <div class="topbar-right"><span class="sample-badge"><i aria-hidden="true"></i> Synthetic scenario</span><button class="button button-quiet reset-button" id="resetButton" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1.8 5.7M3 4v5h5"/></svg>Reset example</button></div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy"><p class="eyebrow">VALUATION WORKBENCH <span>·</span> 5-YEAR MODEL</p><h1>See what the<br><em>cash flows imply.</em></h1><p class="hero-deck">A transparent, adjustable DCF for a fictional operating company. Change an assumption; follow its effect from forecast to implied equity value.</p></div>
+      <div class="hero-note"><span class="note-index">FIELD NOTE 01</span><p>“Value is a function of assumptions, not an observable fact.”</p><span class="note-rule"></span><small>All figures below are illustrative and synthetic.</small></div>
+    </section>
+
+    <section class="summary-strip" aria-label="Valuation summary">
+      <div class="summary-item"><span>IMPLIED VALUE / SHARE</span><strong id="headlinePerShare" aria-live="polite">—</strong><small id="headlineCurrency">USD · per diluted share</small></div>
+      <div class="summary-item"><span>ENTERPRISE VALUE</span><strong id="headlineEV">—</strong><small>Present value · USD millions</small></div>
+      <div class="summary-item"><span>EQUITY VALUE</span><strong id="headlineEquity">—</strong><small>After net debt bridge · USD millions</small></div>
+      <div class="summary-item summary-status"><span>MODEL STATUS</span><strong><i id="statusDot" class="status-dot"></i><span id="statusText">Calculating</span></strong><small id="statusDetail">Live scenario</small></div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel assumptions-panel" aria-labelledby="assumptionsTitle">
+        <div class="panel-heading"><div><p class="eyebrow">01 / MODEL INPUTS</p><h2 id="assumptionsTitle">Assumptions</h2></div><span class="unit-tag">USD · MILLIONS</span></div>
+        <p class="panel-intro">Edit the synthetic base case below. Free cash flow is unlevered and stated at each year-end.</p>
+        <fieldset class="fcf-fieldset"><legend>Explicit free cash flow <span>· year-end</span></legend><div class="fcf-grid" id="fcfInputs"></div><p class="field-hint">Years 1–5 · negative cash flows are permitted.</p></fieldset>
+        <div class="input-grid">
+          <div class="field"><label for="wacc">Discount rate <abbr title="Weighted average cost of capital">WACC</abbr></label><div class="input-wrap"><input id="wacc" type="number" inputmode="decimal" step="0.1" value="9.0" aria-describedby="waccHint"><span>%</span></div><small id="waccHint">Annual nominal rate</small></div>
+          <div class="field"><label for="growth">Terminal growth <abbr title="Perpetuity growth rate">g</abbr></label><div class="input-wrap"><input id="growth" type="number" inputmode="decimal" step="0.1" value="2.5" aria-describedby="growthHint"><span>%</span></div><small id="growthHint">Must be below WACC</small></div>
+          <div class="field"><label for="netDebt">Net debt</label><div class="input-wrap"><input id="netDebt" type="number" inputmode="decimal" step="1" value="180" aria-describedby="debtHint"><span>m</span></div><small id="debtHint">Debt less cash; negative = net cash</small></div>
+          <div class="field"><label for="shares">Diluted shares</label><div class="input-wrap"><input id="shares" type="number" inputmode="decimal" step="1" min="0" value="100" aria-describedby="sharesHint"><span>m</span></div><small id="sharesHint">Must be greater than zero</small></div>
+        </div>
+        <div class="terminal-choice"><label for="terminalMethod">Terminal value method</label><select id="terminalMethod"><option value="growth">Perpetuity growth (primary)</option><option value="multiple">Exit multiple (cross-check)</option></select></div>
+        <div class="field exit-field" id="exitField" hidden><label for="exitMultiple">Exit multiple <span class="muted-label">· applied to Year 5 FCF</span></label><div class="input-wrap"><input id="exitMultiple" type="number" inputmode="decimal" step="0.5" min="0" value="12" aria-describedby="multipleHint"><span>×</span></div><small id="multipleHint">Non-negative multiple</small></div>
+        <div class="validation" id="validation" role="alert" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="panel bridge-panel" aria-labelledby="bridgeTitle">
+        <div class="panel-heading"><div><p class="eyebrow">02 / VALUE DECOMPOSITION</p><h2 id="bridgeTitle">Valuation bridge</h2></div><span class="unit-tag">USD · MILLIONS</span></div>
+        <p class="panel-intro">Where the selected assumptions take enterprise value, then equity value.</p>
+        <div class="bridge-chart" id="bridgeChart" role="img" aria-label="Valuation bridge chart"><div class="chart-unavailable">Enter valid assumptions to view the valuation bridge.</div></div>
+        <div class="bridge-rows" aria-label="Valuation components">
+          <div class="bridge-row"><span class="row-marker marker-cyan"></span><span class="row-label">PV · explicit cash flows</span><strong id="pvExplicit">—</strong></div>
+          <div class="bridge-row"><span class="row-marker marker-ivory"></span><span class="row-label">PV · terminal value</span><strong id="pvTerminal">—</strong></div>
+          <div class="bridge-row row-total"><span class="row-marker marker-total"></span><span class="row-label">Enterprise value</span><strong id="bridgeEV">—</strong></div>
+          <div class="bridge-row"><span class="row-marker marker-debt"></span><span class="row-label">Less · net debt</span><strong id="bridgeDebt">—</strong></div>
+          <div class="bridge-row row-total row-equity"><span class="row-marker marker-total"></span><span class="row-label">Implied equity value</span><strong id="bridgeEquity">—</strong></div>
+        </div>
+        <p class="bridge-footnote" id="bridgeFootnote">All components discounted to today · USD millions.</p>
+      </section>
+    </div>
+
+    <section class="panel forecast-panel" aria-labelledby="forecastTitle">
+      <div class="panel-heading"><div><p class="eyebrow">03 / EXPLICIT PERIOD</p><h2 id="forecastTitle">Cash-flow schedule</h2></div><span class="unit-tag">USD · MILLIONS</span></div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Period</th><th scope="col">Free cash flow</th><th scope="col">Discount factor</th><th scope="col">Present value</th><th scope="col">Cumulative PV</th></tr></thead><tbody id="scheduleBody"></tbody><tfoot id="scheduleFoot"></tfoot></table></div>
+      <p class="table-caption">Year-end convention · discount factor = 1 / (1 + WACC)<sup>t</sup>.</p>
+    </section>
+
+    <section class="panel sensitivity-panel" aria-labelledby="sensitivityTitle">
+      <div class="panel-heading sensitivity-heading"><div><p class="eyebrow">04 / SCENARIO ANALYSIS</p><h2 id="sensitivityTitle">WACC × growth sensitivity</h2></div><span class="unit-tag">IMPLIED VALUE / SHARE · USD</span></div>
+      <p class="panel-intro">Each cell recalculates the Gordon growth case at the intersection. Base assumptions are outlined. Scenarios where WACC is not greater than g are unavailable.</p>
+      <div class="table-scroll sensitivity-scroll"><table class="sensitivity-table" id="sensitivityTable"><caption class="sr-only">Implied value per diluted share by WACC row and terminal growth column</caption><thead id="sensitivityHead"></thead><tbody id="sensitivityBody"></tbody></table></div>
+      <div class="sensitivity-legend"><span><i class="legend-swatch low"></i>Lower in this grid</span><span><i class="legend-swatch mid"></i>Near base</span><span><i class="legend-swatch high"></i>Higher in this grid</span><span class="sensitivity-note">Color scale is relative to displayed scenarios only.</span></div>
+    </section>
+
+    <details class="panel methodology-panel" open>
+      <summary><span><span class="eyebrow">05 / READ THE MODEL</span><strong>Methodology &amp; limitations</strong></span><span class="summary-chevron" aria-hidden="true">+</span></summary>
+      <div class="methodology-content">
+        <div class="method-block"><h3>Core formulas</h3><p><code>PV of FCFₜ = FCFₜ / (1 + WACC)ᵗ</code></p><p><code>TV₅ = FCF₅ × (1 + g) / (WACC − g)</code></p><p><code>EV = Σ PV of explicit FCF + PV of terminal value</code></p><p><code>Equity value = EV − net debt</code></p><p><code>Value / diluted share = equity value / diluted shares</code></p></div>
+        <div class="method-block"><h3>Terminal cross-check</h3><p>When selected, <code>TV₅ = Year 5 FCF × exit multiple</code>; terminal value is discounted from the end of Year 5. The exit multiple is applied to Year 5 FCF, not EBITDA.</p><p>The sensitivity grid always shows the perpetuity-growth case, regardless of the selected terminal method.</p></div>
+        <div class="method-block"><h3>Units &amp; conventions</h3><p>Cash flows, net debt, enterprise value and equity value are USD millions. Diluted shares are millions, so the resulting unit is USD per share. Annual year-end discounting is assumed. WACC must be greater than terminal growth.</p></div>
+        <div class="method-block limitation-block"><h3>Educational use only</h3><p>All sample values are illustrative, synthetic assumptions for a fictional company. This page is educational scenario analysis, not financial, investment, tax, legal, credit, or transaction advice. It is not a forecast, valuation opinion, offer, or recommendation. DCF outputs are highly sensitive to assumptions and omit many real-world considerations; no market data is used.</p></div>
+      </div>
+    </details>
+    <footer class="page-footer"><span>DCF STUDIO <i>·</i> FICTIONAL SCENARIO ANALYSIS</span><span>Local-only calculator <i>·</i> No external data or integrations</span></footer>
+  </main>
+</body>
+</html>
