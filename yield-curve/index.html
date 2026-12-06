@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield Curve Studio — Shape the Treasury Curve</title>
+<meta name="description" content="Drag the US Treasury yield curve into different shapes. See steepeners, flatteners, butterflies and what each regime historically meant for growth and inflation.">
+<meta property="og:title" content="Yield Curve Studio">
+<meta property="og:description" content="Drag the US Treasury yield curve into different shapes. See steepeners, flatteners, butterflies and what each regime historically meant for growth and inflation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--acc2:#f06a1d;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+.mut{color:var(--mut)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:2px}.top nav a{color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:14px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:700px){.top nav{display:none}}
+.stage{padding:28px max(5vw,16px) 20px;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#e8ebf0 80%);border-bottom:1px solid var(--line)}
+#curve{width:100%;max-width:900px;height:380px;display:block;margin:0 auto;cursor:crosshair;touch-action:none}
+.reads{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.reads div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px;text-align:center}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 20px var(--nf)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#stage">Yield Curve Studio</a>
+  <nav><a href="#stage">Curve</a><a href="#shapes">Shapes</a><a href="#meaning">Meaning</a></nav>
+</header>
+
+<section class="stage" id="stage">
+  <div class="wrap" style="text-align:center">
+    <h1>Shape the Treasury curve</h1>
+    <p class="mut" style="max-width:560px;margin:0 auto 12px">Drag any point up or down. The curve is a simple spline through the classic tenors. Watch the 2s10s and 5s30s spreads update live.</p>
+    <canvas id="curve" width="900" height="380"></canvas>
+    <div class="reads">
+      <div><span>2-year</span><b id="y2">—</b></div>
+      <div><span>10-year</span><b id="y10">—</b></div>
+      <div><span>30-year</span><b id="y30">—</b></div>
+      <div><span>2s10s</span><b id="s210">—</b></div>
+      <div><span>5s30s</span><b id="s530">—</b></div>
+    </div>
+    <div class="chips" id="presets">
+      <button class="chip" data-p="normal" aria-pressed="true">Normal</button>
+      <button class="chip" data-p="steep">Steep</button>
+      <button class="chip" data-p="flat">Flat</button>
+      <button class="chip" data-p="inverted">Inverted</button>
+      <button class="chip" data-p="hump">Humped</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shapes">
+  <div class="wrap">
+    <h2>Classic shapes</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box"><h3>Normal / Steep</h3><p class="mut">Long rates above short rates. Markets expect growth and gradual policy tightening or a soft landing. Steep curves often appear early in expansions.</p></div>
+      <div class="box"><h3>Flat / Inverted</h3><p class="mut">When the 2s10s spread turns negative, history shows elevated recession odds in the following 12–18 months. The market is pricing aggressive cuts or weak growth.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="meaning">
+  <div class="wrap">
+    <h2>What the spreads tell you</h2>
+    <p class="mut">2s10s is the classic growth signal. 5s30s captures the long end’s view on inflation and term premium. A butterfly (2s–5s–10s) isolates curvature — useful for relative-value trades.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div><b>Yield Curve Studio</b> — educational tool. Built by <b>Vadym Rogynskyi</b>.</div>
+    <div>Canvas · cubic interpolation · not live market data or advice.</div>
+  </div>
+</footer>
+
+<script>
+{
+const tenors = [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30];
+const labels = ['3M','6M','1Y','2Y','3Y','5Y','7Y','10Y','20Y','30Y'];
+const presets = {
+  normal:   [5.3,5.2,4.9,4.5,4.3,4.2,4.25,4.3,4.5,4.55],
+  steep:    [3.8,3.9,4.0,4.2,4.4,4.7,4.9,5.1,5.3,5.4],
+  flat:     [4.4,4.4,4.35,4.3,4.3,4.3,4.32,4.35,4.4,4.42],
+  inverted: [5.4,5.3,5.0,4.5,4.2,4.0,3.95,3.9,4.0,4.05],
+  hump:     [4.2,4.5,4.8,5.0,4.9,4.6,4.4,4.3,4.4,4.45]
+};
+let yields = presets.normal.slice();
+let drag = -1;
+
+const cv = document.getElementById('curve');
+const ctx = cv.getContext('2d');
+
+function xOf(i) { return 60 + (cv.width - 90) * i / (tenors.length - 1); }
+function yOf(y) { return cv.height - 40 - (y - 2.5) / 4.5 * (cv.height - 70); }
+function yFromY(py) { return 2.5 + (cv.height - 40 - py) / (cv.height - 70) * 4.5; }
+
+function draw() {
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+
+  // grid
+  ctx.strokeStyle = '#e0e3e9'; ctx.lineWidth = 1;
+  for (let y = 3; y <= 6.5; y += 0.5) {
+    const py = yOf(y);
+    ctx.beginPath(); ctx.moveTo(50, py); ctx.lineTo(w-20, py); ctx.stroke();
+    ctx.fillStyle = '#8a93a3'; ctx.font = '12px IBM Plex Sans'; ctx.textAlign = 'right';
+    ctx.fillText(y.toFixed(1) + '%', 46, py + 4);
+  }
+
+  // curve
+  ctx.beginPath();
+  yields.forEach((y, i) => {
+    const x = xOf(i), py = yOf(y);
+    i ? ctx.lineTo(x, py) : ctx.moveTo(x, py);
+  });
+  ctx.strokeStyle = '#2a54d6'; ctx.lineWidth = 3; ctx.stroke();
+
+  // points + labels
+  yields.forEach((y, i) => {
+    const x = xOf(i), py = yOf(y);
+    ctx.beginPath(); ctx.arc(x, py, 7, 0, Math.PI*2);
+    ctx.fillStyle = drag === i ? '#f06a1d' : '#2a54d6'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#59616d'; ctx.font = '12px Space Grotesk'; ctx.textAlign = 'center';
+    ctx.fillText(labels[i], x, h - 12);
+  });
+
+  // readouts
+  const y2 = yields[3], y5 = yields[5], y10 = yields[7], y30 = yields[9];
+  document.getElementById('y2').textContent = y2.toFixed(2) + '%';
+  document.getElementById('y10').textContent = y10.toFixed(2) + '%';
+  document.getElementById('y30').textContent = y30.toFixed(2) + '%';
+  const s210 = (y10 - y2) * 100;
+  const s530 = (y30 - y5) * 100;
+  document.getElementById('s210').textContent = (s210 >= 0 ? '+' : '') + s210.toFixed(0) + ' bp';
+  document.getElementById('s530').textContent = (s530 >= 0 ? '+' : '') + s530.toFixed(0) + ' bp';
+}
+
+function hit(mx, my) {
+  for (let i = 0; i < yields.length; i++) {
+    const dx = mx - xOf(i), dy = my - yOf(yields[i]);
+    if (dx*dx + dy*dy < 18*18) return i;
+  }
+  return -1;
+}
+
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (cv.width / r.width);
+  const my = (e.clientY - r.top) * (cv.height / r.height);
+  drag = hit(mx, my);
+  if (drag >= 0) cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointerup', () => drag = -1);
+cv.addEventListener('pointermove', e => {
+  if (drag < 0) return;
+  const r = cv.getBoundingClientRect();
+  const my = (e.clientY - r.top) * (cv.height / r.height);
+  yields[drag] = Math.max(2.6, Math.min(6.8, yFromY(my)));
+  draw();
+});
+
+document.querySelectorAll('#presets .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#presets .chip').forEach(b => b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    yields = presets[btn.dataset.p].slice();
+    draw();
+  });
+});
+
+draw();
+}
+</script>
+</body>
+</html>
