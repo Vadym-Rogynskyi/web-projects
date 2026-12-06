@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Carry Trade Lab</title>
+<meta name="description" content="Explore the classic carry trade: borrow in a low-yielding currency, invest in a high-yielding one, and see how rate differentials and FX moves interact.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:920px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label.sl{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.reads div{background:var(--bg2);border-radius:10px;padding:10px 14px;min-width:110px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 18px var(--nf)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">FX Carry Trade Lab</a></header>
+<section class="band">
+  <div class="wrap">
+    <h1>Carry trade</h1>
+    <p class="mut">Borrow low, invest high. The interest-rate differential is the carry. FX moves can amplify or wipe it out.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box">
+        <h3>Funding currency (borrow)</h3>
+        <label class="sl"><span>Interest rate</span><span id="fLab">0.5%</span></label>
+        <input type="range" id="fund" min="0" max="30" value="5" step="1">
+        <h3 style="margin-top:18px">Target currency (invest)</h3>
+        <label class="sl"><span>Interest rate</span><span id="tLab">5.5%</span></label>
+        <input type="range" id="target" min="10" max="120" value="55" step="1">
+        <label class="sl"><span>FX change over year</span><span id="fxLab">0%</span></label>
+        <input type="range" id="fx" min="-200" max="200" value="0" step="5">
+      </div>
+      <div class="box">
+        <h3>Result (per $10,000 notional)</h3>
+        <div class="reads">
+          <div><span>Rate differential</span><b id="diff">—</b></div>
+          <div><span>Carry P&L</span><b id="carry">—</b></div>
+          <div><span>FX P&L</span><b id="fxpl">—</b></div>
+          <div><span>Total P&L</span><b id="total">—</b></div>
+        </div>
+        <p class="mut" style="margin-top:14px;font-size:14px">Positive total = the trade made money. Large adverse FX moves are the classic risk of carry strategies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="box"><h3>The classic risk</h3><p class="mut">Carry trades often work for long stretches and then suffer sharp drawdowns when risk appetite collapses and funding currencies (historically JPY, CHF) surge. The interest differential is the compensation for that tail risk.</p></div>
+</div></section>
+<footer><div class="wrap"><b>FX Carry Trade Lab</b> — educational illustration by <b>Vadym Rogynskyi</b>.</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+function update(){
+  const f = +$('fund').value / 10;
+  const t = +$('target').value / 10;
+  const fx = +$('fx').value / 10;
+  $('fLab').textContent = f.toFixed(1)+'%';
+  $('tLab').textContent = t.toFixed(1)+'%';
+  $('fxLab').textContent = (fx>=0?'+':'')+fx.toFixed(1)+'%';
+  const diff = t - f;
+  const notional = 10000;
+  const carry = notional * diff / 100;
+  const fxpl = notional * fx / 100;
+  const total = carry + fxpl;
+  $('diff').textContent = (diff>=0?'+':'')+diff.toFixed(1)+'%';
+  $('carry').textContent = (carry>=0?'+':'')+'$'+Math.round(carry).toLocaleString();
+  $('fxpl').textContent = (fxpl>=0?'+':'')+'$'+Math.round(fxpl).toLocaleString();
+  $('total').textContent = (total>=0?'+':'')+'$'+Math.round(total).toLocaleString();
+  $('total').style.color = total>=0 ? '#1a7a3c' : '#c0392b';
+}
+['fund','target','fx'].forEach(id => $(id).oninput = update);
+update();
+}
+</script>
+</body>
+</html>
