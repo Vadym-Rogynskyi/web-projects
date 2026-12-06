@@ -2,6 +2,8 @@
 
 Interactive websites by Vadym Rogynskyi.
 
+[Open Studio — browse 42 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
+
 | Site | What it is |
 |---|---|
 | [The World Table](world-table/) | An interactive cookbook with 203 recipes, a 3D globe, meal planning and grocery lists. |
