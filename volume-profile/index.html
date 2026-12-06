@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume Profile Lab</title>
+<meta name="description" content="Visualise a volume-at-price profile. See point of control, value area, and how volume clusters around key levels.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+#vp{width:100%;max-width:700px;height:420px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.reads{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.reads div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 17px var(--nf)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Volume Profile Lab</a></header>
+<section class="band">
+  <div class="wrap" style="text-align:center">
+    <h1>Volume at price</h1>
+    <p class="mut">Where did the most trading occur? The Point of Control (POC) is the price level with the highest volume.</p>
+    <div class="chips" id="regimes">
+      <button class="chip" data-r="balanced" aria-pressed="true">Balanced</button>
+      <button class="chip" data-r="trend">Trending</button>
+      <button class="chip" data-r="double">Double distribution</button>
+    </div>
+    <canvas id="vp" width="700" height="420"></canvas>
+    <div class="reads">
+      <div><span>Point of Control</span><b id="poc">—</b></div>
+      <div><span>Value Area High</span><b id="vah">—</b></div>
+      <div><span>Value Area Low</span><b id="val">—</b></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="box"><h3>Value Area</h3><p class="mut">Roughly 70% of the volume sits between VAH and VAL. Price often finds acceptance inside the value area and rejects outside it — a core idea in auction-market theory.</p></div>
+</div></section>
+<footer><div class="wrap"><b>Volume Profile Lab</b> — educational illustration by <b>Vadym Rogynskyi</b>.</div></footer>
+<script>
+{
+const regimes={
+  balanced:()=>{const v=[];for(let i=0;i<40;i++){const x=(i-20)/8;v.push(Math.exp(-x*x)*120+Math.random()*15);}return v;},
+  trend:()=>{const v=[];for(let i=0;i<40;i++){v.push(30+i*2.5+Math.random()*20+(i>25?40:0));}return v;},
+  double:()=>{const v=[];for(let i=0;i<40;i++){const a=Math.exp(-((i-10)/5)**2)*90;const b=Math.exp(-((i-28)/5)**2)*100;v.push(a+b+Math.random()*12);}return v;}
+};
+let cur='balanced';
+function draw(){
+  const cv=document.getElementById('vp'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const vol=regimes[cur]();
+  const max=Math.max(...vol);
+  const rowH=(cv.height-40)/vol.length;
+  let pocI=0;vol.forEach((v,i)=>{if(v>vol[pocI])pocI=i;});
+  // value area ~70%
+  let total=vol.reduce((a,b)=>a+b,0),acc=vol[pocI],lo=pocI,hi=pocI;
+  while(acc/total<0.7 && (lo>0||hi<vol.length-1)){
+    const left=lo>0?vol[lo-1]:0, right=hi<vol.length-1?vol[hi+1]:0;
+    if(left>=right){lo--;acc+=left;}else{hi++;acc+=right;}
+  }
+  vol.forEach((v,i)=>{
+    const y=20+i*rowH;
+    const w=(v/max)*(cv.width-120);
+    ctx.fillStyle=i>=lo&&i<=hi?'rgba(42,84,214,0.55)':'rgba(42,84,214,0.2)';
+    if(i===pocI)ctx.fillStyle='#f06a1d';
+    ctx.fillRect(100,y,w,rowH-1);
+  });
+  const price=p=> (150-(p*0.5)).toFixed(2);
+  document.getElementById('poc').textContent='$'+price(pocI);
+  document.getElementById('vah').textContent='$'+price(lo);
+  document.getElementById('val').textContent='$'+price(hi);
+  ctx.fillStyle='#59616d';ctx.font='12px IBM Plex Mono';
+  ctx.fillText('$'+price(0),20,30);ctx.fillText('$'+price(vol.length-1),20,cv.height-15);
+}
+document.querySelectorAll('#regimes .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#regimes .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');cur=b.dataset.r;draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
