@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Ladder Builder</title>
+<meta name="description" content="Build a bond ladder. Set the number of rungs, yields and face value, then see the cash-flow waterfall and average duration.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label.sl{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.reads div{background:var(--bg2);border-radius:10px;padding:10px 14px;min-width:100px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 17px var(--nf)}
+#ladder{width:100%;height:260px;display:block;margin-top:12px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Bond Ladder Builder</a></header>
+<section class="band">
+  <div class="wrap">
+    <h1>Bond ladder</h1>
+    <p class="mut">Spread maturities evenly so principal is returned on a regular schedule. Adjust the number of rungs and the yield curve slope.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box">
+        <h3>Parameters</h3>
+        <label class="sl"><span>Number of rungs</span><span id="nLab">8</span></label>
+        <input type="range" id="nRungs" min="4" max="12" value="8" step="1">
+        <label class="sl"><span>Short yield (1y)</span><span id="y1Lab">4.2%</span></label>
+        <input type="range" id="y1" min="20" max="60" value="42" step="1">
+        <label class="sl"><span>Long yield (10y)</span><span id="y10Lab">4.6%</span></label>
+        <input type="range" id="y10" min="25" max="65" value="46" step="1">
+        <label class="sl"><span>Face value per rung</span><span id="faceLab">$10,000</span></label>
+        <input type="range" id="face" min="5" max="50" value="10" step="1">
+        <div class="reads">
+          <div><span>Total invested</span><b id="total">—</b></div>
+          <div><span>Avg maturity</span><b id="avgMat">—</b></div>
+          <div><span>Annual coupon</span><b id="coupon">—</b></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Cash-flow waterfall</h3>
+        <canvas id="ladder" width="440" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="box"><h3>Why ladders?</h3><p class="mut">A ladder reduces reinvestment risk and interest-rate risk compared with a single maturity. As each bond matures the proceeds can be reinvested at the long end, keeping the ladder intact.</p></div>
+</div></section>
+<footer><div class="wrap"><b>Bond Ladder Builder</b> — educational illustration by <b>Vadym Rogynskyi</b>.</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+function update() {
+  const n = +$('nRungs').value;
+  const y1 = +$('y1').value / 10;
+  const y10 = +$('y10').value / 10;
+  const face = +$('face').value * 1000;
+  $('nLab').textContent = n;
+  $('y1Lab').textContent = y1.toFixed(1) + '%';
+  $('y10Lab').textContent = y10.toFixed(1) + '%';
+  $('faceLab').textContent = '$' + face.toLocaleString();
+  const mats = [], yields = [], coupons = [];
+  for (let i = 0; i < n; i++) {
+    const t = 1 + i * (10 - 1) / (n - 1 || 1);
+    mats.push(t);
+    const y = y1 + (y10 - y1) * (t - 1) / 9;
+    yields.push(y);
+    coupons.push(face * y / 100);
+  }
+  const total = face * n;
+  const avgMat = mats.reduce((a,b)=>a+b,0) / n;
+  const annCoupon = coupons.reduce((a,b)=>a+b,0);
+  $('total').textContent = '$' + total.toLocaleString();
+  $('avgMat').textContent = avgMat.toFixed(1) + 'y';
+  $('coupon').textContent = '$' + Math.round(annCoupon).toLocaleString();
+
+  // draw
+  const cv = $('ladder'), ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const maxC = Math.max(...coupons, face);
+  const barW = (cv.width - 40) / n;
+  mats.forEach((t,i) => {
+    const x = 20 + i * barW;
+    const hCoupon = (coupons[i] / maxC) * (cv.height - 50);
+    const hFace = (face / maxC) * (cv.height - 50) * 0.35;
+    ctx.fillStyle = '#2a54d6';
+    ctx.fillRect(x+2, cv.height-30-hCoupon, barW-6, hCoupon);
+    ctx.fillStyle = '#27ae60';
+    ctx.fillRect(x+2, cv.height-30-hCoupon-hFace, barW-6, hFace);
+    ctx.fillStyle = '#59616d';
+    ctx.font = '11px Space Grotesk';
+    ctx.textAlign = 'center';
+    ctx.fillText(t.toFixed(1)+'y', x+barW/2, cv.height-10);
+  });
+}
+['nRungs','y1','y10','face'].forEach(id => $(id).oninput = update);
+update();
+}
+</script>
+</body>
+</html>
