@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Parity Allocator — Equal Risk Contribution</title>
+<meta name="description" content="Build a risk-parity portfolio. Adjust volatilities and correlations and watch weights and risk contributions rebalance so every asset contributes the same risk.">
+<meta property="og:title" content="Risk Parity Allocator">
+<meta property="og:description" content="Build a risk-parity portfolio. Adjust volatilities and correlations and watch weights and risk contributions rebalance so every asset contributes the same risk.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--acc2:#f06a1d;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.05;margin:0 0 8px}
+h2{font-size:clamp(22px,2.8vw,32px);margin:0 0 10px}
+.mut{color:var(--mut)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:2px}.top nav a{color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:14px}.top nav a:hover{background:var(--bg2)}
+@media(max-width:700px){.top nav{display:none}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+label.sl{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:30px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar-row span{width:90px;font-size:13px;font-weight:600}
+.bar{flex:1;height:22px;background:var(--bg2);border-radius:6px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .25s}
+.bar b{position:absolute;right:8px;top:2px;font:600 12px var(--nf);color:var(--ink)}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reads div{background:var(--bg2);border-radius:10px;padding:10px 14px;min-width:100px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 18px var(--nf)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main">Risk Parity Allocator</a>
+  <nav><a href="#main">Allocator</a><a href="#idea">The idea</a></nav>
+</header>
+
+<section class="band" id="main">
+  <div class="wrap">
+    <h1>Equal risk, not equal weight</h1>
+    <p class="mut">In risk parity each asset contributes the same amount of risk to the portfolio. High-volatility assets receive smaller weights. Change the inputs and the weights rebalance automatically.</p>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="box">
+        <h3>Asset volatilities</h3>
+        <label class="sl"><span>Equities σ</span><span id="vEq">16%</span></label>
+        <input type="range" id="eqVol" min="8" max="30" value="16" step="0.5">
+        <label class="sl"><span>Bonds σ</span><span id="vBd">6%</span></label>
+        <input type="range" id="bdVol" min="2" max="15" value="6" step="0.5">
+        <label class="sl"><span>Commodities σ</span><span id="vCm">18%</span></label>
+        <input type="range" id="cmVol" min="8" max="35" value="18" step="0.5">
+        <label class="sl"><span>Equity–Bond corr</span><span id="vCr">0.15</span></label>
+        <input type="range" id="corr" min="-40" max="60" value="15" step="5">
+      </div>
+      <div class="box">
+        <h3>Portfolio weights</h3>
+        <div class="bar-row"><span>Equities</span><div class="bar"><i id="wEq" style="width:30%;background:#2a54d6"></i><b id="wEqT">—</b></div></div>
+        <div class="bar-row"><span>Bonds</span><div class="bar"><i id="wBd" style="width:50%;background:#27ae60"></i><b id="wBdT">—</b></div></div>
+        <div class="bar-row"><span>Commodities</span><div class="bar"><i id="wCm" style="width:20%;background:#f06a1d"></i><b id="wCmT">—</b></div></div>
+        <div class="reads">
+          <div><span>Port. volatility</span><b id="pVol">—</b></div>
+          <div><span>Risk contrib. each</span><b id="rc">—</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:16px">
+      <h3>Risk contribution (should be equal)</h3>
+      <div class="bar-row"><span>Equities</span><div class="bar"><i id="rcEq" style="width:33%;background:#2a54d6"></i><b id="rcEqT">—</b></div></div>
+      <div class="bar-row"><span>Bonds</span><div class="bar"><i id="rcBd" style="width:33%;background:#27ae60"></i><b id="rcBdT">—</b></div></div>
+      <div class="bar-row"><span>Commodities</span><div class="bar"><i id="rcCm" style="width:33%;background:#f06a1d"></i><b id="rcCmT">—</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="idea">
+  <div class="wrap">
+    <h2>The core idea</h2>
+    <p class="mut">A 60/40 portfolio is usually dominated by equity risk. Risk parity sizes positions so that the marginal contribution of each asset (or asset class) is the same. The simplest version for uncorrelated assets is weight ∝ 1/σ. With correlations we solve a small fixed-point problem so that wᵢ · (Σw)ᵢ is identical for every i.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div><b>Risk Parity Allocator</b> — educational illustration. Built by <b>Vadym Rogynskyi</b>.</div>
+    <div>Three-asset risk parity · not investment advice.</div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+function solve() {
+  const ve = +$('eqVol').value / 100;
+  const vb = +$('bdVol').value / 100;
+  const vc = +$('cmVol').value / 100;
+  const rho = +$('corr').value / 100;
+
+  $('vEq').textContent = (ve*100).toFixed(1) + '%';
+  $('vBd').textContent = (vb*100).toFixed(1) + '%';
+  $('vCm').textContent = (vc*100).toFixed(1) + '%';
+  $('vCr').textContent = rho.toFixed(2);
+
+  // Covariance matrix (commodities assumed low corr with both)
+  const S = [
+    [ve*ve,     rho*ve*vb, 0.1*ve*vc],
+    [rho*ve*vb, vb*vb,     0.05*vb*vc],
+    [0.1*ve*vc, 0.05*vb*vc, vc*vc]
+  ];
+
+  // Iterative risk-parity weights (normalised)
+  let w = [1/3, 1/3, 1/3];
+  for (let iter = 0; iter < 40; iter++) {
+    const mrc = [0,0,0];
+    for (let i = 0; i < 3; i++) {
+      let s = 0;
+      for (let j = 0; j < 3; j++) s += S[i][j] * w[j];
+      mrc[i] = w[i] * s;
+    }
+    const inv = mrc.map(x => 1 / Math.max(x, 1e-12));
+    const sum = inv.reduce((a,b)=>a+b,0);
+    w = inv.map(x => x / sum);
+  }
+
+  // Portfolio vol
+  let pvar = 0;
+  for (let i=0;i<3;i++) for (let j=0;j<3;j++) pvar += w[i]*S[i][j]*w[j];
+  const pvol = Math.sqrt(pvar);
+
+  // Risk contributions
+  const rc = [0,0,0];
+  for (let i=0;i<3;i++) {
+    let s = 0;
+    for (let j=0;j<3;j++) s += S[i][j]*w[j];
+    rc[i] = w[i]*s / pvar; // fraction of variance
+  }
+
+  // UI
+  const pct = x => (x*100).toFixed(1) + '%';
+  $('wEq').style.width = pct(w[0]); $('wEqT').textContent = pct(w[0]);
+  $('wBd').style.width = pct(w[1]); $('wBdT').textContent = pct(w[1]);
+  $('wCm').style.width = pct(w[2]); $('wCmT').textContent = pct(w[2]);
+  $('pVol').textContent = (pvol*100).toFixed(2) + '%';
+  $('rc').textContent = '≈ 33.3%';
+  $('rcEq').style.width = pct(rc[0]); $('rcEqT').textContent = pct(rc[0]);
+  $('rcBd').style.width = pct(rc[1]); $('rcBdT').textContent = pct(rc[1]);
+  $('rcCm').style.width = pct(rc[2]); $('rcCmT').textContent = pct(rc[2]);
+}
+
+['eqVol','bdVol','cmVol','corr'].forEach(id => $(id).addEventListener('input', solve));
+solve();
+}
+</script>
+</body>
+</html>
