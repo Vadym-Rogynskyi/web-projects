@@ -91,6 +91,16 @@ Interactive websites by Vadym Rogynskyi.
 | [Portfolio Attribution Lab](portfolio-attribution/) | Decompose synthetic single-period active returns into Brinson–Fachler allocation, selection and interaction effects. |
 | [Cap Table Studio](cap-table-studio/) | Size a pre-financing option-pool top-up and model founder/investor dilution in a hypothetical funding round. |
 | [Project Finance DSCR Lab](project-finance-dscr/) | Explore illustrative project debt sizing, annual repayment schedules and debt-service coverage. |
+| [ARR Bridge Studio](arr-bridge/) | Reconcile recurring-revenue growth and retention with an editable ARR bridge. |
+| [Unit Economics Lab](unit-economics-lab/) | Explore CAC payback, simplified gross-profit LTV and LTV-to-CAC from explicit assumptions. |
+| [Margin Mechanics](margin-mechanics/) | Calculate contribution margin, break-even volume and the price needed for a profit target. |
+| [Invoice Funding Desk](invoice-funding/) | Compare an invoice-factoring fee with a same-period credit-line interest estimate. |
+| [Convertible Note Compass](convertible-note/) | Illustrate note accrual, conversion pricing, shares and post-round ownership. |
+| [Carry Waterfall Lab](carry-waterfall/) | Model a simplified whole-fund return-of-capital, preferred-return, catch-up and carry waterfall. |
+| [Bank Balance Sheet Lab](bank-balance-sheet/) | Estimate first-order 12-month net-interest-income sensitivity to a parallel rate shock. |
+| [Covenant Compass](covenant-compass/) | Estimate net-leverage and interest-coverage headroom from user-defined covenant limits. |
+| [Merchant Margin Lab](merchant-margin/) | Estimate transaction-level revenue, payment costs, refunds and contribution margin. |
+| [Lease vs Own](lease-vs-own/) | Compare illustrative present-value equipment lease and purchase costs. |
 | [Serve Lab](serve-lab/) | Design a tennis serve and watch gravity, air drag, Magnus spin and the bounce play out millisecond by millisecond in 3D. |
 | [Optic Yellow](optic-yellow/) | A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics. |
 | [LR SAAC 2026–27](saac-26-27/) | The Lenoir-Rhyne Student-Athlete Advisory Committee in 3D: leadership, committees, team reps, a self-building calendar and a season timeline. |

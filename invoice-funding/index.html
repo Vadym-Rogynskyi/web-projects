@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="An illustrative, local-only comparison of an invoice factoring fee and same-period credit-line interest.">
+  <title>Invoice Funding Desk — Compare the cost, clearly</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Invoice Funding Desk home">
+      <span class="wordmark-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>INVOICE FUNDING <b>DESK</b></span>
+    </a>
+    <span class="header-note"><span class="live-dot" aria-hidden="true"></span> A clear-eyed cost comparison</span>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="page-title">
+      <p class="eyebrow">WORKING CAPITAL / FIELD NOTE 01</p>
+      <div class="intro-grid">
+        <div>
+          <h1 id="page-title">Know the cost.<br><span>Keep the context.</span></h1>
+          <p class="intro-copy">A simple, side-by-side estimate of an invoice factoring fee and the interest on a credit line over the same number of days.</p>
+        </div>
+        <div class="issue-stamp" aria-label="Illustrative estimate, not an offer"><span>DESK NOTE</span><strong>№ 01</strong><small>ILLUSTRATIVE ONLY</small></div>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p><strong>Illustrative only.</strong> This local browser calculator uses no external data, saves nothing, and is not financial, legal, or tax advice. Figures are estimates—not a financing offer or a prediction of actual terms.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Invoice funding cost calculator">
+      <section class="panel inputs-panel" aria-labelledby="inputs-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 — SET YOUR SCENARIO</p><h2 id="inputs-heading">The invoice</h2></div>
+          <button class="text-button" id="reset-button" type="button">↺ <span>Reset example</span></button>
+        </div>
+        <p class="section-lede">Change any figure to refresh the comparison. Enter amounts in dollars.</p>
+
+        <form id="calculator-form" novalidate>
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="face-value">Invoice face value <span class="unit">USD</span></label>
+              <p class="field-help" id="face-help">The full amount billed to your customer.</p>
+              <div class="input-wrap"><span class="prefix" aria-hidden="true">$</span><input id="face-value" name="face-value" type="number" min="0.01" max="1000000000000" step="0.01" value="50000" inputmode="decimal" aria-describedby="face-help face-error"></div>
+              <span class="field-error" id="face-error"></span>
+            </div>
+            <div class="field">
+              <label for="advance-rate">Advance rate <span class="unit">%</span></label>
+              <p class="field-help" id="advance-help">Share of the invoice advanced upfront.</p>
+              <div class="input-wrap"><input id="advance-rate" name="advance-rate" type="number" min="0" max="100" step="0.01" value="85" inputmode="decimal" aria-describedby="advance-help advance-error"><span class="suffix" aria-hidden="true">%</span></div>
+              <span class="field-error" id="advance-error"></span>
+            </div>
+            <div class="field">
+              <label for="discount-rate">Factoring discount <span class="unit">% of face</span></label>
+              <p class="field-help" id="discount-help">Applied to the full invoice face value.</p>
+              <div class="input-wrap"><input id="discount-rate" name="discount-rate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal" aria-describedby="discount-help discount-error"><span class="suffix" aria-hidden="true">%</span></div>
+              <span class="field-error" id="discount-error"></span>
+            </div>
+            <div class="field">
+              <label for="fixed-fee">Other fixed fee <span class="unit">USD</span></label>
+              <p class="field-help" id="fixed-help">Additional assumed factoring charge.</p>
+              <div class="input-wrap"><span class="prefix" aria-hidden="true">$</span><input id="fixed-fee" name="fixed-fee" type="number" min="0" max="1000000000000" step="0.01" value="250" inputmode="decimal" aria-describedby="fixed-help fixed-error"></div>
+              <span class="field-error" id="fixed-error"></span>
+            </div>
+            <div class="field">
+              <label for="days-outstanding">Days outstanding <span class="unit">days</span></label>
+              <p class="field-help" id="days-help">Same period used for both estimates (1–3,650).</p>
+              <div class="input-wrap"><input id="days-outstanding" name="days-outstanding" type="number" min="1" max="3650" step="1" value="45" inputmode="numeric" aria-describedby="days-help days-error"><span class="suffix" aria-hidden="true">days</span></div>
+              <span class="field-error" id="days-error"></span>
+            </div>
+            <div class="field field-wide">
+              <label for="apr">Alternative credit-line APR <span class="unit">% per year</span></label>
+              <p class="field-help" id="apr-help">A hypothetical annual rate for the same-period estimate; not a quoted rate.</p>
+              <div class="input-wrap"><input id="apr" name="apr" type="number" min="0" max="1000" step="0.01" value="12" inputmode="decimal" aria-describedby="apr-help apr-error"><span class="suffix" aria-hidden="true">% APR</span></div>
+              <span class="field-error" id="apr-error"></span>
+            </div>
+          </div>
+        </form>
+        <p class="input-footnote"><span aria-hidden="true">↳</span> All amounts and rates are editable synthetic examples. No quote or live market data is used.</p>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="panel-heading result-heading">
+          <div><p class="eyebrow">02 — SAME-PERIOD ESTIMATE</p><h2 id="results-heading">The comparison</h2></div>
+          <span class="illustrative-chip">ILLUSTRATIVE</span>
+        </div>
+        <div id="result-status" class="result-status" role="status" aria-live="polite" aria-atomic="true">Example values loaded. Estimates update as you edit.</div>
+
+        <div class="comparison-cards" aria-label="Estimated dollar costs">
+          <article class="cost-card factoring-card">
+            <div class="cost-card-top"><span class="marker marker-coral" aria-hidden="true"></span><h3>Factoring fee</h3></div>
+            <p class="cost-value" id="factor-cost">$1,750.00</p>
+            <p class="cost-note">Total assumed fee for this invoice</p>
+            <div class="card-divider"></div>
+            <div class="mini-metric"><span>Simple annualized factor cost</span><strong id="annualized-cost">34.83%</strong></div>
+          </article>
+          <article class="cost-card line-card">
+            <div class="cost-card-top"><span class="marker marker-teal" aria-hidden="true"></span><h3>Credit-line interest</h3></div>
+            <p class="cost-value" id="loc-cost">$628.77</p>
+            <p class="cost-note">Estimated interest over <span id="period-days">45</span> days</p>
+            <div class="card-divider"></div>
+            <div class="mini-metric"><span>Assumed annual APR</span><strong id="display-apr">12.00%</strong></div>
+          </article>
+        </div>
+
+        <div class="difference-row" id="difference-row">
+          <span class="difference-label">Difference in estimated cost</span>
+          <strong id="difference-value">$1,121.23</strong>
+          <span class="difference-caption" id="difference-caption">Factoring fee exceeds estimated line interest</span>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title-row"><h3>Cost over the selected period</h3><span>USD · same days</span></div>
+          <div class="cost-chart" role="img" id="cost-chart" aria-label="Cost comparison chart. Factoring fee $1,750.00; credit-line interest $628.77.">
+            <div class="chart-row"><span class="chart-label">Factoring</span><div class="chart-track"><div class="chart-bar bar-coral" id="factor-bar" style="width:100%"></div></div><strong id="chart-factor-value">$1,750.00</strong></div>
+            <div class="chart-row"><span class="chart-label">Credit line</span><div class="chart-track"><div class="chart-bar bar-teal" id="loc-bar" style="width:35.9%"></div></div><strong id="chart-loc-value">$628.77</strong></div>
+          </div>
+          <p class="chart-alt">Text equivalent: factoring <strong id="alt-factor-value">$1,750.00</strong>; credit-line interest <strong id="alt-loc-value">$628.77</strong>.</p>
+          <p class="chart-footnote">Bars scale to the larger estimate; they compare modeled costs only, not access, timing, or other terms.</p>
+        </div>
+
+        <div class="cash-breakdown" aria-label="Factoring cash flow estimate">
+          <div><span>Cash advanced</span><strong id="advance-cash">$42,500.00</strong></div>
+          <div><span>Factoring fees</span><strong id="fee-detail">−$1,750.00</strong></div>
+          <div class="net-line"><span>Net funded cash</span><strong id="net-cash">$40,750.00</strong></div>
+          <div><span>Reserve, remitted at collection*</span><strong id="reserve-cash">$7,500.00</strong></div>
+        </div>
+        <p class="reserve-note">* Assumes the full withheld reserve is remitted with no additional deductions.</p>
+      </section>
+    </section>
+
+    <section class="method-section" aria-labelledby="method-heading">
+      <div class="method-heading">
+        <p class="eyebrow">03 — READ THE MODEL</p>
+        <h2 id="method-heading">Useful arithmetic.<br><span>Important boundaries.</span></h2>
+      </div>
+      <div class="method-content">
+        <p class="method-intro">This is a deliberately simplified illustration, not an apples-to-apples quote. It isolates stated fees and simple interest; real contracts can include other costs, conditions, and cash-flow effects.</p>
+        <div class="formula-grid">
+          <article><span class="formula-index">A</span><h3>Factoring cash & fee</h3><p>Fee = (invoice face × discount rate) + fixed fee<br>Advance = invoice face × advance rate<br>Net funded cash = advance − fee</p></article>
+          <article><span class="formula-index">B</span><h3>Same-period line estimate</h3><p>Interest = advance × APR × days ÷ 365<br>APR is entered as a decimal in the calculation (e.g., 12% = 0.12).</p></article>
+          <article><span class="formula-index">C</span><h3>Simple annualization</h3><p>Factor cost = (fee ÷ net funded cash) × (365 ÷ days)<br>This simple annualized ratio is not an APR or effective yield.</p></article>
+        </div>
+        <div class="limits-box">
+          <div class="limits-icon" aria-hidden="true">!</div>
+          <div><h3>Assumptions & limits</h3><p>Days are 1–3,650; rates are nonnegative and capped at the input limits. Invoice face must be positive. Advance and discount rates are 0–100%. Fees are counted as stated; the full reserve (face less advance) is assumed remitted at collection without deductions. The line estimate applies APR to the gross advance for the selected period using a 365-day year, with no compounding or additional charges.</p><p>If net funded cash is zero or negative, annualized factor cost is unavailable. If any input is invalid, dependent estimates are withheld. A zero-cost chart displays both bars at zero. Outputs are estimates only; taxes, timing, eligibility, and actual provider terms are outside this model.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>INVOICE FUNDING DESK</span><span>Private by design · runs in this browser · no data stored</span></footer>
+</body>
+</html>

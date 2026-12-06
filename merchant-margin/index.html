@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="An illustrative, local-only calculator for exploring transaction-level merchant costs and contribution margin.">
+  <title>Merchant Margin Lab — A merchant economics calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Merchant Margin Lab home">
+      <span class="brand-mark" aria-hidden="true">M<span>.</span></span>
+      <span>FIELDNOTES <span class="brand-divider">/</span> FINANCE TOOLS</span>
+    </a>
+    <span class="edition">ISSUE 01 <span aria-hidden="true">·</span> MERCHANT ECONOMICS</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A working model for the unit economics beneath a sale</p>
+        <h1 id="page-title">Merchant<br><span>Margin Lab</span></h1>
+        <p class="hero-intro">Trace a dollar from checkout to contribution. Change the assumptions; see how payment costs, refunds, and operating overhead move the picture.</p>
+      </div>
+      <div class="hero-note" aria-label="Calculator scope">
+        <span class="note-index">01 / MODEL</span>
+        <p>One period.<br>One set of assumptions.<br><strong>No imported data.</strong></p>
+        <span class="note-rule"></span>
+      </div>
+    </section>
+
+    <aside class="honesty-banner" aria-label="Important use note">
+      <span class="honesty-icon" aria-hidden="true">i</span>
+      <p><strong>Illustrative model · local browser only.</strong> No external data is used or sent. This is a planning aid, not financial, tax, legal, or payment-processing advice. Defaults are invented examples.</p>
+    </aside>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="section-heading result-heading">
+        <div><p class="eyebrow">THE OUTPUT <span class="section-number">01</span></p><h2 id="results-heading">What remains?</h2></div>
+        <span class="period-tag">PERIOD VIEW <span aria-hidden="true">↗</span></span>
+      </div>
+
+      <div class="result-grid" id="results" aria-live="polite" aria-atomic="true">
+        <article class="result-card lead-card">
+          <div class="card-topline"><span>OPERATING CONTRIBUTION</span><span class="result-glyph" aria-hidden="true">↘</span></div>
+          <p class="result-value" id="operatingContribution">—</p>
+          <p class="result-caption">After variable costs and fixed period costs</p>
+          <div class="lead-foot"><span>OPERATING CONTRIBUTION / GMV</span><strong id="operatingMargin">—</strong></div>
+        </article>
+        <article class="result-card">
+          <div class="card-topline"><span>NET CONTRIBUTION</span><span class="mini-mark" aria-hidden="true">A</span></div>
+          <p class="result-value" id="netContribution">—</p>
+          <p class="result-caption">Before fixed period costs</p>
+          <div class="card-foot"><span>CONTRIBUTION / GMV</span><strong id="contributionMargin">—</strong></div>
+        </article>
+        <article class="result-card">
+          <div class="card-topline"><span>PROCESSING COST</span><span class="mini-mark" aria-hidden="true">B</span></div>
+          <p class="result-value" id="processingCost">—</p>
+          <p class="result-caption">Variable rate + per-transaction fee</p>
+          <div class="card-foot"><span>EFFECTIVE PROCESSOR TAKE RATE</span><strong id="processorTakeRate">—</strong></div>
+        </article>
+      </div>
+
+      <div class="metrics-strip" aria-label="Transaction metrics">
+        <div class="metric"><span class="metric-label">TRANSACTIONS</span><strong id="transactions">—</strong><span class="metric-note">GMV ÷ average ticket</span></div>
+        <div class="metric"><span class="metric-label">AVERAGE TICKET</span><strong id="ticketMetric">—</strong><span class="metric-note">Per modeled transaction</span></div>
+        <div class="metric"><span class="metric-label">REFUNDS</span><strong id="refundAmount">—</strong><span class="metric-note">Applied to gross merchandise value</span></div>
+        <div class="metric"><span class="metric-label">FIXED PERIOD COSTS</span><strong id="fixedCostsMetric">—</strong><span class="metric-note">Entered as a period total</span></div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-head"><div><p class="eyebrow">COST & CONTRIBUTION MAP <span class="section-number">02</span></p><h3>Where the GMV goes</h3></div><span class="chart-unit">AMOUNTS IN PERIOD CURRENCY</span></div>
+        <p class="chart-description" id="chartSummary">Bars show cost outflows to the left and contribution to the right of zero.</p>
+        <div class="chart-wrap">
+          <svg id="flowChart" viewBox="0 0 720 240" role="img" aria-labelledby="flowChartTitle flowChartDesc" preserveAspectRatio="xMidYMid meet">
+            <title id="flowChartTitle">Cost and contribution map</title>
+            <desc id="flowChartDesc">Illustrative bar chart showing cost outflows and contribution.</desc>
+            <line class="chart-axis" x1="348" y1="10" x2="348" y2="222"></line>
+            <text class="axis-label" x="348" y="237" text-anchor="middle">ZERO</text>
+            <g id="chartRows"></g>
+          </svg>
+        </div>
+        <p class="chart-footnote">Each bar is scaled against the largest absolute amount in this view; labels and values remain available below.</p>
+        <div class="sr-only" id="chartTextAlternative"></div>
+      </div>
+
+      <div class="detail-table-wrap">
+        <table class="detail-table">
+          <caption>Period model breakdown</caption>
+          <tbody>
+            <tr><th scope="row">Gross merchandise value (GMV)</th><td id="detailGmv">—</td></tr>
+            <tr><th scope="row">Less: refunds</th><td id="detailRefunds">—</td></tr>
+            <tr><th scope="row">Less: processing variable fees</th><td id="detailProcessing">—</td></tr>
+            <tr><th scope="row">Less: chargeback losses</th><td id="detailChargebacks">—</td></tr>
+            <tr><th scope="row">Less: other variable costs</th><td id="detailOtherCosts">—</td></tr>
+            <tr class="subtotal-row"><th scope="row">Net contribution before fixed costs</th><td id="detailNet">—</td></tr>
+            <tr><th scope="row">Less: fixed period costs</th><td id="detailFixed">—</td></tr>
+            <tr class="total-row"><th scope="row">Operating contribution after fixed costs</th><td id="detailOperating">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="assumptions-section" aria-labelledby="assumptions-heading">
+      <div class="assumptions-intro">
+        <p class="eyebrow">YOUR INPUTS <span class="section-number">03</span></p>
+        <h2 id="assumptions-heading">Set the assumptions.</h2>
+        <p>Use one consistent period for every input. These fields are editable examples, not merchant records.</p>
+        <button class="reset-button" type="button" id="resetButton"><span aria-hidden="true">↺</span> Reset to example</button>
+      </div>
+
+      <form id="assumptionsForm" novalidate>
+        <fieldset class="input-group">
+          <legend><span class="legend-index">A</span> Sales & volume</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="gmv">Gross merchandise value <span class="unit">CURRENCY</span></label>
+              <div class="input-shell"><span class="input-prefix" aria-hidden="true">$</span><input id="gmv" name="gmv" type="number" inputmode="decimal" min="0" step="any" value="48000" aria-describedby="gmvHelp gmvError"></div>
+              <small id="gmvHelp">Sales value for the modeled period, before refunds.</small><small class="field-error" id="gmvError"></small>
+            </div>
+            <div class="field">
+              <label for="averageTicket">Average ticket <span class="unit">PER TRANSACTION</span></label>
+              <div class="input-shell"><span class="input-prefix" aria-hidden="true">$</span><input id="averageTicket" name="averageTicket" type="number" inputmode="decimal" min="0" step="any" value="80" aria-describedby="averageTicketHelp averageTicketError"></div>
+              <small id="averageTicketHelp">Average gross sale used to estimate transaction count.</small><small class="field-error" id="averageTicketError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend><span class="legend-index">B</span> Payment leakage</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="refundRate">Refund rate <span class="unit">% OF GMV</span></label>
+              <div class="input-shell"><input id="refundRate" name="refundRate" type="number" inputmode="decimal" min="0" max="100" step="any" value="4.5" aria-describedby="refundRateHelp refundRateError"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <small id="refundRateHelp">Applied directly to gross merchandise value; enter 0–100%.</small><small class="field-error" id="refundRateError"></small>
+            </div>
+            <div class="field">
+              <label for="processorRate">Processor rate <span class="unit">% OF GMV</span></label>
+              <div class="input-shell"><input id="processorRate" name="processorRate" type="number" inputmode="decimal" min="0" step="any" value="2.9" aria-describedby="processorRateHelp processorRateError"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <small id="processorRateHelp">Variable rate portion, separate from the fixed fee.</small><small class="field-error" id="processorRateError"></small>
+            </div>
+            <div class="field">
+              <label for="fixedFee">Fixed processor fee <span class="unit">PER TRANSACTION</span></label>
+              <div class="input-shell"><span class="input-prefix" aria-hidden="true">$</span><input id="fixedFee" name="fixedFee" type="number" inputmode="decimal" min="0" step="any" value="0.30" aria-describedby="fixedFeeHelp fixedFeeError"></div>
+              <small id="fixedFeeHelp">Multiplied by estimated transactions in the period.</small><small class="field-error" id="fixedFeeError"></small>
+            </div>
+            <div class="field">
+              <label for="chargebackRate">Chargeback-loss rate <span class="unit">% OF GMV</span></label>
+              <div class="input-shell"><input id="chargebackRate" name="chargebackRate" type="number" inputmode="decimal" min="0" step="any" value="0.6" aria-describedby="chargebackRateHelp chargebackRateError"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <small id="chargebackRateHelp">Estimated chargeback losses as a share of GMV.</small><small class="field-error" id="chargebackRateError"></small>
+            </div>
+            <div class="field">
+              <label for="otherRate">Other variable costs <span class="unit">% OF GMV</span></label>
+              <div class="input-shell"><input id="otherRate" name="otherRate" type="number" inputmode="decimal" min="0" step="any" value="8" aria-describedby="otherRateHelp otherRateError"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <small id="otherRateHelp">All other variable costs, modeled as a share of GMV.</small><small class="field-error" id="otherRateError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend><span class="legend-index">C</span> Period overhead</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fixedCosts">Fixed period costs <span class="unit">CURRENCY / PERIOD</span></label>
+              <div class="input-shell"><span class="input-prefix" aria-hidden="true">$</span><input id="fixedCosts" name="fixedCosts" type="number" inputmode="decimal" min="0" step="any" value="12500" aria-describedby="fixedCostsHelp fixedCostsError"></div>
+              <small id="fixedCostsHelp">Total period costs not modeled as per-sale variable costs.</small><small class="field-error" id="fixedCostsError"></small>
+            </div>
+          </div>
+        </fieldset>
+        <p class="validation-message" id="validationMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="method-section" aria-labelledby="method-heading">
+      <div class="method-title"><p class="eyebrow">UNDER THE HOOD <span class="section-number">04</span></p><h2 id="method-heading">Method & boundaries</h2></div>
+      <div class="method-content">
+        <p class="method-lead">A compact arithmetic model, not a ledger. Revenue and percentage-based costs are tied to GMV; the per-transaction fee is tied to estimated transaction volume.</p>
+        <div class="formula-list">
+          <p><span>01</span><code>Transactions = GMV ÷ average ticket</code></p>
+          <p><span>02</span><code>Refunds = GMV × refund rate</code></p>
+          <p><span>03</span><code>Processing fees = (GMV × processor rate) + (transactions × fixed fee)</code></p>
+          <p><span>04</span><code>Chargeback loss = GMV × chargeback-loss rate</code></p>
+          <p><span>05</span><code>Other variable costs = GMV × other variable-cost rate</code></p>
+          <p><span>06</span><code>Net contribution = GMV − refunds − processing fees − chargeback loss − other variable costs</code></p>
+          <p><span>07</span><code>Operating contribution = net contribution − fixed period costs</code></p>
+        </div>
+        <div class="boundary-grid">
+          <div><h3>Denominators</h3><p>Transaction count requires an average ticket greater than zero. Take rate and margin ratios require GMV greater than zero; when GMV is zero they are shown as unavailable (—), not zero.</p></div>
+          <div><h3>Validation</h3><p>Inputs must be finite and non-negative. Refund rate is limited to 0–100%. An empty, invalid, or zero average ticket makes transaction-dependent results unavailable until corrected.</p></div>
+          <div><h3>Limits</h3><p>Assumes average ticket approximates every transaction; excludes taxes, settlement timing, tiered pricing, dispute fees, reserve holds, and cost interactions. Negative contribution is possible and is shown as-is.</p></div>
+          <div><h3>Use with care</h3><p>All displayed defaults are invented examples. Replace assumptions with your own verified estimates before using the model; outputs are illustrative and are not advice or a forecast.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>MERCHANT MARGIN LAB <span class="footer-dot">●</span> ILLUSTRATIVE ONLY</span><span>Local calculation · No external data · No storage</span></footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="A transparent, illustrative calculator for customer acquisition payback and simplified unit economics.">
+  <title>Unit Economics Lab — A simple model, made legible</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Unit Economics Lab home"><span class="mark" aria-hidden="true">U<span>·</span></span><span>FIELDNOTES <b>/ FINANCE</b></span></a>
+    <span class="edition">A small model for clear thinking <span aria-hidden="true">↗</span></span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> UNIT ECONOMICS, UNPACKED <span class="issue">NO. 01</span></p>
+        <h1 id="page-title">Know what it<br>takes to <em>earn it back.</em></h1>
+        <p class="intro">A transparent little model for exploring acquisition payback and simplified customer value—one assumption at a time.</p>
+      </div>
+      <aside class="use-banner" aria-label="Important use and data notice">
+        <span class="banner-icon" aria-hidden="true">i</span>
+        <div><strong>Illustrative only. Local browser only.</strong><p>No external data, no advice. Your inputs stay in this page; nothing is saved or sent.</p></div>
+      </aside>
+    </section>
+
+    <section class="workbench" aria-label="Unit economics calculator">
+      <div class="assumptions-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow muted">01 / YOUR ASSUMPTIONS</p><h2>Set the inputs</h2></div>
+          <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Reset example</button>
+        </div>
+        <p class="panel-intro">Change any value to see the model respond. All example values are invented.</p>
+        <form id="assumption-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="arpa">Monthly revenue per customer <span class="field-code">ARPA</span></label>
+              <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="arpa" name="arpa" type="number" inputmode="decimal" min="0" step="any" value="120" aria-describedby="arpa-help"></div>
+              <p class="field-help" id="arpa-help">Average monthly revenue, shown in USD.</p>
+              <p class="field-error" id="arpa-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="margin">Gross margin <span class="field-code">GM%</span></label>
+              <div class="input-wrap"><input id="margin" name="margin" type="number" inputmode="decimal" min="0" max="100" step="any" value="80" aria-describedby="margin-help"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <p class="field-help" id="margin-help">Revenue remaining after direct costs (0–100%).</p>
+              <p class="field-error" id="margin-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="churn">Monthly customer churn <span class="field-code">MONTHLY</span></label>
+              <div class="input-wrap"><input id="churn" name="churn" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" aria-describedby="churn-help"><span class="input-suffix" aria-hidden="true">%</span></div>
+              <p class="field-help" id="churn-help">Monthly rate used directly—not annualized.</p>
+              <p class="field-error" id="churn-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cac">Acquisition cost per customer <span class="field-code">CAC</span></label>
+              <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="cac" name="cac" type="number" inputmode="decimal" min="0" step="any" value="480" aria-describedby="cac-help"></div>
+              <p class="field-help" id="cac-help">Fully loaded cost per acquired customer, in USD.</p>
+              <p class="field-error" id="cac-error" hidden></p>
+            </div>
+          </div>
+        </form>
+        <div class="assumptions-foot"><span class="asterisk" aria-hidden="true">✳</span> A steady-state simplification, not a cohort forecast.</div>
+      </div>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-topline"><p class="eyebrow light">02 / THE READOUT</p><span class="live-indicator"><span></span> LIVE MODEL</span></div>
+        <h2 id="results-title" class="sr-only">Calculated results</h2>
+        <p class="result-context">At the assumptions shown</p>
+        <div class="primary-result" aria-live="polite" aria-atomic="true">
+          <p class="result-label">CAC PAYBACK</p>
+          <p class="result-value" id="payback-result">5.0 <span>months</span></p>
+          <p class="result-caption" id="payback-caption">Monthly gross profit: <strong>$96.00</strong></p>
+        </div>
+        <div class="secondary-results">
+          <article class="secondary-card">
+            <p class="result-label">SIMPLIFIED LTV</p>
+            <p class="secondary-value" id="ltv-result">$2,400</p>
+            <p class="secondary-caption">Gross profit basis</p>
+          </article>
+          <article class="secondary-card ratio-card">
+            <p class="result-label">LTV : CAC</p>
+            <p class="secondary-value" id="ratio-result">5.0<span class="ratio-x">×</span></p>
+            <p class="secondary-caption">Simplified ratio</p>
+          </article>
+        </div>
+        <figure class="chart-block">
+          <div class="chart-heading"><span>GROSS PROFIT RECOVERY</span><span>ILLUSTRATIVE</span></div>
+          <svg id="payback-chart" viewBox="0 0 440 154" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Cumulative gross profit compared with acquisition cost</title>
+            <desc id="chart-desc">With the example assumptions, monthly gross profit is 96 dollars and the 480 dollar acquisition cost is reached after 5 months.</desc>
+            <line x1="44" y1="22" x2="44" y2="117" class="chart-axis"></line>
+            <line x1="44" y1="117" x2="420" y2="117" class="chart-axis"></line>
+            <line id="cac-line" x1="44" y1="68" x2="420" y2="68" class="chart-threshold"></line>
+            <text id="cac-line-label" x="48" y="61" class="chart-threshold-label">CAC · $480</text>
+            <path id="profit-path" d="M44 117 L420 34" class="chart-profit-line"></path>
+            <circle id="crossing-dot" cx="202" cy="68" r="4.5" class="chart-dot"></circle>
+            <line id="crossing-guide" x1="202" y1="68" x2="202" y2="117" class="chart-guide"></line>
+            <text id="crossing-label" x="202" y="139" text-anchor="middle" class="chart-cross-label">5 mo</text>
+            <text x="44" y="139" class="chart-tick">0</text>
+            <text x="420" y="139" text-anchor="end" class="chart-tick">12 mo</text>
+          </svg>
+          <figcaption id="chart-summary">At $96.00 monthly gross profit, the model reaches $480 of CAC in 5 months.</figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <section class="methodology" aria-labelledby="method-title">
+      <div class="method-intro">
+        <p class="eyebrow muted">03 / THE MODEL</p>
+        <h2 id="method-title">Simple by design.<br><em>Limited by design.</em></h2>
+        <p>This is a compact lens on unit economics—not a forecast. Every result is derived from the four inputs above, with no hidden assumptions or outside data.</p>
+      </div>
+      <div class="method-detail">
+        <div class="formula-list">
+          <div class="formula-row"><span class="formula-index">01</span><div><h3>Monthly gross profit</h3><code>ARPA × gross margin %</code></div><span class="formula-live" id="formula-gp">$120 × 80% = $96.00</span></div>
+          <div class="formula-row"><span class="formula-index">02</span><div><h3>CAC payback (months)</h3><code>CAC ÷ monthly gross profit</code></div><span class="formula-live" id="formula-payback">$480 ÷ $96.00 = 5.0 mo</span></div>
+          <div class="formula-row"><span class="formula-index">03</span><div><h3>Simplified steady-state LTV</h3><code>Monthly gross profit ÷ monthly churn rate</code></div><span class="formula-live" id="formula-ltv">$96.00 ÷ 4% = $2,400</span></div>
+          <div class="formula-row"><span class="formula-index">04</span><div><h3>LTV : CAC</h3><code>Simplified LTV ÷ CAC</code></div><span class="formula-live" id="formula-ratio">$2,400 ÷ $480 = 5.0×</span></div>
+        </div>
+        <aside class="limits-note">
+          <span class="limits-mark" aria-hidden="true">!</span>
+          <div><h3>Read the fine print</h3><p>Churn is used as a monthly decimal rate and is not annualized. Zero denominators produce an unavailable result—not infinity. The LTV shorthand assumes a steady state; it does not model cohorts, discounting, expansion, contraction, refunds, changing retention, or time-varying costs. No cohort-level predictive accuracy is implied.</p></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="page-footer"><span>UNIT ECONOMICS LAB <span class="footer-dot">/</span> A TRANSPARENT EXAMPLE</span><span>No data leaves this browser. No advice is offered.</span></footer>
+  </main>
+</body>
+</html>

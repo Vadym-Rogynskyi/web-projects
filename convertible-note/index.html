@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="A local, illustrative calculator for exploring a convertible note’s accrued balance, conversion price and ownership dilution.">
+  <title>Convertible Note Compass — a financing field guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Convertible Note Compass home"><span class="brand-mark" aria-hidden="true">C<span>↗</span></span><span>FIELDNOTES <i>/ FINANCE</i></span></a>
+    <div class="edition"><span class="edition-dot"></span> PRIVATE MARKETS <span class="edition-rule"></span> No. 01</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>THE FINANCING FIELD GUIDE</span><span class="eyebrow-number">01 — 04</span></p>
+        <h1 id="page-title">Convertible<br><em>Note</em> Compass</h1>
+        <p class="hero-deck">A clear-eyed look at how a note might translate into shares when a priced round arrives.</p>
+      </div>
+      <aside class="notice" aria-label="Important use notice">
+        <div class="notice-icon" aria-hidden="true">i</div>
+        <div><p class="notice-title">An illustration, not an instrument.</p><p>Illustrative only. Runs in this browser; no external data. Not legal, tax, or investment advice. Actual documents and terms control.</p></div>
+      </aside>
+      <div class="hero-index" aria-hidden="true"><span>CAP</span><span>01</span></div>
+    </section>
+
+    <section class="workspace" id="calculator" aria-label="Convertible note calculator">
+      <div class="input-panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / SET THE SCENE</p><h2>Round assumptions</h2></div><button class="reset-button" type="button" id="resetButton"><span aria-hidden="true">↺</span> Reset example</button></div>
+        <p class="panel-intro">Adjust the invented example below. Every value is editable; results recalculate as you type.</p>
+        <form id="noteForm" novalidate>
+          <fieldset class="input-group">
+            <legend><span class="group-index">A</span> The note</legend>
+            <div class="field-grid">
+              <div class="field"><label for="principal">Note principal <span class="unit">USD</span></label><div class="input-wrap money"><span aria-hidden="true">$</span><input id="principal" name="principal" type="number" min="0.01" step="any" value="250000" inputmode="decimal" aria-describedby="principalHelp principalError"></div><small id="principalHelp">Original amount advanced to the company.</small><p class="field-error" id="principalError" aria-live="polite"></p></div>
+              <div class="field"><label for="rate">Simple annual interest <span class="unit">%</span></label><div class="input-wrap"><input id="rate" name="rate" type="number" min="0" max="100" step="any" value="5" inputmode="decimal" aria-describedby="rateHelp rateError"><span class="suffix">%</span></div><small id="rateHelp">Non-compounding annual rate for this illustration.</small><p class="field-error" id="rateError" aria-live="polite"></p></div>
+              <div class="field"><label for="months">Months outstanding <span class="unit">MONTHS</span></label><div class="input-wrap"><input id="months" name="months" type="number" min="0" max="1200" step="any" value="18" inputmode="decimal" aria-describedby="monthsHelp monthsError"><span class="suffix">mo</span></div><small id="monthsHelp">Elapsed time from funding to conversion.</small><p class="field-error" id="monthsError" aria-live="polite"></p></div>
+            </div>
+          </fieldset>
+          <fieldset class="input-group">
+            <legend><span class="group-index">B</span> Conversion terms</legend>
+            <div class="field-grid">
+              <div class="field"><label for="cap">Valuation cap <span class="unit">USD</span></label><div class="input-wrap money"><span aria-hidden="true">$</span><input id="cap" name="cap" type="number" min="0.01" step="any" value="5000000" inputmode="decimal" aria-describedby="capHelp capError"></div><small id="capHelp">Cap divided by pre-round fully diluted shares.</small><p class="field-error" id="capError" aria-live="polite"></p></div>
+              <div class="field"><label for="discount">Discount <span class="unit">%</span></label><div class="input-wrap"><input id="discount" name="discount" type="number" min="0" max="100" step="any" value="20" inputmode="decimal" aria-describedby="discountHelp discountError"><span class="suffix">%</span></div><small id="discountHelp">Applied to the priced-round share price.</small><p class="field-error" id="discountError" aria-live="polite"></p></div>
+            </div>
+          </fieldset>
+          <fieldset class="input-group">
+            <legend><span class="group-index">C</span> Priced round</legend>
+            <div class="field-grid">
+              <div class="field"><label for="valuation">Pre-money valuation <span class="unit">USD</span></label><div class="input-wrap money"><span aria-hidden="true">$</span><input id="valuation" name="valuation" type="number" min="0.01" step="any" value="8000000" inputmode="decimal" aria-describedby="valuationHelp valuationError"></div><small id="valuationHelp">Used with share count to derive round price.</small><p class="field-error" id="valuationError" aria-live="polite"></p></div>
+              <div class="field"><label for="shares">Fully diluted pre-round shares <span class="unit">SHARES</span></label><div class="input-wrap"><input id="shares" name="shares" type="number" min="0.01" step="any" value="4000000" inputmode="decimal" aria-describedby="sharesHelp sharesError"><span class="suffix">sh</span></div><small id="sharesHelp">Simplified denominator, per the formula shown.</small><p class="field-error" id="sharesError" aria-live="polite"></p></div>
+              <div class="field"><label for="investment">New-money investment <span class="unit">USD</span></label><div class="input-wrap money"><span aria-hidden="true">$</span><input id="investment" name="investment" type="number" min="0" step="any" value="2000000" inputmode="decimal" aria-describedby="investmentHelp investmentError"></div><small id="investmentHelp">Fresh capital priced at the round price.</small><p class="field-error" id="investmentError" aria-live="polite"></p></div>
+            </div>
+          </fieldset>
+          <p class="form-footnote"><span class="tiny-star" aria-hidden="true">✳</span> The default figures are invented examples, not live data.</p>
+        </form>
+      </div>
+
+      <section class="results-panel" aria-labelledby="results-heading">
+        <div class="results-topline"><p class="eyebrow">02 / FOLLOW THE CONVERSION</p><span class="live-indicator"><span></span> LOCAL CALCULATION</span></div>
+        <div class="result-lead" aria-live="polite" aria-atomic="true">
+          <h2 id="results-heading">Your note, <em>translated.</em></h2>
+          <p class="lead-caption">Accrued balance at conversion</p>
+          <p class="lead-value" id="accruedBalance">$268,750</p>
+          <p class="lead-detail" id="accruedDetail">$250,000 principal + $18,750 simple interest</p>
+        </div>
+        <div class="price-card" aria-live="polite" aria-atomic="true">
+          <div class="price-header"><div><span class="eyebrow">CONVERSION PRICE</span><p class="price-name" id="priceBasis">Valuation cap</p></div><span class="basis-tag" id="basisTag">CAP SETS PRICE</span></div>
+          <p class="price-value" id="conversionPrice">$1.25 <span>/ share</span></p>
+          <div class="price-track" role="img" id="priceChart" aria-label="Conversion price comparison chart">
+            <div class="price-track-line"><span class="price-tick tick-cap"></span><span class="price-tick tick-discount"></span><span class="price-tick tick-round"></span><span class="price-marker" id="priceMarker"></span></div>
+            <div class="price-track-labels"><span>Cap <b id="capPriceLabel">$1.25</b></span><span>Discount <b id="discountPriceLabel">$1.60</b></span><span>Round <b id="roundPriceLabel">$2.00</b></span></div>
+          </div>
+          <p class="chart-note" id="priceChartText">Among the three prices, the lowest applies in this simplified model.</p>
+        </div>
+        <div class="metrics-grid" aria-live="polite" aria-atomic="true">
+          <div class="metric"><span>Note conversion shares</span><strong id="conversionShares">215,000</strong><small>Accrued balance ÷ conversion price</small></div>
+          <div class="metric"><span>New-money shares</span><strong id="newMoneyShares">1,000,000</strong><small>Investment ÷ round price</small></div>
+          <div class="metric metric-wide"><span>Post-round shares <i>· simplified</i></span><strong id="postRoundShares">5,215,000</strong><small>Pre-round + note conversion + new money</small></div>
+        </div>
+        <div class="ownership-card">
+          <div class="ownership-heading"><div><p class="eyebrow">03 / SEE THE OWNERSHIP</p><h3>A smaller slice of a larger pie.</h3></div><span class="after-tag">POST-ROUND</span></div>
+          <div class="ownership-bar" id="ownershipBar" role="img" aria-label="Post-round ownership distribution"><span class="ownership-note" id="ownershipNoteBar"></span><span class="ownership-existing" id="ownershipExistingBar"></span><span class="ownership-new" id="ownershipNewBar"></span></div>
+          <div class="ownership-legend" aria-live="polite" aria-atomic="true">
+            <div><span class="legend-swatch swatch-note"></span><span>Note holders</span><b id="noteOwnership">4.1%</b></div>
+            <div><span class="legend-swatch swatch-existing"></span><span>Pre-round holders</span><b id="existingOwnership">76.7%</b></div>
+            <div><span class="legend-swatch swatch-new"></span><span>New-money investors</span><b id="newOwnership">19.2%</b></div>
+          </div>
+          <p class="ownership-alt" id="ownershipText">Illustrative post-round ownership: note holders 4.1%, pre-round holders 76.7%, new-money investors 19.2%.</p>
+        </div>
+        <p class="result-caveat"><span aria-hidden="true">↳</span> Ownership is a share-count illustration, not a forecast of value or return.</p>
+      </section>
+    </section>
+
+    <section class="method-section" aria-labelledby="method-heading">
+      <div class="method-title"><p class="eyebrow">04 / HOW TO READ THIS</p><h2 id="method-heading">The arithmetic<br>behind the picture.</h2><p>A deliberately narrow lens on a structure with many real-world moving parts.</p></div>
+      <div class="method-content">
+        <div class="formula-list">
+          <div><span>01</span><p><b>Accrue the note</b><code>principal × (1 + annual rate × months ÷ 12)</code></p></div>
+          <div><span>02</span><p><b>Compare three prices</b><code>round = pre-money ÷ pre-round shares<br>cap = cap ÷ pre-round shares<br>discount = round × (1 − discount rate)</code></p></div>
+          <div><span>03</span><p><b>Use the lowest price</b><code>conversion price = min(cap price, discount price, round price)</code></p></div>
+          <div><span>04</span><p><b>Count the shares</b><code>note = accrued ÷ conversion price<br>new money = investment ÷ round price<br>post-round = pre-round + note + new money</code></p></div>
+          <div><span>05</span><p><b>Divide for ownership</b><code>each group’s shares ÷ post-round shares</code></p></div>
+        </div>
+        <aside class="assumptions-card"><p class="eyebrow">SCOPE &amp; LIMITS</p><h3>A useful sketch.<br>Not the whole map.</h3><p>This simplified arithmetic illustration assumes simple, non-compounding interest, one conversion-price comparison, and no other share-count changes. It does not model a changing option pool, multiple securities, warrants, fractional-share rules, accrued-interest day counts, or negotiated capitalization definitions.</p><p>Actual note terms, capitalization definitions, option-pool changes, accrued interest conventions, and legal documents control. A real financing may calculate all of these differently.</p><p class="boundary-note"><span aria-hidden="true">↳</span> Inputs must be finite and non-negative; principal, cap, pre-money, and pre-round shares must be greater than zero. Rates are limited to 0–100%; months to 0–1,200. Invalid or undefined calculations are shown as unavailable.</p></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">C<span>↗</span></span><span>FIELDNOTES <i>/ FINANCE</i></span></a><p>CONVERTIBLE NOTE COMPASS <span>·</span> ALL FIGURES ILLUSTRATIVE</p><a href="#calculator" class="back-top">Back to inputs ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="An illustrative, local-only private fund carry waterfall calculator.">
+  <title>Carry Waterfall Lab — Fund economics, made legible</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Carry Waterfall Lab home"><span class="mark" aria-hidden="true">C<span>W</span></span><span>FIELDNOTES <i>/ FINANCE</i></span></a>
+    <div class="header-meta"><span class="live-dot" aria-hidden="true"></span> LOCAL MODEL <span class="meta-divider">/</span> 01—04</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>01</span> &nbsp; PRIVATE MARKETS / DISTRIBUTION MECHANICS</p>
+        <h1 id="page-title">Carry,<br><em>made legible.</em></h1>
+        <p class="hero-intro">A clear-eyed view of how fund proceeds can move through a simplified whole-fund waterfall—from returned capital to the final split.</p>
+      </div>
+      <div class="hero-stamp" aria-label="Illustrative model, not advice"><span>THE<br>WATERFALL<br>STUDY</span><b>№ 01</b></div>
+      <div class="hero-foot"><span>EUROPEAN-STYLE / WHOLE-FUND</span><span>MODEL NOTE &nbsp;·&nbsp; 06 DEC 2026</span></div>
+    </section>
+
+    <aside class="honesty-banner" aria-label="Important model notice">
+      <span class="banner-icon" aria-hidden="true">i</span>
+      <p><strong>Illustrative model. Local browser only.</strong> No external data is used or sent. This simplified calculator is for education—not investment, legal, tax, or financial advice.</p>
+      <span class="banner-tag">SYNTHETIC INPUTS</span>
+    </aside>
+
+    <section class="lab-grid" aria-label="Waterfall inputs and results">
+      <section class="input-panel panel" aria-labelledby="inputs-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span>02</span> &nbsp; SET THE SCENARIO</p><h2 id="inputs-title">Fund inputs</h2></div>
+          <span class="unit-note">USD unless noted</span>
+        </div>
+        <p class="panel-intro">Enter one terminal distribution and a single time-zero contribution. Change any field to recalculate.</p>
+        <form id="waterfall-form" novalidate>
+          <div class="field">
+            <label for="capital">Total contributed capital <span class="field-index">A</span></label>
+            <div class="input-wrap"><span class="input-prefix">$</span><input id="capital" name="capital" type="number" min="1" max="1000000000000" step="any" value="100000000" inputmode="decimal" aria-describedby="capital-help"></div>
+            <small id="capital-help">Assumed contributed in full at the start of the fund.</small>
+          </div>
+          <div class="field">
+            <label for="distributions">Total fund distributions <span class="field-index">B</span></label>
+            <div class="input-wrap"><span class="input-prefix">$</span><input id="distributions" name="distributions" type="number" min="0" max="1000000000000" step="any" value="180000000" inputmode="decimal" aria-describedby="distributions-help"></div>
+            <small id="distributions-help">One aggregate pool of proceeds available at the end.</small>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="hurdle">Preferred-return hurdle <span class="field-index">C</span></label>
+              <div class="input-wrap"><input id="hurdle" name="hurdle" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal" aria-describedby="hurdle-help"><span class="input-suffix">%</span></div>
+              <small id="hurdle-help">Annual compound rate; not a guaranteed return.</small>
+            </div>
+            <div class="field">
+              <label for="years">Hold period <span class="field-index">D</span></label>
+              <div class="input-wrap"><input id="years" name="years" type="number" min="0.01" max="100" step="0.1" value="5" inputmode="decimal" aria-describedby="years-help"><span class="input-suffix">yrs</span></div>
+              <small id="years-help">Years from contribution to the single payout.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="carry">GP carry <span class="field-index">E</span></label>
+            <div class="input-wrap"><input id="carry" name="carry" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal" aria-describedby="carry-help"><span class="input-suffix">%</span></div>
+            <small id="carry-help">Share of residual profit after any GP catch-up.</small>
+          </div>
+          <div class="form-actions"><button id="reset-button" class="reset-button" type="button"><span aria-hidden="true">↺</span> Reset to example</button><span class="example-label">INVENTED EXAMPLE / USD</span></div>
+          <p id="input-error" class="input-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-topline"><p class="eyebrow"><span>03</span> &nbsp; ALLOCATION AT A GLANCE</p><span id="status-pill" class="status-pill">ILLUSTRATIVE</span></div>
+        <div class="result-hero" aria-live="polite" aria-atomic="true">
+          <div class="result-title-row"><h2 id="results-title">LP receives</h2><span class="result-kicker">TOTAL DISTRIBUTION</span></div>
+          <p class="big-number" id="lp-total">$164.0<span>m</span></p>
+          <div class="result-secondary"><div><span class="metric-label">GP carry received</span><strong id="gp-total">$16.0m</strong></div><div><span class="metric-label">LP net profit</span><strong id="lp-profit">$64.0m</strong></div></div>
+        </div>
+        <div class="metric-strip" aria-label="LP return metrics"><div class="metric"><span class="metric-label">Gross fund multiple</span><strong id="gross-multiple">1.80×</strong><small>Distributions ÷ capital</small></div><div class="metric"><span class="metric-label">LP effective multiple</span><strong id="lp-multiple">1.64×</strong><small>LP proceeds ÷ capital</small></div><div class="metric"><span class="metric-label">LP effective IRR</span><strong id="lp-irr">10.4%</strong><small>Single terminal payout</small></div></div>
+        <section class="allocation-chart" aria-labelledby="chart-title">
+          <div class="chart-heading"><h3 id="chart-title">Where proceeds land</h3><span>SHARE OF TOTAL DISTRIBUTIONS</span></div>
+          <svg id="allocation-chart" viewBox="0 0 600 72" role="img" aria-labelledby="chart-svg-title chart-svg-desc" focusable="false">
+            <title id="chart-svg-title">Distribution allocation between LP and GP</title><desc id="chart-svg-desc">LP receives 164 million dollars, or 91.1 percent. GP receives 16 million dollars, or 8.9 percent.</desc>
+            <rect x="0" y="10" width="546.7" height="32" rx="4" class="chart-lp"></rect><path d="M550.7 10h45.3v28a4 4 0 0 1-4 4h-41.3z" class="chart-gp"></path>
+            <text x="16" y="31" class="chart-label chart-label-dark">LP</text><text x="572" y="31" text-anchor="middle" class="chart-label chart-label-light">GP</text>
+          </svg>
+          <div class="chart-legend"><span><i class="legend-swatch lp-swatch"></i> LP proceeds <b id="lp-share">91.1%</b></span><span><i class="legend-swatch gp-swatch"></i> GP proceeds <b id="gp-share">8.9%</b></span></div>
+          <p class="chart-text-alt" id="chart-text-alt">Of $180.0m in total distributions, $164.0m goes to LPs and $16.0m to the GP.</p>
+        </section>
+        <div class="result-note"><span aria-hidden="true">↗</span><p id="result-note-text">The LP effective IRR assumes a single terminal payout after 5 years and no interim cash flows.</p></div>
+      </section>
+    </section>
+
+    <section class="waterfall-section" aria-labelledby="waterfall-title">
+      <div class="section-heading waterfall-heading">
+        <div><p class="eyebrow"><span>04</span> &nbsp; THE ORDER OF OPERATIONS</p><h2 id="waterfall-title">Follow each dollar.</h2></div>
+        <p class="section-deck">Proceeds flow through each tier in sequence. Anything left after one tier moves to the next.</p>
+      </div>
+      <div class="tier-table" role="table" aria-label="Waterfall tier allocations">
+        <div class="tier-row tier-head" role="row"><span role="columnheader">TIER / RECIPIENT</span><span role="columnheader">ALLOCATION RULE</span><span role="columnheader">PAID</span><span role="columnheader">REMAINING</span></div>
+        <div class="tier-row" role="row"><span class="tier-name" role="cell"><b>01</b><span>Return of capital<small>LP first</small></span></span><span class="tier-rule" role="cell">Up to contributed capital</span><strong id="tier1-paid" role="cell">$100.0m</strong><span id="tier1-rem" class="remaining" role="cell">$80.0m</span></div>
+        <div class="tier-row" role="row"><span class="tier-name" role="cell"><b>02</b><span>Preferred return<small>LP next</small></span></span><span class="tier-rule" id="tier2-rule" role="cell">Up to $46.9m accrued pref</span><strong id="tier2-paid" role="cell">$46.9m</strong><span id="tier2-rem" class="remaining" role="cell">$33.1m</span></div>
+        <div class="tier-row" role="row"><span class="tier-name" role="cell"><b>03</b><span>GP catch-up<small>After LP pref</small></span></span><span class="tier-rule" id="tier3-rule" role="cell">Target $11.7m to GP</span><strong id="tier3-paid" role="cell">$11.7m</strong><span id="tier3-rem" class="remaining" role="cell">$21.3m</span></div>
+        <div class="tier-row" role="row"><span class="tier-name" role="cell"><b>04</b><span>Residual split<small>LP / GP</small></span></span><span class="tier-rule" id="tier4-rule" role="cell">80% LP · 20% GP</span><strong id="tier4-paid" role="cell">$21.3m</strong><span id="tier4-rem" class="remaining">$0</span></div>
+      </div>
+      <div class="tier-footnote"><span class="accent-rule"></span><p id="tier-footnote-text">Catch-up target = accrued preferred return × carry ÷ (1 − carry). At 100% carry the catch-up formula is undefined; catch-up is skipped and any remaining distributions are allocated under the 100% GP residual split.</p></div>
+    </section>
+
+    <section class="method-section" aria-label="Methodology and model limits">
+      <article class="method-card">
+        <p class="eyebrow"><span>A</span> &nbsp; METHOD</p><h2>Simple by design.</h2>
+        <p>This model treats all contributed capital as invested at time zero and all fund distributions as one payment at the end of the hold period. The waterfall is whole-fund (European-style): the LP receives return of capital and the full preferred return before GP catch-up and the residual split.</p>
+        <div class="formula-list"><p><b>Preferred return</b><code>capital × [(1 + hurdle)<sup>years</sup> − 1]</code></p><p><b>GP catch-up target</b><code>pref × carry ÷ (1 − carry)</code></p><p><b>Effective LP IRR*</b><code>(LP proceeds ÷ capital)<sup>1 ÷ years</sup> − 1</code></p></div>
+        <p class="formula-caveat">*Meaningful only when capital and hold period are positive. A negative LP IRR is possible when LP proceeds are below contributed capital.</p>
+      </article>
+      <article class="limits-card">
+        <p class="eyebrow"><span>B</span> &nbsp; MODEL BOUNDARIES</p><h2>Read the fine print.</h2>
+        <p>Catch-up is skipped when carry is 100% because its target denominator is zero; residual proceeds, if any, are allocated 100% to GP and 0% to LP. With 0% carry, catch-up is zero and all residual proceeds go to LP.</p>
+        <ul><li>Fees and fund expenses are excluded.</li><li>Interim cash flows and contribution timing are excluded.</li><li>Recycling, clawbacks, taxes, and legal terms are excluded.</li><li>No fund-level or investor-level adjustments are modeled.</li></ul>
+        <p class="limits-footer">Illustrative mechanics only. Actual fund documents and circumstances may differ materially.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">C<span>W</span></span><span>FIELDNOTES <i>/ FINANCE</i></span></a><span>AN EDUCATIONAL MODEL / NOT ADVICE</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+</body>
+</html>

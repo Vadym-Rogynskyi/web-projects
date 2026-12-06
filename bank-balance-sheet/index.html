@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="An illustrative, browser-only calculator for first-order 12-month bank net-interest-income sensitivity to a parallel rate shock.">
+  <title>Bank Balance Sheet Lab — Rate sensitivity, made legible</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="#top" aria-label="Bank Balance Sheet Lab home"><span class="mark" aria-hidden="true">B</span><span>FIELDNOTES <span class="wordmark-light">/ FINANCE</span></span></a>
+    <div class="header-meta"><span class="live-dot" aria-hidden="true"></span> STATIC 12-MONTH LENS <span class="header-divider">·</span> NO LIVE DATA</div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> BANK BALANCE SHEET LAB <span class="eyebrow-index">№ 01</span></p>
+        <h1 id="page-title">When rates move,<br><em>what moves with them?</em></h1>
+        <p class="intro-deck">A clear-eyed, first-order look at how a parallel rate shock could flow through interest income, interest expense and annual net interest income.</p>
+      </div>
+      <aside class="honesty-note" aria-label="Important use limitations">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <div><strong>Illustrative, not predictive.</strong><p>Runs locally in this browser. No external data. Not financial, investment or regulatory advice.</p></div>
+      </aside>
+    </section>
+
+    <section class="result-banner" aria-labelledby="result-heading">
+      <div class="result-main">
+        <div class="result-topline"><span class="result-kicker">12-MONTH SHOCKED NII</span><span class="scenario-chip" id="scenario-chip">+1.50 pp scenario</span></div>
+        <h2 id="result-heading" class="sr-only">Estimated net interest income result</h2>
+        <output id="shocked-nii" class="hero-number" for="assets baseline-nii asset-repricing asset-beta liabilities liability-repricing liability-beta rate-shock">$35,025,500</output>
+        <p class="result-baseline">Baseline annual NII <span id="baseline-display">$32,000,000</span></p>
+      </div>
+      <div class="result-divider" aria-hidden="true"></div>
+      <div class="result-secondary">
+        <span class="result-kicker">ESTIMATED CHANGE IN NII</span>
+        <output id="delta-nii" class="delta-number" for="assets baseline-nii asset-repricing asset-beta liabilities liability-repricing liability-beta rate-shock">+$3,025,500</output>
+        <p class="delta-context">Income repricing less expense repricing</p>
+      </div>
+      <div class="result-secondary result-nim">
+        <span class="result-kicker">SHOCKED NIM · STATIC</span>
+        <output id="nim" class="nim-number" for="assets baseline-nii asset-repricing asset-beta liabilities liability-repricing liability-beta rate-shock">3.50%</output>
+        <p class="delta-context">Shocked NII ÷ earning assets</p>
+      </div>
+      <p class="sr-only" id="live-summary" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <div class="validation-message" id="validation-message" role="alert" hidden></div>
+
+    <div class="workspace" id="calculator">
+      <section class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-heading">
+          <div><p class="section-label">01 / YOUR ASSUMPTIONS</p><h2 id="inputs-title">Set the balance sheet</h2></div>
+          <span class="example-tag"><span class="tiny-dot" aria-hidden="true"></span> ILLUSTRATIVE EXAMPLE</span>
+        </div>
+        <p class="panel-intro">Edit any value; the estimate responds immediately. All amounts are annual USD.</p>
+        <form id="assumptions-form" novalidate>
+          <fieldset class="input-group">
+            <legend><span class="group-number">A</span> Earning assets &amp; baseline NII</legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="baseline-nii">Baseline annual net interest income <span class="unit">USD</span></label>
+                <p class="field-help" id="baseline-nii-help">Starting annual NII before the modeled rate shock; may be negative.</p>
+                <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="baseline-nii" name="baseline-nii" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step="any" value="32000000" required aria-describedby="baseline-nii-help baseline-nii-error"><span class="sr-only" id="baseline-nii-error"></span></div>
+              </div>
+              <div class="field field-wide">
+                <label for="assets">Average interest-earning assets <span class="unit">USD</span></label>
+                <p class="field-help" id="assets-help">Average balance of assets that earn interest over the period.</p>
+                <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="assets" name="assets" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="1000000000" required aria-describedby="assets-help assets-error"><span class="sr-only" id="assets-error"></span></div>
+              </div>
+              <div class="field">
+                <label for="asset-repricing">Repricing within 12 months <span class="unit">%</span></label>
+                <p class="field-help" id="asset-repricing-help">Share assumed to reset during the horizon.</p>
+                <div class="input-wrap"><input id="asset-repricing" name="asset-repricing" type="number" inputmode="decimal" min="0" max="100" step="any" value="55" required aria-describedby="asset-repricing-help asset-repricing-error"><span class="input-suffix" aria-hidden="true">%</span><span class="sr-only" id="asset-repricing-error"></span></div>
+              </div>
+              <div class="field">
+                <label for="asset-beta">Asset beta <span class="unit">%</span></label>
+                <p class="field-help" id="asset-beta-help">Rate change passed through to asset yields.</p>
+                <div class="input-wrap"><input id="asset-beta" name="asset-beta" type="number" inputmode="decimal" min="0" max="100" step="any" value="75" required aria-describedby="asset-beta-help asset-beta-error"><span class="input-suffix" aria-hidden="true">%</span><span class="sr-only" id="asset-beta-error"></span></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="input-group">
+            <legend><span class="group-number">L</span> Interest-bearing liabilities</legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="liabilities">Average interest-bearing liabilities <span class="unit">USD</span></label>
+                <p class="field-help" id="liabilities-help">Average funding balance on which interest expense is paid.</p>
+                <div class="input-wrap"><span class="input-prefix" aria-hidden="true">$</span><input id="liabilities" name="liabilities" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="850000000" required aria-describedby="liabilities-help liabilities-error"><span class="sr-only" id="liabilities-error"></span></div>
+              </div>
+              <div class="field">
+                <label for="liability-repricing">Repricing within 12 months <span class="unit">%</span></label>
+                <p class="field-help" id="liability-repricing-help">Share assumed to reset during the horizon.</p>
+                <div class="input-wrap"><input id="liability-repricing" name="liability-repricing" type="number" inputmode="decimal" min="0" max="100" step="any" value="62" required aria-describedby="liability-repricing-help liability-repricing-error"><span class="input-suffix" aria-hidden="true">%</span><span class="sr-only" id="liability-repricing-error"></span></div>
+              </div>
+              <div class="field">
+                <label for="liability-beta">Liability beta <span class="unit">%</span></label>
+                <p class="field-help" id="liability-beta-help">Rate change passed through to funding costs.</p>
+                <div class="input-wrap"><input id="liability-beta" name="liability-beta" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" required aria-describedby="liability-beta-help liability-beta-error"><span class="input-suffix" aria-hidden="true">%</span><span class="sr-only" id="liability-beta-error"></span></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="input-group shock-group">
+            <legend><span class="group-number shock-number">Δ</span> Rate scenario</legend>
+            <div class="field-grid shock-grid">
+              <div class="field">
+                <label for="rate-shock">Parallel rate shock <span class="unit">percentage points</span></label>
+                <p class="field-help" id="rate-shock-help">Positive for a rise, negative for a fall. Allowed range: −20 to +20 pp.</p>
+                <div class="input-wrap"><input id="rate-shock" name="rate-shock" type="number" inputmode="decimal" min="-20" max="20" step="any" value="1.5" required aria-describedby="rate-shock-help rate-shock-error"><span class="input-suffix pp-suffix" aria-hidden="true">pp</span><span class="sr-only" id="rate-shock-error"></span></div>
+              </div>
+              <div class="shock-note"><span class="shock-note-mark" aria-hidden="true">↗</span><span>One parallel move, applied evenly to balances that reprice within the 12-month window.</span></div>
+            </div>
+          </fieldset>
+          <button class="reset-button" id="reset-example" type="button"><span aria-hidden="true">↺</span> Reset to illustrative example</button>
+        </form>
+      </section>
+
+      <div class="right-column">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading chart-heading">
+            <div><p class="section-label">02 / REPRICING BRIDGE</p><h2 id="chart-title">What drives the change?</h2></div>
+            <span class="chart-unit">USD · 12 MONTHS</span>
+          </div>
+          <p class="panel-intro">Each bar shows its contribution to the estimated change in NII.</p>
+          <figure class="bridge-figure">
+            <svg id="bridge-chart" class="bridge-chart" viewBox="0 0 760 226" role="img" aria-labelledby="bridge-title bridge-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="bridge-title">NII sensitivity contribution chart</title>
+              <desc id="bridge-desc">Illustrative asset income adds $6,187,500; liability expense offsets $3,162,000; estimated net change is $3,025,500.</desc>
+              <line x1="390" y1="18" x2="390" y2="207" class="chart-axis"></line>
+              <g class="chart-row" data-row="income"><text x="16" y="48" class="chart-label">Asset income</text><rect x="390" y="31" width="220" height="24" rx="3" class="chart-bar positive"></rect><text x="625" y="49" class="chart-value">+$6.19m</text></g>
+              <g class="chart-row" data-row="liability"><text x="16" y="112" class="chart-label">Liability offset</text><rect x="390" y="95" width="112" height="24" rx="3" class="chart-bar negative"></rect><text x="625" y="113" class="chart-value">−$3.16m</text></g>
+              <g class="chart-row" data-row="net"><text x="16" y="176" class="chart-label chart-label-net">Net NII change</text><rect x="390" y="159" width="108" height="24" rx="3" class="chart-bar net-positive"></rect><text x="625" y="177" class="chart-value chart-value-net">+$3.03m</text></g>
+            </svg>
+            <figcaption class="chart-legend"><span><i class="legend-swatch income-swatch" aria-hidden="true"></i>Asset income impact</span><span><i class="legend-swatch liability-swatch" aria-hidden="true"></i>Liability offset to NII</span><span class="chart-caption-note">Left of zero = reduces NII</span></figcaption>
+          </figure>
+          <div class="bridge-text" id="bridge-text">Asset income +$6,187,500 · liability offset −$3,162,000 · net NII change +$3,025,500.</div>
+        </section>
+
+        <section class="panel method-panel" aria-labelledby="method-title">
+          <div class="panel-heading method-heading"><div><p class="section-label">03 / THE MODEL</p><h2 id="method-title">Simple by design.</h2></div><span class="formula-mark" aria-hidden="true">∑</span></div>
+          <p class="method-intro">A static 12-month approximation—not a forecast of the path between today and month 12.</p>
+          <div class="formula-list" aria-label="Calculation formulas">
+            <p><span class="formula-symbol">Δ income</span><code>assets × asset repricing share × asset beta × shock</code></p>
+            <p><span class="formula-symbol">Δ expense</span><code>liabilities × liability repricing share × liability beta × shock</code></p>
+            <p class="formula-highlight"><span class="formula-symbol">Δ NII</span><code>Δ income − Δ expense</code></p>
+            <p><span class="formula-symbol">Shocked NII</span><code>baseline annual NII + Δ NII</code></p>
+            <p><span class="formula-symbol">Shocked NIM</span><code>shocked NII ÷ average interest-earning assets</code></p>
+          </div>
+          <div class="assumption-strip"><span class="assumption-icon" aria-hidden="true">↳</span><p>Shock is converted from percentage points to a decimal (+1.50 pp → 0.015); shares and betas (0–100%) are converted to decimals. Balances are bounded at $0–$1T; baseline NII at −$1T to +$1T; shock at −20 to +20 pp. Out-of-range values make results unavailable. At zero assets, NIM is unavailable; at zero shock, modeled changes are zero.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="limits-section" aria-labelledby="limits-title">
+      <div class="limits-heading"><p class="section-label">04 / KNOW THE BOUNDARIES</p><h2 id="limits-title">A lens, not a full risk model.</h2></div>
+      <div class="limits-copy"><p>This simplified illustration assumes a single parallel shock, static average balances, linear beta pass-through and no compounding or intra-year timing detail. It does not model balance-sheet growth, non-parallel curve shifts, floors or caps, prepayments, new business, taxes, fees, hedges or second-order effects.</p><p><strong>It is not a full ALM, EVE, deposit-behavior or regulatory stress model.</strong> Deposit betas in particular can vary by product, market, rate cycle and time. Validate assumptions with appropriate internal data and professional review before using them in any real-world analysis.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><span class="footer-brand">BANK BALANCE SHEET LAB <span>·</span> ILLUSTRATIVE TOOL</span><span>All figures are user inputs or invented examples. No external data is fetched.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

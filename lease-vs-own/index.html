@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="A transparent, illustrative lease-versus-own present-value comparison. No external data and no advice.">
+  <title>Lease vs Own — A present-value comparison</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Lease vs Own home"><span class="mark" aria-hidden="true">L/O</span><span>FIELDNOTES<span class="wordmark-dot">.</span></span></a>
+    <div class="masthead-note">A small tool for a clearer comparison</div>
+    <span class="edition">FINANCE / 01</span>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Present value, made tangible</p>
+      <div class="intro-grid">
+        <div>
+          <h1 id="page-title">Lease <span>vs</span><br>own<span class="title-period">.</span></h1>
+        </div>
+        <div class="intro-copy">
+          <p>Two paths, one time horizon. See how the illustrative present-value cost of leasing compares with buying and maintaining an asset.</p>
+          <p class="unit-note">A simple model for a first-pass conversation—not a complete ownership analysis.</p>
+        </div>
+      </div>
+      <div class="honesty-banner" role="note">
+        <span class="honesty-icon" aria-hidden="true">i</span>
+        <p><strong>Illustrative only.</strong> This calculator runs locally in your browser, uses no external data, and is not financial, tax, or legal advice. All starting figures are invented examples.</p>
+        <span class="local-tag"><span class="local-dot"></span> LOCAL ONLY</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Lease and ownership comparison">
+      <div class="assumptions-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow small">01 / Your assumptions</p><h2>Set the scenario</h2></div>
+          <button class="reset-button" id="reset-button" type="button">Reset example <span aria-hidden="true">↺</span></button>
+        </div>
+        <p class="panel-intro">Enter estimates in USD. Every number begins as an invented example; adjust any field to explore.</p>
+
+        <form id="assumptions-form" novalidate>
+          <fieldset class="input-group">
+            <legend><span class="group-number">A</span> Buy &amp; own</legend>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="purchase-price">Purchase price <span class="unit">USD</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="purchase-price" name="purchase-price" type="number" min="0" step="any" inputmode="decimal" value="48000" aria-describedby="purchase-help purchase-error"><span class="input-suffix" aria-hidden="true">today</span></div>
+                <small id="purchase-help">Paid upfront at the start of the term.</small><span class="field-error" id="purchase-error"></span>
+              </div>
+              <div class="field">
+                <label for="residual-value">Residual resale value <span class="unit">USD</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="residual-value" name="residual-value" type="number" min="0" step="any" inputmode="decimal" value="18000" aria-describedby="residual-help residual-error"><span class="input-suffix" aria-hidden="true">at end</span></div>
+                <small id="residual-help">Expected proceeds at the end of the term.</small><span class="field-error" id="residual-error"></span>
+              </div>
+              <div class="field field-wide">
+                <label for="own-maintenance">Annual ownership maintenance <span class="unit">USD / yr</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="own-maintenance" name="own-maintenance" type="number" min="0" step="any" inputmode="decimal" value="2000" aria-describedby="own-maintenance-help own-maintenance-error"><span class="input-suffix" aria-hidden="true">per year</span></div>
+                <small id="own-maintenance-help">Assumed paid at each year-end.</small><span class="field-error" id="own-maintenance-error"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="input-group">
+            <legend><span class="group-number">B</span> Lease</legend>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="lease-payment">Annual lease payment <span class="unit">USD / yr</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="lease-payment" name="lease-payment" type="number" min="0" step="any" inputmode="decimal" value="13200" aria-describedby="lease-payment-help lease-payment-error"><span class="input-suffix" aria-hidden="true">per year</span></div>
+                <small id="lease-payment-help">Assumed paid at each year-end.</small><span class="field-error" id="lease-payment-error"></span>
+              </div>
+              <div class="field">
+                <label for="lease-maintenance">Annual lease maintenance <span class="unit">USD / yr</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="lease-maintenance" name="lease-maintenance" type="number" min="0" step="any" inputmode="decimal" value="500" aria-describedby="lease-maintenance-help lease-maintenance-error"><span class="field-error" id="lease-maintenance-error"></span></div>
+                <small id="lease-maintenance-help">Assumed paid at each year-end.</small>
+              </div>
+              <div class="field field-wide">
+                <label for="upfront-fee">Upfront lease fee <span class="unit">USD</span></label>
+                <div class="input-shell"><span aria-hidden="true">$</span><input id="upfront-fee" name="upfront-fee" type="number" min="0" step="any" inputmode="decimal" value="2000" aria-describedby="upfront-help upfront-error"><span class="input-suffix" aria-hidden="true">today</span></div>
+                <small id="upfront-help">Included at time zero, without discounting.</small><span class="field-error" id="upfront-error"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="input-group final-group">
+            <legend><span class="group-number">C</span> Time &amp; discount</legend>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="discount-rate">Annual discount rate <span class="unit">%</span></label>
+                <div class="input-shell"><input id="discount-rate" name="discount-rate" type="number" min="0" step="any" inputmode="decimal" value="5" aria-describedby="discount-help discount-error"><span class="input-suffix">%</span></div>
+                <small id="discount-help">Used to express future costs in today’s dollars.</small><span class="field-error" id="discount-error"></span>
+              </div>
+              <div class="field">
+                <label for="term-years">Term <span class="unit">years</span></label>
+                <div class="input-shell"><input id="term-years" name="term-years" type="number" min="1" max="15" step="1" inputmode="numeric" value="5" aria-describedby="term-help term-error"><span class="input-suffix">years</span></div>
+                <small id="term-help">Choose a whole number from 1 to 15.</small><span class="field-error" id="term-error"></span>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+        <p class="example-stamp"><span class="stamp-star" aria-hidden="true">✳</span> Example values are synthetic—not quotes or market data.</p>
+      </div>
+
+      <div class="results-panel">
+        <div class="result-heading"><p class="eyebrow small">02 / The comparison</p><span class="live-indicator"><span></span> UPDATES AS YOU TYPE</span></div>
+        <div id="result-content" aria-live="polite" aria-atomic="true">
+          <div class="verdict-card" id="verdict-card">
+            <div class="verdict-overline"><span class="verdict-icon" id="verdict-icon" aria-hidden="true">↗</span><span id="verdict-label">Lower present value</span></div>
+            <h2 id="verdict-title">Lease costs less</h2>
+            <p id="verdict-detail">Compared with owning, based on these inputs.</p>
+            <div class="difference-wrap"><span class="difference-label">Present-value difference</span><strong id="difference-value">$0</strong></div>
+          </div>
+          <div class="cost-grid">
+            <article class="cost-card lease-card"><div class="cost-card-heading"><span class="legend-swatch lease-swatch"></span><span>Lease</span></div><strong class="cost-value" id="lease-cost">$0</strong><span class="cost-caption">present-value cost</span></article>
+            <article class="cost-card own-card"><div class="cost-card-heading"><span class="legend-swatch own-swatch"></span><span>Own</span></div><strong class="cost-value" id="own-cost">$0</strong><span class="cost-caption">present-value cost</span></article>
+          </div>
+          <div class="chart-card">
+            <div class="chart-heading"><div><p class="eyebrow small">Cost at a glance</p><h3>Present-value cost</h3></div><span class="chart-unit">USD</span></div>
+            <svg id="cost-chart" class="cost-chart" viewBox="0 0 520 176" role="img" aria-labelledby="chart-title chart-description">
+              <title id="chart-title">Lease and own present-value costs</title>
+              <desc id="chart-description">Horizontal bars compare the present-value cost of leasing and owning.</desc>
+              <line x1="104" y1="25" x2="104" y2="143" class="chart-axis"></line>
+              <line x1="104" y1="144" x2="408" y2="144" class="chart-baseline"></line>
+              <text x="0" y="63" class="chart-label">Lease</text>
+              <rect id="lease-bar" x="104" y="42" width="0" height="28" rx="3" class="chart-bar lease-bar"></rect>
+              <text id="lease-chart-value" x="420" y="61" class="chart-value">$0</text>
+              <text x="0" y="112" class="chart-label">Own</text>
+              <rect id="own-bar" x="104" y="91" width="0" height="28" rx="3" class="chart-bar own-bar"></rect>
+              <text id="own-chart-value" x="420" y="110" class="chart-value">$0</text>
+              <text id="chart-minimum" x="104" y="165" class="chart-tick">$0</text>
+              <text id="chart-maximum" x="408" y="165" text-anchor="end" class="chart-tick">Scale adjusts to costs</text>
+            </svg>
+            <p class="chart-alt" id="chart-text">The chart compares the present-value cost of leasing and owning.</p>
+          </div>
+          <p class="result-caveat">A lower modeled cost is not a recommendation. Results reflect only the listed cash flows and assumptions.</p>
+        </div>
+        <div id="unavailable-state" class="unavailable-state" role="status" hidden>
+          <span class="unavailable-mark" aria-hidden="true">—</span><h2>Result unavailable</h2><p id="unavailable-message">Check the highlighted inputs and enter valid values to compare.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section" aria-labelledby="method-title">
+      <div class="method-intro"><p class="eyebrow small">03 / How it works</p><h2 id="method-title">Time has a<br>price, too.</h2><p>Future payments are translated into today’s dollars using the annual discount rate. Each year-end cash flow gets its own factor; upfront amounts stay at today’s value.</p></div>
+      <div class="method-detail">
+        <div class="formula-card"><span class="formula-number">01</span><div><h3>Discount factor</h3><p class="formula">PV factor at year <i>t</i> = 1 ÷ (1 + <i>r</i>)<sup>t</sup></p><p class="formula-note"><i>r</i> is the annual discount rate as a decimal. At 0%, each factor is 1.</p></div></div>
+        <div class="formula-card"><span class="formula-number">02</span><div><h3>Lease — present-value cost</h3><p class="formula">Upfront fee + Σ<sub>t=1…n</sub> [(lease payment + lease maintenance) × PV factor<sub>t</sub>]</p><p class="formula-note">Annual lease cash flows are assumed to occur at each year-end.</p></div></div>
+        <div class="formula-card"><span class="formula-number">03</span><div><h3>Own — present-value cost</h3><p class="formula">Purchase price + Σ<sub>t=1…n</sub> [ownership maintenance × PV factor<sub>t</sub>] − [residual value × PV factor<sub>n</sub>]</p><p class="formula-note">The purchase price is paid now; resale proceeds are received at the end of year <i>n</i>.</p></div></div>
+      </div>
+    </section>
+
+    <section class="limits-section" aria-labelledby="limits-title">
+      <div><p class="eyebrow small">04 / Keep in view</p><h2 id="limits-title">A narrow lens<br>by design.</h2></div>
+      <div class="limits-copy"><p>This is a simplified cash-flow comparison, not a total-cost-of-ownership model. It excludes taxes, financing, depreciation, downtime, insurance, transaction costs, and end-of-term conditions. It does not model changing payment amounts, timing within a year, or uncertainty in resale value and maintenance.</p><p>All inputs and displayed amounts are illustrative. Validate assumptions independently; this tool does not determine which option is right for you.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark footer-mark" href="#top"><span class="mark" aria-hidden="true">L/O</span><span>FIELDNOTES<span class="wordmark-dot">.</span></span></a><span>Illustrative model · Local browser only</span><span>Lease / Own · 01</span></footer>
+</body>
+</html>

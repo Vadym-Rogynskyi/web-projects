@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A local, illustrative ARR bridge for exploring recurring-revenue movement, net retention, and gross retention.">
+  <title>ARR Bridge Studio — recurring revenue, reconciled</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="#top" aria-label="ARR Bridge Studio home"><span class="mark" aria-hidden="true">A</span><span>ARR <span class="wordmark-light">BRIDGE</span></span></a>
+    <span class="masthead-note">A recurring revenue field guide <span class="dot" aria-hidden="true"></span> No. 01</span>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> REVENUE, RECONCILED</div>
+      <h1 id="page-title">Growth is a story.<br><span class="serif-accent">Show every line.</span></h1>
+      <p class="hero-copy">Trace the change in annual recurring revenue from opening balance to close. See what new business adds, what customers expand, and what contraction and churn take away.</p>
+      <div class="honesty-banner"><span class="banner-icon" aria-hidden="true">i</span><p><strong>Illustrative model. Local browser only.</strong> Every number is an invented example until you edit it. No external data is used; this is an educational tool, not financial advice.</p></div>
+    </section>
+
+    <section class="workspace" id="calculator" aria-label="ARR bridge calculator">
+      <div class="inputs-panel panel">
+        <div class="section-kicker"><span>01</span> BUILD YOUR BRIDGE</div>
+        <div class="panel-heading-row"><div><h2>Movement inputs</h2><p class="panel-intro">Use annualized recurring revenue amounts in dollars.</p></div><span class="example-tag">ILLUSTRATIVE</span></div>
+        <form id="bridge-form" novalidate>
+          <div class="field-grid">
+            <div class="field field-opening">
+              <label for="opening">Opening ARR <span class="field-role">START</span></label>
+              <div class="input-wrap"><span class="currency-sign" aria-hidden="true">$</span><input id="opening" name="opening" type="text" inputmode="decimal" autocomplete="off" value="1200000" aria-describedby="opening-help opening-error"></div>
+              <p id="opening-help" class="field-help">Recurring revenue at the start of the period.</p><p id="opening-error" class="field-error" hidden></p>
+            </div>
+            <div class="field field-new">
+              <label for="new-arr">New ARR <span class="field-role">ADDED</span></label>
+              <div class="input-wrap"><span class="currency-sign" aria-hidden="true">$</span><input id="new-arr" name="new-arr" type="text" inputmode="decimal" autocomplete="off" value="240000" aria-describedby="new-help new-error"></div>
+              <p id="new-help" class="field-help">Annualized recurring revenue from new customers.</p><p id="new-error" class="field-error" hidden></p>
+            </div>
+            <div class="field field-expansion">
+              <label for="expansion">Expansion ARR <span class="field-role">ADDED</span></label>
+              <div class="input-wrap"><span class="currency-sign" aria-hidden="true">$</span><input id="expansion" name="expansion" type="text" inputmode="decimal" autocomplete="off" value="120000" aria-describedby="expansion-help expansion-error"></div>
+              <p id="expansion-help" class="field-help">Upsell or cross-sell from existing customers.</p><p id="expansion-error" class="field-error" hidden></p>
+            </div>
+            <div class="field field-contraction">
+              <label for="contraction">Contraction ARR <span class="field-role">REDUCED</span></label>
+              <div class="input-wrap"><span class="currency-sign" aria-hidden="true">$</span><input id="contraction" name="contraction" type="text" inputmode="decimal" autocomplete="off" value="45000" aria-describedby="contraction-help contraction-error"></div>
+              <p id="contraction-help" class="field-help">Reductions in existing customer subscriptions.</p><p id="contraction-error" class="field-error" hidden></p>
+            </div>
+            <div class="field field-churn">
+              <label for="churn">Churned ARR <span class="field-role">LOST</span></label>
+              <div class="input-wrap"><span class="currency-sign" aria-hidden="true">$</span><input id="churn" name="churn" type="text" inputmode="decimal" autocomplete="off" value="60000" aria-describedby="churn-help churn-error"></div>
+              <p id="churn-help" class="field-help">ARR lost when customers leave entirely.</p><p id="churn-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-footer"><p>Non-negative amounts · up to 2 decimal places · max $1T per line</p><button type="button" class="reset-button" id="reset-example"><span aria-hidden="true">↺</span> Reset example</button></div>
+        </form>
+      </div>
+
+      <aside class="results-panel" aria-label="Live ARR bridge results">
+        <div class="results-topline"><span class="section-kicker section-kicker-light"><span>02</span> THE CLOSE</span><span class="live-indicator"><span aria-hidden="true"></span> LIVE MODEL</span></div>
+        <p class="result-label">Closing ARR</p>
+        <p class="closing-value" id="closing-result" aria-live="polite" aria-atomic="true">$1,455,000</p>
+        <p class="closing-caption" id="closing-caption">From opening ARR of $1,200,000</p>
+        <div class="results-divider"></div>
+        <div class="retention-row"><div><span class="retention-name">Net revenue retention</span><span class="retention-formula">Opening + expansion − losses</span></div><strong id="nrr-result" aria-live="polite">101.3%</strong></div>
+        <div class="retention-row"><div><span class="retention-name">Gross revenue retention</span><span class="retention-formula">Opening − losses</span></div><strong id="grr-result" aria-live="polite">91.3%</strong></div>
+        <div class="results-footnote" id="result-status" role="status">Retention is measured on opening ARR; new business is excluded.</div>
+      </aside>
+    </section>
+
+    <section class="bridge-section panel" aria-labelledby="bridge-title">
+      <div class="section-kicker"><span>03</span> THE MOVEMENT</div>
+      <div class="chart-heading"><div><h2 id="bridge-title">The bridge, line by line</h2><p class="panel-intro">Each movement carries the running balance to the next step.</p></div><span class="chart-unit">ARR · USD</span></div>
+      <div class="chart-frame">
+        <svg id="bridge-chart" class="bridge-chart" viewBox="0 0 760 320" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="xMidYMid meet">
+          <title id="chart-title">ARR bridge waterfall chart</title>
+          <desc id="chart-description">Opening ARR of $1,200,000 rises by $240,000 new ARR and $120,000 expansion, then falls by $45,000 contraction and $60,000 churn to closing ARR of $1,455,000.</desc>
+          <g id="chart-drawing"></g>
+        </svg>
+      </div>
+      <div class="chart-legend" aria-label="Chart key"><span><i class="legend-swatch swatch-base"></i>Opening / closing balance</span><span><i class="legend-swatch swatch-positive"></i>Added ARR</span><span><i class="legend-swatch swatch-negative"></i>Reduced ARR</span></div>
+      <p class="chart-text-summary" id="chart-summary">Opening $1,200,000 → New +$240,000 → Expansion +$120,000 → Contraction −$45,000 → Churn −$60,000 → Closing $1,455,000.</p>
+      <div class="reconciliation" aria-live="polite" aria-atomic="true"><span class="reconciliation-label">EXPLICIT RECONCILIATION</span><p id="reconciliation-equation">$1,200,000 + $240,000 + $120,000 − $45,000 − $60,000 = <strong>$1,455,000</strong></p></div>
+    </section>
+
+    <section class="notes-grid" aria-label="Model notes">
+      <article class="note-card"><div class="section-kicker"><span>04</span> METHOD</div><h2>One period, five movements.</h2><p><strong>Closing ARR</strong> = opening + new + expansion − contraction − churn.</p><p><strong>NRR</strong> = (opening + expansion − contraction − churn) ÷ opening. It isolates how the opening customer base changes, excluding new ARR.</p><p><strong>GRR</strong> = (opening − contraction − churn) ÷ opening. It excludes both new and expansion ARR.</p></article>
+      <article class="note-card"><div class="section-kicker"><span>05</span> ASSUMPTIONS &amp; LIMITS</div><h2>A useful sketch, not a forecast.</h2><ul><li>All defaults are invented illustrative amounts. Enter figures for one consistent measurement period and currency.</li><li>Inputs are non-negative dollar amounts; contraction and churn are entered as positive magnitudes and subtracted by the model.</li><li>When opening ARR is zero, NRR and GRR are undefined and shown as “N/A”; no division by zero is attempted.</li><li>Negative computed closing ARR is displayed as calculated, not clamped. It can signal that inputs need review.</li><li>ARR definitions and period conventions vary. This compact model does not validate contracts, timing, foreign exchange, accounting policy, or data quality.</li><li>Values stay in this page session; there is no storage, external data, or advice.</li></ul></article>
+    </section>
+    <footer class="page-footer"><span>ARR BRIDGE STUDIO</span><span>Made for clearer arithmetic, not certainty.</span><span>LOCAL · ILLUSTRATIVE · NOT ADVICE</span></footer>
+  </main>
+</body>
+</html>

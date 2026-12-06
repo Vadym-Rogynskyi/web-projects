@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="An illustrative, browser-only contribution margin and break-even calculator.">
+  <title>Margin Mechanics — a small model for the price of a unit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Margin Mechanics home"><span class="mark" aria-hidden="true">M<span>·</span></span><span>Margin<br>Mechanics</span></a>
+      <span class="edition">A FIELD NOTE IN UNIT ECONOMICS <span class="edition-dot" aria-hidden="true"></span></span>
+      <a class="top-link" href="#method">How it works <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRICE · VOLUME · PROFIT</p>
+          <h1 id="page-title">Make the<br><em>margin</em> visible.</h1>
+          <p class="hero-intro">A clear-eyed look at what each unit contributes, where the line breaks even, and what price would meet a profit target.</p>
+        </div>
+        <div class="hero-note" aria-label="Illustrative model notice">
+          <span class="note-index">MODEL 01 <span aria-hidden="true">/</span> UNIT ECONOMICS</span>
+          <p>One product.<br>One operating period.<br><span>Five moving parts.</span></p>
+          <span class="note-rule" aria-hidden="true"></span>
+          <span class="note-foot">Change an input. See the shape change.</span>
+        </div>
+      </section>
+
+      <aside class="honesty-banner" aria-label="Important use information">
+        <span class="honesty-icon" aria-hidden="true">i</span>
+        <p><strong>Illustrative model. Local browser only.</strong> No external data is used. This is an educational calculator, not financial, tax, or business advice.</p>
+        <span class="honesty-tag">SYNTHETIC VALUES</span>
+      </aside>
+
+      <section class="workspace" aria-label="Contribution margin calculator">
+        <div class="input-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow small">01 <span class="eyebrow-slash">/</span> SET THE SCENE</p><h2>Your assumptions</h2></div>
+            <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Reset example</button>
+          </div>
+          <p class="panel-intro">Use one currency and one consistent operating period throughout.</p>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="price">Selling price <span class="unit-label">/ unit</span></label>
+              <div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="price" name="price" type="number" inputmode="decimal" step="any" value="48" aria-describedby="price-help"></div>
+              <p class="field-help" id="price-help">What one unit sells for, before any per-unit costs.</p>
+            </div>
+            <div class="field">
+              <label for="variable-cost">Variable cost <span class="unit-label">/ unit</span></label>
+              <div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="variable-cost" name="variable-cost" type="number" inputmode="decimal" step="any" value="19" aria-describedby="variable-help"></div>
+              <p class="field-help" id="variable-help">Costs that move with each unit sold.</p>
+            </div>
+            <div class="field">
+              <label for="fixed-cost">Fixed costs <span class="unit-label">/ period</span></label>
+              <div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="fixed-cost" name="fixed-cost" type="number" inputmode="decimal" step="any" value="14500" aria-describedby="fixed-help"></div>
+              <p class="field-help" id="fixed-help">Period costs treated as unchanged by volume.</p>
+            </div>
+            <div class="field">
+              <label for="volume">Planned volume <span class="unit-label">/ period</span></label>
+              <div class="input-wrap"><input id="volume" name="volume" type="number" inputmode="decimal" step="any" value="620" aria-describedby="volume-help"><span class="input-suffix">units</span></div>
+              <p class="field-help" id="volume-help">Expected units in the same period as fixed costs.</p>
+            </div>
+            <div class="field field-target">
+              <label for="target-profit">Target operating profit <span class="unit-label">/ period</span></label>
+              <div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="target-profit" name="target-profit" type="number" inputmode="decimal" step="any" value="12000" aria-describedby="target-help"></div>
+              <p class="field-help" id="target-help">The profit level used to solve for a unit price.</p>
+            </div>
+          </div>
+          <p class="input-footnote"><span aria-hidden="true">↳</span> All five example figures are invented. Edit freely; results recalculate as you type.</p>
+        </div>
+
+        <section class="results-panel" aria-labelledby="results-title" aria-live="polite" aria-atomic="false">
+          <div class="results-topline"><p class="eyebrow small">02 <span class="eyebrow-slash">/</span> THE READOUT</p><span class="live-indicator"><span aria-hidden="true"></span> LIVE MODEL</span></div>
+          <h2 id="results-title" class="sr-only">Calculated results</h2>
+          <div class="primary-result">
+            <p class="result-label">CONTRIBUTION PER UNIT</p>
+            <div class="primary-value" id="contribution-result">$29.00</div>
+            <p class="result-context" id="contribution-context">Price less variable cost per unit</p>
+          </div>
+          <div class="result-list">
+            <div class="result-row"><div><span class="result-name">Contribution margin</span><span class="result-sub">Share of selling price</span></div><strong id="margin-result">60.4%</strong></div>
+            <div class="result-row"><div><span class="result-name">Break-even volume</span><span class="result-sub">Whole units, rounded up</span></div><strong id="breakeven-result">500 units</strong></div>
+            <div class="result-row"><div><span class="result-name">Operating profit</span><span class="result-sub">At planned volume</span></div><strong id="operating-result">$3,480.00</strong></div>
+            <div class="result-row target-row"><div><span class="result-name">Price for target</span><span class="result-sub">At planned volume</span></div><strong id="target-result">$61.74 / unit</strong></div>
+          </div>
+          <p class="result-status" id="result-status" role="status">Illustrative model ready. Results are not forecasts.</p>
+        </section>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="chart-header">
+          <div><p class="eyebrow small">03 <span class="eyebrow-slash">/</span> THE CROSSING POINT</p><h2 id="chart-title">Revenue meets cost.</h2><p class="chart-intro">A straight-line view of the current unit assumptions.</p></div>
+          <div class="chart-legend" aria-label="Chart legend"><span><i class="legend-revenue" aria-hidden="true"></i>Revenue</span><span><i class="legend-cost" aria-hidden="true"></i>Total cost</span></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-frame">
+            <svg id="break-even-chart" viewBox="0 0 760 300" role="img" aria-labelledby="chart-svg-title chart-svg-desc" preserveAspectRatio="none">
+              <title id="chart-svg-title">Revenue and total cost by units sold</title>
+              <desc id="chart-svg-desc">An illustrative line chart showing revenue and total cost across unit volumes.</desc>
+              <g id="chart-grid" aria-hidden="true"></g>
+              <g id="chart-lines" aria-hidden="true"></g>
+              <g id="chart-markers" aria-hidden="true"></g>
+              <g id="chart-labels" aria-hidden="true"></g>
+            </svg>
+          </div>
+          <div class="chart-axis-labels"><span>UNITS SOLD →</span><span>AMOUNT <span class="axis-currency">(USD)</span></span></div>
+          <p class="chart-alt" id="chart-summary">At 500 units, revenue and total cost meet at $24,000. At 620 units, revenue is $29,760 and total cost is $26,280.</p>
+        </div>
+        <p class="chart-caption"><span class="caption-dash" aria-hidden="true"></span>Break-even shown only when contribution per unit is positive. Straight lines assume unit costs and price stay constant.</p>
+      </section>
+
+      <section class="method-section" id="method" aria-labelledby="method-title">
+        <div class="method-title-block"><p class="eyebrow small">04 <span class="eyebrow-slash">/</span> READ THE MODEL</p><h2 id="method-title">A useful lens.<br><em>Not the whole picture.</em></h2><p>Contribution is what remains from each sale to absorb fixed costs, then operating profit. This simplified model keeps the arithmetic in view.</p></div>
+        <div class="method-details">
+          <div class="method-item"><span class="method-number">01</span><div><h3>Contribution per unit</h3><p><code>Selling price − variable cost per unit</code></p></div></div>
+          <div class="method-item"><span class="method-number">02</span><div><h3>Contribution margin</h3><p><code>Contribution per unit ÷ selling price</code> — expressed as a percentage.</p></div></div>
+          <div class="method-item"><span class="method-number">03</span><div><h3>Break-even volume</h3><p><code>Fixed costs ÷ contribution per unit</code> — rounded up to the next whole unit when contribution is positive.</p></div></div>
+          <div class="method-item"><span class="method-number">04</span><div><h3>Operating profit</h3><p><code>Planned volume × contribution per unit − fixed costs</code></p></div></div>
+          <div class="method-item"><span class="method-number">05</span><div><h3>Price for target profit</h3><p><code>Variable cost + (fixed costs + target profit) ÷ planned volume</code></p></div></div>
+          <div class="limits-note"><span class="limits-mark" aria-hidden="true">!</span><p><strong>Assumptions &amp; limits</strong><br>One product and one consistent period; constant unit price and variable cost; fixed costs do not change with volume. No taxes, discounts, product mix, capacity constraints, inventory changes, or uncertainty are modeled. Currency is a display convention, not an exchange-rate conversion. When price is zero or negative, margin percentage is unavailable; when contribution is zero or negative, break-even is unavailable; when planned volume is zero or negative, target price is unavailable. Invalid or blank entries also produce unavailable results where needed. This model does not make a recommendation or promise an outcome.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="footer-brand" href="#top">M<span>·</span>M</a><p>Margin Mechanics <span>— an illustrative calculator, built to run locally in your browser.</span></p><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  </div>
+</body>
+</html>

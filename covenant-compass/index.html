@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="An illustrative covenant headroom calculator for net leverage and interest coverage.">
+  <title>Covenant Compass — Covenant headroom, clearly mapped</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Covenant Compass home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>COVENANT <b>COMPASS</b></span>
+    </a>
+    <div class="header-note"><span class="live-dot" aria-hidden="true"></span> LOCAL MODEL <i>·</i> ILLUSTRATIVE ONLY</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A capital structure field note <span>NO. 01</span></p>
+        <h1 id="page-title">See the space<br>between <em>now</em> and<br>the covenant line.</h1>
+        <p class="hero-deck">A simple, transparent estimate of incremental debt capacity under two user-defined financial tests.</p>
+      </div>
+      <aside class="hero-stamp" aria-label="Illustrative model, USD millions">
+        <span class="stamp-ring">CC<br><small>MODEL</small></span>
+        <span class="stamp-caption">Illustrative<br>USD millions</span>
+      </aside>
+    </section>
+
+    <section class="honesty-banner" aria-label="Important use notice">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p><strong>Illustrative model · local browser only.</strong> No external data is used. This is not financial, legal, or investment advice. Actual covenant documents and their definitions control.</p>
+      <span class="notice-tag">NOT A CREDIT DECISION</span>
+    </section>
+
+    <section class="workspace" aria-label="Covenant headroom calculator">
+      <div class="inputs-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 / Set the frame</p><h2>Your assumptions</h2></div>
+          <button type="button" class="reset-button" id="resetButton">Reset example <span aria-hidden="true">↺</span></button>
+        </div>
+        <p class="panel-intro">Enter figures in <strong>USD millions</strong>. Update any field to recalculate instantly.</p>
+        <form id="assumptionsForm" novalidate>
+          <fieldset>
+            <legend>Operating profile</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ebitda">EBITDA <span class="unit">$m</span></label>
+                <input id="ebitda" name="ebitda" type="number" inputmode="decimal" min="0.01" step="any" value="20" aria-describedby="ebitdaHelp">
+                <small id="ebitdaHelp">Must be greater than zero.</small>
+              </div>
+              <div class="field">
+                <label for="debt">Total debt <span class="unit">$m</span></label>
+                <input id="debt" name="debt" type="number" inputmode="decimal" min="0" step="any" value="80" aria-describedby="debtHelp">
+                <small id="debtHelp">Gross debt before cash netting.</small>
+              </div>
+              <div class="field">
+                <label for="cash">Unrestricted cash <span class="unit">$m</span></label>
+                <input id="cash" name="cash" type="number" inputmode="decimal" min="0" step="any" value="10" aria-describedby="cashHelp">
+                <small id="cashHelp">Cannot exceed total debt.</small>
+              </div>
+              <div class="field">
+                <label for="interest">Annual cash interest <span class="unit">$m</span></label>
+                <input id="interest" name="interest" type="number" inputmode="decimal" min="0" step="any" value="5" aria-describedby="interestHelp">
+                <small id="interestHelp">Zero is allowed; coverage is then undefined.</small>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Covenant limits &amp; pricing</legend>
+            <div class="field-grid field-grid-three">
+              <div class="field">
+                <label for="maxLeverage">Maximum net leverage <span class="unit">×</span></label>
+                <input id="maxLeverage" name="maxLeverage" type="number" inputmode="decimal" min="0.01" step="any" value="4.5" aria-describedby="leverageHelp">
+                <small id="leverageHelp">Maximum net debt / EBITDA.</small>
+              </div>
+              <div class="field">
+                <label for="minCoverage">Minimum interest coverage <span class="unit">×</span></label>
+                <input id="minCoverage" name="minCoverage" type="number" inputmode="decimal" min="0.01" step="any" value="3" aria-describedby="coverageHelp">
+                <small id="coverageHelp">Minimum EBITDA / interest.</small>
+              </div>
+              <div class="field">
+                <label for="incrementalRate">Incremental debt rate <span class="unit">%</span></label>
+                <input id="incrementalRate" name="incrementalRate" type="number" inputmode="decimal" min="0.01" step="any" value="8" aria-describedby="rateHelp">
+                <small id="rateHelp">Annual cash interest rate; must be above 0%.</small>
+              </div>
+            </div>
+          </fieldset>
+          <p id="validationMessage" class="validation-message" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <section class="results-panel panel" aria-labelledby="resultsHeading">
+        <div class="panel-heading results-heading">
+          <div><p class="eyebrow">02 / Read the result</p><h2 id="resultsHeading">Estimated capacity</h2></div>
+          <span class="illustrative-pill">ILLUSTRATIVE</span>
+        </div>
+        <div class="capacity-block" aria-live="polite" aria-atomic="true">
+          <p class="result-label">Illustrative incremental debt capacity</p>
+          <p class="capacity-value" id="capacityValue">$20.0<span id="capacityUnit">m</span></p>
+          <p class="capacity-caption" id="capacityCaption">Limited by net leverage headroom</p>
+        </div>
+        <div class="metric-row">
+          <article class="metric-card">
+            <span class="metric-kicker">CURRENT NET LEVERAGE</span>
+            <strong id="currentLeverage">3.50<span>×</span></strong>
+            <span class="metric-detail" id="leverageHeadroomText">$20.0m leverage headroom</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-kicker">CURRENT INTEREST COVERAGE</span>
+            <strong id="currentCoverage">4.00<span>×</span></strong>
+            <span class="metric-detail" id="interestHeadroomText">$20.8m interest-cap headroom</span>
+          </article>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-heading"><span>Headroom by constraint</span><span>USD millions</span></div>
+          <svg id="headroomChart" viewBox="0 0 560 152" role="img" aria-labelledby="chartTitle chartDescription">
+            <title id="chartTitle">Debt capacity headroom comparison</title>
+            <desc id="chartDescription">Illustrative leverage headroom is 20 million dollars and interest-cap headroom is 20.8 million dollars. The lower amount sets illustrative capacity.</desc>
+            <text class="chart-label" x="0" y="31">Leverage</text>
+            <rect class="chart-track" x="105" y="16" width="340" height="22" rx="4"></rect>
+            <rect id="leverageBar" class="chart-bar chart-bar-leverage" x="105" y="16" width="326" height="22" rx="4"></rect>
+            <text id="leverageBarValue" class="chart-value" x="455" y="32">$20.0m</text>
+            <text class="chart-label" x="0" y="78">Interest cap</text>
+            <rect class="chart-track" x="105" y="63" width="340" height="22" rx="4"></rect>
+            <rect id="interestBar" class="chart-bar chart-bar-interest" x="105" y="63" width="340" height="22" rx="4"></rect>
+            <text id="interestBarValue" class="chart-value" x="455" y="79">$20.8m</text>
+            <line id="capacityMarker" class="chart-marker" x1="431" y1="8" x2="431" y2="96"></line>
+            <text class="chart-footnote" x="105" y="125">LOWER HEADROOM SETS THE ILLUSTRATIVE CAPACITY</text>
+          </svg>
+          <p class="chart-text-alt" id="chartTextAlt">Leverage headroom: $20.0m. Interest-cap headroom: $20.8m. Illustrative capacity: $20.0m, limited by leverage.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="method-section" aria-labelledby="methodHeading">
+      <div class="method-title"><p class="eyebrow">03 / How the estimate works</p><h2 id="methodHeading">Two tests.<br><em>One tighter limit.</em></h2></div>
+      <div class="method-content">
+        <div class="formula-grid">
+          <article class="formula-card"><span>01 — NET LEVERAGE</span><p>Net debt = max(debt − cash, 0)</p><p>Leverage = net debt ÷ EBITDA</p><p>Headroom = max(0, max leverage × EBITDA − net debt)</p></article>
+          <article class="formula-card"><span>02 — INTEREST COVERAGE</span><p>Coverage = EBITDA ÷ annual cash interest</p><p>Interest-cap headroom = max(0, (EBITDA ÷ min coverage − current interest) ÷ incremental rate)</p><p class="formula-note">Rate entered as a decimal in the calculation.</p></article>
+        </div>
+        <div class="method-foot"><span class="min-symbol" aria-hidden="true">MIN</span><p>Illustrative incremental debt capacity = the lower of leverage headroom and interest-cap headroom.</p></div>
+      </div>
+    </section>
+
+    <section class="limits-section" aria-labelledby="limitsHeading">
+      <div><p class="eyebrow">Read before relying</p><h2 id="limitsHeading">A useful sketch,<br>not a covenant certificate.</h2></div>
+      <div class="limits-copy">
+        <p>This simplified estimate assumes the entered figures and limits are comparable and uses only the formulas shown. It does <strong>not</strong> model cash sweeps, EBITDA add-backs, baskets, pro forma synergies, fees, or document-specific definitions. Actual covenant terms and legal documents control.</p>
+        <p>Inputs and calculations stay in this browser session. No values are saved, transmitted, or matched to external data. This tool is not advice and does not establish borrowing availability or any financial outcome.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>COVENANT COMPASS <span class="footer-separator">/</span> FINANCIAL MODELING NOTE</span><span>All figures illustrative · No external data</span></footer>
+</body>
+</html>
