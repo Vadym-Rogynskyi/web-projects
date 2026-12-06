@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Correlation Matrix</title>
+<meta name="description" content="Interactive correlation heatmap of major cryptocurrencies. Switch regimes and watch how relationships change.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.stage{padding:24px max(5vw,16px);background:radial-gradient(ellipse at 50% 20%,#fff,#e8ebf0);border-bottom:1px solid var(--line);text-align:center}
+#heat{max-width:640px;width:100%;margin:0 auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--bf);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Crypto Correlation Matrix</a></header>
+<section class="stage">
+  <h1>Crypto correlations</h1>
+  <p class="mut">Major coins vs each other. Switch the market regime to see how relationships tighten or break.</p>
+  <canvas id="heat" width="640" height="640"></canvas>
+  <div class="chips" id="regimes">
+    <button class="chip" data-r="bull" aria-pressed="true">Bull market</button>
+    <button class="chip" data-r="bear">Bear market</button>
+    <button class="chip" data-r="crisis">Risk-off / Crisis</button>
+    <button class="chip" data-r="alt">Alt season</button>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  <div class="box"><h3>How to read it</h3><p class="mut">Deep blue = strong positive correlation. White / light = near zero. Orange / red = negative. In crises most risk assets move together (high positive). In alt seasons, smaller coins can decouple from Bitcoin.</p></div>
+</div></section>
+<footer><div class="wrap"><b>Crypto Correlation Matrix</b> — educational illustration by <b>Vadym Rogynskyi</b>. Not live data or advice.</div></footer>
+<script>
+{
+const coins = ['BTC','ETH','SOL','BNB','XRP','ADA','AVAX','DOT','LINK','MATIC'];
+const regimes = {
+  bull:   [[1,.85,.78,.72,.65,.60,.70,.55,.68,.58],[.85,1,.82,.70,.62,.58,.75,.52,.72,.60],[.78,.82,1,.65,.55,.50,.80,.48,.70,.55],[.72,.70,.65,1,.58,.52,.60,.45,.55,.50],[.65,.62,.55,.58,1,.70,.50,.48,.52,.45],[.60,.58,.50,.52,.70,1,.48,.55,.50,.60],[.70,.75,.80,.60,.50,.48,1,.50,.65,.55],[.55,.52,.48,.45,.48,.55,.50,1,.58,.52],[.68,.72,.70,.55,.52,.50,.65,.58,1,.60],[.58,.60,.55,.50,.45,.60,.55,.52,.60,1]],
+  bear:   [[1,.90,.70,.75,.55,.50,.65,.45,.60,.48],[.90,1,.72,.70,.52,.48,.68,.42,.62,.50],[.70,.72,1,.55,.40,.35,.75,.38,.55,.42],[.75,.70,.55,1,.48,.42,.50,.40,.48,.40],[.55,.52,.40,.48,1,.65,.38,.45,.42,.50],[.50,.48,.35,.42,.65,1,.35,.50,.40,.55],[.65,.68,.75,.50,.38,.35,1,.40,.55,.42],[.45,.42,.38,.40,.45,.50,.40,1,.48,.45],[.60,.62,.55,.48,.42,.40,.55,.48,1,.50],[.48,.50,.42,.40,.50,.55,.42,.45,.50,1]],
+  crisis: [[1,.95,.88,.90,.80,.75,.85,.70,.82,.72],[.95,1,.90,.88,.78,.72,.87,.68,.85,.70],[.88,.90,1,.82,.70,.65,.92,.62,.80,.68],[.90,.88,.82,1,.75,.70,.78,.65,.72,.65],[.80,.78,.70,.75,1,.85,.68,.70,.65,.72],[.75,.72,.65,.70,.85,1,.62,.75,.60,.78],[.85,.87,.92,.78,.68,.62,1,.60,.78,.65],[.70,.68,.62,.65,.70,.75,.60,1,.68,.70],[.82,.85,.80,.72,.65,.60,.78,.68,1,.72],[.72,.70,.68,.65,.72,.78,.65,.70,.72,1]],
+  alt:    [[1,.70,.45,.55,.30,.25,.40,.20,.50,.35],[.70,1,.60,.50,.35,.30,.55,.25,.65,.40],[.45,.60,1,.40,.20,.15,.70,.18,.55,.30],[.55,.50,.40,1,.35,.28,.35,.22,.40,.32],[.30,.35,.20,.35,1,.55,.25,.40,.30,.45],[.25,.30,.15,.28,.55,1,.20,.50,.25,.60],[.40,.55,.70,.35,.25,.20,1,.22,.50,.28],[.20,.25,.18,.22,.40,.50,.22,1,.35,.45],[.50,.65,.55,.40,.30,.25,.50,.35,1,.40],[.35,.40,.30,.32,.45,.60,.28,.45,.40,1]]
+};
+let cur = 'bull';
+const cv = document.getElementById('heat');
+const ctx = cv.getContext('2d');
+function color(v){const t=(v+1)/2;const r=Math.round(255*(1-t)+42*t);const g=Math.round(255*(1-t)+84*t);const b=Math.round(255*(1-t)+214*t);return `rgb(${r},${g},${b})`;}
+function draw(){
+  const n=coins.length, cell=(cv.width-80)/n, M=regimes[cur];
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.font='12px Space Grotesk';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<n;i++){
+    ctx.fillStyle='#59616d';ctx.fillText(coins[i],50+i*cell+cell/2,30);
+    ctx.fillText(coins[i],30,50+i*cell+cell/2);
+    for(let j=0;j<n;j++){
+      const v=M[i][j];
+      ctx.fillStyle=color(v);
+      ctx.fillRect(50+j*cell,50+i*cell,cell-2,cell-2);
+      ctx.fillStyle=v>0.3?'#fff':'#111';
+      ctx.font='11px IBM Plex Mono';
+      ctx.fillText(v.toFixed(2),50+j*cell+cell/2,50+i*cell+cell/2);
+    }
+  }
+}
+document.querySelectorAll('#regimes .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#regimes .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');cur=b.dataset.r;draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
