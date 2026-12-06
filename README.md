@@ -14,6 +14,7 @@ Interactive websites by Vadym Rogynskyi.
 | [Habit Ledger](habit-ledger/) | A daily habit tracker: check off what you kept and see what's left. |
 | [Orbital Commons](orbital-commons/) | Explore satellites and debris in an interactive 3D model of Earth orbit. |
 | [Below the Blue](below-the-blue/) | Pilot an automated dive through the five ocean depth zones. |
+| [Abyssal Atlas](abyssal-atlas/) | Descend through five ocean depth zones in an immersive 3D field guide, with a daily science fact, quiz, and NOAA sources. |
 | [Seismic Lab](seismic-lab/) | Trigger a simulated earthquake and compare P and S waves in a 3D Earth cutaway. |
 | [Diet Soda](diet-soda/) | A 3D product landing page: a soda can that tilts toward the cursor, pointer-dodging cherries and a spinning flavor switch. |
 | [Lumen Sparkling](lumen-sparkling/) | A 3D landing page for a citrus sparkling water: glass bottle, floating citrus slices and a lemon/grapefruit switch. |
@@ -75,6 +76,6 @@ Interactive websites by Vadym Rogynskyi.
 | [Optic Yellow](optic-yellow/) | A self-playing 3D tennis rally with the physics of every shot stepped 1,000 times a second, plus a shot lab and analytics. |
 | [LR SAAC 2026–27](saac-26-27/) | The Lenoir-Rhyne Student-Athlete Advisory Committee in 3D: leadership, committees, team reps, a self-building calendar and a season timeline. |
 
-The sites have no build step. Open a project's `index.html` in a browser, or view it live on GitHub Pages.
+Most sites have no build step and can be opened from their `index.html` or viewed on GitHub Pages. Abyssal Atlas is a Vite/React site built from its folder with pnpm; it is deployed separately on Vercel.
 
 More sites (Basis, Baseline, Speakeasy, Cadence) live in [more-projects](https://github.com/Vadym-Rogynskyi/more-projects).

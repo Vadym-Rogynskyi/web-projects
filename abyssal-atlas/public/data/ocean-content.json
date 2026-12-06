@@ -1,0 +1,139 @@
+{
+  "title": "Abyssal Atlas: The Deep Ocean, Explained",
+  "description": "Descend through five ocean depth zones in an immersive 3D field guide, with a daily science fact, a five-question quiz, and NOAA sources.",
+  "zones": [
+    {
+      "id": "sunlight",
+      "name": "Sunlight zone",
+      "depthRange": "0–200 m",
+      "descriptor": "The bright upper ocean",
+      "explanation": "Roughly the upper 200 meters form the sunlight zone, where enough light is available for photosynthesis. Sunlight warms this layer, and wind mixes much of its upper water.",
+      "sourceIds": ["ocean-layers", "light-depth"]
+    },
+    {
+      "id": "twilight",
+      "name": "Twilight zone",
+      "depthRange": "200–1,000 m",
+      "descriptor": "Light fades; photosynthesis stops",
+      "explanation": "From about 200 to 1,000 meters, sunlight fades quickly and cannot power photosynthesis. Faint light may still be detectable, while bioluminescence becomes an important way for some animals to make light.",
+      "sourceIds": ["light-depth", "bioluminescence"]
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight zone",
+      "depthRange": "1,000–4,000 m",
+      "descriptor": "Aphotic water and falling food",
+      "explanation": "Between 1,000 and 4,000 meters, sunlight no longer reaches the bathypelagic zone. Marine snow—falling organic material from upper waters—helps feed many deep-sea animals.",
+      "sourceIds": ["light-depth", "marine-snow"]
+    },
+    {
+      "id": "abyssal",
+      "name": "Abyssal zone",
+      "depthRange": "4,000–6,000 m",
+      "descriptor": "Near-freezing seafloor plains",
+      "explanation": "From 4,000 to 6,000 meters, the abyssal zone is pitch-dark and near-freezing. It is sparsely inhabited, not lifeless, and many animals rely on organic material that reaches the seafloor.",
+      "sourceIds": ["ocean-layers", "marine-snow"]
+    },
+    {
+      "id": "hadal",
+      "name": "Hadal trenches",
+      "depthRange": "6,000 m and deeper",
+      "descriptor": "Life in the deepest trenches",
+      "explanation": "Below 6,000 meters, narrow trenches form the hadal zone, reaching about 10,994 meters at Challenger Deep in NOAA's reference. Life has been found at these depths, though communities vary with local conditions.",
+      "sourceIds": ["ocean-layers"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "photosynthesis-depth",
+      "prompt": "Which zone receives enough light for photosynthesis?",
+      "options": ["Sunlight zone", "Twilight zone", "Midnight zone", "Hadal trenches"],
+      "answerIndex": 0,
+      "correctFeedback": "Photosynthesis depends on sufficient light, which is available in the upper sunlight zone.",
+      "incorrectFeedback": "The sunlight zone is the upper layer where enough light is available for photosynthesis; twilight water is already too dim.",
+      "sourceIds": ["light-depth"]
+    },
+    {
+      "id": "twilight-depth",
+      "prompt": "What depth range does NOAA give for the twilight zone?",
+      "options": ["0–200 m", "200–1,000 m", "1,000–4,000 m", "6,000 m and deeper"],
+      "answerIndex": 1,
+      "correctFeedback": "The twilight zone spans roughly 200 to 1,000 meters, where sunlight fades rapidly.",
+      "incorrectFeedback": "NOAA places the twilight zone between about 200 and 1,000 meters.",
+      "sourceIds": ["light-depth"]
+    },
+    {
+      "id": "marine-snow",
+      "prompt": "What is marine snow?",
+      "options": ["Organic material falling from upper waters", "Ice crystals formed at the seafloor", "A kind of deep-sea coral", "A cloud of salt particles rising to the surface"],
+      "answerIndex": 0,
+      "correctFeedback": "Marine snow is a shower of organic material that sinks from upper waters and feeds many deep-sea organisms.",
+      "incorrectFeedback": "Marine snow is sinking organic material—such as fragments of dead organisms and waste—not frozen water.",
+      "sourceIds": ["marine-snow"]
+    },
+    {
+      "id": "chemosynthesis",
+      "prompt": "What energy source can support microbes at hydrothermal vents without sunlight?",
+      "options": ["Chemical reactions involving compounds from vent fluids", "Sunlight reflected off the seafloor", "Heat alone, with no chemical reactions", "Oxygen created by deep-sea plants"],
+      "answerIndex": 0,
+      "correctFeedback": "Chemosynthetic microbes use energy released by chemical reactions to make organic food from inorganic carbon.",
+      "incorrectFeedback": "Vent food webs can be based on chemical energy used by microbes, rather than sunlight or heat alone.",
+      "sourceIds": ["chemosynthesis", "vent-foodweb"]
+    },
+    {
+      "id": "bioluminescence",
+      "prompt": "What does bioluminescence mean?",
+      "options": ["Visible light produced by a chemical reaction in a living organism", "Sunlight stored inside an animal", "A reflection from the ocean surface", "Light made only by underwater volcanoes"],
+      "answerIndex": 0,
+      "correctFeedback": "Bioluminescence is visible light produced by a chemical reaction in a living organism.",
+      "incorrectFeedback": "NOAA describes bioluminescence as chemiluminescence that occurs in living organisms.",
+      "sourceIds": ["bioluminescence"]
+    }
+  ],
+  "dailyFacts": [
+    {
+      "id": "faint-light",
+      "text": "Under the right conditions, sunlight can be detected as deep as 1,000 meters, but NOAA says there is rarely significant light below about 200 meters.",
+      "sourceIds": ["light-depth"]
+    },
+    {
+      "id": "falling-snow",
+      "text": "Some marine-snow flakes can take weeks to fall through the water column before reaching the seafloor.",
+      "sourceIds": ["marine-snow"]
+    },
+    {
+      "id": "vent-microbes",
+      "text": "At hydrothermal vents, microbes can use energy from chemical reactions involving compounds such as hydrogen sulfide to make organic food.",
+      "sourceIds": ["chemosynthesis"]
+    },
+    {
+      "id": "living-light",
+      "text": "Bioluminescence is light from a chemical reaction inside a living organism, rather than reflected sunlight.",
+      "sourceIds": ["bioluminescence"]
+    },
+    {
+      "id": "trench-depth",
+      "text": "NOAA's ocean-layers reference places the bottom of Challenger Deep at about 10,994 meters below the surface.",
+      "sourceIds": ["ocean-layers"]
+    },
+    {
+      "id": "vent-oases",
+      "text": "Hydrothermal vents and cold seeps can host rich communities whose food webs begin with chemosynthetic microbes.",
+      "sourceIds": ["vent-foodweb", "chemosynthesis"]
+    }
+  ],
+  "sources": [
+    {"id":"ocean-layers","title":"Layers of the Ocean","publisher":"NOAA JetStream","url":"https://www.noaa.gov/jetstream/ocean/layers-of-ocean"},
+    {"id":"light-depth","title":"How far does light travel in the ocean?","publisher":"NOAA Ocean Service","url":"https://oceanservice.noaa.gov/facts/light_travel.html"},
+    {"id":"marine-snow","title":"What is marine snow?","publisher":"NOAA Ocean Service","url":"https://oceanservice.noaa.gov/facts/marinesnow.html"},
+    {"id":"vent-foodweb","title":"Life on a Hydrothermal Vent","publisher":"NOAA Ocean Exploration","url":"https://oceanexplorer.noaa.gov/lesson/vents-and-volcanoes-life-hydrothermal-vent/"},
+    {"id":"chemosynthesis","title":"Chemosynthesis Fact Sheet","publisher":"NOAA Ocean Exploration · Deep Ocean Education Project","url":"https://oceanexplorer.noaa.gov/wp-content/uploads/2023/02/chemosynthesis-fact-sheet.pdf"},
+    {"id":"bioluminescence","title":"Bioluminescence – An Adaptation for Deep-sea Survival","publisher":"NOAA Ocean Exploration","url":"https://oceanexplorer.noaa.gov/lesson/bioluminescence-adaptation-for-survival/"}
+  ],
+  "contact": {
+    "displayName": "[YOUR_NAME]",
+    "linkedinUrl": "[LINKEDIN_URL]",
+    "handshakeUrl": "[HANDSHAKE_URL]",
+    "note": "Replace the name and profile placeholders with your own details before sharing."
+  }
+}
