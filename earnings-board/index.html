@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Whisper Board</title>
+<meta name="description" content="A stylised earnings calendar with expected vs actual and the typical post-earnings drift pattern.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.mut{color:var(--mut)}.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.card .t{font-weight:600}.card .m{font-size:13px;color:var(--mut)}
+.pos{color:#1a7a3c}.neg{color:#c0392b}
+.grid{display:grid;gap:10px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Earnings Whisper Board</a></header>
+<section class="band">
+  <div class="wrap">
+    <h1>Earnings season</h1>
+    <p class="mut">Stylised upcoming reports. Click a row to see a typical surprise reaction pattern.</p>
+    <div class="grid" id="list"></div>
+    <div class="box" id="detail" style="display:none">
+      <h3 id="dTitle">—</h3>
+      <p class="mut" id="dDesc">—</p>
+      <canvas id="react" width="600" height="180" style="width:100%;max-width:600px;height:auto;margin-top:10px"></canvas>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><b>Earnings Whisper Board</b> — educational illustration by <b>Vadym Rogynskyi</b>. Fictional data.</div></footer>
+<script>
+{
+const names = [
+  {t:'AAPL', n:'Apple', exp:1.65, act:1.72, s:'beat'},
+  {t:'MSFT', n:'Microsoft', exp:2.78, act:2.75, s:'miss'},
+  {t:'NVDA', n:'NVIDIA', exp:0.74, act:0.81, s:'beat'},
+  {t:'AMZN', n:'Amazon', exp:0.98, act:1.05, s:'beat'},
+  {t:'META', n:'Meta', exp:4.75, act:4.80, s:'beat'},
+  {t:'GOOGL', n:'Alphabet', exp:1.55, act:1.48, s:'miss'},
+  {t:'TSLA', n:'Tesla', exp:0.55, act:0.62, s:'beat'},
+  {t:'JPM', n:'JPMorgan', exp:3.95, act:3.92, s:'inline'}
+];
+const list = document.getElementById('list');
+names.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='card';d.style.cursor='pointer';
+  const surprise = ((c.act-c.exp)/c.exp*100).toFixed(1);
+  d.innerHTML=`<div><div class="t">${c.t} · ${c.n}</div><div class="m">Est $${c.exp.toFixed(2)} → Act $${c.act.toFixed(2)}</div></div><div class="${c.s==='beat'?'pos':c.s==='miss'?'neg':''}" style="font:600 15px IBM Plex Mono">${c.s==='inline'?'inline':(surprise>0?'+':'')+surprise+'%'}</div>`;
+  d.onclick=()=>show(c);
+  list.appendChild(d);
+});
+function show(c){
+  const box=document.getElementById('detail');box.style.display='block';
+  document.getElementById('dTitle').textContent=c.t+' reaction pattern';
+  document.getElementById('dDesc').textContent=c.s==='beat'?'Typical positive drift after a clear beat (illustrative).':c.s==='miss'?'Post-miss drift is often negative in the following sessions.':'Inline results tend to produce muted moves.';
+  const cv=document.getElementById('react'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  let p=100;const pts=[p];
+  const drift=c.s==='beat'?0.35:c.s==='miss'?-0.4:0.05;
+  for(let i=0;i<40;i++){p+=drift+(Math.random()-0.5)*1.2;pts.push(p);}
+  const min=Math.min(...pts),max=Math.max(...pts);
+  ctx.beginPath();ctx.strokeStyle=c.s==='beat'?'#1a7a3c':c.s==='miss'?'#c0392b':'#2a54d6';ctx.lineWidth=2.5;
+  pts.forEach((v,i)=>{const x=20+(cv.width-40)*i/(pts.length-1);const y=cv.height-20-(cv.height-40)*((v-min)/(max-min+0.1));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  ctx.fillStyle='#59616d';ctx.font='12px IBM Plex Sans';ctx.fillText('T-5',20,cv.height-5);ctx.fillText('T+0',cv.width/2-10,cv.height-5);ctx.fillText('T+20',cv.width-40,cv.height-5);
+}
+}
+</script>
+</body>
+</html>
