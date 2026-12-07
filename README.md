@@ -2,7 +2,7 @@
 
 Interactive websites by Vadym Rogynskyi.
 
-[Open Studio — browse 82 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
+[Open Studio — browse 92 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
 
 | Site | What it is |
 |---|---|
