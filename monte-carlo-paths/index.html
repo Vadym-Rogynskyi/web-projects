@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo Paths</title>
+<meta name="description" content="Generate an ensemble of geometric Brownian motion paths and see the distribution of terminal values.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1{font:700 clamp(28px,4vw,40px)/1.05 var(--hf);margin:0 0 8px}.mut{color:var(--mut)}
+.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:920px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+canvas{width:100%;height:320px;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+label.sl{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.reads div{background:#eceef2;border-radius:10px;padding:10px 14px;min-width:110px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 16px var(--nf)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Monte Carlo Paths</a></header>
+<section class="band"><div class="wrap">
+  <h1>Price path ensemble</h1>
+  <p class="mut">Geometric Brownian motion. Change drift and volatility, then re-simulate.</p>
+  <div class="box">
+    <label class="sl"><span>Drift (μ)</span><span id="mLab">8%</span></label>
+    <input type="range" id="mu" min="-10" max="20" value="8" step="1">
+    <label class="sl"><span>Volatility (σ)</span><span id="sLab">20%</span></label>
+    <input type="range" id="sig" min="5" max="50" value="20" step="1">
+    <button id="go" style="margin-top:12px;padding:10px 18px;border-radius:8px;border:0;background:#11151c;color:#fff;font:600 14px var(--bf);cursor:pointer">Resimulate</button>
+    <canvas id="cv" width="860" height="320" style="margin-top:14px"></canvas>
+    <div class="reads">
+      <div><span>Median final</span><b id="med">—</b></div>
+      <div><span>5th percentile</span><b id="p5">—</b></div>
+      <div><span>95th percentile</span><b id="p95">—</b></div>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap"><b>Monte Carlo Paths</b> — educational illustration by <b>Vadym Rogynskyi</b>.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+function sim(){
+  const mu=+$('mu').value/100,sig=+$('sig').value/100;
+  $('mLab').textContent=(mu*100).toFixed(0)+'%';$('sLab').textContent=(sig*100).toFixed(0)+'%';
+  const nPaths=80,steps=120,dt=1/steps;
+  const paths=[];
+  for(let p=0;p<nPaths;p++){
+    let s=100;const path=[s];
+    for(let i=0;i<steps;i++){
+      const z=Math.sqrt(-2*Math.log(Math.random()||1e-12))*Math.cos(2*Math.PI*Math.random());
+      s*=Math.exp((mu-0.5*sig*sig)*dt+sig*Math.sqrt(dt)*z);path.push(s);
+    }
+    paths.push(path);
+  }
+  const finals=paths.map(p=>p[p.length-1]).sort((a,b)=>a-b);
+  $('med').textContent='$'+finals[Math.floor(finals.length/2)].toFixed(0);
+  $('p5').textContent='$'+finals[Math.floor(finals.length*0.05)].toFixed(0);
+  $('p95').textContent='$'+finals[Math.floor(finals.length*0.95)].toFixed(0);
+  const cv=$('cv'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  let mn=Infinity,mx=-Infinity;paths.forEach(p=>p.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v);}));
+  paths.forEach(path=>{
+    ctx.beginPath();ctx.strokeStyle='rgba(42,84,214,0.18)';ctx.lineWidth=1;
+    path.forEach((v,i)=>{const x=20+(cv.width-40)*i/(path.length-1);const y=cv.height-20-(cv.height-40)*((v-mn)/(mx-mn));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.stroke();
+  });
+}
+$('go').onclick=sim;['mu','sig'].forEach(id=>$(id).oninput=()=>{});sim();
+}
+</script>
+</body>
+</html>
