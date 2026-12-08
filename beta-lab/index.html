@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta Lab</title>
+<meta name="description" content="Explore CAPM: change beta, market return and risk-free rate to see expected return and the security market line.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#11151c;--mut:#59616d;--line:#dbdfe6;--acc:#2a54d6;--hf:"Space Grotesk",system-ui,sans-serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--nf:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf)}
+h1{font:700 clamp(28px,4vw,40px)/1.05 var(--hf);margin:0 0 8px}.mut{color:var(--mut)}
+.band{padding:clamp(24px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:880px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;padding:11px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--hf);color:var(--ink);text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label.sl{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:12px 0 2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.big{font:700 clamp(36px,6vw,56px)/1 var(--nf);margin:8px 0}
+.reads{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reads div{background:#eceef2;border-radius:10px;padding:10px 14px;min-width:110px}
+.reads span{display:block;font-size:12px;color:var(--mut)}.reads b{font:600 17px var(--nf)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px max(5vw,16px)}footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Beta Lab</a></header>
+<section class="band"><div class="wrap">
+  <h1>CAPM expected return</h1>
+  <p class="mut">E[R] = Rf + β × (Rm − Rf). Higher beta assets should deliver higher expected returns.</p>
+  <div class="box" style="margin-top:16px">
+    <label class="sl"><span>Beta (β)</span><span id="bLab">1.20</span></label>
+    <input type="range" id="beta" min="0" max="25" value="12" step="1">
+    <label class="sl"><span>Market return</span><span id="mLab">10%</span></label>
+    <input type="range" id="rm" min="4" max="16" value="10" step="0.5">
+    <label class="sl"><span>Risk-free rate</span><span id="rfLab">4%</span></label>
+    <input type="range" id="rf" min="0" max="8" value="4" step="0.25">
+    <div class="big" id="er">—</div>
+    <div class="mut">Expected return</div>
+    <div class="reads">
+      <div><span>Market premium</span><b id="prem">—</b></div>
+      <div><span>Risk premium</span><b id="rp">—</b></div>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap"><b>Beta Lab</b> — educational tool by <b>Vadym Rogynskyi</b>.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+function update(){
+  const b=+$('beta').value/10,rm=+$('rm').value,rf=+$('rf').value;
+  $('bLab').textContent=b.toFixed(2);$('mLab').textContent=rm+'%';$('rfLab').textContent=rf+'%';
+  const er=rf+b*(rm-rf);
+  $('er').textContent=er.toFixed(2)+'%';
+  $('prem').textContent=(rm-rf).toFixed(1)+'%';
+  $('rp').textContent=(b*(rm-rf)).toFixed(2)+'%';
+}
+['beta','rm','rf'].forEach(id=>$(id).oninput=update);update();
+}
+</script>
+</body>
+</html>
