@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Engine · Automata · Vadym Rogynskyi</title>
+<meta name="description" content="Hundreds of boids steer by three simple rules while a predator hunts them.">
+<meta property="og:title" content="Swarm Engine · Automata">
+<meta property="og:description" content="Hundreds of boids steer by three simple rules while a predator hunts them.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/swarm-engine.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--hue:195;--acc:hsl(var(--hue) 95% 64%);--acc2:hsl(calc(var(--hue) + 60) 90% 66%);--ink:#EEF1F7;--muted:#9AA3B5;--glass:rgba(12,15,24,.58);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070C;color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.hero{position:fixed;left:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);max-width:min(440px,calc(100vw - 28px));padding:22px 24px 20px;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:opacity .5s,transform .5s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero.min{opacity:.0;transform:translateY(-12px);pointer-events:none}
+.kick{font:500 .7rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.88;margin:12px 0 10px;background:linear-gradient(100deg,#fff 20%,var(--acc) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:0 0 14px;color:#C9CFDB;font-size:.95rem;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:500 1rem/1.1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.how{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.bar button,.bar a{font:600 .8rem "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:var(--acc);color:#05070C}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);font:500 .78rem "JetBrains Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 14px;border-radius:10px;backdrop-filter:blur(10px);opacity:0;transform:translateY(-8px);transition:.4s;max-width:300px}
+.toast.show{opacity:1;transform:none}
+@media (max-width:640px){.bar{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;justify-content:flex-start;width:calc(100vw - 20px);scrollbar-width:none}.bar button,.bar a{padding:9px 11px;white-space:nowrap;flex:none}.hero{padding:16px 16px 14px}.desc{font-size:.85rem}.how{display:none}.toast{top:auto;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.kick i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Swarm Engine live simulation"></canvas>
+<div class="vignette"></div>
+<section class="hero" id="hero">
+  <div class="kick"><i></i>Automata · 01 · Collective behavior</div>
+  <h1>Swarm Engine</h1>
+  <p class="desc">Hundreds of birds follow three local rules: keep apart, match heading, stay close. A red predator cuts through and the flock splits and re-forms on its own.</p>
+  <div class="stats" id="stats"></div>
+  <p class="how">Move the cursor to scare the flock. Autopilot cycles murmuration, school, scatter and vortex.</p>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="bar" aria-label="Simulation controls">
+  <a href="../#automata" title="Back to all projects">← Projects</a>
+  <button id="bAuto" class="on" aria-pressed="true">◉ Autopilot</button>
+  <button id="bPause" aria-pressed="false">❚❚ Pause</button>
+  <button id="bSeed">↻ Reseed</button>
+  <button id="bSpeed">1× Speed</button>
+  <button id="bHide">Hide panel</button>
+</nav>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const RI=(a,b)=>Math.floor(R(a,b+1));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const TAU=Math.PI*2;
+const HUE=195;
+const statEl=document.getElementById('stats');
+function stats(o){statEl.innerHTML=Object.entries(o).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent='Autopilot → '+m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const mouse={x:-1,y:-1,down:false,moved:0};
+cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=performance.now()});
+cv.addEventListener('pointerdown',e=>{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;S.click&&S.click(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>mouse.down=false);
+/* ---------- simulation ---------- */
+const S=(()=>{let B=[],N=700,P={sep:1.6,ali:1.0,coh:.8,vis:42,max:2.6},pred=null,modes=['murmur','school','scatter','vortex'],mode='murmur',gen=0;
+function reset(){B=[];N=W*H>900000?800:500;for(let i=0;i<N;i++)B.push({x:R(W),y:R(H),vx:R(-2,2),vy:R(-2,2)});pred={x:W/2,y:H/2,vx:2,vy:1};ctx.fillStyle='#05070C';ctx.fillRect(0,0,W,H)}
+function step(){const cs=P.vis,cols=Math.ceil(W/cs)+1,grid=new Map();for(const b of B){const k=((b.x/cs)|0)+((b.y/cs)|0)*cols;let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(b)}
+ const mx=mouse.x,my=mouse.y,mActive=performance.now()-mouse.moved<1500;
+ pred.x+=pred.vx;pred.y+=pred.vy;let tb=B[(gen*7)%B.length];pred.vx+=(tb.x-pred.x)*.0006;pred.vy+=(tb.y-pred.y)*.0006;const ps=Math.hypot(pred.vx,pred.vy);if(ps>3.2){pred.vx*=3.2/ps;pred.vy*=3.2/ps}
+ for(const b of B){let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0;const gx=(b.x/cs)|0,gy=(b.y/cs)|0;
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=grid.get(gx+i+(gy+j)*cols);if(!a)continue;for(const o of a){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d2=dx*dx+dy*dy;if(d2>cs*cs)continue;n++;ax+=o.vx;ay+=o.vy;cx+=o.x;cy+=o.y;if(d2<300){sx-=dx/(d2+1)*12;sy-=dy/(d2+1)*12}}}
+  if(n){b.vx+=(ax/n-b.vx)*.05*P.ali+(cx/n-b.x)*.004*P.coh+sx*.05*P.sep;b.vy+=(ay/n-b.vy)*.05*P.ali+(cy/n-b.y)*.004*P.coh+sy*.05*P.sep}
+  if(mode==='vortex'){const dx=b.x-W/2,dy=b.y-H/2,d=Math.hypot(dx,dy)+1;b.vx+=-dy/d*.08-dx/d*.02;b.vy+=dx/d*.08-dy/d*.02}
+  if(mode!=='scatter'||1){const dx=b.x-pred.x,dy=b.y-pred.y,d=Math.hypot(dx,dy);if(d<120&&mode!=='school'){b.vx+=dx/d*.6;b.vy+=dy/d*.6}}
+  if(mActive){const dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy);if(d<140){b.vx+=dx/(d+1)*.5;b.vy+=dy/(d+1)*.5}}
+  const s=Math.hypot(b.vx,b.vy)||1,mxs=mode==='scatter'?P.max*1.5:P.max;if(s>mxs){b.vx*=mxs/s;b.vy*=mxs/s}if(s<1){b.vx*=1.2;b.vy*=1.2}
+  b.x+=b.vx;b.y+=b.vy;const m=40;if(b.x<m)b.vx+=.2;if(b.x>W-m)b.vx-=.2;if(b.y<m)b.vy+=.2;if(b.y>H-m)b.vy-=.2;b.x=(b.x+W)%W;b.y=(b.y+H)%H}
+ if(pred.x<0||pred.x>W)pred.vx*=-1;if(pred.y<0||pred.y>H)pred.vy*=-1;gen++}
+function draw(){ctx.fillStyle='rgba(5,7,12,.16)';ctx.fillRect(0,0,W,H);ctx.lineWidth=1.4;ctx.lineCap='round';
+ for(const b of B){const s=Math.hypot(b.vx,b.vy);const h=HUE+s*18+(b.vx>0?0:30);ctx.strokeStyle=`hsl(${h} 90% ${55+s*6}%)`;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*3.2,b.y-b.vy*3.2);ctx.stroke()}
+ if(mode!=='school'){ctx.fillStyle='#ff4d6d';ctx.shadowColor='#ff4d6d';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(pred.x,pred.y,5,0,TAU);ctx.fill();ctx.shadowBlur=0}}
+function auto(){mode=modes[(modes.indexOf(mode)+1)%modes.length];if(mode==='murmur')P={sep:1.6,ali:1,coh:.8,vis:42,max:2.6};if(mode==='school')P={sep:1.2,ali:2.2,coh:.4,vis:50,max:3};if(mode==='scatter')P={sep:2.6,ali:.3,coh:.2,vis:34,max:2.8};if(mode==='vortex')P={sep:1.4,ali:1.2,coh:.6,vis:40,max:2.8};return 'flock mode: '+mode}
+function stats(){return{Boids:B.length,Mode:mode,Tick:gen}}
+function resize(){ctx.fillStyle='#05070C';ctx.fillRect(0,0,W,H)}
+return{reset,step,draw,auto,stats,resize}})();
+
+/* ---------- runtime ---------- */
+let paused=false,auto=true,speed=1,last=performance.now(),autoT=0,statT=0;
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.resize&&S.resize()}
+addEventListener('resize',resize);
+const AUTO_EVERY=14;
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){
+    for(let i=0;i<speed;i++)S.step(dt);
+    if(auto){autoT+=dt*speed;if(autoT>AUTO_EVERY){autoT=0;const m=S.auto();if(m)toast(m)}}
+  }
+  S.draw();
+  statT+=dt;if(statT>.25){statT=0;stats(S.stats())}
+  requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id);
+$('bAuto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);e.currentTarget.setAttribute('aria-pressed',auto)};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ Play':'❚❚ Pause';e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSeed').onclick=()=>{S.reset();autoT=0};
+$('bSpeed').onclick=e=>{speed=speed===1?2:speed===2?4:1;e.currentTarget.textContent=speed+'× Speed'};
+$('bHide').onclick=e=>{const h=$('hero').classList.toggle('min');e.currentTarget.textContent=h?'Show panel':'Hide panel'};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();$('bPause').click()}if(e.key==='r')$('bSeed').click();if(e.key==='a')$('bAuto').click();if(e.key==='h')$('bHide').click()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){speed=1}
+resize();S.reset();stats(S.stats());requestAnimationFrame(frame);
+</script>
+</body>
+</html>

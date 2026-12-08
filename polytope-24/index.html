@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polytope 24 · Automata · Vadym Rogynskyi</title>
+<meta name="description" content="A 24-cell, tesseract and duoprism turning through all six 4D rotation planes.">
+<meta property="og:title" content="Polytope 24 · Automata">
+<meta property="og:description" content="A 24-cell, tesseract and duoprism turning through all six 4D rotation planes.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/polytope-24.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--hue:260;--acc:hsl(var(--hue) 95% 64%);--acc2:hsl(calc(var(--hue) + 60) 90% 66%);--ink:#EEF1F7;--muted:#9AA3B5;--glass:rgba(12,15,24,.58);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070C;color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.hero{position:fixed;left:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);max-width:min(440px,calc(100vw - 28px));padding:22px 24px 20px;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:opacity .5s,transform .5s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero.min{opacity:.0;transform:translateY(-12px);pointer-events:none}
+.kick{font:500 .7rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.88;margin:12px 0 10px;background:linear-gradient(100deg,#fff 20%,var(--acc) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:0 0 14px;color:#C9CFDB;font-size:.95rem;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:500 1rem/1.1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.how{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.bar button,.bar a{font:600 .8rem "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:var(--acc);color:#05070C}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);font:500 .78rem "JetBrains Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 14px;border-radius:10px;backdrop-filter:blur(10px);opacity:0;transform:translateY(-8px);transition:.4s;max-width:300px}
+.toast.show{opacity:1;transform:none}
+@media (max-width:640px){.bar{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;justify-content:flex-start;width:calc(100vw - 20px);scrollbar-width:none}.bar button,.bar a{padding:9px 11px;white-space:nowrap;flex:none}.hero{padding:16px 16px 14px}.desc{font-size:.85rem}.how{display:none}.toast{top:auto;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.kick i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Polytope 24 live simulation"></canvas>
+<div class="vignette"></div>
+<section class="hero" id="hero">
+  <div class="kick"><i></i>Automata · 05 · 4D geometry</div>
+  <h1>Polytope 24</h1>
+  <p class="desc">Four-dimensional solids rotate through all six planes of 4D space and are projected twice, 4D to 3D to your screen. Brighter, thicker edges are closer in the fourth dimension.</p>
+  <div class="stats" id="stats"></div>
+  <p class="how">Hold the mouse to push rotation in the XW and YW planes.</p>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="bar" aria-label="Simulation controls">
+  <a href="../#automata" title="Back to all projects">← Projects</a>
+  <button id="bAuto" class="on" aria-pressed="true">◉ Autopilot</button>
+  <button id="bPause" aria-pressed="false">❚❚ Pause</button>
+  <button id="bSeed">↻ Reseed</button>
+  <button id="bSpeed">1× Speed</button>
+  <button id="bHide">Hide panel</button>
+</nav>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const RI=(a,b)=>Math.floor(R(a,b+1));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const TAU=Math.PI*2;
+const HUE=260;
+const statEl=document.getElementById('stats');
+function stats(o){statEl.innerHTML=Object.entries(o).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent='Autopilot → '+m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const mouse={x:-1,y:-1,down:false,moved:0};
+cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=performance.now()});
+cv.addEventListener('pointerdown',e=>{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;S.click&&S.click(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>mouse.down=false);
+/* ---------- simulation ---------- */
+const S=(()=>{let V=[],E=[],ang=[0,0,0,0,0,0],vel=[.3,.0,.17,.0,.23,.11],shape=0,morph=0,trail=0;
+const shapes=['24-cell','Tesseract','16-cell','Duoprism 6×6'];
+function perms(base){const out=new Set();const p=(a,i)=>{if(i===a.length){out.add(a.join(','));return}for(let j=i;j<a.length;j++){[a[i],a[j]]=[a[j],a[i]];p(a,i+1);[a[i],a[j]]=[a[j],a[i]]}};p(base.slice(),0);return[...out].map(s=>s.split(',').map(Number))}
+function build(){V=[];E=[];const s=shapes[shape];
+ if(s==='Tesseract'){for(let i=0;i<16;i++)V.push([i&1?1:-1,i&2?1:-1,i&4?1:-1,i&8?1:-1]);}
+ if(s==='16-cell'){for(let a=0;a<4;a++)for(const sg of[-1,1]){const v=[0,0,0,0];v[a]=sg*1.4;V.push(v)}}
+ if(s==='24-cell'){for(const sa of[-1,1])for(const sb of[-1,1])for(const p of perms([1,1,0,0])){let k=0;const v=p.map(c=>c?(k++?sb:sa):0);if(!V.some(u=>u.join()===v.join()))V.push(v)}V=V.map(v=>v.map(c=>c*1.15))}
+ if(s==='Duoprism 6×6'){for(let i=0;i<6;i++)for(let j=0;j<6;j++){const a=i/6*TAU,b=j/6*TAU;V.push([Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b)].map(c=>c*1.2))}}
+ let md=1e9;for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const d=dist(V[i],V[j]);if(d<md)md=d}
+ for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)if(dist(V[i],V[j])<md*1.01)E.push([i,j])}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2],a[3]-b[3])}
+const planes=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+function rotate(v){let p=v.slice();planes.forEach(([a,b],k)=>{const c=Math.cos(ang[k]),s=Math.sin(ang[k]);const x=p[a],y=p[b];p[a]=x*c-y*s;p[b]=x*s+y*c});return p}
+function reset(){build()}
+function step(dt){for(let k=0;k<6;k++)ang[k]+=vel[k]*dt;if(mouse.down){ang[2]+=(mouse.x-W/2)*.00002*60*dt;ang[4]+=(mouse.y-H/2)*.00002*60*dt}}
+function draw(){ctx.fillStyle='rgba(5,7,12,.22)';ctx.fillRect(0,0,W,H);const sc=Math.min(W,H)*.42;const P=V.map(v=>{const r=rotate(v);const w4=1/(2.6-r[3]);const x=r[0]*w4,y=r[1]*w4,z=r[2]*w4;const p3=1/(2.4-z*.6);return{x:W/2+x*sc*p3*2.2,y:H/2+y*sc*p3*2.2,d:r[3],z}});
+ ctx.lineCap='round';ctx.globalCompositeOperation='lighter';for(const[i,j]of E){const a=P[i],b=P[j],d=(a.d+b.d)/2;ctx.strokeStyle=`hsla(${HUE+d*60},95%,${55+d*12}%,${.35+(d+1.6)*.2})`;ctx.lineWidth=1+Math.max(0,(d+1.5))*1.1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ for(const p of P){ctx.fillStyle=`hsl(${HUE+60+p.d*50} 100% 75%)`;ctx.beginPath();ctx.arc(p.x,p.y,2+Math.max(0,p.d+1.4)*1.5,0,TAU);ctx.fill()}ctx.globalCompositeOperation='source-over'}
+function auto(){shape=(shape+1)%shapes.length;build();vel=vel.map(()=>R(-.35,.35));return 'now rotating the '+shapes[shape]+' through 6 planes'}
+function stats(){return{Polytope:shapes[shape],Vertices:V.length,Edges:E.length}}
+return{reset,step,draw,auto,stats}})();
+
+/* ---------- runtime ---------- */
+let paused=false,auto=true,speed=1,last=performance.now(),autoT=0,statT=0;
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.resize&&S.resize()}
+addEventListener('resize',resize);
+const AUTO_EVERY=12;
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){
+    for(let i=0;i<speed;i++)S.step(dt);
+    if(auto){autoT+=dt*speed;if(autoT>AUTO_EVERY){autoT=0;const m=S.auto();if(m)toast(m)}}
+  }
+  S.draw();
+  statT+=dt;if(statT>.25){statT=0;stats(S.stats())}
+  requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id);
+$('bAuto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);e.currentTarget.setAttribute('aria-pressed',auto)};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ Play':'❚❚ Pause';e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSeed').onclick=()=>{S.reset();autoT=0};
+$('bSpeed').onclick=e=>{speed=speed===1?2:speed===2?4:1;e.currentTarget.textContent=speed+'× Speed'};
+$('bHide').onclick=e=>{const h=$('hero').classList.toggle('min');e.currentTarget.textContent=h?'Show panel':'Hide panel'};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();$('bPause').click()}if(e.key==='r')$('bSeed').click();if(e.key==='a')$('bAuto').click();if(e.key==='h')$('bHide').click()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){speed=1}
+resize();S.reset();stats(S.stats());requestAnimationFrame(frame);
+</script>
+</body>
+</html>

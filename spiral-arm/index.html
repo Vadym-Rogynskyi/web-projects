@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiral Arm · Automata · Vadym Rogynskyi</title>
+<meta name="description" content="A 3D galaxy of stars turns with faster inner orbits.">
+<meta property="og:title" content="Spiral Arm · Automata">
+<meta property="og:description" content="A 3D galaxy of stars turns with faster inner orbits.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/spiral-arm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--hue:230;--acc:hsl(var(--hue) 95% 64%);--acc2:hsl(calc(var(--hue) + 60) 90% 66%);--ink:#EEF1F7;--muted:#9AA3B5;--glass:rgba(12,15,24,.58);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070C;color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.hero{position:fixed;left:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);max-width:min(440px,calc(100vw - 28px));padding:22px 24px 20px;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:opacity .5s,transform .5s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero.min{opacity:.0;transform:translateY(-12px);pointer-events:none}
+.kick{font:500 .7rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.88;margin:12px 0 10px;background:linear-gradient(100deg,#fff 20%,var(--acc) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:0 0 14px;color:#C9CFDB;font-size:.95rem;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:500 1rem/1.1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.how{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.bar button,.bar a{font:600 .8rem "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:var(--acc);color:#05070C}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);font:500 .78rem "JetBrains Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 14px;border-radius:10px;backdrop-filter:blur(10px);opacity:0;transform:translateY(-8px);transition:.4s;max-width:300px}
+.toast.show{opacity:1;transform:none}
+@media (max-width:640px){.bar{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;justify-content:flex-start;width:calc(100vw - 20px);scrollbar-width:none}.bar button,.bar a{padding:9px 11px;white-space:nowrap;flex:none}.hero{padding:16px 16px 14px}.desc{font-size:.85rem}.how{display:none}.toast{top:auto;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.kick i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Spiral Arm live simulation"></canvas>
+<div class="vignette"></div>
+<section class="hero" id="hero">
+  <div class="kick"><i></i>Automata · 17 · Astrophysics · 3D</div>
+  <h1>Spiral Arm</h1>
+  <p class="desc">Thousands of stars sit on logarithmic spiral arms. Inner stars orbit faster, and the disk tilts slowly in 3D. Autopilot builds grand-design, barred, flocculent and tightly wound galaxies.</p>
+  <div class="stats" id="stats"></div>
+  <p class="how">Hold the mouse to tilt and turn the galaxy.</p>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="bar" aria-label="Simulation controls">
+  <a href="../#automata" title="Back to all projects">← Projects</a>
+  <button id="bAuto" class="on" aria-pressed="true">◉ Autopilot</button>
+  <button id="bPause" aria-pressed="false">❚❚ Pause</button>
+  <button id="bSeed">↻ Reseed</button>
+  <button id="bSpeed">1× Speed</button>
+  <button id="bHide">Hide panel</button>
+</nav>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const RI=(a,b)=>Math.floor(R(a,b+1));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const TAU=Math.PI*2;
+const HUE=230;
+const statEl=document.getElementById('stats');
+function stats(o){statEl.innerHTML=Object.entries(o).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent='Autopilot → '+m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const mouse={x:-1,y:-1,down:false,moved:0};
+cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=performance.now()});
+cv.addEventListener('pointerdown',e=>{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;S.click&&S.click(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>mouse.down=false);
+/* ---------- simulation ---------- */
+const S=(()=>{let st=[],N=14000,arms=2,tilt=1.0,spin=0,types=[['grand design',2,.35],['three-armed',3,.3],['flocculent',5,.5],['barred',2,.3],['tight wind',2,.18]],ti=0,yaw=0;
+function reset(){[ ,arms]=types[ti];const wind=types[ti][2];st=[];N=W*H>900000?16000:10000;for(let i=0;i<N;i++){const core=Math.random()<.18;let r,a,z;if(core){r=Math.abs(gauss())*.12;a=R(TAU);z=gauss()*.05}else{r=Math.pow(Math.random(),.7)*1+.06;const arm=RI(0,arms-1);a=arm/arms*TAU+Math.log(r+.05)/wind+gauss()*.28*(1.2-r*.5);z=gauss()*.025}
+ if(types[ti][0]==='barred'&&r<.35&&!core){a=(Math.random()<.5?0:Math.PI)+gauss()*.15;}
+ const temp=core?R(.7,1):Math.random();st.push({r,a,z,h:core?40:temp>.8?210:temp>.4?HUE:30,b:core?R(.5,1):R(.25,.9),s:Math.random()<.01?2.4:1.1})}}
+function gauss(){return(Math.random()+Math.random()+Math.random()+Math.random()-2)/1.2}
+function step(dt){spin+=dt;if(mouse.down){yaw+=(mouse.x-W/2)*.00002*60*dt*3;tilt=clamp(tilt+(mouse.y-H/2)*.00003*60*dt*3,.1,1.5)}else tilt+=(1.05+Math.sin(spin*.1)*.25-tilt)*.01}
+function draw(){ctx.fillStyle='rgba(3,4,8,.55)';ctx.fillRect(0,0,W,H);const sc=Math.min(W,H)*.42,ct=Math.cos(tilt),stt=Math.sin(tilt);ctx.globalCompositeOperation='lighter';
+ for(const s of st){const w=.35/(s.r+.08);const a=s.a+spin*w*.15+yaw;let x=Math.cos(a)*s.r,y=Math.sin(a)*s.r,z=s.z;const y2=y*ct-z*stt,z2=y*stt+z*ct;const p=3/(3+y2);const px=W/2+x*sc*p,py=H/2+z2*sc*p*-1+y2*0;
+  ctx.fillStyle=`hsla(${s.h},80%,${60+s.b*25}%,${s.b*.7})`;ctx.fillRect(px,py,s.s*p,s.s*p)}
+ const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,sc*.25);g.addColorStop(0,'rgba(255,230,190,.35)');g.addColorStop(1,'rgba(255,200,150,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
+function auto(){ti=(ti+1)%types.length;reset();return types[ti][0]+' galaxy, '+arms+' arms'}
+function stats(){return{Type:types[ti][0],Stars:st.length,'Rotation':(spin*3.1|0)+' Myr'}}
+return{reset,step,draw,auto,stats}})();
+
+/* ---------- runtime ---------- */
+let paused=false,auto=true,speed=1,last=performance.now(),autoT=0,statT=0;
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.resize&&S.resize()}
+addEventListener('resize',resize);
+const AUTO_EVERY=16;
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){
+    for(let i=0;i<speed;i++)S.step(dt);
+    if(auto){autoT+=dt*speed;if(autoT>AUTO_EVERY){autoT=0;const m=S.auto();if(m)toast(m)}}
+  }
+  S.draw();
+  statT+=dt;if(statT>.25){statT=0;stats(S.stats())}
+  requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id);
+$('bAuto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);e.currentTarget.setAttribute('aria-pressed',auto)};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ Play':'❚❚ Pause';e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSeed').onclick=()=>{S.reset();autoT=0};
+$('bSpeed').onclick=e=>{speed=speed===1?2:speed===2?4:1;e.currentTarget.textContent=speed+'× Speed'};
+$('bHide').onclick=e=>{const h=$('hero').classList.toggle('min');e.currentTarget.textContent=h?'Show panel':'Hide panel'};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();$('bPause').click()}if(e.key==='r')$('bSeed').click();if(e.key==='a')$('bAuto').click();if(e.key==='h')$('bHide').click()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){speed=1}
+resize();S.reset();stats(S.stats());requestAnimationFrame(frame);
+</script>
+</body>
+</html>
