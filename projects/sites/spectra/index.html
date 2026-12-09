@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectra — Every element glows with its own set of colours, and that&#x27;s how we know what stars are made of.</title>
+<meta name="description" content="Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spectra — Every element glows with its own set of colours, and that&#x27;s how we know what stars are made of.">
+<meta property="og:description" content="Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6b6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff6b6b;--accent2:#4dabf7;--line:rgba(170,180,255,.16);--display:'JetBrains Mono', ui-monospace, monospace;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:8px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Spectra</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Barcodes written in light</span>
+<h1>Spectra</h1>
+<p class="tagline">Every element glows with its own set of colours, and that&#x27;s how we know what stars are made of.</p>
+<p class="desc">Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Prism splitting light</span><span class="chip">Physics &amp; Matter</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A glass prism splitting a beam of light into coloured rays, with a strip above showing bright emission lines on black" fetchpriority="high"><figcaption class="chip">Hydrogen&#x27;s Balmer lines</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A glass prism splitting a beam of light into coloured rays, with a strip above showing bright emission lines on black — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>656.3 nm</strong><span>hydrogen&#x27;s red H-alpha line</span></div><div class="tile t-stat reveal"><strong>589.0 / 589.6 nm</strong><span>sodium&#x27;s yellow doublet</span></div><div class="tile t-stat reveal"><strong>1814</strong><span>Fraunhofer maps the Sun&#x27;s dark lines</span></div><div class="tile t-stat reveal"><strong>1868</strong><span>helium discovered in sunlight</span></div>
+<div class="tile t-story reveal"><span class="kicker">Fingerprints of the elements</span><p class="big">In 1859, Kirchhoff and Bunsen <em>learned to read light.</em></p><p>In 1814 Joseph von Fraunhofer mapped hundreds of dark lines crossing the Sun&#x27;s spectrum. Nobody knew what they were.</p><p>Gustav Kirchhoff and Robert Bunsen showed that each element, heated in a flame, gives off light at its own exact wavelengths, and that cooler gas absorbs those same wavelengths. Sodium&#x27;s bright yellow pair matched the Sun&#x27;s dark D lines exactly: there was sodium in the Sun.</p><p>Helium was discovered in the Sun&#x27;s spectrum in 1868, decades before it was found on Earth. Today, spectra tell us what stars and exoplanet atmospheres are made of, and how fast they move.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Refract</b><span>Each wavelength enters the glass and bends by an amount set by its refractive index.</span></li><li><b>Spread</b><span>Bent twice, colours leave at slightly different angles.</span></li><li><b>Read</b><span>Bright or dark lines at specific wavelengths identify the elements.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Six light sources</h3><p>Sunlight and five glowing gases.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Real wavelengths</h3><p>Hydrogen&#x27;s red line at 656.3 nm, sodium&#x27;s yellow pair at 589 nm…</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Absorption lines</h3><p>Dark gaps in sunlight, made by gases in the Sun.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Dispersion</h3><p>Glass bends violet more than red.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Change the lamp</h3><p>Switch light sources and compare their spectra.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Spectra</a>
+<p style="margin-top:16px;max-width:40ch">Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.</p>
+<p class="note" style="margin-top:18px">Line wavelengths are real laboratory values and the prism uses a BK7-like glass dispersion formula. The fan of coloured rays leaving the prism is widened 8× so it can be seen; colours are an approximate mapping from wavelength to screen RGB.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.nist.gov/pml/atomic-spectra-database" rel="noopener">NIST Atomic Spectra Database</a></li><li><a href="https://en.wikipedia.org/wiki/Fraunhofer_lines" rel="noopener">Wikipedia — Fraunhofer lines</a></li><li><a href="https://en.wikipedia.org/wiki/Balmer_series" rel="noopener">Wikipedia — Balmer series</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../gyroscope/">← Gyroscope</a><a class="chip" href="../cave/">Limestone Cave →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "spectra", "controls": [{"id": "lamp", "label": "Light source (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 1}], "tour": [{"text": "Hydrogen: four visible lines (the Balmer series).", "set": {"lamp": 1}}, {"text": "Sunlight: a rainbow crossed by dark lines.", "set": {"lamp": 0}}, {"text": "Sodium: a bright yellow pair.", "set": {"lamp": 3}}, {"text": "Neon: the red-orange glow of signs.", "set": {"lamp": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

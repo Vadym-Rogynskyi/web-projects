@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyroscope — Lab</title>
+<meta name="description" content="The interactive lab for Gyroscope: A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gyroscope — Lab">
+<meta property="og:description" content="The interactive lab for Gyroscope: A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d4a84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#d4a84a;--accent2:#ff6a3c;--line:rgba(170,190,215,.15);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Gyroscope</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A brass gyroscope with spokes tilted on a dark floor, an orange trail tracing its slow circular precession — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Spinning on its tip</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Gyroscope</h1><p class="intro">Set the spin and starting tilt. Nudge the top to make it wobble, halve its spin or restart. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-spin">Spin rate<output for="c-spin"></output></label><input type="range" id="c-spin" min="10" max="120" step="1" value="60"></div><div class="ctl"><label for="c-tilt">Starting tilt<output for="c-tilt"></output></label><input type="range" id="c-tilt" min="5" max="70" step="1" value="25"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="nudge">Nudge</button><button class="btn btn-ghost" data-action="slow">Halve spin</button><button class="btn btn-ghost" data-action="reset">Restart</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Halve the spin a few times: precession speeds up until the top falls.</p>
+<p class="note">The motion integrates the Lagrangian equations of a heavy symmetric top with fourth-order Runge–Kutta, plus a little friction at the tip. Masses and sizes are illustrative.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "gyroscope", "controls": [{"id": "spin", "label": "Spin rate", "min": 10, "max": 120, "step": 1, "value": 60}, {"id": "tilt", "label": "Starting tilt", "min": 5, "max": 70, "step": 1, "value": 25, "unit": "\u00b0"}], "tour": [{"text": "A fast top precesses slowly.", "set": {"spin": 60, "tilt": 25}, "action": "reset"}, {"text": "A nudge adds a nodding wobble.", "action": "nudge"}, {"text": "Slower spin: faster precession.", "set": {"spin": 25}, "action": "reset"}, {"text": "Too slow: it falls.", "set": {"spin": 12}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

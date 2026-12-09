@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Meanders — Every bend makes itself bigger, until the river takes a shortcut and leaves a lake behind.</title>
+<meta name="description" content="A river snakes across a green floodplain in 3D. Water swings to the outside of each bend, eating into that bank while sand builds on the inside, so loops grow and drift downstream until a neck is cut through and an oxbow lake is stranded.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="River Meanders — Every bend makes itself bigger, until the river takes a shortcut and leaves a lake behind.">
+<meta property="og:description" content="A river snakes across a green floodplain in 3D. Water swings to the outside of each bend, eating into that bank while sand builds on the inside, so loops grow and drift downstream until a neck is cut through and an oxbow lake is stranded.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%233d7a8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#3d7a8a;--accent2:#b85c1e;--line:rgba(43,33,22,.14);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>River Meanders</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">How rivers wander</span><span class="chip"><span class="dot"></span>Channel migrating</span><span class="chip">Earth &amp; Deep Time</span></div>
+<h1 class="ed-title">River Meanders</h1>
+<div class="ed-deck"><p class="tagline">Every bend makes itself bigger, until the river takes a shortcut and leaves a lake behind.</p><p class="desc">A river snakes across a green floodplain in 3D. Water swings to the outside of each bend, eating into that bank while sand builds on the inside, so loops grow and drift downstream until a neck is cut through and an oxbow lake is stranded.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A blue winding river with sandy banks across a green floodplain, with several crescent-shaped oxbow lakes nearby" fetchpriority="high"><figcaption class="wrap">Meander belt after centuries</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Growing bends</b>The outer bank erodes, the inner bank builds.</li><li><b>Oxbow lakes</b>Loops are abandoned when the river cuts across a neck.</li><li><b>Sinuosity</b>How much longer the river is than its valley.</li><li><b>Floods</b>Run a burst of time to see the channel jump.</li></ol></aside>
+<article class="ed-article"><span class="kicker">A river&#x27;s memory</span><h2>Look at a floodplain from above and <em>you can read old river channels.</em></h2>
+<div class="ed-cols"><p>Water flowing round a bend is flung toward the outer bank, speeding up there and scouring it. On the inside it slows and drops sand, building a point bar. The bend grows and migrates downstream.</p><p>Eventually two bends almost touch. During a flood, the river breaks through the narrow neck, and the old loop is sealed off as a crescent-shaped oxbow lake.</p><p>Rivers like the Mississippi have left floodplains covered in scars of former channels, many visible in satellite and laser-scan images.</p></div>
+<blockquote class="pull reveal">A straight river is the exception. Given time, almost every river on a flat plain learns to wander.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A blue winding river with sandy banks across a green floodplain, with several crescent-shaped oxbow lakes nearby"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The blue ribbon is the river; the sandy band is its point bars and banks. Crescent lakes are old loops the river cut off.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~1.5+</strong><span>sinuosity of a meandering river</span></div><div class="stat"><strong>outer bank</strong><span>where the current is fastest</span></div><div class="stat"><strong>inner bank</strong><span>where point bars build</span></div><div class="stat"><strong>0</strong><span>straight rivers on old flat plains</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Measure the bend</h3><p>Find how sharply the channel curves at each point.</p></div><div class="step reveal"><h3>Move the bank</h3><p>Shift each point outward in proportion to the curvature just upstream.</p></div><div class="step reveal"><h3>Cut off</h3><p>If two parts of the channel touch, shortcut the loop and leave an oxbow.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Let the river run</h2><p>Change the erosion rate and time speed, trigger a flood or start over.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>River Meanders</a>
+<p style="margin-top:16px;max-width:40ch">A river snakes across a green floodplain in 3D. Water swings to the outside of each bend, eating into that bank while sand builds on the inside, so loops grow and drift downstream until a neck is cut through and an oxbow lake is stranded.</p>
+<p class="note" style="margin-top:18px">The channel follows a simplified curvature-driven migration model with a small upstream lag, smoothing and automatic neck cutoffs. It reproduces meander shapes and oxbow lakes, not a specific river&#x27;s history.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Meander" rel="noopener">Wikipedia — Meander</a></li><li><a href="https://en.wikipedia.org/wiki/Oxbow_lake" rel="noopener">Wikipedia — Oxbow lake</a></li><li><a href="https://www.usgs.gov/special-topics/water-science-school/science/rivers-and-streams" rel="noopener">USGS — Rivers and streams</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../glacier/">← Glacier</a><a class="chip" href="../water-cycle/">Water Cycle →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "river-meanders", "controls": [{"id": "erosion", "label": "Erosion rate", "min": 0.3, "max": 2, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "A meandering river on its floodplain.", "set": {"erosion": 1, "speed": 1}}, {"text": "Faster erosion: bends grow quickly.", "set": {"erosion": 1.8, "speed": 2}}, {"text": "A flood cuts through a neck.", "action": "flood"}, {"text": "Start again from a nearly straight channel.", "set": {"erosion": 1, "speed": 2}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

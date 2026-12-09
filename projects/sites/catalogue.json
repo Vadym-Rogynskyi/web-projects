@@ -548,5 +548,85 @@
   "kicker": "The longest migration on Earth",
   "accent": "#ffd36e",
   "accent2": "#ff8a5c"
+ },
+ {
+  "slug": "glacier",
+  "name": "Glacier",
+  "tagline": "Snow falls high, ice flows down, and the glacier's front tells you about the climate.",
+  "description": "A mountain glacier fills a 3D valley, fed by snow above its equilibrium line and melting below it. Warm the climate and the line climbs, the glacier thins and its snout retreats up the valley over decades, carrying boulders as it flows.",
+  "category": "Earth & Deep Time",
+  "kicker": "A river of ice",
+  "accent": "#1f6feb",
+  "accent2": "#00a6a6"
+ },
+ {
+  "slug": "river-meanders",
+  "name": "River Meanders",
+  "tagline": "Every bend makes itself bigger, until the river takes a shortcut and leaves a lake behind.",
+  "description": "A river snakes across a green floodplain in 3D. Water swings to the outside of each bend, eating into that bank while sand builds on the inside, so loops grow and drift downstream until a neck is cut through and an oxbow lake is stranded.",
+  "category": "Earth & Deep Time",
+  "kicker": "How rivers wander",
+  "accent": "#3d7a8a",
+  "accent2": "#b85c1e"
+ },
+ {
+  "slug": "water-cycle",
+  "name": "Water Cycle",
+  "tagline": "The water in your glass has been ocean, cloud, rain and river, many times over.",
+  "description": "Thousands of water parcels travel through a 3D landscape: evaporating from the sea, rising and cooling into clouds, drifting inland on the wind, falling as rain or snow on the mountains, and flowing home down a river. Warm the air and the whole cycle speeds up.",
+  "category": "Earth & Deep Time",
+  "kicker": "One drop's journey",
+  "accent": "#1f6feb",
+  "accent2": "#00a6a6"
+ },
+ {
+  "slug": "erosion",
+  "name": "Erosion",
+  "tagline": "A mountain range is a sculpture, and raindrops are the chisel.",
+  "description": "Watch tens of thousands of simulated raindrops roll down a 3D mountain range, picking up rock where they speed up and dropping it where they slow down. Valleys deepen, ridges sharpen and fans of sediment spread across the lowlands.",
+  "category": "Earth & Deep Time",
+  "kicker": "Rain sculpting mountains",
+  "accent": "#b85c1e",
+  "accent2": "#3d7a8a"
+ },
+ {
+  "slug": "sonic-boom",
+  "name": "Sonic Boom",
+  "tagline": "Faster than its own sound, a jet drags a cone of thunder behind it.",
+  "description": "A jet flies over the countryside emitting sound waves as expanding rings in 3D. Below the speed of sound they crowd together ahead of it; at Mach 1 they pile into a wall; beyond it they trail behind in a cone, and the person on the ground hears the boom only when the cone sweeps over them.",
+  "category": "Physics & Matter",
+  "kicker": "Breaking the sound barrier",
+  "accent": "#ff5a3c",
+  "accent2": "#5fb4ff"
+ },
+ {
+  "slug": "gyroscope",
+  "name": "Gyroscope",
+  "tagline": "Push down on a spinning wheel and it moves sideways. That's precession.",
+  "description": "A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.",
+  "category": "Physics & Matter",
+  "kicker": "Why spinning tops don't fall",
+  "accent": "#d4a84a",
+  "accent2": "#ff6a3c"
+ },
+ {
+  "slug": "spectra",
+  "name": "Spectra",
+  "tagline": "Every element glows with its own set of colours, and that's how we know what stars are made of.",
+  "description": "Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element's bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun's atmosphere.",
+  "category": "Physics & Matter",
+  "kicker": "Barcodes written in light",
+  "accent": "#ff6b6b",
+  "accent2": "#4dabf7"
+ },
+ {
+  "slug": "cave",
+  "name": "Limestone Cave",
+  "tagline": "A tenth of a millimetre a year, drip after drip, for thousands of years.",
+  "description": "Step into a lamp-lit 3D cave as millennia fly by. Drips from the ceiling each leave a ring of calcite, so stalactites grow down while stalagmites grow up beneath them, until the two meet and fuse into columns.",
+  "category": "Earth & Deep Time",
+  "kicker": "Stone that grows",
+  "accent": "#ffc27a",
+  "accent2": "#7ac8ff"
  }
 ]

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Cycle — The water in your glass has been ocean, cloud, rain and river, many times over.</title>
+<meta name="description" content="Thousands of water parcels travel through a 3D landscape: evaporating from the sea, rising and cooling into clouds, drifting inland on the wind, falling as rain or snow on the mountains, and flowing home down a river. Warm the air and the whole cycle speeds up.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Water Cycle — The water in your glass has been ocean, cloud, rain and river, many times over.">
+<meta property="og:description" content="Thousands of water parcels travel through a 3D landscape: evaporating from the sea, rising and cooling into clouds, drifting inland on the wind, falling as rain or snow on the mountains, and flowing home down a river. Warm the air and the whole cycle speeds up.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231f6feb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#1f6feb;--accent2:#00a6a6;--line:rgba(16,34,58,.13);--display:'Instrument Serif', Georgia, serif;--body:'Public Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Water Cycle</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">One drop&#x27;s journey</span>
+<h1>Water Cycle</h1>
+<p class="tagline">The water in your glass has been ocean, cloud, rain and river, many times over.</p>
+<p class="desc">Thousands of water parcels travel through a 3D landscape: evaporating from the sea, rising and cooling into clouds, drifting inland on the wind, falling as rain or snow on the mountains, and flowing home down a river. Warm the air and the whole cycle speeds up.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Cycle running</span><span class="chip">Earth &amp; Deep Time</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A coastline with mountains and a river, dotted with blue and white water particles rising from the sea, forming clouds and falling as rain" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Evaporation, clouds and rain</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Dark blue: sea. Pale blue: rising vapour. White: clouds. Bright blue: rain and rivers. White over peaks: snow.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 15, &quot;wind&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 1</span><h2>Evaporation</h2><p>Sunlight warms the sea and water molecules escape into the air as invisible vapour.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Condensation</h2><p>Rising air cools. Vapour condenses onto tiny particles and forms clouds.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;wind&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Up the mountains</h2><p>Wind pushes clouds inland. Forced up over mountains, they cool further and rain falls.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;wind&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Snow and rivers</h2><p>High peaks collect snow that melts later. Rain runs off into rivers that return to the sea.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 25}, &quot;action&quot;: &quot;warm&quot;}'>
+<span class="kicker">Chapter 5</span><h2>A warmer world</h2><p>Warmer air evaporates more water and holds more vapour, so heavy rain gets heavier.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A coastline with mountains and a river, dotted with blue and white water particles rising from the sea, forming clouds and falling as rain"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">The planet&#x27;s plumbing</span><p class="big reveal" style="margin-top:18px">Water moves <em>more than 500,000 cubic kilometres a year</em> through the air.</p></div><div class="text reveal"><p>Sunlight drives the cycle. Each year, roughly half a million cubic kilometres of water evaporate, mostly from the oceans, and the same amount falls back as rain and snow.</p><p>A water molecule spends about nine days in the atmosphere on average, but can stay thousands of years in the deep ocean or an ice sheet.</p><p>For every 1 °C of warming, air can hold about 7% more water vapour, which is why climate change tends to make heavy downpours heavier.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~97%</strong><span>of Earth&#x27;s water is in the oceans</span></div><div class="stat"><strong>~9 days</strong><span>average stay of water in the atmosphere</span></div><div class="stat"><strong>~7%</strong><span>more vapour per °C of warming</span></div><div class="stat"><strong>~505,000 km³</strong><span>evaporates each year</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>The water in your glass has been ocean, cloud, rain and river, many times over.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>3,600 parcels</h3><p>Each one moves through sea, air, cloud, land and river.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Mountain rain</h3><p>Clouds forced up over peaks drop their water.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Snowpack</h3><p>Snow waits on the peaks before melting.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Temperature</h3><p>Warm the air to speed up evaporation.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run the cycle</h2><p>Change temperature, wind and speed.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Water Cycle</a>
+<p style="margin-top:16px;max-width:40ch">Thousands of water parcels travel through a 3D landscape: evaporating from the sea, rising and cooling into clouds, drifting inland on the wind, falling as rain or snow on the mountains, and flowing home down a river. Warm the air and the whole cycle speeds up.</p>
+<p class="note" style="margin-top:18px">A stylised particle model. Evaporation rises about 7% per °C, echoing how much more vapour warm air can hold; real proportions of water in each reservoir are very different (the ocean holds about 97% of Earth&#x27;s water).</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.usgs.gov/special-topics/water-science-school/science/water-cycle" rel="noopener">USGS — The water cycle</a></li><li><a href="https://science.nasa.gov/earth/explore/earth-water-cycle/" rel="noopener">NASA — Water cycle</a></li><li><a href="https://en.wikipedia.org/wiki/Water_cycle" rel="noopener">Wikipedia — Water cycle</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../river-meanders/">← River Meanders</a><a class="chip" href="../erosion/">Erosion →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "water-cycle", "controls": [{"id": "temp", "label": "Air temperature", "min": 0, "max": 30, "step": 0.5, "value": 15, "unit": "\u00b0C"}, {"id": "wind", "label": "Wind", "min": 0.3, "max": 2, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "The water cycle at 15 \u00b0C.", "set": {"temp": 15, "wind": 1, "speed": 1}}, {"text": "Stronger wind pushes clouds inland.", "set": {"wind": 1.8}}, {"text": "A cold climate: snowpack builds.", "set": {"wind": 1}, "action": "cool"}, {"text": "A warm climate: more evaporation, more rain.", "action": "warm"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

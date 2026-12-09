@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erosion — A mountain range is a sculpture, and raindrops are the chisel.</title>
+<meta name="description" content="Watch tens of thousands of simulated raindrops roll down a 3D mountain range, picking up rock where they speed up and dropping it where they slow down. Valleys deepen, ridges sharpen and fans of sediment spread across the lowlands.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Erosion — A mountain range is a sculpture, and raindrops are the chisel.">
+<meta property="og:description" content="Watch tens of thousands of simulated raindrops roll down a 3D mountain range, picking up rock where they speed up and dropping it where they slow down. Valleys deepen, ridges sharpen and fans of sediment spread across the lowlands.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b85c1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#b85c1e;--accent2:#3d7a8a;--line:rgba(43,33,22,.14);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Erosion</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Rain sculpting mountains</span>
+<h1>Erosion</h1>
+<p class="tagline">A mountain range is a sculpture, and raindrops are the chisel.</p>
+<p class="desc">Watch tens of thousands of simulated raindrops roll down a 3D mountain range, picking up rock where they speed up and dropping it where they slow down. Valleys deepen, ridges sharpen and fans of sediment spread across the lowlands.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Raindrops falling</span><span class="chip">Earth &amp; Deep Time</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A rugged 3D mountain range with deep branching valleys, brown eroded channels and sandy deposits at the base" fetchpriority="high"><figcaption class="chip">After 140,000 raindrops</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A rugged 3D mountain range with deep branching valleys, brown eroded channels and sandy deposits at the base — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>millions</strong><span>of years to carve a canyon</span></div><div class="tile t-stat reveal"><strong>~5–6 million</strong><span>years for much of the Grand Canyon&#x27;s carving</span></div><div class="tile t-stat reveal"><strong>140,000</strong><span>raindrops in the cover image</span></div><div class="tile t-stat reveal"><strong>2</strong><span>modes: erode or deposit</span></div>
+<div class="tile t-story reveal"><span class="kicker">Slow artists</span><p class="big">Water shapes more of Earth&#x27;s surface <em>than any other force.</em></p><p>Fast-flowing water can carry more sediment than slow water. So where streams steepen they cut down, and where they reach flatter ground they drop their load as fans and deltas.</p><p>Over millions of years, this turns uplifted blocks of rock into branching networks of valleys and ridges. The Grand Canyon was cut largely over the last 5–6 million years by the Colorado River.</p><p>Engineers and game designers use the same droplet idea to turn random noise into convincing mountains.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Fall</b><span>A drop lands on a random spot.</span></li><li><b>Roll</b><span>It flows downhill, speeding up on steep slopes.</span></li><li><b>Carry or drop</b><span>If it can carry more sediment it erodes; if too loaded, it deposits.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Droplet erosion</h3><p>Each drop rolls downhill, eroding and depositing.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Branching valleys</h3><p>Channels join into networks, just like real drainage.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Rock hardness</h3><p>Harder rock resists, keeping ridges sharp.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Storms</h3><p>Add a burst of rain to see fast change.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Make it rain</h3><p>Change rain intensity and rock hardness, unleash a storm or raise a fresh range.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Erosion</a>
+<p style="margin-top:16px;max-width:40ch">Watch tens of thousands of simulated raindrops roll down a 3D mountain range, picking up rock where they speed up and dropping it where they slow down. Valleys deepen, ridges sharpen and fans of sediment spread across the lowlands.</p>
+<p class="note" style="margin-top:18px">This is a particle-based hydraulic erosion model widely used for terrain in graphics: each droplet carries sediment with a capacity set by its speed and slope. It captures how valleys form, not real geological rates or rock types.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Erosion" rel="noopener">Wikipedia — Erosion</a></li><li><a href="https://en.wikipedia.org/wiki/Fluvial_processes" rel="noopener">Wikipedia — Fluvial processes</a></li><li><a href="https://en.wikipedia.org/wiki/Geology_of_the_Grand_Canyon_area" rel="noopener">Wikipedia — Grand Canyon (geology)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../water-cycle/">← Water Cycle</a><a class="chip" href="../sonic-boom/">Sonic Boom →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "erosion", "controls": [{"id": "rain", "label": "Rain intensity", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "hardness", "label": "Rock hardness", "min": 0.4, "max": 3, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Raindrops carving valleys.", "set": {"rain": 1, "hardness": 1}}, {"text": "A storm.", "action": "storm"}, {"text": "Soft rock wears away faster.", "set": {"hardness": 0.5, "rain": 1.5}}, {"text": "Fresh mountains.", "set": {"hardness": 1, "rain": 1}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

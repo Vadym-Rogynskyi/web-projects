@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectra — Lab</title>
+<meta name="description" content="The interactive lab for Spectra: Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spectra — Lab">
+<meta property="og:description" content="The interactive lab for Spectra: Light from a lamp shines through a 3D glass prism and fans out into a spectrum. Switch between glowing hydrogen, helium, sodium, neon and mercury to see each element&#x27;s bright lines at their real wavelengths, or use sunlight to reveal the dark Fraunhofer lines of the Sun&#x27;s atmosphere.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6b6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff6b6b;--accent2:#4dabf7;--line:rgba(170,180,255,.16);--display:'JetBrains Mono', ui-monospace, monospace;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:8px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Spectra</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A glass prism splitting a beam of light into coloured rays, with a strip above showing bright emission lines on black — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Prism splitting light</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Spectra</h1><p class="intro">Choose a light source. Drag to orbit around the prism and spectrum.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-lamp">Light source (0–5)<output for="c-lamp"></output></label><input type="range" id="c-lamp" min="0" max="5" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="next">Next source</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Compare sodium with sunlight: sodium&#x27;s bright yellow lines sit exactly where sunlight has dark D lines.</p>
+<p class="note">Line wavelengths are real laboratory values and the prism uses a BK7-like glass dispersion formula. The fan of coloured rays leaving the prism is widened 8× so it can be seen; colours are an approximate mapping from wavelength to screen RGB.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "spectra", "controls": [{"id": "lamp", "label": "Light source (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 1}], "tour": [{"text": "Hydrogen: four visible lines (the Balmer series).", "set": {"lamp": 1}}, {"text": "Sunlight: a rainbow crossed by dark lines.", "set": {"lamp": 0}}, {"text": "Sodium: a bright yellow pair.", "set": {"lamp": 3}}, {"text": "Neon: the red-orange glow of signs.", "set": {"lamp": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

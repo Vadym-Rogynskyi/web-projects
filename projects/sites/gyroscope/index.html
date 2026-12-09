@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyroscope — Push down on a spinning wheel and it moves sideways. That&#x27;s precession.</title>
+<meta name="description" content="A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gyroscope — Push down on a spinning wheel and it moves sideways. That&#x27;s precession.">
+<meta property="og:description" content="A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d4a84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#d4a84a;--accent2:#ff6a3c;--line:rgba(170,190,215,.15);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Gyroscope</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Why spinning tops don&#x27;t fall</span><span class="chip"><span class="dot"></span>Spinning on its tip</span><span class="chip">Physics &amp; Matter</span></div>
+<h1 class="ed-title">Gyroscope</h1>
+<div class="ed-deck"><p class="tagline">Push down on a spinning wheel and it moves sideways. That&#x27;s precession.</p><p class="desc">A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A brass gyroscope with spokes tilted on a dark floor, an orange trail tracing its slow circular precession" fetchpriority="high"><figcaption class="wrap">Precession with nutation</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Exact equations</b>Euler angles, conserved angular momentum, real nutation.</li><li><b>Precession</b>The axis circles slowly around the vertical.</li><li><b>Nutation</b>A small nodding wobble on top of the circle.</li><li><b>Toppling</b>Slow the spin and gravity wins.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Angular momentum</span><h2>A spinning object <em>resists being turned.</em></h2>
+<div class="ed-cols"><p>A spinning wheel has angular momentum along its axle. Gravity acting on a tilted top creates a torque, and torque changes angular momentum in the direction of the twist, sideways. So instead of falling, the axis swings around in a circle.</p><p>The faster the spin, the slower the precession: for a fast top it&#x27;s about mgl ÷ (I₃ω). As friction slows the spin, precession speeds up, the wobble grows and the top eventually falls.</p><p>Gyroscopes once stabilised ships and guided rockets. Today tiny vibrating versions in phones sense rotation.</p></div>
+<blockquote class="pull reveal">Gravity pulls the top down; the spin turns that pull sideways. The top answers a push by moving at right angles to it.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A brass gyroscope with spokes tilted on a dark floor, an orange trail tracing its slow circular precession"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The orange trail follows the top of the axle: a slow circle (precession) with small loops (nutation).</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>mgl / (I₃ω)</strong><span>precession rate of a fast top</span></div><div class="stat"><strong>1852</strong><span>Léon Foucault names the gyroscope</span></div><div class="stat"><strong>~26,000 years</strong><span>Earth&#x27;s own precession period</span></div><div class="stat"><strong>1</strong><span>spinning wheel needed</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Set the angles</h3><p>Tilt θ, precession angle φ and spin angle ψ describe the top.</p></div><div class="step reveal"><h3>Write the energy</h3><p>Kinetic and potential energy give the equations of motion.</p></div><div class="step reveal"><h3>Integrate</h3><p>Fourth-order Runge–Kutta advances the motion in tiny time steps.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Spin the top</h2><p>Change the spin rate and starting tilt, nudge it or slow it down.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Gyroscope</a>
+<p style="margin-top:16px;max-width:40ch">A brass gyroscope balances on its tip in 3D, its motion computed from the exact equations of a heavy spinning top. Gravity tries to tip it over, but the spin turns that pull into a slow circle around the vertical, with a small nodding wobble, until friction steals the spin and it topples.</p>
+<p class="note" style="margin-top:18px">The motion integrates the Lagrangian equations of a heavy symmetric top with fourth-order Runge–Kutta, plus a little friction at the tip. Masses and sizes are illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Precession" rel="noopener">Wikipedia — Precession</a></li><li><a href="https://en.wikipedia.org/wiki/Gyroscope" rel="noopener">Wikipedia — Gyroscope</a></li><li><a href="https://en.wikipedia.org/wiki/Lagrange,_Euler,_and_Kovalevskaya_tops" rel="noopener">Wikipedia — Lagrange, Euler and Kovalevskaya tops</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../sonic-boom/">← Sonic Boom</a><a class="chip" href="../spectra/">Spectra →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "gyroscope", "controls": [{"id": "spin", "label": "Spin rate", "min": 10, "max": 120, "step": 1, "value": 60}, {"id": "tilt", "label": "Starting tilt", "min": 5, "max": 70, "step": 1, "value": 25, "unit": "\u00b0"}], "tour": [{"text": "A fast top precesses slowly.", "set": {"spin": 60, "tilt": 25}, "action": "reset"}, {"text": "A nudge adds a nodding wobble.", "action": "nudge"}, {"text": "Slower spin: faster precession.", "set": {"spin": 25}, "action": "reset"}, {"text": "Too slow: it falls.", "set": {"spin": 12}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
