@@ -1088,5 +1088,105 @@
   "kicker": "Bent light",
   "accent": "#8fc8ff",
   "accent2": "#ffdca0"
+ },
+ {
+  "slug": "mandelbrot",
+  "name": "Mandelbrot Set",
+  "tagline": "One line of algebra, z \u2192 z\u00b2 + c, and a coastline that never ends.",
+  "description": "The Mandelbrot set rendered as a glowing 3D landscape: height shows how fast each point escapes to infinity. Fly into Seahorse Valley, Elephant Valley or a tiny copy of the whole set hidden on its edge.",
+  "category": "Math & Pattern",
+  "kicker": "Infinite complexity",
+  "accent": "#c792ff",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "voronoi",
+  "name": "Voronoi Cells",
+  "tagline": "Give every seed the ground nearest to it and nature's patterns appear.",
+  "description": "A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells' centres and the pattern drifts toward a honeycomb.",
+  "category": "Math & Pattern",
+  "kicker": "Nature's tiling",
+  "accent": "#d8a060",
+  "accent2": "#ffffff"
+ },
+ {
+  "slug": "mobius-strip",
+  "name": "M\u00f6bius Strip",
+  "tagline": "Give a paper band a half-twist and its two sides become one.",
+  "description": "A rainbow M\u00f6bius strip turns slowly while an ant walks along its centre line. After one lap the ant is upside down; after two it is home. Add more half-twists to see when the strip has one side or two.",
+  "category": "Math & Pattern",
+  "kicker": "One side, one edge",
+  "accent": "#ff5c8a",
+  "accent2": "#ffffff"
+ },
+ {
+  "slug": "klein-bottle",
+  "name": "Klein Bottle",
+  "tagline": "A bottle with no inside, which only fits without crossing itself in four dimensions.",
+  "description": "See the classic glass Klein bottle, whose neck passes through its own side. Then switch to four dimensions: a twisted tube rotates through the fourth axis and is projected into 3D, and the self-crossing slides harmlessly around.",
+  "category": "Math & Pattern",
+  "kicker": "A 4D object",
+  "accent": "#c792ff",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "buffon-needle",
+  "name": "Buffon's Needle",
+  "tagline": "Drop needles on a striped floor, count the crossings, and \u03c0 appears.",
+  "description": "Thousands of silver needles rain onto a wooden floor with parallel lines. Red ones cross a line. The count of red needles estimates \u03c0, closing in slowly as more needles fall.",
+  "category": "Math & Pattern",
+  "kicker": "\u03c0 from randomness",
+  "accent": "#ff5c5c",
+  "accent2": "#d8e0ea"
+ },
+ {
+  "slug": "collatz",
+  "name": "Collatz Coral",
+  "tagline": "Halve if even, triple and add one if odd. Every number tried reaches 1, but no one knows why.",
+  "description": "Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.",
+  "category": "Math & Pattern",
+  "kicker": "The 3n + 1 problem",
+  "accent": "#7fffb0",
+  "accent2": "#ff9aff"
+ },
+ {
+  "slug": "rule-30",
+  "name": "Rule 30",
+  "tagline": "Eight tiny rules, one starting cell, and a pattern so random it was used to make random numbers.",
+  "description": "Each row of cubes is one generation of an elementary cellular automaton; time stacks downward into a 3D sculpture. Rule 30 makes chaos, Rule 90 makes Sierpinski triangles, Rule 110 can compute anything.",
+  "category": "Math & Pattern",
+  "kicker": "Cellular automata",
+  "accent": "#5fd0ff",
+  "accent2": "#ff5c8a"
+ },
+ {
+  "slug": "platonic-solids",
+  "name": "Platonic Solids",
+  "tagline": "There are exactly five perfectly regular solids, and each hides another inside.",
+  "description": "Spin through the tetrahedron, cube, octahedron, dodecahedron and icosahedron in glossy 3D. Gold lines show each one's dual, and an exploded view separates the faces. Euler's formula is checked live.",
+  "category": "Math & Pattern",
+  "kicker": "Perfect shapes",
+  "accent": "#ffd27a",
+  "accent2": "#c792ff"
+ },
+ {
+  "slug": "sierpinski",
+  "name": "Sierpinski Tetrahedron",
+  "tagline": "Keep removing the middle and you are left with an infinite pyramid that has no volume.",
+  "description": "Build a Sierpinski tetrahedron level by level, up to 16,384 tiny pyramids. Volume halves each step while the surface area never changes. Explode it to see the four copies at every scale.",
+  "category": "Math & Pattern",
+  "kicker": "Fractal pyramids",
+  "accent": "#5fd0ff",
+  "accent2": "#ffb454"
+ },
+ {
+  "slug": "brachistochrone",
+  "name": "Brachistochrone",
+  "tagline": "The quickest way down is not the straight line, but a curve traced by a rolling wheel.",
+  "description": "Four beads race from the same start to the same finish on four slides: straight, quarter ellipse, cycloid and steep drop. The cycloid wins. Switch to tautochrone mode: on a cycloid, beads from any height arrive together.",
+  "category": "Physics & Matter",
+  "kicker": "The fastest slide",
+  "accent": "#7fffb0",
+  "accent2": "#ff5c5c"
  }
 ]

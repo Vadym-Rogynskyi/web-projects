@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collatz Coral — Guide</title>
+<meta name="description" content="A simple rule, an open question.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Collatz Coral — Guide">
+<meta property="og:description" content="A simple rule, an open question.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fffb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#7fffb0;--accent2:#ff9aff;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}.glass{background:color-mix(in srgb,#0b130d 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Collatz Coral</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>The Collatz conjecture</h1><p>A simple rule, an open question.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A glowing coral-like tree of thin curving lines in teal, purple and pink rising from a single root" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">The rule</a><a href="#s1">Why it is hard</a><a href="#s2">Partial results</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">The rule</h2><p>n → n/2 if n is even, 3n + 1 if odd. The conjecture says every starting number reaches 1.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Why it is hard</h2><p>Steps mix multiplication and division in a way no known method can control for every number.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Partial results</h2><p>Tao (2019) showed almost all orbits attain almost bounded values. No counterexample has ever been found.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Conjecture</dt><dd>A statement believed but not proven.</dd></div><div class="surface"><dt>Orbit</dt><dd>The sequence of values.</dd></div><div class="surface"><dt>Stopping time</dt><dd>Steps to reach 1.</dd></div><div class="surface"><dt>Counterexample</dt><dd>A case where a claim fails.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Has anyone proved it?</summary><p>No, despite decades of effort.</p></details><details><summary>Why draw backwards?</summary><p>So all paths share the root at 1.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Collatz_conjecture" rel="noopener">Wikipedia — Collatz conjecture</a></li><li><a href="https://arxiv.org/abs/1909.03562" rel="noopener">Tao (2019), Almost all Collatz orbits attain almost bounded values</a></li><li><a href="https://en.wikipedia.org/wiki/Lothar_Collatz" rel="noopener">Wikipedia — Lothar Collatz</a></li></ul><p class="note">Each path is the exact Collatz sequence; only the drawing rule (angles and tilt) is artistic. The &#x27;verified up to 2⁶⁸&#x27; figure is from published computer searches.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Collatz Coral</a>
+<p style="margin-top:16px;max-width:40ch">Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.</p>
+<p class="note" style="margin-top:18px">Each path is the exact Collatz sequence; only the drawing rule (angles and tilt) is artistic. The &#x27;verified up to 2⁶⁸&#x27; figure is from published computer searches.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Collatz_conjecture" rel="noopener">Wikipedia — Collatz conjecture</a></li><li><a href="https://arxiv.org/abs/1909.03562" rel="noopener">Tao (2019), Almost all Collatz orbits attain almost bounded values</a></li><li><a href="https://en.wikipedia.org/wiki/Lothar_Collatz" rel="noopener">Wikipedia — Lothar Collatz</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../buffon-needle/">← Buffon&#x27;s Needle</a><a class="chip" href="../rule-30/">Rule 30 →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "collatz", "controls": [{"id": "count", "label": "Numbers drawn", "min": 200, "max": 12000, "step": 100, "value": 3000}, {"id": "even", "label": "Even-step angle", "min": 0, "max": 30, "step": 0.5, "value": 8}, {"id": "odd", "label": "Odd-step angle", "min": 0, "max": 40, "step": 0.5, "value": 16}], "tour": [{"text": "A Collatz coral.", "set": {"count": 3000}, "action": "coral"}, {"text": "A fern.", "action": "fern"}, {"text": "Ten thousand numbers.", "action": "big"}, {"text": "Back to coral.", "set": {"count": 3000}, "action": "coral"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

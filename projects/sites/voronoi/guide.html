@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronoi Cells — Guide</title>
+<meta name="description" content="Partitioning by distance.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voronoi Cells — Guide">
+<meta property="og:description" content="Partitioning by distance.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8a060'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#d8a060;--accent2:#ffffff;--line:rgba(43,33,22,.14);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Voronoi Cells</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Voronoi diagrams</h1><p>Partitioning by distance.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A grid of brown columns forming irregular polygonal cells separated by dark cracks, with white dots at each seed" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Definition</a><a href="#s1">Delaunay dual</a><a href="#s2">Lloyd&#x27;s algorithm</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Definition</h2><p>For a set of seeds, a point&#x27;s cell is the seed closest to it. Cell borders are perpendicular bisectors between neighbouring seeds.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Delaunay dual</h2><p>Connecting seeds whose cells touch gives the Delaunay triangulation, used in meshes and graphics.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Lloyd&#x27;s algorithm</h2><p>Moving seeds to their cells&#x27; centroids repeatedly gives a centroidal Voronoi tessellation with even cells.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Seed</dt><dd>A generating point.</dd></div><div class="surface"><dt>Centroid</dt><dd>The centre of mass of a cell.</dd></div><div class="surface"><dt>Delaunay triangulation</dt><dd>The dual graph of a Voronoi diagram.</dd></div><div class="surface"><dt>Tessellation</dt><dd>A tiling with no gaps.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why about six neighbours?</summary><p>Euler&#x27;s formula forces the average to 6 in a plane.</p></details><details><summary>Where is it used?</summary><p>Mobile phone coverage, robot planning, ecology and graphics.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Voronoi_diagram" rel="noopener">Wikipedia — Voronoi diagram</a></li><li><a href="https://en.wikipedia.org/wiki/Lloyd%27s_algorithm" rel="noopener">Wikipedia — Lloyd&#x27;s algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak" rel="noopener">Wikipedia — 1854 Broad Street cholera outbreak</a></li></ul><p class="note">Cells are computed on a grid by brute-force nearest-seed search; dark cracks mark points nearly equidistant from two seeds. Lloyd relaxation moves each seed most of the way to its centroid each step.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Voronoi Cells</a>
+<p style="margin-top:16px;max-width:40ch">A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells&#x27; centres and the pattern drifts toward a honeycomb.</p>
+<p class="note" style="margin-top:18px">Cells are computed on a grid by brute-force nearest-seed search; dark cracks mark points nearly equidistant from two seeds. Lloyd relaxation moves each seed most of the way to its centroid each step.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Voronoi_diagram" rel="noopener">Wikipedia — Voronoi diagram</a></li><li><a href="https://en.wikipedia.org/wiki/Lloyd%27s_algorithm" rel="noopener">Wikipedia — Lloyd&#x27;s algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak" rel="noopener">Wikipedia — 1854 Broad Street cholera outbreak</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../mandelbrot/">← Mandelbrot Set</a><a class="chip" href="../mobius-strip/">Möbius Strip →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "voronoi", "controls": [{"id": "seeds", "label": "Seeds", "min": 10, "max": 200, "step": 1, "value": 60}, {"id": "relax", "label": "Auto-relax (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Random seeds.", "set": {"seeds": 60}, "action": "reseed"}, {"text": "Relax them.", "action": "relax"}, {"text": "More seeds.", "set": {"seeds": 150}, "action": "reseed"}, {"text": "Relax again.", "action": "relax"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

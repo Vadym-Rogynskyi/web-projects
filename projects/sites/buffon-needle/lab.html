@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffon&#x27;s Needle — Lab</title>
+<meta name="description" content="The interactive lab for Buffon&#x27;s Needle: Thousands of silver needles rain onto a wooden floor with parallel lines. Red ones cross a line. The count of red needles estimates π, closing in slowly as more needles fall.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buffon&#x27;s Needle — Lab">
+<meta property="og:description" content="The interactive lab for Buffon&#x27;s Needle: Thousands of silver needles rain onto a wooden floor with parallel lines. Red ones cross a line. The count of red needles estimates π, closing in slowly as more needles fall.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#ff5c5c;--accent2:#d8e0ea;--line:rgba(29,36,48,.12);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Buffon&#x27;s Needle</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A wooden floor with dark parallel lines covered in scattered silver needles, some coloured red where they cross a line — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Falling needles</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Buffon&#x27;s Needle</h1><p class="intro">Set the needle length and drop rate. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-len">Needle length / line spacing<output for="c-len"></output></label><input type="range" id="c-len" min="0.2" max="1" step="0.05" value="0.8"></div><div class="ctl"><label for="c-rate">Needles per second<output for="c-rate"></output></label><input type="range" id="c-rate" min="1" max="100" step="1" value="20"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">Clear the floor</button><button class="btn btn-ghost" data-action="thousand">Drop 1,000</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Drop 1,000 needles at once and compare with π.</p>
+<p class="note">Needle positions and angles are uniformly random; crossings are counted exactly. The fall and spin are for show.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "buffon-needle", "controls": [{"id": "len", "label": "Needle length / line spacing", "min": 0.2, "max": 1, "step": 0.05, "value": 0.8}, {"id": "rate", "label": "Needles per second", "min": 1, "max": 100, "step": 1, "value": 20}], "tour": [{"text": "Needles falling.", "set": {"rate": 20}, "action": "reset"}, {"text": "Drop a thousand.", "action": "thousand"}, {"text": "Another thousand.", "action": "thousand"}, {"text": "Shorter needles.", "set": {"len": 0.4}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

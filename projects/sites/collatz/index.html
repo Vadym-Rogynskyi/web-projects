@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collatz Coral — Halve if even, triple and add one if odd. Every number tried reaches 1, but no one knows why.</title>
+<meta name="description" content="Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Collatz Coral — Halve if even, triple and add one if odd. Every number tried reaches 1, but no one knows why.">
+<meta property="og:description" content="Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fffb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#7fffb0;--accent2:#ff9aff;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}.glass{background:color-mix(in srgb,#0b130d 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Collatz Coral</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">The 3n + 1 problem</span>
+<h1>Collatz Coral</h1>
+<p class="tagline">Halve if even, triple and add one if odd. Every number tried reaches 1, but no one knows why.</p>
+<p class="desc">Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Collatz tree</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Every branch is a number&#x27;s path to 1. Shared paths merge into trunks.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A glowing coral-like tree of thin curving lines in teal, purple and pink rising from a single root" loading="lazy"><figcaption class="chip">Collatz coral</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">The simplest unsolved problem</span><p class="big">Paul Erdős said maths <em>is not ready for it.</em></p><div class="cols"><p>Lothar Collatz proposed the conjecture in 1937. Start anywhere; halve even numbers; triple odd ones and add one. The claim: you always reach 1.</p><p>Computers have checked every number up to about 2⁶⁸ without a counterexample. In 2019 Terence Tao proved that almost all numbers reach values almost as small as you like, the strongest result so far.</p><p>Paths behave erratically: 27 climbs to 9,232 before falling to 1 after 111 steps.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Halve if even, triple and add one if odd. Every number tried reaches 1, but no one knows why.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Simple rule</h3><p>Halve or triple-plus-one.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Unsolved</h3><p>No proof it always reaches 1.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Coral art</h3><p>Angles turn sequences into a tree.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Records</h3><p>Longest paths and highest peaks.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1937</strong><span>conjecture proposed</span></div><div class="stat"><strong>111</strong><span>steps for 27</span></div><div class="stat"><strong>9,232</strong><span>highest value from 27</span></div><div class="stat"><strong>2⁶⁸</strong><span>verified up to about</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Even</h3><p>Halve it.</p></div><div class="step reveal"><h3>Odd</h3><p>Triple and add one.</p></div><div class="step reveal"><h3>Repeat</h3><p>Until you reach 1.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Grow the coral</h2><p>Change the angles.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Collatz Coral</a>
+<p style="margin-top:16px;max-width:40ch">Thousands of Collatz paths are drawn backwards from 1, bending one way on even steps and the other on odd ones. Together they grow into a glowing coral. Change the angles to grow ferns and fans.</p>
+<p class="note" style="margin-top:18px">Each path is the exact Collatz sequence; only the drawing rule (angles and tilt) is artistic. The &#x27;verified up to 2⁶⁸&#x27; figure is from published computer searches.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Collatz_conjecture" rel="noopener">Wikipedia — Collatz conjecture</a></li><li><a href="https://arxiv.org/abs/1909.03562" rel="noopener">Tao (2019), Almost all Collatz orbits attain almost bounded values</a></li><li><a href="https://en.wikipedia.org/wiki/Lothar_Collatz" rel="noopener">Wikipedia — Lothar Collatz</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../buffon-needle/">← Buffon&#x27;s Needle</a><a class="chip" href="../rule-30/">Rule 30 →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "collatz", "controls": [{"id": "count", "label": "Numbers drawn", "min": 200, "max": 12000, "step": 100, "value": 3000}, {"id": "even", "label": "Even-step angle", "min": 0, "max": 30, "step": 0.5, "value": 8}, {"id": "odd", "label": "Odd-step angle", "min": 0, "max": 40, "step": 0.5, "value": 16}], "tour": [{"text": "A Collatz coral.", "set": {"count": 3000}, "action": "coral"}, {"text": "A fern.", "action": "fern"}, {"text": "Ten thousand numbers.", "action": "big"}, {"text": "Back to coral.", "set": {"count": 3000}, "action": "coral"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

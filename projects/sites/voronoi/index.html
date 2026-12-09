@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronoi Cells — Give every seed the ground nearest to it and nature&#x27;s patterns appear.</title>
+<meta name="description" content="A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells&#x27; centres and the pattern drifts toward a honeycomb.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voronoi Cells — Give every seed the ground nearest to it and nature&#x27;s patterns appear.">
+<meta property="og:description" content="A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells&#x27; centres and the pattern drifts toward a honeycomb.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8a060'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#d8a060;--accent2:#ffffff;--line:rgba(43,33,22,.14);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Voronoi Cells</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Nature&#x27;s tiling</span>
+<h1>Voronoi Cells</h1>
+<p class="tagline">Give every seed the ground nearest to it and nature&#x27;s patterns appear.</p>
+<p class="desc">A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells&#x27; centres and the pattern drifts toward a honeycomb.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Voronoi columns</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A grid of brown columns forming irregular polygonal cells separated by dark cracks, with white dots at each seed" fetchpriority="high"><figcaption class="chip">Cracked-mud mosaic</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A grid of brown columns forming irregular polygonal cells separated by dark cracks, with white dots at each seed — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1908</strong><span>Voronoi&#x27;s paper</span></div><div class="tile t-stat reveal"><strong>1854</strong><span>Snow&#x27;s cholera map</span></div><div class="tile t-stat reveal"><strong>6</strong><span>average neighbours per cell</span></div><div class="tile t-stat reveal"><strong>120°</strong><span>angles in a relaxed honeycomb</span></div>
+<div class="tile t-story reveal"><span class="kicker">Dividing the world</span><p class="big">Descartes sketched them and <em>Snow used them to stop cholera.</em></p><p>René Descartes drew similar regions around stars in 1644. Georgy Voronoi formalised them in 1908.</p><p>In 1854 John Snow mapped cholera deaths in London and drew which water pump was nearest to each home. The cluster around the Broad Street pump helped show cholera spread through water.</p><p>Voronoi patterns arise in nature when things grow outward at equal speed from many centres and stop where they meet.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Seeds</b><span>Scatter points.</span></li><li><b>Claim</b><span>Each point joins its nearest seed.</span></li><li><b>Relax</b><span>Seeds move to cell centres.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Nearest seed</h3><p>The simplest rule for dividing space.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Convex cells</h3><p>Every cell is a convex polygon.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Lloyd relaxation</h3><p>Seeds move to their centres.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Everywhere</h3><p>Mud, giraffes, leaves, cities.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Grow the cells</h3><p>Scatter seeds and relax them.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Voronoi Cells</a>
+<p style="margin-top:16px;max-width:40ch">A floor of thousands of columns, each assigned to its nearest seed, forms a cracked mosaic like dry mud, giraffe skin or basalt. Relax the seeds toward their cells&#x27; centres and the pattern drifts toward a honeycomb.</p>
+<p class="note" style="margin-top:18px">Cells are computed on a grid by brute-force nearest-seed search; dark cracks mark points nearly equidistant from two seeds. Lloyd relaxation moves each seed most of the way to its centroid each step.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Voronoi_diagram" rel="noopener">Wikipedia — Voronoi diagram</a></li><li><a href="https://en.wikipedia.org/wiki/Lloyd%27s_algorithm" rel="noopener">Wikipedia — Lloyd&#x27;s algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak" rel="noopener">Wikipedia — 1854 Broad Street cholera outbreak</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../mandelbrot/">← Mandelbrot Set</a><a class="chip" href="../mobius-strip/">Möbius Strip →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "voronoi", "controls": [{"id": "seeds", "label": "Seeds", "min": 10, "max": 200, "step": 1, "value": 60}, {"id": "relax", "label": "Auto-relax (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Random seeds.", "set": {"seeds": 60}, "action": "reseed"}, {"text": "Relax them.", "action": "relax"}, {"text": "More seeds.", "set": {"seeds": 150}, "action": "reseed"}, {"text": "Relax again.", "action": "relax"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
