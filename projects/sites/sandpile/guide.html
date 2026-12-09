@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandpile — Guide</title>
+<meta name="description" content="How simple rules make power laws.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sandpile — Guide">
+<meta property="og:description" content="How simple rules make power laws.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e0b060'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#e0b060;--accent2:#ff4a2a;--line:rgba(43,33,22,.14);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sandpile</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Self-organised criticality</h1><p>How simple rules make power laws.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A square grid of sand-coloured columns of four heights forming a fractal pattern, with a flash of red where an avalanche is happening" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">The rule</a><a href="#s1">Criticality</a><a href="#s2">Abelian property</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">The rule</h2><p>Each site holds 0–3 grains. A site reaching 4 topples, losing 4 and giving 1 to each of its four neighbours. Grains leaving the edge are lost.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Criticality</h2><p>After enough grains, the pile reaches a steady state where adding one grain can trigger avalanches of any size, with a power-law distribution.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Abelian property</h2><p>The final configuration does not depend on the order in which unstable sites topple.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Self-organised criticality</dt><dd>Reaching a critical state without tuning.</dd></div><div class="surface"><dt>Power law</dt><dd>A distribution with no typical scale.</dd></div><div class="surface"><dt>Avalanche</dt><dd>A chain of topplings.</dd></div><div class="surface"><dt>Abelian</dt><dd>Order-independent.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is real sand like this?</summary><p>Not exactly; rice piles were found to behave more like the model.</p></details><details><summary>Why is the centre pattern so detailed?</summary><p>It is a fractal built by the toppling rule.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Abelian_sandpile_model" rel="noopener">Wikipedia — Abelian sandpile model</a></li><li><a href="https://doi.org/10.1103/PhysRevLett.59.381" rel="noopener">Bak, Tang &amp; Wiesenfeld (1987), Physical Review Letters</a></li><li><a href="https://en.wikipedia.org/wiki/Self-organized_criticality" rel="noopener">Wikipedia — Self-organized criticality</a></li></ul><p class="note">This is the exact Bak–Tang–Wiesenfeld model on a square grid with grains falling off the edges. Real sand piles behave differently in detail; the model is a mathematical idealisation.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Sandpile</a>
+<p style="margin-top:16px;max-width:40ch">Grains fall one by one onto a 3D table. Any site with four grains topples, sending one to each neighbour and sometimes setting off a chain. The pile settles into a critical state where avalanches of every size occur.</p>
+<p class="note" style="margin-top:18px">This is the exact Bak–Tang–Wiesenfeld model on a square grid with grains falling off the edges. Real sand piles behave differently in detail; the model is a mathematical idealisation.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Abelian_sandpile_model" rel="noopener">Wikipedia — Abelian sandpile model</a></li><li><a href="https://doi.org/10.1103/PhysRevLett.59.381" rel="noopener">Bak, Tang &amp; Wiesenfeld (1987), Physical Review Letters</a></li><li><a href="https://en.wikipedia.org/wiki/Self-organized_criticality" rel="noopener">Wikipedia — Self-organized criticality</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../crystal-growth/">← Crystal Growth</a><a class="chip" href="../half-life/">Half-Life →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "sandpile", "controls": [{"id": "rate", "label": "Drop rate", "min": 1, "max": 100, "step": 1, "value": 20}, {"id": "drop", "label": "Drop location (0 centre, 1 random)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Grains fall on the centre.", "set": {"drop": 0, "rate": 30}}, {"text": "Add lots of sand at once.", "action": "fill"}, {"text": "Random drops.", "set": {"drop": 1, "rate": 60}}, {"text": "Start again.", "set": {"drop": 0}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

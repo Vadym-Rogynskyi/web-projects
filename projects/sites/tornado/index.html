@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tornado — Inside the core, air turns like a wheel; outside, it slows with distance.</title>
+<meta name="description" content="A 3D tornado drops from a storm cloud. Debris spirals inward near the ground and races upward in the core, following a Rankine vortex. Set the peak wind and see its Enhanced Fujita rating.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tornado — Inside the core, air turns like a wheel; outside, it slows with distance.">
+<meta property="og:description" content="A 3D tornado drops from a storm cloud. Debris spirals inward near the ground and races upward in the core, following a Rankine vortex. Set the peak wind and see its Enhanced Fujita rating.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c8d0d8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#c8d0d8;--accent2:#ff8a3a;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}.glass{background:color-mix(in srgb,#0f1216 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tornado</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A spinning column of air</span>
+<h1>Tornado</h1>
+<p class="tagline">Inside the core, air turns like a wheel; outside, it slows with distance.</p>
+<p class="desc">A 3D tornado drops from a storm cloud. Debris spirals inward near the ground and races upward in the core, following a Rankine vortex. Set the peak wind and see its Enhanced Fujita rating.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Rankine vortex</span><span class="chip">Sky &amp; Light</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Peak winds occur at the edge of the core. Twice as far out, winds are half as strong.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A grey funnel cloud descending from a dark storm base to a green field, surrounded by a swirling cloud of debris" loading="lazy"><figcaption class="chip">An EF3 tornado</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">The most violent winds on Earth</span><p class="big">Tornadoes pack <em>the fastest winds near the ground.</em></p><div class="cols"><p>Tornadoes form under rotating thunderstorms called supercells. A column of air from the ground to the cloud base is stretched and spun up, like a skater pulling in their arms.</p><p>In 1971 Ted Fujita created a scale that estimates wind speed from damage. The Enhanced Fujita scale replaced it in the United States in 2007.</p><p>The highest wind speeds ever measured by radar, around 300 mph (480 km/h), were in the 1999 Bridge Creek–Moore tornado in Oklahoma.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Inside the core, air turns like a wheel; outside, it slows with distance.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Rankine vortex</h3><p>Solid-body core, 1/r falloff outside.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Inflow and updraft</h3><p>Air spirals in at the ground and rises.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>EF scale</h3><p>Ratings from EF0 to EF5.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Core size</h3><p>Wider tornadoes, same peak wind.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>EF0–EF5</strong><span>the Enhanced Fujita scale</span></div><div class="stat"><strong>&gt;200 mph</strong><span>EF5 gusts</span></div><div class="stat"><strong>~1,200</strong><span>US tornadoes per year</span></div><div class="stat"><strong>~300 mph</strong><span>highest radar-measured wind</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Rotation</h3><p>A supercell&#x27;s updraft starts rotating.</p></div><div class="step reveal"><h3>Stretching</h3><p>The rotation tightens and speeds up.</p></div><div class="step reveal"><h3>Touchdown</h3><p>A narrow vortex reaches the ground.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Spin it up</h2><p>Change peak wind and core size.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Tornado</a>
+<p style="margin-top:16px;max-width:40ch">A 3D tornado drops from a storm cloud. Debris spirals inward near the ground and races upward in the core, following a Rankine vortex. Set the peak wind and see its Enhanced Fujita rating.</p>
+<p class="note" style="margin-top:18px">Air motion follows the idealised Rankine vortex with simple inflow and updraft; real tornadoes have complex multiple-vortex structure. The EF ratings use the official wind-speed ranges, which are estimates from damage, not measurements.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Tornado" rel="noopener">Wikipedia — Tornado</a></li><li><a href="https://www.spc.noaa.gov/efscale/" rel="noopener">NOAA SPC — Enhanced F scale</a></li><li><a href="https://en.wikipedia.org/wiki/Rankine_vortex" rel="noopener">Wikipedia — Rankine vortex</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../deep-time/">← Deep Time</a><a class="chip" href="../convection/">Convection →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tornado", "controls": [{"id": "wind", "label": "Peak wind (mph)", "min": 40, "max": 260, "step": 5, "value": 150}, {"id": "core", "label": "Core size", "min": 0.5, "max": 2, "step": 0.05, "value": 1}, {"id": "inflow", "label": "Ground inflow", "min": 0, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "An EF3 tornado.", "set": {"core": 1}, "action": "ef3"}, {"text": "A weaker EF1.", "action": "ef1"}, {"text": "A violent EF5.", "action": "ef5"}, {"text": "A wide wedge tornado.", "set": {"core": 1.9}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

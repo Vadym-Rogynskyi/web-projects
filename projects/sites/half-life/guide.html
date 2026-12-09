@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-Life — Guide</title>
+<meta name="description" content="Exponential decay from random events.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Half-Life — Guide">
+<meta property="og:description" content="Exponential decay from random events.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237dff8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#7dff8a;--accent2:#fff2a8;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Half-Life</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Radioactive decay</h1><p>Exponential decay from random events.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A cube made of thousands of small spheres, some bright green and some dull grey, with tiny yellow flashes flying out" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">The law</a><a href="#s1">Randomness</a><a href="#s2">Dating</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">The law</h2><p>N(t) = N₀ × (1/2)^(t / T½). Equivalently, a constant fraction decays in each interval.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Randomness</h2><p>The exact moment one atom decays cannot be predicted. With many atoms, the count follows the law closely; with fewer, the scatter is larger.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Dating</h2><p>Comparing parent and daughter amounts, with a known half-life, gives an age.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Half-life</dt><dd>Time for half the atoms to decay.</dd></div><div class="surface"><dt>Isotope</dt><dd>Atoms of one element with a given number of neutrons.</dd></div><div class="surface"><dt>Alpha decay</dt><dd>Emission of a helium nucleus.</dd></div><div class="surface"><dt>Beta decay</dt><dd>Emission of an electron or positron.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Can heat or pressure change a half-life?</summary><p>Essentially no, with tiny exceptions for some electron-capture decays.</p></details><details><summary>Why do actual and expected differ?</summary><p>Randomness: the scatter is about the square root of the number expected to decay.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Half-life" rel="noopener">Wikipedia — Half-life</a></li><li><a href="https://en.wikipedia.org/wiki/Radioactive_decay" rel="noopener">Wikipedia — Radioactive decay</a></li><li><a href="https://en.wikipedia.org/wiki/Radiocarbon_dating" rel="noopener">Wikipedia — Radiocarbon dating</a></li></ul><p class="note">Each atom decays at random with the exact probability for the elapsed time. The time is scaled so a half-life passes in about four seconds. Only the first decay step is shown, not later steps in the decay chain.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Half-Life</a>
+<p style="margin-top:16px;max-width:40ch">A glowing cube of 4,096 atoms. Each has the same chance of decaying at every moment, flashing as it goes. The count falls by half every half-life, whether it is radon&#x27;s 3.8 days or uranium&#x27;s 4.5 billion years.</p>
+<p class="note" style="margin-top:18px">Each atom decays at random with the exact probability for the elapsed time. The time is scaled so a half-life passes in about four seconds. Only the first decay step is shown, not later steps in the decay chain.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Half-life" rel="noopener">Wikipedia — Half-life</a></li><li><a href="https://en.wikipedia.org/wiki/Radioactive_decay" rel="noopener">Wikipedia — Radioactive decay</a></li><li><a href="https://en.wikipedia.org/wiki/Radiocarbon_dating" rel="noopener">Wikipedia — Radiocarbon dating</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../sandpile/">← Sandpile</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "half-life", "controls": [{"id": "iso", "label": "Isotope (0 C-14, 1 I-131, 2 Rn-222, 3 U-238)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Carbon-14 decays.", "set": {"iso": 0}, "action": "reset"}, {"text": "Jump one half-life.", "action": "one"}, {"text": "Iodine-131: same law, days instead of years.", "set": {"iso": 1}, "action": "reset"}, {"text": "Uranium-238: billions of years.", "set": {"iso": 3}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

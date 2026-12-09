@@ -808,5 +808,85 @@
   "kicker": "Thermohaline circulation",
   "accent": "#ff6a3a",
   "accent2": "#3a8aff"
+ },
+ {
+  "slug": "ice-ages",
+  "name": "Ice Ages",
+  "tagline": "Earth's orbit wobbles on 23,000, 41,000 and 100,000-year rhythms, and the ice follows.",
+  "description": "Watch Earth circle the Sun as its orbit stretches, its axis nods and its spin axis slowly swings. A timeline traces 800,000 years of summer sunlight at 65\u00b0N and a model ice sheet that grows slowly and collapses fast.",
+  "category": "Earth & Deep Time",
+  "kicker": "Milankovitch cycles",
+  "accent": "#bfe0ff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "deep-time",
+  "name": "Deep Time",
+  "tagline": "All of Earth's history on one spiral, where humans arrive in the last few seconds of the day.",
+  "description": "Earth's history wound into a glowing 3D spiral, one turn for every 500 million years, coloured by eon and era. A traveller moves along it past the first life, oxygen, the Cambrian explosion and the dinosaurs, with a 24-hour clock that squeezes it all into a day.",
+  "category": "Earth & Deep Time",
+  "kicker": "4.54 billion years",
+  "accent": "#e6d47a",
+  "accent2": "#c4682a"
+ },
+ {
+  "slug": "tornado",
+  "name": "Tornado",
+  "tagline": "Inside the core, air turns like a wheel; outside, it slows with distance.",
+  "description": "A 3D tornado drops from a storm cloud. Debris spirals inward near the ground and races upward in the core, following a Rankine vortex. Set the peak wind and see its Enhanced Fujita rating.",
+  "category": "Sky & Light",
+  "kicker": "A spinning column of air",
+  "accent": "#c8d0d8",
+  "accent2": "#ff8a3a"
+ },
+ {
+  "slug": "convection",
+  "name": "Convection",
+  "tagline": "Heat a still fluid from below and, past a precise threshold, it organises itself into rolling cells.",
+  "description": "A layer of fluid sits between a hot plate and a cold plate. Below a Rayleigh number of 1,708 heat simply conducts through it. Above, it breaks into neat counter-rotating rolls, each about as wide as the layer is deep.",
+  "category": "Physics & Matter",
+  "kicker": "Rayleigh\u2013B\u00e9nard",
+  "accent": "#ff6a2a",
+  "accent2": "#4a9aff"
+ },
+ {
+  "slug": "newtons-cradle",
+  "name": "Newton's Cradle",
+  "tagline": "Drop one ball and exactly one flies out the other side. Drop two, and two fly.",
+  "description": "A photorealistic Newton's cradle with five steel balls. Each ball is a pendulum and collisions swap velocities, conserving momentum and energy. Lift one, two or three balls, or soften the collisions and watch the whole row start to swing together.",
+  "category": "Physics & Matter",
+  "kicker": "Momentum and energy",
+  "accent": "#dfe4ea",
+  "accent2": "#ff8a5c"
+ },
+ {
+  "slug": "crystal-growth",
+  "name": "Crystal Growth",
+  "tagline": "Particles wander at random and freeze on contact, and branches grow out of chaos.",
+  "description": "Watch a 3D fractal grow one particle at a time. Each wanders randomly until it touches the cluster and sticks. Tips catch most walkers, so branches grow into a coral-like fractal with a dimension of about 2.5.",
+  "category": "Math & Pattern",
+  "kicker": "Diffusion-limited aggregation",
+  "accent": "#5fd0ff",
+  "accent2": "#ff5c8a"
+ },
+ {
+  "slug": "sandpile",
+  "name": "Sandpile",
+  "tagline": "Drop sand one grain at a time and the pile tunes itself to the edge of collapse.",
+  "description": "Grains fall one by one onto a 3D table. Any site with four grains topples, sending one to each neighbour and sometimes setting off a chain. The pile settles into a critical state where avalanches of every size occur.",
+  "category": "Math & Pattern",
+  "kicker": "Self-organised criticality",
+  "accent": "#e0b060",
+  "accent2": "#ff4a2a"
+ },
+ {
+  "slug": "half-life",
+  "name": "Half-Life",
+  "tagline": "No one can say when an atom will decay, but 4,096 of them keep perfect time together.",
+  "description": "A glowing cube of 4,096 atoms. Each has the same chance of decaying at every moment, flashing as it goes. The count falls by half every half-life, whether it is radon's 3.8 days or uranium's 4.5 billion years.",
+  "category": "Physics & Matter",
+  "kicker": "Radioactive decay",
+  "accent": "#7dff8a",
+  "accent2": "#fff2a8"
  }
 ]
