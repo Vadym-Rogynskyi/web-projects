@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slime Mould — Lab</title>
+<meta name="description" content="The interactive lab for Slime Mould: Tens of thousands of agents mimic the slime mould Physarum polycephalum crawling across a Petri dish. Each one only sniffs a chemical trail ahead, yet together they link oat flakes into an efficient web of glowing yellow tubes.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slime Mould — Lab">
+<meta property="og:description" content="The interactive lab for Slime Mould: Tens of thousands of agents mimic the slime mould Physarum polycephalum crawling across a Petri dish. Each one only sniffs a chemical trail ahead, yet together they link oat flakes into an efficient web of glowing yellow tubes.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#ffd23f;--accent2:#ff7a2f;--line:rgba(255,180,120,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}.glass{background:color-mix(in srgb,#140a06 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Slime Mould</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A Petri dish with glowing yellow branching tubes connecting small oat flakes — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Agents foraging</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Slime Mould</h1><p class="intro">Set sensor angle, turn rate and how long trails last. Shuffle the food or restore the &#x27;city&#x27; layout. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-angle">Sensor angle<output for="c-angle"></output></label><input type="range" id="c-angle" min="0.15" max="1.4" step="0.01" value="0.6"></div><div class="ctl"><label for="c-turn">Turn rate<output for="c-turn"></output></label><input type="range" id="c-turn" min="0.1" max="1" step="0.01" value="0.45"></div><div class="ctl"><label for="c-decay">Trail kept per tick<output for="c-decay"></output></label><input type="range" id="c-decay" min="0.8" max="0.98" step="0.005" value="0.92"></div><div class="ctl"><label for="c-speed">Step length<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.5" max="2" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="shuffle">Shuffle food</button><button class="btn btn-ghost" data-action="cities">City layout</button><button class="btn btn-ghost" data-action="reset">Restart</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Lower the trail kept per tick to 0.85: only the strongest highways survive.</p>
+<p class="note">This is the agent-based model introduced by Jeff Jones: particles sense and deposit a trail that diffuses and decays. It reproduces Physarum&#x27;s network shapes but not its biochemistry or its timescale of hours.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "slime-mold", "controls": [{"id": "angle", "label": "Sensor angle", "min": 0.15, "max": 1.4, "step": 0.01, "value": 0.6}, {"id": "turn", "label": "Turn rate", "min": 0.1, "max": 1, "step": 0.01, "value": 0.45}, {"id": "decay", "label": "Trail kept per tick", "min": 0.8, "max": 0.98, "step": 0.005, "value": 0.92}, {"id": "speed", "label": "Step length", "min": 0.5, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Agents spread out and link the oat flakes.", "set": {"angle": 0.6, "turn": 0.45, "decay": 0.92}, "action": "cities"}, {"text": "Faster decay: only the busiest routes remain.", "set": {"decay": 0.86}}, {"text": "Wider sensors: bolder, looping network.", "set": {"angle": 1.1, "decay": 0.92}}, {"text": "New food layout: the network rebuilds.", "set": {"angle": 0.6}, "action": "shuffle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

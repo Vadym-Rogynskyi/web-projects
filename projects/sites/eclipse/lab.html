@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse — Lab</title>
+<meta name="description" content="The interactive lab for Eclipse: See the Moon&#x27;s shadow cones reach out across space and land on Earth. Move the Moon between its nearest and farthest points and watch a total eclipse turn into a ring of fire, with a live view of the sky from the centre of the shadow.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eclipse — Lab">
+<meta property="og:description" content="The interactive lab for Eclipse: See the Moon&#x27;s shadow cones reach out across space and land on Earth. Move the Moon between its nearest and farthest points and watch a total eclipse turn into a ring of fire, with a live view of the sky from the centre of the shadow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd36e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd36e;--accent2:#9fd8ff;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Eclipse</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="The Moon casting a dark cone-shaped shadow onto the day side of Earth, with an inset showing the Sun covered by a black disc ringed by corona — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Shadow geometry live</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Eclipse</h1><p class="intro">Set the Moon&#x27;s distance and how far its path passes from the Sun–Earth line. Jump to perigee or apogee. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-dist">Moon distance<output for="c-dist"></output></label><input type="range" id="c-dist" min="356000" max="407000" step="500" value="363000"></div><div class="ctl"><label for="c-offset">Path offset<output for="c-offset"></output></label><input type="range" id="c-offset" min="-1.5" max="1.5" step="0.05" value="0"></div><div class="ctl"><label for="c-speed">Sweep speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0" max="3" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="perigee">Perigee (closest)</button><button class="btn btn-ghost" data-action="apogee">Apogee (farthest)</button><button class="btn btn-ghost" data-action="center">Centre the path</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set the distance to about 380,000 km: the umbra&#x27;s tip just grazes Earth. That&#x27;s a rare hybrid eclipse.</p>
+<p class="note">Sizes and distances of the Sun, Moon and Earth are real, but the Earth–Moon distance is drawn compressed. Shadow widths assume the shadow falls straight onto Earth; real paths are wider where it strikes at an angle.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "eclipse", "controls": [{"id": "dist", "label": "Moon distance", "min": 356000, "max": 407000, "step": 500, "value": 363000, "unit": "km"}, {"id": "offset", "label": "Path offset", "min": -1.5, "max": 1.5, "step": 0.05, "value": 0}, {"id": "speed", "label": "Sweep speed", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Moon near perigee: a total eclipse.", "set": {"dist": 358000, "offset": 0}, "action": "center"}, {"text": "Moon near apogee: the shadow falls short. A ring of fire.", "set": {"dist": 405000}}, {"text": "Halfway: a hybrid eclipse, total only where Earth bulges closest.", "set": {"dist": 380000}}, {"text": "Off-centre: only a partial eclipse.", "set": {"dist": 362000, "offset": 1.2}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

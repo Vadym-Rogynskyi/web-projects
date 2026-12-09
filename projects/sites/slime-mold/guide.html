@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slime Mould — Guide</title>
+<meta name="description" content="Positive feedback, decay and networks without a brain.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slime Mould — Guide">
+<meta property="og:description" content="Positive feedback, decay and networks without a brain.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#ffd23f;--accent2:#ff7a2f;--line:rgba(255,180,120,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}.glass{background:color-mix(in srgb,#140a06 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Slime Mould</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>How a slime mould computes</h1><p>Positive feedback, decay and networks without a brain.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A Petri dish with glowing yellow branching tubes connecting small oat flakes" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">What Physarum is</a><a href="#s1">Reinforce and prune</a><a href="#s2">Uses in engineering</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">What Physarum is</h2><p>Despite the name, slime moulds aren&#x27;t fungi. Physarum polycephalum is an amoeba-like protist that grows as one huge cell with millions of nuclei.</p><p>It moves by rhythmic contractions that pump cytoplasm back and forth through its tubes.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Reinforce and prune</h2><p>Tubes carrying a lot of flow thicken, and unused ones shrink. This simple rule turns a messy exploratory web into an efficient network.</p><p>The agent model captures the same idea: popular trails get more deposits, while quiet ones evaporate.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Uses in engineering</h2><p>Physarum-inspired algorithms have been explored for designing road, rail and communication networks.</p><p>Researchers have even used it to map the faint cosmic web of gas between galaxies.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Physarum polycephalum</dt><dd>A yellow slime mould often used in experiments.</dd></div><div class="surface"><dt>Chemoattractant</dt><dd>A chemical that organisms move toward.</dd></div><div class="surface"><dt>Agent-based model</dt><dd>A simulation of many simple individuals following rules.</dd></div><div class="surface"><dt>Positive feedback</dt><dd>More use leads to more reinforcement.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is it really that bright?</summary><p>Physarum is genuinely bright yellow, but it doesn&#x27;t glow.</p></details><details><summary>How fast is a real one?</summary><p>It creeps at about a centimetre an hour.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1126/science.1177894" rel="noopener">Tero, A. et al. (2010), Rules for biologically inspired adaptive network design, Science</a></li><li><a href="https://en.wikipedia.org/wiki/Slime_mold" rel="noopener">Wikipedia — Slime mold</a></li><li><a href="https://en.wikipedia.org/wiki/Physarum_polycephalum" rel="noopener">Wikipedia — Physarum polycephalum</a></li></ul><p class="note">This is the agent-based model introduced by Jeff Jones: particles sense and deposit a trail that diffuses and decays. It reproduces Physarum&#x27;s network shapes but not its biochemistry or its timescale of hours.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Slime Mould</a>
+<p style="margin-top:16px;max-width:40ch">Tens of thousands of agents mimic the slime mould Physarum polycephalum crawling across a Petri dish. Each one only sniffs a chemical trail ahead, yet together they link oat flakes into an efficient web of glowing yellow tubes.</p>
+<p class="note" style="margin-top:18px">This is the agent-based model introduced by Jeff Jones: particles sense and deposit a trail that diffuses and decays. It reproduces Physarum&#x27;s network shapes but not its biochemistry or its timescale of hours.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1126/science.1177894" rel="noopener">Tero, A. et al. (2010), Rules for biologically inspired adaptive network design, Science</a></li><li><a href="https://en.wikipedia.org/wiki/Slime_mold" rel="noopener">Wikipedia — Slime mold</a></li><li><a href="https://en.wikipedia.org/wiki/Physarum_polycephalum" rel="noopener">Wikipedia — Physarum polycephalum</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../chladni/">← Chladni Plate</a><a class="chip" href="../dna/">DNA →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "slime-mold", "controls": [{"id": "angle", "label": "Sensor angle", "min": 0.15, "max": 1.4, "step": 0.01, "value": 0.6}, {"id": "turn", "label": "Turn rate", "min": 0.1, "max": 1, "step": 0.01, "value": 0.45}, {"id": "decay", "label": "Trail kept per tick", "min": 0.8, "max": 0.98, "step": 0.005, "value": 0.92}, {"id": "speed", "label": "Step length", "min": 0.5, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Agents spread out and link the oat flakes.", "set": {"angle": 0.6, "turn": 0.45, "decay": 0.92}, "action": "cities"}, {"text": "Faster decay: only the busiest routes remain.", "set": {"decay": 0.86}}, {"text": "Wider sensors: bolder, looping network.", "set": {"angle": 1.1, "decay": 0.92}}, {"text": "New food layout: the network rebuilds.", "set": {"angle": 0.6}, "action": "shuffle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat — Every heartbeat is a wave of electricity rolling across muscle. Break the wave, and it spins.</title>
+<meta name="description" content="A living sheet of heart muscle in 3D. A pacemaker sends tidy electrical waves across it about seventy times a minute; break one and it curls into a spiral that races around on its own, like a dangerous arrhythmia, until a shock resets it.">
+<meta name="theme-color" content="#1a0b10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heartbeat — Every heartbeat is a wave of electricity rolling across muscle. Break the wave, and it spins.">
+<meta property="og:description" content="A living sheet of heart muscle in 3D. A pacemaker sends tidy electrical waves across it about seventy times a minute; break one and it curls into a spiral that races around on its own, like a dangerous arrhythmia, until a shock resets it.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#1a0b10;--surface:#2a1219;--ink:#ffeef2;--muted:#d1a2ae;--accent:#ff5c8a;--accent2:#ffe08a;--line:rgba(255,170,190,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#24000a}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Heartbeat</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">The electricity of the heart</span>
+<h1>Heartbeat</h1>
+<p class="tagline">Every heartbeat is a wave of electricity rolling across muscle. Break the wave, and it spins.</p>
+<p class="desc">A living sheet of heart muscle in 3D. A pacemaker sends tidy electrical waves across it about seventy times a minute; break one and it curls into a spiral that races around on its own, like a dangerous arrhythmia, until a shock resets it.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Tissue beating</span><span class="chip">Living Systems</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A curved sheet of red tissue with a bright yellow spiral wave of electrical activity turning across it" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Re-entrant spiral wave</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Bright yellow is excited tissue; dark red is ready to fire; bluish is still recovering. The yellow sphere is the pacemaker.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;pace&quot;: 1, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;reset&quot;}'>
+<span class="kicker">Chapter 1</span><h2>Normal rhythm</h2><p>The pacemaker on the left fires about seventy times a minute, and each wave sweeps across the tissue in order.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 0.6}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Refractory tissue</h2><p>Behind each wave, the muscle needs time to recover before it can fire again. That&#x27;s what keeps waves moving forward.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: &quot;break&quot;}'>
+<span class="kicker">Chapter 3</span><h2>A broken wave</h2><p>If part of a wave is blocked, its free end curls around into a spiral.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Re-entry</h2><p>The spiral keeps re-exciting the tissue it just left, much faster than the pacemaker. In a real heart this is ventricular tachycardia.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: &quot;shock&quot;}'>
+<span class="kicker">Chapter 5</span><h2>Defibrillation</h2><p>A strong shock excites everything at once. When the tissue recovers together, the spiral is gone and the pacemaker takes over again.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A curved sheet of red tissue with a bright yellow spiral wave of electrical activity turning across it"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">A wave, not a squeeze</span><p class="big reveal" style="margin-top:18px">Your heart beats because <em>an electrical wave sweeps through it.</em></p></div><div class="text reveal"><p>Each heartbeat starts in the sinoatrial node, a small patch of pacemaker cells. The electrical signal spreads cell to cell, and muscle contracts as the wave passes.</p><p>After firing, each cell has a refractory period when it cannot fire again. Normally that stops waves from turning back. But if a wave is broken, by scar tissue for instance, its end can curl into a spiral, re-exciting the tissue over and over.</p><p>Spiral waves like this are thought to underlie dangerous arrhythmias such as ventricular tachycardia, and breaking up into many small spirals is one picture of fibrillation.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~60–100</strong><span>resting heartbeats per minute</span></div><div class="stat"><strong>1</strong><span>pacemaker node starting each normal beat</span></div><div class="stat"><strong>~0.5 m/s</strong><span>speed of a wave through ventricular muscle</span></div><div class="stat"><strong>1</strong><span>shock to reset a spiral</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Every heartbeat is a wave of electricity rolling across muscle. Break the wave, and it spins.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Excitable tissue</h3><p>Each point fires when its neighbour does, then rests.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Pacemaker</h3><p>A natural pacemaker sends regular waves.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Spiral waves</h3><p>Break a wave and it becomes a self-sustaining spiral.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Defibrillate</h3><p>Reset the whole sheet with one shock.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Break the rhythm</h2><p>Turn the pacemaker off, break a wave, shock the tissue and change speed.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Heartbeat</a>
+<p style="margin-top:16px;max-width:40ch">A living sheet of heart muscle in 3D. A pacemaker sends tidy electrical waves across it about seventy times a minute; break one and it curls into a spiral that races around on its own, like a dangerous arrhythmia, until a shock resets it.</p>
+<p class="note" style="margin-top:18px">The tissue follows the Barkley model, a simplified mathematical &#x27;excitable medium&#x27; that behaves like heart muscle. Shapes, speeds and the rate readout are illustrative, not clinical.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="http://www.scholarpedia.org/article/Barkley_model" rel="noopener">Scholarpedia — Barkley model</a></li><li><a href="https://en.wikipedia.org/wiki/Electrical_conduction_system_of_the_heart" rel="noopener">Wikipedia — Cardiac conduction system</a></li><li><a href="https://en.wikipedia.org/wiki/Excitable_medium" rel="noopener">Wikipedia — Excitable medium</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../dna/">← DNA</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "heartbeat", "controls": [{"id": "pace", "label": "Pacemaker (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "speed", "label": "Simulation speed", "min": 0.3, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Normal paced rhythm.", "set": {"pace": 1, "speed": 1}, "action": "reset"}, {"text": "Break a wave: a spiral forms.", "action": "break"}, {"text": "The spiral beats faster than the pacemaker.", "set": {"speed": 1.2}}, {"text": "Shock: back to normal.", "set": {"speed": 1}, "action": "shock"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

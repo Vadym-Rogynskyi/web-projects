@@ -308,5 +308,85 @@
   "kicker": "How wind makes waves",
   "accent": "#ffc21a",
   "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "rainbow",
+  "name": "Rainbow",
+  "tagline": "Every rainbow is a circle of sunlight, bent twice and bounced once inside falling water.",
+  "description": "Follow sunlight into a single raindrop in 3D. Each colour bends by a slightly different amount, and rays pile up at about 42\u00b0 from the point opposite the Sun, which is exactly where the bow appears.",
+  "category": "Sky & Light",
+  "kicker": "Light inside a raindrop",
+  "accent": "#ffd166",
+  "accent2": "#7aa8ff"
+ },
+ {
+  "slug": "seasons",
+  "name": "Seasons",
+  "tagline": "Summer isn't about being closer to the Sun. It's about leaning toward it.",
+  "description": "Watch Earth orbit the Sun with its axis tilted 23.4\u00b0, always pointing the same way. Pick a latitude and see how day length and the height of the noon Sun change through the real calendar.",
+  "category": "Sky & Light",
+  "kicker": "Earth's tilted year",
+  "accent": "#ffb454",
+  "accent2": "#5fb4ff"
+ },
+ {
+  "slug": "eclipse",
+  "name": "Eclipse",
+  "tagline": "A cosmic coincidence: the Moon is just big enough, and just close enough, to cover the Sun.",
+  "description": "See the Moon's shadow cones reach out across space and land on Earth. Move the Moon between its nearest and farthest points and watch a total eclipse turn into a ring of fire, with a live view of the sky from the centre of the shadow.",
+  "category": "Sky & Light",
+  "kicker": "The Moon's shadow",
+  "accent": "#ffd36e",
+  "accent2": "#9fd8ff"
+ },
+ {
+  "slug": "double-slit",
+  "name": "Double Slit",
+  "tagline": "Send waves through two gaps and they cancel in some places and double in others.",
+  "description": "A wave equation solved live on a 3D surface. Waves pour through one or two slits, spread and overlap into bright and dark bands, while single 'photons' land on a screen one at a time and slowly build up the very same pattern.",
+  "category": "Physics & Matter",
+  "kicker": "Waves that interfere",
+  "accent": "#1f6feb",
+  "accent2": "#c2410c"
+ },
+ {
+  "slug": "chladni",
+  "name": "Chladni Plate",
+  "tagline": "Play a metal plate like a violin and sand draws the shape of the sound.",
+  "description": "A square metal plate vibrates in a standing wave while 16,000 grains of sand bounce around on it. They get thrown off the moving parts and come to rest on the still lines, revealing intricate patterns that change with every note.",
+  "category": "Physics & Matter",
+  "kicker": "Sound you can see",
+  "accent": "#e9c46a",
+  "accent2": "#5fb4ff"
+ },
+ {
+  "slug": "slime-mold",
+  "name": "Slime Mould",
+  "tagline": "A single cell with no brain builds transport networks worthy of a railway planner.",
+  "description": "Tens of thousands of agents mimic the slime mould Physarum polycephalum crawling across a Petri dish. Each one only sniffs a chemical trail ahead, yet together they link oat flakes into an efficient web of glowing yellow tubes.",
+  "category": "Living Systems",
+  "kicker": "A brainless network engineer",
+  "accent": "#ffd23f",
+  "accent2": "#ff7a2f"
+ },
+ {
+  "slug": "dna",
+  "name": "DNA",
+  "tagline": "Two nanometres wide, billions of letters long, copied with astonishing accuracy.",
+  "description": "A B-form DNA double helix built to true proportions in 3D, with major and minor grooves and colour-coded base pairs. Watch a helicase unzip it and each strand become a template for a brand-new copy, then introduce a mutation.",
+  "category": "Living Systems",
+  "kicker": "The double helix, to scale",
+  "accent": "#c792ff",
+  "accent2": "#ffd166"
+ },
+ {
+  "slug": "heartbeat",
+  "name": "Heartbeat",
+  "tagline": "Every heartbeat is a wave of electricity rolling across muscle. Break the wave, and it spins.",
+  "description": "A living sheet of heart muscle in 3D. A pacemaker sends tidy electrical waves across it about seventy times a minute; break one and it curls into a spiral that races around on its own, like a dangerous arrhythmia, until a shock resets it.",
+  "category": "Living Systems",
+  "kicker": "The electricity of the heart",
+  "accent": "#ff5c8a",
+  "accent2": "#ffe08a"
  }
 ]

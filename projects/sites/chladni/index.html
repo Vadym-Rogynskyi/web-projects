@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chladni Plate — Play a metal plate like a violin and sand draws the shape of the sound.</title>
+<meta name="description" content="A square metal plate vibrates in a standing wave while 16,000 grains of sand bounce around on it. They get thrown off the moving parts and come to rest on the still lines, revealing intricate patterns that change with every note.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chladni Plate — Play a metal plate like a violin and sand draws the shape of the sound.">
+<meta property="og:description" content="A square metal plate vibrates in a standing wave while 16,000 grains of sand bounce around on it. They get thrown off the moving parts and come to rest on the still lines, revealing intricate patterns that change with every note.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e9c46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#e9c46a;--accent2:#5fb4ff;--line:rgba(170,190,215,.15);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Chladni Plate</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Sound you can see</span>
+<h1>Chladni Plate</h1>
+<p class="tagline">Play a metal plate like a violin and sand draws the shape of the sound.</p>
+<p class="desc">A square metal plate vibrates in a standing wave while 16,000 grains of sand bounce around on it. They get thrown off the moving parts and come to rest on the still lines, revealing intricate patterns that change with every note.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Plate vibrating</span><span class="chip">Physics &amp; Matter</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A dark metal square plate with pale sand gathered into a symmetrical lacy pattern of lines" fetchpriority="high"><figcaption class="chip">Mode (2, 3)</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A dark metal square plate with pale sand gathered into a symmetrical lacy pattern of lines — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1787</strong><span>Chladni publishes his sound figures</span></div><div class="tile t-stat reveal"><strong>16</strong><span>modes to explore here</span></div><div class="tile t-stat reveal"><strong>1816</strong><span>Sophie Germain wins the French Academy&#x27;s prize on vibrating plates</span></div><div class="tile t-stat reveal"><strong>0</strong><span>movement along a nodal line</span></div>
+<div class="tile t-story reveal"><span class="kicker">Acoustic figures</span><p class="big">In 1787, Ernst Chladni <em>drew sound with sand.</em></p><p>Chladni, a German physicist and musician, ran a violin bow along the edge of sand-covered metal plates. The sand leapt into geometric figures, different for each note.</p><p>The patterns are nodal lines, places that stay still while the rest of the plate vibrates. Napoleon was so impressed that he funded a prize for a mathematical explanation, won by Sophie Germain.</p><p>Violin and guitar makers still use Chladni patterns to tune the tops and backs of instruments.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Pick a mode</b><span>A pattern is a sum of standing waves across the plate, set by two whole numbers.</span></li><li><b>Shake the sand</b><span>Each grain is kicked randomly by the plate&#x27;s local motion.</span></li><li><b>Let it settle</b><span>Grains near the still lines barely move, so they gather there.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>16 patterns</h3><p>Step through modes from simple crosses to dense lace.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Real-time sand</h3><p>Every grain is simulated, kicked harder where the plate moves more.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Pitch readout</h3><p>Higher modes vibrate faster, so they sound higher.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Shake strength</h3><p>Turn it up and watch the pattern sharpen.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Play the plate</h3><p>Choose a mode, shake harder or softer, flip the pattern and sprinkle fresh sand.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Chladni Plate</a>
+<p style="margin-top:16px;max-width:40ch">A square metal plate vibrates in a standing wave while 16,000 grains of sand bounce around on it. They get thrown off the moving parts and come to rest on the still lines, revealing intricate patterns that change with every note.</p>
+<p class="note" style="margin-top:18px">Plate patterns use a classic approximation for square-plate modes (sums of cosine waves), which captures their look; a real free plate&#x27;s exact shapes and pitches need more advanced equations. Sand motion is a simple random-kick model.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Ernst_Chladni" rel="noopener">Wikipedia — Ernst Chladni</a></li><li><a href="https://en.wikipedia.org/wiki/Sophie_Germain" rel="noopener">Wikipedia — Sophie Germain</a></li><li><a href="https://en.wikipedia.org/wiki/Vibrations_of_a_circular_membrane" rel="noopener">Wikipedia — Vibrations of a circular membrane</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../double-slit/">← Double Slit</a><a class="chip" href="../slime-mold/">Slime Mould →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "chladni", "controls": [{"id": "mode", "label": "Pattern", "min": 0, "max": 15, "step": 1, "value": 2}, {"id": "strength", "label": "Shaking", "min": 0.2, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "A simple mode: sand gathers on a few lines.", "set": {"mode": 0}}, {"text": "A higher note: more lines.", "set": {"mode": 5}, "action": "sprinkle"}, {"text": "Higher still: delicate lace.", "set": {"mode": 11}, "action": "sprinkle"}, {"text": "Flip the pattern family.", "action": "flip"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
