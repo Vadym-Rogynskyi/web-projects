@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Angle — One angle, repeated a thousand times, makes a flower.</title>
+<meta name="description" content="A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.">
+<meta name="theme-color" content="#fbf4e2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golden Angle — One angle, repeated a thousand times, makes a flower.">
+<meta property="og:description" content="A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d98a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fbf4e2;--surface:#fffaf0;--ink:#2b2012;--muted:#7d6c4f;--accent:#d98a00;--accent2:#c1121f;--line:rgba(43,32,18,.13);--display:'Gloock', Georgia, serif;--body:'Figtree', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:999px;--on-accent:#2b2012;--grain:.07}.surface{border-radius:28px}.hero-picture{border-radius:28px}.live-canvas,.stats,.cta{border-radius:28px}</style>
+
+</head>
+<body class="layout-stack home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Golden Angle</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">The geometry of a sunflower</span>
+<h1>Golden Angle</h1>
+<p class="tagline">One angle, repeated a thousand times, makes a flower.</p>
+<p class="desc">A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Growing seed by seed</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A sunflower head of hundreds of brown seeds arranged in interlocking spirals, ringed by yellow petals" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">θ = 137.508° · 1,200 seeds</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A sunflower head of hundreds of brown seeds arranged in interlocking spirals, ringed by yellow petals"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">In the garden</span><h3>A flower assembling itself</h3><p class="muted" style="margin:0">New seeds appear at the centre and older ones are pushed outward. Each is placed 137.5° around from the one before. Nothing else is specified, yet two families of spirals appear, and they almost always come in Fibonacci numbers.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you&#x27;ll discover</h2></div><p>The sunflower is a lesson in irrational numbers, efficient packing and the Fibonacci sequence, all in one.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>The magic angle</h3><p>137.508° divides a circle in the golden ratio. It&#x27;s the most irrational angle there is, and that&#x27;s exactly why it works.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Fragile perfection</h3><p>Change it by 0.1° and the seeds line up into gappy spokes. Plants that drift off the angle waste space.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Spiral counting</h3><p>Highlight every 21st, 34th or 55th seed to light up one family of spirals and count them yourself.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Auto-sweep</h3><p>Let the angle drift slowly through the golden angle and watch the pattern lock into place and break apart.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Leonardo of Pisa and the sunflower</span><p class="big reveal" style="margin-top:18px">Count a sunflower&#x27;s spirals and you&#x27;ll usually get <em>34 and 55</em>, or 55 and 89.</p></div>
+<div class="text reveal"><p>Fibonacci numbers (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89…) were popularised in Europe in 1202 by Leonardo of Pisa as a puzzle about rabbits. Centuries later, botanists noticed them in pine cones, pineapples, artichokes and, most strikingly, sunflower heads.</p><p>In 2016 a citizen-science project led by the Museum of Science and Industry in Manchester counted the spirals on 657 sunflowers. About four in five showed Fibonacci or closely related numbers.</p><p>Why? A growing tip sends out each new seed or leaf where there&#x27;s the most room. Repeating that rule naturally settles on the golden angle, and the golden angle produces Fibonacci spirals.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>137.508°</strong><span>the golden angle, 360° × (1 − 1/φ)</span></div><div class="stat"><strong>φ ≈ 1.618</strong><span>the golden ratio, the limit of Fibonacci ratios</span></div><div class="stat"><strong>657</strong><span>sunflowers counted in the 2016 Turing Sunflower experiment</span></div><div class="stat"><strong>~80%</strong><span>of those showed Fibonacci-type spiral counts</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>Vogel&#x27;s model in three lines</h2></div><p>In 1979 Helmut Vogel showed that two simple formulas reproduce a sunflower head.</p></div>
+<div class="steps"><div class="step reveal"><h3>Turn</h3><p>Seed n is placed at angle n × 137.508°, so each new seed is turned the golden angle from the last.</p></div><div class="step reveal"><h3>Spread</h3><p>Its distance from the centre is c × √n. The square root keeps the seeds equally dense from centre to rim.</p></div><div class="step reveal"><h3>Look</h3><p>Your eye links neighbouring seeds into spirals. The counts are the denominators of fractions that approximate the angle.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Break the flower, then fix it</h2><p>Drag the angle off golden and watch the spokes appear. Then snap it back.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Golden Angle</a>
+<p style="margin-top:16px;max-width:40ch">A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.</p>
+<p class="note" style="margin-top:18px">The flower follows Helmut Vogel&#x27;s 1979 mathematical model of seed placement. Real sunflowers vary, and the plant growth mechanisms behind the pattern are still being studied.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1016/0025-5564(79)90080-4" rel="noopener">Vogel, H. (1979), A better way to construct the sunflower head, Mathematical Biosciences</a></li><li><a href="https://doi.org/10.1098/rsos.160091" rel="noopener">Swinton, J. et al. (2016), Novel Fibonacci and non-Fibonacci structure in the sunflower, Royal Society Open Science</a></li><li><a href="https://doi.org/10.1103/PhysRevLett.68.2098" rel="noopener">Douady, S. &amp; Couder, Y. (1992), Phyllotaxis as a physical self-organized growth process, Physical Review Letters</a></li><li><a href="https://en.wikipedia.org/wiki/Golden_angle" rel="noopener">Wikipedia — Golden angle</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../turing-skins/">← Turing Skins</a><a class="chip" href="../chaos-garden/">Chaos Garden →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "golden-angle", "controls": [{"id": "angle", "label": "Divergence angle", "min": 137, "max": 138.2, "step": 0.001, "value": 137.508, "unit": "\u00b0"}, {"id": "seeds", "label": "Seeds", "min": 50, "max": 2000, "step": 10, "value": 1200}, {"id": "highlight", "label": "Highlight every n-th seed", "min": 0, "max": 89, "step": 1, "value": 0}, {"id": "petals", "label": "Petals (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "sweep", "label": "Auto-sweep (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "The golden angle: seeds pack perfectly, with no wasted space.", "action": "golden", "set": {"highlight": 0, "sweep": 0}}, {"text": "Highlighting every 34th seed reveals one family of 34 spirals.", "set": {"highlight": 34}}, {"text": "Every 55th seed reveals the other family, winding the opposite way.", "set": {"highlight": 55}}, {"text": "Just 0.3\u00b0 off the golden angle: gaps and spokes appear.", "set": {"highlight": 0, "angle": 137.8}}, {"text": "Exactly 137.0\u00b0: the seeds collapse into straight arms.", "set": {"angle": 137.0}}, {"text": "Auto-sweep: watch the pattern lock in as it passes through golden.", "set": {"sweep": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

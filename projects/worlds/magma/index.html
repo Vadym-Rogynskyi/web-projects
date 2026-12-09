@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="Magma is an illustrated field guide to how volcanologists listen for change. Every signal and diagram here is simulated, not live monitoring.">
+  <title>Magma — An observatory, imagined</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #171916;
+      --ink-soft: #20221e;
+      --paper: #f1ede4;
+      --muted: #aaa89f;
+      --faint: #75766f;
+      --rule: rgba(241, 237, 228, .15);
+      --ember: #f16b47;
+      --ember-light: #ff9a6e;
+      --sulfur: #d2c58b;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --wrap: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--sulfur); outline-offset: 4px; border-radius: 2px; }
+    .skip-link { position: fixed; z-index: 20; top: .75rem; left: .75rem; transform: translateY(-180%); padding: .75rem 1rem; color: var(--ink); background: var(--paper); }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(var(--wrap), calc(100% - 3rem)); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .masthead-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 700 .95rem var(--mono); letter-spacing: .17em; text-transform: uppercase; }
+    .mark { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--ember); border-radius: 50%; color: var(--ember-light); font: 400 1rem var(--serif); letter-spacing: 0; }
+    .nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.4rem); }
+    .nav a { color: #c2c0b8; text-decoration: none; font: 500 .67rem var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s ease; }
+    .nav a:hover { color: var(--ember-light); }
+    .hero { position: relative; overflow: hidden; padding: clamp(5.5rem, 11vw, 10.5rem) 0 5.5rem; border-bottom: 1px solid var(--rule); }
+    .hero::before { content: ""; position: absolute; width: min(58vw, 700px); aspect-ratio: 1; right: -12%; top: -34%; border: 1px solid rgba(241,107,71,.12); border-radius: 50%; box-shadow: 0 0 0 54px rgba(241,107,71,.025), 0 0 0 108px rgba(241,107,71,.02), 0 0 0 162px rgba(241,107,71,.015); pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.5rem; color: var(--ember-light); font: 500 .68rem var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: block; width: 24px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 780px; margin-bottom: 1.25rem; font: 400 clamp(4.1rem, 11vw, 9rem)/.9 var(--serif); letter-spacing: -.075em; }
+    h1 em { color: var(--ember-light); font-weight: 400; }
+    .hero-copy { max-width: 535px; color: #c5c1b7; font: 400 clamp(1rem, 1.55vw, 1.2rem)/1.65 var(--sans); }
+    .hero-lower { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: 3.5rem; }
+    .notice { display: inline-flex; align-items: center; gap: .65rem; padding: .62rem .82rem; border: 1px solid rgba(241,107,71,.42); color: #ffd7c9; font: 500 .67rem var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+    .notice-dot { width: 7px; height: 7px; background: var(--ember); border-radius: 50%; box-shadow: 0 0 10px rgba(241,107,71,.65); }
+    .hero-index { color: var(--faint); font: .68rem var(--mono); letter-spacing: .1em; text-align: right; text-transform: uppercase; }
+    .section { padding: clamp(4.5rem, 9vw, 8rem) 0; border-bottom: 1px solid var(--rule); }
+    .section-head { display: grid; grid-template-columns: minmax(170px, .65fr) 1.35fr; gap: 2rem; margin-bottom: 3rem; }
+    .section-kicker { padding-top: .35rem; color: var(--ember-light); font: 500 .67rem var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .section-title { max-width: 700px; margin-bottom: .8rem; font: 400 clamp(2.35rem, 5.5vw, 4.75rem)/1.02 var(--serif); letter-spacing: -.055em; }
+    .section-intro { max-width: 565px; margin-bottom: 0; color: #b7b5ac; line-height: 1.7; }
+    .instrument-panel { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(265px, .75fr); border: 1px solid var(--rule); background: var(--ink-soft); }
+    .chart-area { min-width: 0; padding: clamp(1.2rem, 3vw, 2rem); border-right: 1px solid var(--rule); }
+    .panel-top { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.7rem; }
+    .panel-label { margin-bottom: .38rem; color: var(--muted); font: .65rem var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .channel-title { margin: 0; font: 400 1.55rem var(--serif); }
+    .sim-tag { display: inline-flex; align-items: center; gap: .45rem; flex: 0 0 auto; padding: .45rem .55rem; border: 1px solid rgba(210,197,139,.36); color: var(--sulfur); font: .59rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .sim-tag::before { content: ""; width: 5px; height: 5px; background: var(--sulfur); border-radius: 50%; }
+    .chart-wrap { position: relative; border: 1px solid rgba(241,237,228,.08); background-color: #1a1c18; background-image: linear-gradient(rgba(241,237,228,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(241,237,228,.045) 1px, transparent 1px); background-size: 100% 25%, 12.5% 100%; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; min-height: 190px; }
+    .trace { fill: none; stroke: var(--ember); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px rgba(241,107,71,.35)); }
+    .trace-glow { fill: none; stroke: var(--ember); stroke-width: 8; opacity: .09; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .trace-sweep { fill: none; stroke: var(--ember-light); stroke-width: 1; stroke-dasharray: 4 20; animation: sweep 4s linear infinite; opacity: .72; vector-effect: non-scaling-stroke; }
+    @keyframes sweep { to { stroke-dashoffset: -96; } }
+    .chart-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: .8rem; color: var(--faint); font: .61rem var(--mono); letter-spacing: .04em; }
+    .chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.45rem; }
+    .control-label { width: 100%; margin: 0 0 .2rem; color: var(--muted); font: .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .control-button { min-height: 40px; padding: .55rem .72rem; border: 1px solid var(--rule); border-radius: 0; background: transparent; color: #c8c5bd; font: .65rem var(--mono); cursor: pointer; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+    .control-button:hover { border-color: var(--ember); color: var(--paper); }
+    .control-button[aria-pressed="true"] { border-color: var(--ember); background: rgba(241,107,71,.11); color: var(--ember-light); }
+    .pause-button { margin-left: auto; color: var(--sulfur); }
+    .pause-button[aria-pressed="true"] { border-color: var(--sulfur); background: rgba(210,197,139,.09); color: var(--sulfur); }
+    .panel-aside { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.3rem, 3vw, 2rem); }
+    .aside-number { color: var(--ember-light); font: 400 3rem/.95 var(--serif); letter-spacing: -.06em; }
+    .aside-label { margin: .55rem 0 1.5rem; color: var(--muted); font: .63rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .aside-copy { max-width: 260px; margin: 0; color: #c4c1b8; font: 400 1.12rem/1.55 var(--serif); }
+    .aside-note { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--faint); font: .65rem/1.6 var(--mono); }
+    .sensor-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sensor-card { min-height: 260px; padding: 1.6rem 1.45rem 1.8rem; }
+    .sensor-card + .sensor-card { border-left: 1px solid var(--rule); }
+    .sensor-icon { width: 50px; height: 50px; margin-bottom: 2.1rem; color: var(--ember-light); }
+    .sensor-index { float: right; color: var(--faint); font: .64rem var(--mono); }
+    .sensor-card h3 { margin-bottom: .75rem; font: 400 1.55rem var(--serif); }
+    .sensor-card p { max-width: 300px; margin: 0; color: #aaa89f; font-size: .88rem; line-height: 1.7; }
+    .schematic { overflow: hidden; border: 1px solid var(--rule); background: #1d201b; }
+    .schematic svg { display: block; width: 100%; height: auto; }
+    .schematic-caption { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border-top: 1px solid var(--rule); color: var(--muted); font: .62rem/1.5 var(--mono); letter-spacing: .045em; text-transform: uppercase; }
+    .schematic-caption span:last-child { color: var(--sulfur); text-align: right; }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: notes; }
+    .insight { padding-top: 1rem; border-top: 1px solid var(--rule); counter-increment: notes; }
+    .insight::before { content: "0" counter(notes); display: block; margin-bottom: 1.8rem; color: var(--ember-light); font: .66rem var(--mono); }
+    .insight h3 { margin-bottom: .65rem; font: 400 1.35rem var(--serif); }
+    .insight p { margin: 0; color: #aaa89f; font-size: .85rem; line-height: 1.7; }
+    .closing { display: grid; grid-template-columns: .65fr 1.35fr; gap: 2rem; padding: clamp(4.5rem, 9vw, 8rem) 0; }
+    .closing h2 { max-width: 700px; margin-bottom: 1rem; font: 400 clamp(2.4rem, 5vw, 4.4rem)/1.02 var(--serif); letter-spacing: -.055em; }
+    .closing-copy { max-width: 640px; color: #b7b5ac; line-height: 1.75; }
+    .source-link { display: inline-flex; align-items: center; gap: .55rem; margin-top: .6rem; color: var(--ember-light); font: .68rem var(--mono); letter-spacing: .04em; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .source-link:hover { color: var(--paper); }
+    .source-link svg { width: 13px; height: 13px; }
+    footer { border-top: 1px solid var(--rule); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; color: var(--faint); font: .61rem/1.6 var(--mono); letter-spacing: .04em; }
+    .footer-inner p { margin: 0; }
+    .footer-warning { color: var(--sulfur); text-align: right; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--wrap), calc(100% - 2rem)); }
+      .masthead-inner { min-height: 64px; gap: 1rem; }
+      .nav { gap: .9rem; }
+      .nav a { font-size: .58rem; letter-spacing: .055em; }
+      .hero { padding-top: 5.2rem; }
+      .hero-lower { align-items: start; flex-direction: column; margin-top: 2.4rem; }
+      .hero-index { text-align: left; }
+      .section-head, .closing { grid-template-columns: 1fr; gap: 1rem; }
+      .section-head { margin-bottom: 2rem; }
+      .instrument-panel { grid-template-columns: 1fr; }
+      .chart-area { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .panel-aside { min-height: 220px; }
+      .sensor-card { min-height: 290px; padding-inline: 1rem; }
+      .sensor-card p { font-size: .8rem; }
+      .sensor-icon { margin-bottom: 1.5rem; }
+    }
+    @media (max-width: 520px) {
+      .wordmark { font-size: .8rem; letter-spacing: .12em; }
+      .mark { width: 24px; height: 24px; }
+      .nav { gap: .7rem; }
+      .nav a { font-size: .53rem; }
+      .sensor-grid { grid-template-columns: 1fr; }
+      .sensor-card { min-height: 0; padding: 1.3rem 0 1.5rem; }
+      .sensor-card + .sensor-card { border-left: 0; border-top: 1px solid var(--rule); }
+      .sensor-icon { margin: 0 0 1rem; }
+      .sensor-card h3 { margin-bottom: .45rem; }
+      .sensor-card p { max-width: 440px; }
+      .insight-grid { grid-template-columns: 1fr; gap: 1.7rem; }
+      .insight::before { margin-bottom: .9rem; }
+      .schematic-caption { font-size: .55rem; }
+      .footer-inner { flex-direction: column; }
+      .footer-warning { text-align: left; }
+      .pause-button { margin-left: 0; }
+      .chart-foot { font-size: .54rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .trace-sweep { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Magma, home"><span class="mark" aria-hidden="true">M</span><span>Magma</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#signals">Signals</a>
+        <a href="#beneath">Beneath</a>
+        <a href="#reading">Field notes</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">A volcanology observatory, imagined</p>
+        <h1 id="hero-title">The ground<br>is never <em>silent.</em></h1>
+        <p class="hero-copy">A field guide to the subtle signs volcanologists watch for—and the many instruments that help make sense of a restless volcano.</p>
+        <div class="hero-lower">
+          <div class="notice"><span class="notice-dot" aria-hidden="true"></span>Simulation only · Not live monitoring</div>
+          <div class="hero-index">An educational instrument panel<br>All signals and visuals are illustrative</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signals" aria-labelledby="signals-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">01 / Listening posts</div>
+          <div>
+            <h2 class="section-title" id="signals-title">Read a signal.<br>Not a prediction.</h2>
+            <p class="section-intro">Volcano observatories combine different kinds of observation. Explore these invented traces as a visual prompt—not as evidence of any real volcano’s activity.</p>
+          </div>
+        </div>
+        <div class="instrument-panel">
+          <div class="chart-area">
+            <div class="panel-top">
+              <div>
+                <p class="panel-label">Illustrative trace / no units</p>
+                <h3 class="channel-title" id="channel-title">Earthquake activity</h3>
+              </div>
+              <span class="sim-tag">Simulated data</span>
+            </div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 720 230" role="img" aria-labelledby="trace-title trace-desc" preserveAspectRatio="none">
+                <title id="trace-title">Simulated earthquake activity trace</title>
+                <desc id="trace-desc">An invented, animated line illustrating a possible signal pattern. It is not a measured data series.</desc>
+                <path class="trace-glow" id="trace-glow" d="M0 122 L35 121 L58 123 L85 119 L110 125 L139 121 L168 124 L190 120 L214 126 L238 119 L256 129 L269 102 L278 142 L288 75 L298 163 L308 105 L317 135 L327 91 L339 147 L351 117 L368 124 L391 122 L413 125 L435 120 L457 126 L481 118 L503 124 L527 121 L550 123 L571 120 L593 125 L617 119 L639 123 L663 120 L689 124 L720 121"/>
+                <path class="trace" id="trace" d="M0 122 L35 121 L58 123 L85 119 L110 125 L139 121 L168 124 L190 120 L214 126 L238 119 L256 129 L269 102 L278 142 L288 75 L298 163 L308 105 L317 135 L327 91 L339 147 L351 117 L368 124 L391 122 L413 125 L435 120 L457 126 L481 118 L503 124 L527 121 L550 123 L571 120 L593 125 L617 119 L639 123 L663 120 L689 124 L720 121"/>
+                <path class="trace-sweep" id="trace-sweep" d="M0 122 L35 121 L58 123 L85 119 L110 125 L139 121 L168 124 L190 120 L214 126 L238 119 L256 129 L269 102 L278 142 L288 75 L298 163 L308 105 L317 135 L327 91 L339 147 L351 117 L368 124 L391 122 L413 125 L435 120 L457 126 L481 118 L503 124 L527 121 L550 123 L571 120 L593 125 L617 119 L639 123 L663 120 L689 124 L720 121"/>
+              </svg>
+            </div>
+            <div class="chart-foot"><span>Conceptual waveform · not to scale</span><span>Time →</span></div>
+            <div class="chart-controls" role="group" aria-label="Choose an illustrative signal">
+              <p class="control-label">Change the simulated channel</p>
+              <button class="control-button channel-button" type="button" data-channel="quake" aria-pressed="true">Earthquakes</button>
+              <button class="control-button channel-button" type="button" data-channel="ground" aria-pressed="false">Ground motion</button>
+              <button class="control-button channel-button" type="button" data-channel="gas" aria-pressed="false">Volcanic gas</button>
+              <button class="control-button pause-button" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause trace animation">Pause trace</button>
+            </div>
+            <p class="sr-only" id="channel-announcement" aria-live="polite">Showing simulated earthquake activity. No real measurements.</p>
+          </div>
+          <aside class="panel-aside" aria-label="How to interpret the illustration">
+            <div>
+              <div class="aside-number" aria-hidden="true">≠</div>
+              <p class="aside-label">A line is not a forecast</p>
+              <p class="aside-copy">One signal alone cannot tell the whole story. Scientists look for patterns across observations and in a volcano’s own context.</p>
+            </div>
+            <p class="aside-note">This panel has no sensors, field connection, or live data feed. Every changing trace is generated in your browser as an illustration.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sensors-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">02 / The toolkit</div>
+          <div>
+            <h2 class="section-title" id="sensors-title">Different instruments.<br>Different clues.</h2>
+            <p class="section-intro">A network of complementary methods can help scientists notice change. These descriptions are general; the miniature marks below are decorative, not real instrument data.</p>
+          </div>
+        </div>
+        <div class="sensor-grid">
+          <article class="sensor-card">
+            <span class="sensor-index">METHOD / 01</span>
+            <svg class="sensor-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <path d="M5 27h9l5-14 9 27 7-21 5 8h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="26" r="22" stroke="currentColor" stroke-opacity=".35"/>
+            </svg>
+            <h3>Earthquakes</h3>
+            <p>Seismometers record ground vibrations. A change in earthquake activity is one sign scientists may examine when assessing unrest.</p>
+          </article>
+          <article class="sensor-card">
+            <span class="sensor-index">METHOD / 02</span>
+            <svg class="sensor-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <path d="M8 38c5-8 10-8 15 0s10 8 15 0 8-7 9-6M8 28c5-8 10-8 15 0s10 8 15 0 8-7 9-6M8 18c5-8 10-8 15 0s10 8 15 0 8-7 9-6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+              <circle cx="26" cy="26" r="22" stroke="currentColor" stroke-opacity=".35"/>
+            </svg>
+            <h3>Ground shape</h3>
+            <p>Surveying tools track whether the surface shifts or swells. Deformation is interpreted alongside other observations, not in isolation.</p>
+          </article>
+          <article class="sensor-card">
+            <span class="sensor-index">METHOD / 03</span>
+            <svg class="sensor-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <path d="M26 43V26m0 0c-8-1-12-6-11-15 8 0 13 4 13 12m-2 4c1-8 6-12 15-11 0 8-4 13-12 13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="26" r="22" stroke="currentColor" stroke-opacity=".35"/>
+            </svg>
+            <h3>Volcanic gas</h3>
+            <p>Scientists measure the emission rate and chemistry of volcanic gases for clues to processes occurring within a volcano.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beneath" aria-labelledby="beneath-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">03 / A cutaway, imagined</div>
+          <div>
+            <h2 class="section-title" id="beneath-title">A simplified view<br>below the surface.</h2>
+            <p class="section-intro">Signals begin in different places and are gathered in different ways. This schematic is a conceptual illustration, not a map of a real volcano or a depiction of measured conditions.</p>
+          </div>
+        </div>
+        <figure class="schematic" style="margin:0">
+          <svg viewBox="0 0 1120 455" role="img" aria-labelledby="cutaway-title cutaway-desc">
+            <title id="cutaway-title">Illustrative cutaway of a volcano and monitoring concepts</title>
+            <desc id="cutaway-desc">A stylized mountain with a conceptual magma chamber, a surface seismometer, ground movement marks, and a gas plume. All are schematic and do not represent a real volcano or live measurements.</desc>
+            <defs>
+              <linearGradient id="mountain-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65584c"/><stop offset="1" stop-color="#30332c"/></linearGradient>
+              <radialGradient id="magma-fill"><stop offset="0" stop-color="#f16b47" stop-opacity=".56"/><stop offset="1" stop-color="#f16b47" stop-opacity=".04"/></radialGradient>
+              <pattern id="strata" width="26" height="18" patternUnits="userSpaceOnUse"><path d="M0 16 Q8 11 16 16 T32 16" fill="none" stroke="#eee7d7" stroke-opacity=".08" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="1120" height="455" fill="#1d201b"/>
+            <path d="M0 267 Q170 252 319 267 T634 263 T936 268 T1120 260 V455 H0Z" fill="#242620"/>
+            <path d="M0 267 Q170 252 319 267 T634 263 T936 268 T1120 260 V455 H0Z" fill="url(#strata)"/>
+            <path d="M178 267 L322 190 L385 128 L444 146 L504 82 L554 127 L604 187 L703 267Z" fill="url(#mountain-fill)" stroke="#8c7965" stroke-opacity=".55" stroke-width="1.5"/>
+            <path d="M385 128L444 146L504 82L554 127L566 154L532 137L502 111L468 153L437 169L409 158Z" fill="#d8d0c2" fill-opacity=".72"/>
+            <path d="M178 267 L322 190 L385 128 L444 146 L504 82 L554 127 L604 187 L703 267Z" fill="url(#strata)"/>
+            <path d="M501 96 C495 157 481 185 485 226 C487 250 499 263 515 270" fill="none" stroke="#f16b47" stroke-opacity=".65" stroke-width="3"/>
+            <ellipse cx="515" cy="334" rx="108" ry="44" fill="url(#magma-fill)" stroke="#f16b47" stroke-opacity=".62" stroke-width="1.2"/>
+            <path d="M485 337c13-14 26-14 39 0s26 14 39 0" fill="none" stroke="#ff9a6e" stroke-width="1.5" stroke-opacity=".85"/>
+            <g stroke="#d2c58b" fill="none" stroke-width="1.25">
+              <path d="M325 256v-45m-13 45h26m-18-4 5-15 5 15m-14-26h22"/>
+              <path d="M311 203h29M316 198v-8m19 13v-8" stroke-dasharray="2 4"/>
+              <path d="M638 223c10-8 10-14 20-22m-15 31c12-8 14-15 25-23m-34 34c11-6 17-14 27-21" stroke-opacity=".65"/>
+            </g>
+            <g fill="#e9e2d4" font-family="monospace" font-size="12" letter-spacing="1.2">
+              <text x="255" y="184">SEISMIC STATION</text>
+              <text x="652" y="208">SURFACE CHANGE</text>
+              <text x="505" y="390">CONCEPTUAL MAGMA</text>
+              <text x="503" y="407">NOT TO SCALE</text>
+            </g>
+            <g stroke="#f16b47" stroke-opacity=".7" stroke-width="1" fill="none">
+              <path d="M339 190L370 166"/><path d="M670 215L640 235"/><path d="M544 381L536 365"/>
+            </g>
+            <g fill="#aaa89f" font-family="monospace" font-size="10" letter-spacing="1.5">
+              <text x="30" y="42">FIELD SCHEMATIC / ILLUSTRATIVE ONLY</text>
+              <text x="920" y="420">NO LIVE DATA</text>
+            </g>
+            <path d="M508 82c-17-21 6-24-2-40m14 40c2-23 26-19 15-43m-4 43c18-21 34-8 29-31" fill="none" stroke="#d2c58b" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/>
+            <text x="562" y="49" fill="#d2c58b" font-family="monospace" font-size="11" letter-spacing="1">GAS / CONCEPT</text>
+          </svg>
+          <figcaption class="schematic-caption"><span>Not a geographic map · Not to scale</span><span>Conceptual schematic · No measured conditions</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="reading" aria-labelledby="reading-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">04 / Field notes</div>
+          <div>
+            <h2 class="section-title" id="reading-title">What a signal<br>can—and can’t—say.</h2>
+            <p class="section-intro">A trace is a clue to investigate, never a verdict by itself. Here are three useful habits for reading a monitoring story.</p>
+          </div>
+        </div>
+        <div class="insight-grid">
+          <article class="insight"><h3>Look across methods</h3><p>Earthquakes, ground movement, gases, chemistry, and remote sensing provide different views. Putting them together can make a fuller picture.</p></article>
+          <article class="insight"><h3>Ask what changed</h3><p>Scientists compare observations over time and consider what is unusual for that particular volcano.</p></article>
+          <article class="insight"><h3>Leave room for uncertainty</h3><p>Monitoring can help assess changing activity and hazards. A simplified graphic like this cannot forecast whether or when an eruption will occur.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing" aria-labelledby="source-title">
+      <div class="section-kicker">Further reading</div>
+      <div>
+        <h2 id="source-title">From the field<br>to the observatory.</h2>
+        <p class="closing-copy">The USGS describes volcano monitoring through multiple techniques, including earthquakes, ground deformation, and volcanic-gas observations. The display above borrows that vocabulary for education only; its traces and schematic are invented and are not connected to USGS systems.</p>
+        <a class="source-link" href="https://www.usgs.gov/observatories/cvo/science/volcano-monitoring" target="_blank" rel="noopener noreferrer">
+          USGS · Volcano Monitoring
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3h8v8M13 3 6 10M11 9v4H3V5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>MAGMA / AN EDUCATIONAL FIELD GUIDE</p>
+      <p class="footer-warning">All tracks, marks, and diagrams are simulated or illustrative.<br>Nothing here is live monitoring or hazard guidance.</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const paths = {
+        quake: {
+          title: "Earthquake activity",
+          d: "M0 122 L35 121 L58 123 L85 119 L110 125 L139 121 L168 124 L190 120 L214 126 L238 119 L256 129 L269 102 L278 142 L288 75 L298 163 L308 105 L317 135 L327 91 L339 147 L351 117 L368 124 L391 122 L413 125 L435 120 L457 126 L481 118 L503 124 L527 121 L550 123 L571 120 L593 125 L617 119 L639 123 L663 120 L689 124 L720 121"
+        },
+        ground: {
+          title: "Ground movement",
+          d: "M0 150 C45 149 51 145 85 144 S139 140 168 139 S211 134 240 132 S282 129 310 126 S351 119 380 117 S426 112 455 111 S503 104 532 105 S579 98 610 99 S666 91 720 89"
+        },
+        gas: {
+          title: "Volcanic gas",
+          d: "M0 127 C26 126 31 115 55 117 S82 130 107 128 S136 107 161 111 S187 137 212 133 S237 116 263 119 S287 140 312 138 S339 109 363 113 S390 132 416 129 S444 107 469 110 S493 135 519 131 S546 116 573 119 S600 139 626 134 S654 111 681 115 S703 128 720 125"
+        }
+      };
+      const buttons = [...document.querySelectorAll(".channel-button")];
+      const title = document.getElementById("channel-title");
+      const svgTitle = document.getElementById("trace-title");
+      const svgDesc = document.getElementById("trace-desc");
+      const trace = document.getElementById("trace");
+      const glow = document.getElementById("trace-glow");
+      const sweep = document.getElementById("trace-sweep");
+      const announcement = document.getElementById("channel-announcement");
+      const motionToggle = document.getElementById("motion-toggle");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let paused = reduceMotion.matches;
+      function setPaused(next) {
+        paused = next;
+        sweep.style.animationPlayState = paused ? "paused" : "running";
+        motionToggle.setAttribute("aria-pressed", String(paused));
+        motionToggle.textContent = paused ? "Play trace" : "Pause trace";
+        motionToggle.setAttribute("aria-label", paused ? "Play trace animation" : "Pause trace animation");
+      }
+      function setChannel(key) {
+        const channel = paths[key];
+        if (!channel) return;
+        trace.setAttribute("d", channel.d);
+        glow.setAttribute("d", channel.d);
+        sweep.setAttribute("d", channel.d);
+        title.textContent = channel.title;
+        svgTitle.textContent = `Simulated ${channel.title.toLowerCase()} trace`;
+        svgDesc.textContent = `An invented, animated line illustrating a possible ${channel.title.toLowerCase()} pattern. It is not a measured data series.`;
+        announcement.textContent = `Showing simulated ${channel.title.toLowerCase()}. No real measurements.`;
+        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.channel === key)));
+      }
+      buttons.forEach(button => button.addEventListener("click", () => setChannel(button.dataset.channel)));
+      motionToggle.addEventListener("click", () => setPaused(!paused));
+      reduceMotion.addEventListener?.("change", event => { if (event.matches) setPaused(true); });
+      setPaused(paused);
+    })();
+  </script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

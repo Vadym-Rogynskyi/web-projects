@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite Coastline — One line of algebra. A coastline that never ends.</title>
+<meta name="description" content="Ride an automatic dive into the Mandelbrot set, the most famous shape in mathematics, from Seahorse Valley to Elephant Valley and down to hidden mini-Mandelbrots. It&#x27;s rendered live on your graphics card, with every pixel calculated as you fall.">
+<meta name="theme-color" content="#030409">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infinite Coastline — One line of algebra. A coastline that never ends.">
+<meta property="og:description" content="Ride an automatic dive into the Mandelbrot set, the most famous shape in mathematics, from Seahorse Valley to Elephant Valley and down to hidden mini-Mandelbrots. It&#x27;s rendered live on your graphics card, with every pixel calculated as you fall.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffcf6e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Sora:wght@300;400;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#030409;--surface:#0b0e1a;--ink:#eef2ff;--muted:#98a0c0;--accent:#ffcf6e;--accent2:#6ea8ff;--line:rgba(255,207,110,.15);--display:'Major Mono Display', ui-monospace, monospace;--body:'Sora', system-ui, sans-serif;--display-weight:400;--display-tracking:-.04em;--radius:0px;--on-accent:#120c00}.hero h1{font-size:clamp(48px,7.6vw,110px);text-transform:lowercase}.btn{border-radius:0}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-full home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Infinite Coastline</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">An autopilot for the Mandelbrot set</span>
+<h1>Infinite Coastline</h1>
+<p class="tagline">One line of algebra. A coastline that never ends.</p>
+<p class="desc">Ride an automatic dive into the Mandelbrot set, the most famous shape in mathematics, from Seahorse Valley to Elephant Valley and down to hidden mini-Mandelbrots. It&#x27;s rendered live on your graphics card, with every pixel calculated as you fall.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Autopilot diving now</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Swirling seahorse-shaped spirals at the edge of the Mandelbrot set in glowing blues and golds" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Seahorse Valley · ~40×</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Swirling seahorse-shaped spirals at the edge of the Mandelbrot set in glowing blues and golds"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Now diving</span><h3>Falling into a famous shape</h3><p class="muted" style="margin:0">The autopilot picks a destination, centres on it and zooms steadily inward, raising the iteration count as detail gets finer. At its limit it holds, rises back out and sets off for the next landmark.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>A tour of the most complex object in mathematics</h2></div><p>The Mandelbrot set is defined in one line, yet its boundary contains endless spirals, filaments and smaller copies of itself.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Six landmarks</h3><p>Seahorse Valley, Elephant Valley, a triple spiral, a starfish, lightning filaments and a mini-Mandelbrot.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Free flight</h3><p>Drag to pan and scroll to zoom anywhere you like. The autopilot steps aside until you hand back control.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Julia mode</h3><p>Switch to Julia sets and move your cursor across the screen to morph between thousands of related fractals.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Colour that flows</h3><p>Smooth iteration counts and a slowly cycling palette turn escape speed into colour bands.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">1980, IBM</span><p class="big reveal" style="margin-top:18px">Benoit Mandelbrot saw it on a computer printout and wondered whether the specks were <em>dirt or islands</em>.</p></div>
+<div class="text reveal"><p>In 1980, working at IBM&#x27;s Thomas J. Watson Research Center, Benoit Mandelbrot plotted the set that now bears his name on early computer graphics. The first images were crude and full of tiny dots. Were they printer smudges or real structure?</p><p>They were real. Zooming in, the dots turned out to be miniature copies of the whole set, connected to it by impossibly thin filaments. In 1982 Adrien Douady and John Hubbard proved that the entire set is connected.</p><p>The boundary is a fractal so convoluted that its dimension is 2, the same as a filled area, as Mitsuhiro Shishikura proved in the 1990s. Like a coastline measured with ever smaller rulers, its length is infinite.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>z² + c</strong><span>the whole rule</span></div><div class="stat"><strong>2</strong><span>Hausdorff dimension of the boundary (Shishikura)</span></div><div class="stat"><strong>≈1.506</strong><span>area of the set (numerical estimate)</span></div><div class="stat"><strong>25,000×</strong><span>deepest dive possible with browser 32-bit floats</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How each pixel is coloured</h2></div><p>Your GPU runs this for every pixel, every frame, in parallel.</p></div>
+<div class="steps"><div class="step reveal"><h3>Pick c</h3><p>The pixel&#x27;s position on screen becomes a complex number c = x + yi.</p></div><div class="step reveal"><h3>Iterate</h3><p>Start with z = 0 and repeat z → z² + c up to a few hundred times.</p></div><div class="step reveal"><h3>Escape or stay</h3><p>If z ever grows beyond a fixed radius, it escapes to infinity and c is outside the set. If it never escapes, c is inside and painted dark.</p></div><div class="step reveal"><h3>Colour by speed</h3><p>Points that escape quickly and slowly get different colours. A smoothing formula removes banding.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Take the controls</h2><p>Choose a destination, change the palette, or switch to Julia sets and steer with your cursor.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Infinite Coastline</a>
+<p style="margin-top:16px;max-width:40ch">Ride an automatic dive into the Mandelbrot set, the most famous shape in mathematics, from Seahorse Valley to Elephant Valley and down to hidden mini-Mandelbrots. It&#x27;s rendered live on your graphics card, with every pixel calculated as you fall.</p>
+<p class="note" style="margin-top:18px">Every pixel is computed live from z → z² + c. Browser graphics use 32-bit floating point, so the dive stops at about 25,000× magnification before precision runs out. Deeper zooms need special arithmetic.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1126/science.156.3775.636" rel="noopener">Mandelbrot, B. (1967), How Long Is the Coast of Britain?, Science</a></li><li><a href="https://doi.org/10.2307/121009" rel="noopener">Shishikura, M. (1998), The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets, Annals of Mathematics</a></li><li><a href="https://en.wikipedia.org/wiki/Mandelbrot_set" rel="noopener">Wikipedia — Mandelbrot set</a></li><li><a href="https://en.wikipedia.org/wiki/Julia_set" rel="noopener">Wikipedia — Julia set</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../chaos-garden/">← Chaos Garden</a><a class="chip" href="../bell-curve-machine/">Bell Curve Machine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "infinite-coastline", "controls": [{"id": "target", "label": "Destination (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 0}, {"id": "speed", "label": "Dive speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "iter", "label": "Base iterations", "min": 60, "max": 800, "step": 10, "value": 220}, {"id": "palette", "label": "Palette shift", "min": 0, "max": 1, "step": 0.01, "value": 0.55}, {"id": "julia", "label": "Julia mode (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Diving into Seahorse Valley, where spirals curl like seahorse tails.", "set": {"target": 0, "palette": 0.55, "julia": 0}}, {"text": "Elephant Valley: rows of trunks on the other side of the main body.", "set": {"target": 1, "palette": 0.2}}, {"text": "A triple spiral near the top of the set.", "set": {"target": 2, "palette": 0.8}}, {"text": "Down the needle toward a perfect miniature copy of the whole set.", "set": {"target": 3, "palette": 0.35}}, {"text": "Julia mode: each point of the Mandelbrot set has its own Julia set. Move your cursor.", "set": {"julia": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

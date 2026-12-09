@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071824">
+<meta name="description" content="Blue Archive — an illustrated field station exploring the stories held in glacier ice.">
+<title>Blue Archive — A field station in the ice</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --night: #071824;
+    --deep: #0b2634;
+    --panel: rgba(16, 46, 59, .78);
+    --line: rgba(188, 228, 234, .16);
+    --ice: #c7f1f1;
+    --mist: #8cbfc6;
+    --mint: #a5efd8;
+    --accent: #f0ca88;
+    --ink: #eaf5f1;
+    --muted: #9bb7bc;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-width: 320px; color: var(--ink); font-family: var(--sans);
+    background: radial-gradient(ellipse at 73% 12%, rgba(48, 107, 120, .24), transparent 35rem),
+                radial-gradient(ellipse at 14% 48%, rgba(24, 79, 91, .2), transparent 36rem), var(--night);
+    line-height: 1.55;
+  }
+  a { color: var(--mint); text-underline-offset: .22em; }
+  a:hover { color: #d3f8e9; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+  .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: .79rem; font-weight: 700; letter-spacing: .17em; text-decoration: none; text-transform: uppercase; }
+  .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(165,239,216,.48); border-radius: 50%; color: var(--mint); font-size: .74rem; }
+  .topbar nav { display: flex; gap: clamp(18px, 4vw, 42px); }
+  .topbar nav a { color: var(--muted); font-size: .75rem; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
+  .topbar nav a:hover { color: var(--ice); }
+  .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(440px, 1.08fr); gap: clamp(26px, 5vw, 70px); align-items: center; padding: clamp(68px, 9vw, 124px) 0 92px; }
+  .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 22px; color: var(--mint); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { max-width: 620px; margin-bottom: 24px; font-family: var(--serif); font-size: clamp(3.8rem, 8.1vw, 7.3rem); font-weight: 400; letter-spacing: -.065em; line-height: .88; }
+  h1 span { display: block; color: var(--ice); font-style: italic; }
+  .hero-copy { max-width: 460px; color: #afc7c8; font-size: clamp(1rem, 1.3vw, 1.13rem); }
+  .hero-copy strong { color: var(--ink); font-weight: 500; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 32px; }
+  .button { display: inline-flex; align-items: center; gap: 11px; min-height: 47px; padding: 0 18px; border: 1px solid rgba(165,239,216,.43); color: var(--mint); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+  .button:hover { color: var(--night); background: var(--mint); }
+  .button svg { width: 14px; height: 14px; }
+  .quiet-link { color: var(--muted); font-size: .76rem; text-decoration: none; }
+  .visual-card { position: relative; min-height: 485px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(155deg, rgba(156,216,214,.07), rgba(8,28,39,.35) 45%, rgba(5,17,27,.8)); }
+  .visual-card::before { position: absolute; inset: 0; background-image: radial-gradient(rgba(220,250,239,.42) .7px, transparent .7px); background-size: 28px 28px; opacity: .11; content: ""; }
+  .plate-label { position: absolute; z-index: 2; top: 22px; left: 23px; color: rgba(203,235,230,.72); font-size: .61rem; letter-spacing: .16em; text-transform: uppercase; }
+  .plate-index { position: absolute; z-index: 2; top: 20px; right: 23px; color: rgba(203,235,230,.6); font: .8rem var(--serif); }
+  .landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .visual-caption { position: absolute; z-index: 2; right: 18px; bottom: 17px; left: 18px; display: flex; justify-content: space-between; gap: 12px; color: rgba(199,241,241,.68); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; }
+  .station-flag { position: absolute; z-index: 2; top: 31%; left: 52%; display: flex; align-items: center; gap: 8px; color: var(--ice); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; }
+  .station-flag::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(240,202,136,.7); content: ""; }
+  .section-rule { display: flex; align-items: center; gap: 16px; margin-bottom: 27px; color: var(--mint); font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .section-rule::after { width: 50px; height: 1px; background: rgba(165,239,216,.45); content: ""; }
+  .depth-section { padding: 76px 0 95px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-heading { max-width: 680px; margin-bottom: 42px; }
+  h2 { margin-bottom: 13px; font-family: var(--serif); font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.02; }
+  .section-heading p { max-width: 570px; margin-bottom: 0; color: var(--muted); }
+  .depth-layout { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(290px, .84fr); gap: clamp(28px, 6vw, 82px); align-items: center; }
+  .core-panel { position: relative; min-height: 435px; display: grid; grid-template-columns: 68px 1fr; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(152,211,212,.055), rgba(13,39,51,.42)); }
+  .core-scale { display: flex; flex-direction: column; justify-content: space-between; padding: 41px 0 39px 21px; color: rgba(199,241,241,.55); font: .7rem var(--serif); }
+  .core-field { position: relative; min-height: 435px; display: flex; justify-content: center; align-items: stretch; padding: 38px 24px; }
+  .core-column { position: relative; width: min(100%, 260px); overflow: hidden; border: 1px solid rgba(199,241,241,.28); background: linear-gradient(90deg, rgba(110,176,185,.35), rgba(210,241,234,.8) 22%, rgba(178,224,223,.75) 47%, rgba(222,245,236,.8) 73%, rgba(111,173,184,.4)); box-shadow: 0 0 50px rgba(114,209,203,.08), inset 0 0 20px rgba(255,255,255,.15); }
+  .core-column::before { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0, transparent 16px, rgba(28,91,102,.33) 17px, transparent 19px, transparent 35px, rgba(255,255,255,.3) 36px, transparent 38px); opacity: .72; content: ""; }
+  .core-column::after { position: absolute; inset: 0; background: radial-gradient(ellipse at 23% 15%, rgba(255,255,255,.5), transparent 25%), repeating-linear-gradient(174deg, transparent 0 43px, rgba(54,126,135,.21) 44px, transparent 47px 71px); content: ""; }
+  .core-bubble { position: absolute; z-index: 1; width: 5px; height: 5px; border: 1px solid rgba(246,255,244,.78); border-radius: 50%; box-shadow: 0 0 5px rgba(255,255,255,.38); }
+  .b1 { top: 18%; left: 33%; }.b2 { top: 31%; left: 67%; width: 8px; height: 8px; }.b3 { top: 45%; left: 44%; }.b4 { top: 63%; left: 27%; width: 7px; height: 7px; }.b5 { top: 78%; left: 70%; }.b6 { top: 88%; left: 52%; width: 4px; height: 4px; }
+  .depth-marker { position: absolute; z-index: 3; top: 10%; right: 0; left: 0; display: flex; align-items: center; transform: translateY(-50%); pointer-events: none; transition: top .35s ease; }
+  .depth-marker::before { width: 100%; height: 1px; background: var(--accent); box-shadow: 0 0 8px rgba(240,202,136,.7); content: ""; }
+  .depth-marker::after { position: absolute; right: -4px; width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 50%; background: var(--deep); content: ""; }
+  .depth-marker span { position: absolute; right: calc(100% + 10px); padding: 4px 6px; background: rgba(7,24,36,.87); color: var(--accent); font: .67rem var(--sans); letter-spacing: .04em; white-space: nowrap; }
+  .depth-readout { padding: 30px 0; }
+  .readout-kicker { margin: 0 0 11px; color: var(--accent); font-size: .64rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+  .depth-readout h3 { margin-bottom: 13px; font: 400 clamp(1.8rem, 3vw, 2.65rem)/1.08 var(--serif); }
+  .depth-readout > p:not(.readout-kicker) { min-height: 76px; color: var(--muted); font-size: .9rem; }
+  .depth-control { margin-top: 27px; }
+  .control-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; color: var(--muted); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
+  input[type="range"] { width: 100%; height: 24px; margin: 0; background: transparent; accent-color: var(--mint); cursor: ew-resize; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: rgba(199,241,241,.34); }
+  input[type="range"]::-moz-range-track { height: 2px; background: rgba(199,241,241,.34); }
+  input[type="range"]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -6px; border: 2px solid var(--deep); border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 1px var(--mint); -webkit-appearance: none; }
+  input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--deep); border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
+  .range-ends { display: flex; justify-content: space-between; color: rgba(155,183,188,.7); font-size: .61rem; }
+  .simulation-note { display: flex; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: rgba(155,183,188,.77); font-size: .66rem; }
+  .simulation-note b { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .story-section { padding: 90px 0 98px; }
+  .story-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(34px, 8vw, 110px); }
+  .story-intro { max-width: 320px; color: var(--muted); font-size: .92rem; }
+  .story-cards { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .story-card { min-height: 205px; padding: 25px 20px 24px 0; }
+  .story-card + .story-card { padding-left: 20px; border-left: 1px solid var(--line); }
+  .card-number { display: block; margin-bottom: 22px; color: var(--accent); font: .79rem var(--serif); }
+  .story-card h3 { margin-bottom: 11px; font: 400 1.28rem var(--serif); }
+  .story-card p { margin-bottom: 0; color: var(--muted); font-size: .78rem; }
+  .field-note { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; margin: 0 0 88px; padding: 30px clamp(22px, 4vw, 48px); border: 1px solid var(--line); background: linear-gradient(105deg, rgba(165,239,216,.065), transparent 60%); }
+  .field-note h2 { margin: 0; font-size: clamp(1.8rem, 3.2vw, 2.7rem); }
+  .field-note p { margin: 0; color: var(--muted); font-size: .86rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 24px 0 35px; border-top: 1px solid var(--line); color: rgba(155,183,188,.68); font-size: .65rem; }
+  footer p { margin: 0; }
+  footer a { color: var(--mint); }
+  .footer-tag { letter-spacing: .11em; text-transform: uppercase; }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-top: 72px; }
+    .visual-card { min-height: min(65vw, 470px); }
+    .depth-layout { grid-template-columns: 1fr; }
+    .core-panel { min-height: 390px; }
+    .core-field { min-height: 390px; }
+    .core-scale { padding-block: 37px; }
+    .depth-readout { padding: 0; }
+    .depth-readout > p:not(.readout-kicker) { min-height: 0; }
+    .story-grid { grid-template-columns: 1fr; gap: 28px; }
+    .story-intro { max-width: 570px; }
+  }
+  @media (max-width: 540px) {
+    .shell { width: min(100% - 34px, 1200px); }
+    .topbar { min-height: 66px; }
+    .topbar nav { gap: 14px; }
+    .topbar nav a { font-size: .61rem; letter-spacing: .06em; }
+    .brand { gap: 8px; font-size: .66rem; letter-spacing: .11em; }
+    .brand-mark { width: 27px; height: 27px; }
+    .hero { padding: 61px 0 64px; }
+    h1 { font-size: clamp(3.65rem, 17vw, 5.3rem); }
+    .visual-card { min-height: 345px; }
+    .station-flag { top: 36%; left: 48%; }
+    .depth-section { padding: 62px 0 70px; }
+    .core-panel { min-height: 340px; grid-template-columns: 55px 1fr; }
+    .core-scale { padding-left: 14px; font-size: .63rem; }
+    .core-field { min-height: 340px; padding: 32px 18px; }
+    .story-section { padding: 68px 0; }
+    .story-cards { grid-template-columns: 1fr; }
+    .story-card, .story-card + .story-card { min-height: 0; padding: 19px 0; border-left: 0; }
+    .story-card + .story-card { border-top: 1px solid var(--line); }
+    .card-number { margin-bottom: 8px; }
+    .field-note { grid-template-columns: 1fr; gap: 15px; margin-bottom: 60px; padding: 24px 20px; }
+    footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Blue Archive home"><span class="brand-mark" aria-hidden="true">B/A</span> Blue Archive</a>
+    <nav aria-label="Main navigation">
+      <a href="#depth">The core</a>
+      <a href="#archive">The archive</a>
+      <a href="#station">The station</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Field notes from the high ice</p>
+        <h1 id="hero-title">Blue <span>Archive</span></h1>
+        <p class="hero-copy"><strong>A field station at the edge of the ice.</strong> Follow an illustrative core downward, and discover how snow preserves traces of the atmosphere and the world around it.</p>
+        <div class="hero-links">
+          <a class="button" href="#depth">Explore the depth <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="quiet-link" href="#archive">A short field guide ↘</a>
+        </div>
+      </div>
+      <div class="visual-card" role="img" aria-label="Illustrative glacier basin and a small field station, shown in layered blue linework">
+        <span class="plate-label">Plate 01 &nbsp;·&nbsp; Blue basin</span><span class="plate-index">78° N — concept</span>
+        <svg class="landscape" viewBox="0 0 680 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="iceFace" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#c6f0e8" stop-opacity=".58"/><stop offset=".53" stop-color="#72b6c2" stop-opacity=".3"/><stop offset="1" stop-color="#244c62" stop-opacity=".1"/></linearGradient>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a2d5d4" stop-opacity=".12"/><stop offset="1" stop-color="#0c2635" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="680" height="520" fill="url(#sky)"/>
+          <g fill="none" stroke="#bce9e2" stroke-opacity=".25" stroke-width="1">
+            <path d="M-30 202 90 118l65 43 72-94 72 113 68-44 70 76 85-104 102 91 82-59"/>
+            <path d="m-30 220 120-83 65 43 72-95 72 112 68-43 70 77 85-104 102 91 82-59" opacity=".56"/>
+            <path d="m-30 254 120-62 63 33 73-82 70 89 73-30 72 57 85-70 102 63 82-45" opacity=".48"/>
+            <path d="m-20 286 121-38 60 23 76-53 67 57 77-20 72 31 83-38 102 37 82-19" opacity=".35"/>
+          </g>
+          <path d="M-25 283 100 224l65 19 85-79 72 77 73-35 75 49 82-63 110 65 48-24v287H-25Z" fill="url(#iceFace)" opacity=".56"/>
+          <g fill="none" stroke="#bce9e2" stroke-opacity=".22">
+            <path d="M-5 322q94-31 177 6t177 4q96-35 178-2t160-8"/>
+            <path d="M-5 352q94-31 177 6t177 4q96-35 178-2t160-8"/>
+            <path d="M-5 388q94-31 177 6t177 4q96-35 178-2t160-8"/>
+            <path d="M-5 431q94-31 177 6t177 4q96-35 178-2t160-8"/>
+          </g>
+          <g transform="translate(372 181)">
+            <path d="M0 39h93v48H0z" fill="#102c38" stroke="#c2e9dd" stroke-opacity=".68"/>
+            <path d="M-8 39 18 18h62l29 21Z" fill="#c4e5d6" fill-opacity=".72" stroke="#e1f6e9" stroke-opacity=".8"/>
+            <path d="M37 18V-5h18v23" fill="#183a46" stroke="#c2e9dd" stroke-opacity=".6"/>
+            <path d="M13 53h18v17H13zM61 53h20v34H61z" fill="#73b8bc" fill-opacity=".48" stroke="#c2e9dd" stroke-opacity=".45"/>
+            <path d="M-20 87h132" stroke="#c2e9dd" stroke-opacity=".54"/>
+            <path d="M8 90v13m76-13v13M-16 103h122" stroke="#c2e9dd" stroke-opacity=".35"/>
+          </g>
+          <path d="M0 477q120-27 237 0t214 0q112-27 229 0" fill="none" stroke="#a5efd8" stroke-opacity=".35"/>
+        </svg>
+        <span class="station-flag">Field station / concept</span>
+        <div class="visual-caption"><span>Illustrative landscape · not a surveyed site</span><span>01 / 03</span></div>
+      </div>
+    </section>
+
+    <section class="depth-section" id="depth" aria-labelledby="depth-title">
+      <div class="shell">
+        <div class="section-rule">Interactive field instrument</div>
+        <div class="section-heading">
+          <h2 id="depth-title">A story, layer by layer.</h2>
+          <p>Snowfall accumulates, compresses, and can preserve traces of the air and particles around it. Move the control to browse a conceptual ice-core cross-section.</p>
+        </div>
+        <div class="depth-layout">
+          <div class="core-panel" aria-label="Illustrative ice-core diagram. The marker follows the selected conceptual depth; the diagram is not to scale.">
+            <div class="core-scale" aria-hidden="true"><span>0 m</span><span>1,000 m</span><span>2,000 m</span><span>3,000 m</span></div>
+            <div class="core-field">
+              <div class="core-column" aria-hidden="true">
+                <i class="core-bubble b1"></i><i class="core-bubble b2"></i><i class="core-bubble b3"></i><i class="core-bubble b4"></i><i class="core-bubble b5"></i><i class="core-bubble b6"></i>
+                <div class="depth-marker" id="depth-marker"><span id="marker-value">300 m</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="depth-readout">
+            <p class="readout-kicker">Illustrative reading · <span id="reading-number">300</span> m</p>
+            <h3 id="layer-title">The snow archive</h3>
+            <p id="layer-copy">Fresh snowfall begins the record. Atmospheric particles can settle with the snow, leaving clues in the layers that follow.</p>
+            <div class="depth-control">
+              <label class="control-label" for="depth-slider"><span>Choose a conceptual depth</span><output id="depth-output" for="depth-slider">300 m</output></label>
+              <input id="depth-slider" type="range" min="0" max="3000" step="10" value="300" aria-describedby="simulation-description">
+              <div class="range-ends" aria-hidden="true"><span>Near surface</span><span>Deeper ice</span></div>
+            </div>
+            <p class="simulation-note" id="simulation-description"><b>Illustrative</b><span>Simulated depth index and core artwork. Not a real borehole, map, or live measurement. Diagram is not to scale.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section shell" id="archive" aria-labelledby="archive-title">
+      <div class="story-grid">
+        <div>
+          <div class="section-rule">What the archive holds</div>
+          <h2 id="archive-title">Small traces.<br>Long stories.</h2>
+          <p class="story-intro">Researchers read many kinds of evidence in ice. Each clue has its own story; together, they help reconstruct what conditions were like when the snow fell.</p>
+        </div>
+        <div class="story-cards">
+          <article class="story-card"><span class="card-number">01 — Air</span><h3>Sealed bubbles</h3><p>As snow compacts, air pockets can be sealed into ice, preserving samples of the atmosphere from when they were trapped.</p></article>
+          <article class="story-card"><span class="card-number">02 — Water</span><h3>Isotope clues</h3><p>Different forms of oxygen in the ice provide clues scientists use to infer past temperatures.</p></article>
+          <article class="story-card"><span class="card-number">03 — Dust</span><h3>Particles & ash</h3><p>Dust, pollen, smoke, and volcanic ash can preserve clues about past landscapes and events.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="field-note shell" id="station" aria-labelledby="station-title">
+      <div><p class="eyebrow">Station protocol / 01</p><h2 id="station-title">Observe carefully.<br>Label everything.</h2></div>
+      <p>This is a fictional field-station interpretation made for exploration. The controls and diagrams are explanatory illustrations—not a live scientific instrument or representation of a specific glacier. Real ice-core research depends on carefully collected and analyzed samples.</p>
+    </aside>
+  </main>
+  <footer class="shell">
+    <p class="footer-tag">Blue Archive · Illustrative field station</p>
+    <p>Ice-core background: <a href="https://nsidc.org/learn/ask-scientist/core-climate-history" target="_blank" rel="noopener noreferrer">National Snow and Ice Data Center — What do ice cores reveal about the past?</a></p>
+  </footer>
+<script>
+(() => {
+  const slider = document.getElementById('depth-slider');
+  const output = document.getElementById('depth-output');
+  const markerValue = document.getElementById('marker-value');
+  const marker = document.getElementById('depth-marker');
+  const readingNumber = document.getElementById('reading-number');
+  const title = document.getElementById('layer-title');
+  const copy = document.getElementById('layer-copy');
+  const readings = [
+    { max: 690, title: 'The snow archive', text: 'Fresh snowfall begins the record. Atmospheric particles can settle with the snow, leaving clues in the layers that follow.' },
+    { max: 1690, title: 'Air, held in ice', text: 'As snow compacts, air in the spaces between grains can become trapped. Tiny bubbles preserve samples of the atmosphere.' },
+    { max: 3000, title: 'Signals in the layers', text: 'Ice composition and particles such as dust or ash offer different clues about past conditions and events.' }
+  ];
+  function updateDepth() {
+    const depth = Number(slider.value);
+    const formatted = depth.toLocaleString('en-US');
+    const percent = 4 + (depth / 3000) * 92;
+    output.value = `${formatted} m`;
+    output.textContent = `${formatted} m`;
+    markerValue.textContent = `${formatted} m`;
+    marker.style.top = `${percent}%`;
+    readingNumber.textContent = formatted;
+    const reading = readings.find(item => depth <= item.max);
+    title.textContent = reading.title;
+    copy.textContent = reading.text;
+  }
+  slider.addEventListener('input', updateDepth);
+  updateDepth();
+})();
+</script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

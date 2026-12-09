@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonwatch — Tonight&#x27;s Moon, worked out from your clock and lit in 3D.</title>
+<meta name="description" content="Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moonwatch — Tonight&#x27;s Moon, worked out from your clock and lit in 3D.">
+<meta property="og:description" content="Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e8dcc2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060c;--surface:#0e1120;--ink:#eef0f7;--muted:#9aa2bd;--accent:#e8dcc2;--accent2:#7f9cff;--line:rgba(220,225,255,.12);--display:'Cormorant Garamond', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:500;--display-tracking:-.01em;--radius:4px;--on-accent:#05060c}.hero h1{font-style:italic;font-weight:500}.btn{border-radius:2px}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Moonwatch</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">The Moon, calculated for this moment</span>
+<h1>Moonwatch</h1>
+<p class="tagline">Tonight&#x27;s Moon, worked out from your clock and lit in 3D.</p>
+<p class="desc">Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Calculated from your clock</span><span class="chip">Sky &amp; Light</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A cratered 3D Moon lit from the side against a dark starfield" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Live phase · computed in your browser</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A cratered 3D Moon lit from the side against a dark starfield"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Right now</span><h3>The Moon as it is at this moment</h3><p class="muted" style="margin:0">These numbers update every few seconds from your device&#x27;s clock. Nothing is downloaded: the Moon&#x27;s position is worked out from orbital formulas that astronomers have refined for centuries.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>A month of moonlight in your hands</h2></div><p>Moonwatch is an almanac, a planetarium and a time machine for one object: the Moon.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real phase, real time</h3><p>Sun–Moon elongation is calculated from the Moon&#x27;s and Sun&#x27;s ecliptic longitudes, then turned into the illuminated fraction you&#x27;d see tonight.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Terminator in 3D</h3><p>A 3D Moon is lit from the Sun&#x27;s actual direction, so the line between day and night falls where it should.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Perigee and apogee</h3><p>The Moon&#x27;s distance swings by about 50,000 km each month. The globe grows and shrinks to match.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Time-lapse</h3><p>Run a whole lunar cycle in under a minute, or jump straight to the next full or new Moon.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">The idea</span><p class="big reveal" style="margin-top:18px">Half the Moon is always lit. Phases are just <em>where we&#x27;re standing</em> when we look.</p></div>
+<div class="text reveal"><p>Sunlight always illuminates one half of the Moon. What changes over the month is the angle between the Sun, Earth and Moon, which astronomers call elongation. At 0° the lit half faces away from us (new Moon). At 180° it faces us fully (full Moon).</p><p>The Moon takes about 29.5 days to cycle through its phases. That&#x27;s the synodic month, a little longer than the 27.3 days it takes to orbit Earth once, because Earth has moved around the Sun in the meantime and the Moon must catch up.</p><p>Its orbit is also an ellipse. The Moon comes as close as roughly 356,000 km and drifts out to about 406,000 km. A full Moon near the closest point is what headlines call a supermoon.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>29.53</strong><span>days in a synodic month (phase cycle)</span></div><div class="stat"><strong>27.32</strong><span>days in a sidereal month (one orbit)</span></div><div class="stat"><strong>384,400</strong><span>km average Earth–Moon distance</span></div><div class="stat"><strong>~59%</strong><span>of the surface visible from Earth over time, thanks to libration</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How Moonwatch finds the Moon</h2></div><p>Four steps run in your browser, many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Count the days</h3><p>Your clock is converted to days since the J2000 epoch (1 January 2000, 12:00 TT), the standard zero point for orbital formulas.</p></div><div class="step reveal"><h3>Place Moon and Sun</h3><p>Mean motions plus the largest periodic terms (evection, variation, the equation of centre) give each body&#x27;s ecliptic longitude.</p></div><div class="step reveal"><h3>Measure the angle</h3><p>The difference between the two longitudes is the elongation. Illuminated fraction is (1 − cos e) / 2.</p></div><div class="step reveal"><h3>Light the globe</h3><p>A 3D directional light is placed at that angle, so the terminator on screen matches the sky.</p></div></div></div></section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">Timeline</span><h2>One lunar month</h2></div><p>Approximate days after new Moon. Actual timing shifts slightly from month to month.</p></div>
+<div class="timeline"><div class="tl-item reveal"><b>Day 0</b><p>New Moon. The Moon sits roughly between Earth and Sun and is lost in daytime glare.</p></div><div class="tl-item reveal"><b>Day 3–4</b><p>Waxing crescent. A thin bow appears in the west after sunset, often with faint earthshine on the dark part.</p></div><div class="tl-item reveal"><b>Day 7.4</b><p>First quarter. Half lit, high in the south at sunset, with the best crater shadows along the terminator.</p></div><div class="tl-item reveal"><b>Day 14.8</b><p>Full Moon. It rises at sunset and sets at sunrise, lighting the whole night.</p></div><div class="tl-item reveal"><b>Day 22.1</b><p>Last quarter. The other half is lit, rising around midnight.</p></div><div class="tl-item reveal"><b>Day 29.5</b><p>Back to new. The cycle repeats.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Fast-forward the sky</h2><p>The lab lets you scrub weeks ahead, run time-lapses and jump to the next full Moon.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Moonwatch</a>
+<p style="margin-top:16px;max-width:40ch">Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.</p>
+<p class="note" style="margin-top:18px">Phase, illumination and distance come from a low-precision lunar formula and are accurate to within a few hours and roughly a thousand kilometres. For exact times, check the U.S. Naval Observatory.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://science.nasa.gov/moon/moon-phases/" rel="noopener">NASA Science — Moon Phases</a></li><li><a href="https://aa.usno.navy.mil/data/MoonPhases" rel="noopener">U.S. Naval Observatory — Phases of the Moon</a></li><li><a href="https://science.nasa.gov/moon/" rel="noopener">NASA Science — The Moon</a></li><li><a href="https://en.wikipedia.org/wiki/Lunar_phase" rel="noopener">Wikipedia — Lunar phase</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tesseract/">← Tesseract</a><a class="chip" href="../aurora/">Aurora →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "moonwatch", "controls": [{"id": "offset", "label": "Start date offset", "min": -30, "max": 30, "step": 0.5, "value": 0, "unit": "days"}, {"id": "lapse", "label": "Time-lapse speed", "min": 0, "max": 30, "step": 0.5, "value": 0, "unit": "d/10s"}], "tour": [{"text": "This is the Moon right now, lit from the Sun's real direction.", "set": {"lapse": 0}}, {"text": "Time-lapse on: watch a whole month of phases go by.", "set": {"lapse": 20}}, {"text": "Jumping to the next full Moon: Sun behind us, the whole face lit.", "action": "full", "set": {"lapse": 0}}, {"text": "Easing forward: the shadow returns from the other side as the Moon wanes.", "set": {"lapse": 6}}, {"text": "And back to this moment.", "action": "now", "set": {"lapse": 0}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

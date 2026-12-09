@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Angle — Lab</title>
+<meta name="description" content="The interactive lab for Golden Angle: A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.">
+<meta name="theme-color" content="#fbf4e2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golden Angle — Lab">
+<meta property="og:description" content="The interactive lab for Golden Angle: A sunflower head grows seed by seed, each one turned 137.5° from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d98a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fbf4e2;--surface:#fffaf0;--ink:#2b2012;--muted:#7d6c4f;--accent:#d98a00;--accent2:#c1121f;--line:rgba(43,32,18,.13);--display:'Gloock', Georgia, serif;--body:'Figtree', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:999px;--on-accent:#2b2012;--grain:.07}.surface{border-radius:28px}.hero-picture{border-radius:28px}.live-canvas,.stats,.cta{border-radius:28px}</style>
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Golden Angle</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A sunflower head of hundreds of brown seeds arranged in interlocking spirals, ringed by yellow petals — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Growing seed by seed</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Golden Angle</h1><p class="intro">Set the divergence angle, grow up to 2,000 seeds, and highlight one family of spirals. Click and drag across the flower to scrub the angle.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-angle">Divergence angle<output for="c-angle"></output></label><input type="range" id="c-angle" min="137" max="138.2" step="0.001" value="137.508"></div><div class="ctl"><label for="c-seeds">Seeds<output for="c-seeds"></output></label><input type="range" id="c-seeds" min="50" max="2000" step="10" value="1200"></div><div class="ctl"><label for="c-highlight">Highlight every n-th seed<output for="c-highlight"></output></label><input type="range" id="c-highlight" min="0" max="89" step="1" value="0"></div><div class="ctl"><label for="c-petals">Petals (0/1)<output for="c-petals"></output></label><input type="range" id="c-petals" min="0" max="1" step="1" value="1"></div><div class="ctl"><label for="c-sweep">Auto-sweep (0/1)<output for="c-sweep"></output></label><input type="range" id="c-sweep" min="0" max="1" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="golden">Snap to golden</button><button class="btn btn-ghost" data-action="regrow">Regrow</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Highlight every 34th seed: the red seeds trace one spiral arm, and there are 34 of them.</p>
+<p class="note">The flower follows Helmut Vogel&#x27;s 1979 mathematical model of seed placement. Real sunflowers vary, and the plant growth mechanisms behind the pattern are still being studied.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "golden-angle", "controls": [{"id": "angle", "label": "Divergence angle", "min": 137, "max": 138.2, "step": 0.001, "value": 137.508, "unit": "\u00b0"}, {"id": "seeds", "label": "Seeds", "min": 50, "max": 2000, "step": 10, "value": 1200}, {"id": "highlight", "label": "Highlight every n-th seed", "min": 0, "max": 89, "step": 1, "value": 0}, {"id": "petals", "label": "Petals (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "sweep", "label": "Auto-sweep (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "The golden angle: seeds pack perfectly, with no wasted space.", "action": "golden", "set": {"highlight": 0, "sweep": 0}}, {"text": "Highlighting every 34th seed reveals one family of 34 spirals.", "set": {"highlight": 34}}, {"text": "Every 55th seed reveals the other family, winding the opposite way.", "set": {"highlight": 55}}, {"text": "Just 0.3\u00b0 off the golden angle: gaps and spokes appear.", "set": {"highlight": 0, "angle": 137.8}}, {"text": "Exactly 137.0\u00b0: the seeds collapse into straight arms.", "set": {"angle": 137.0}}, {"text": "Auto-sweep: watch the pattern lock in as it passes through golden.", "set": {"sweep": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

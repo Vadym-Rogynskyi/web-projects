@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendulum Wave — Lab</title>
+<meta name="description" content="The interactive lab for Pendulum Wave: A row of pendulums, each a little shorter than the last, starts in a line and dissolves into snakes, braids and interleaved rows before snapping back into perfect alignment. It&#x27;s pure physics, rendered in 3D.">
+<meta name="theme-color" content="#0b0a10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pendulum Wave — Lab">
+<meta property="og:description" content="The interactive lab for Pendulum Wave: A row of pendulums, each a little shorter than the last, starts in a line and dissolves into snakes, braids and interleaved rows before snapping back into perfect alignment. It&#x27;s pure physics, rendered in 3D.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%238fb5ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b0a10;--surface:#15131c;--ink:#f4f1ff;--muted:#a7a1bd;--accent:#8fb5ff;--accent2:#ff8fd0;--line:rgba(200,190,255,.13);--display:'Instrument Serif', Georgia, serif;--body:'Geist', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:16px;--on-accent:#0b0a10}.hero h1{font-style:italic;font-size:clamp(64px,10vw,150px)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Pendulum Wave</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A row of glossy coloured pendulum balls on fine strings forming a snaking wave — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Swinging now</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Pendulum Wave</h1><p class="intro">Change the number of pendulums, the length of the cycle, the swing count of the longest pendulum, the swing amplitude and the playback speed. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-count">Pendulums<output for="c-count"></output></label><input type="range" id="c-count" min="6" max="30" step="1" value="15"></div><div class="ctl"><label for="c-cycle">Cycle time<output for="c-cycle"></output></label><input type="range" id="c-cycle" min="20" max="120" step="1" value="60"></div><div class="ctl"><label for="c-base">Swings of longest<output for="c-base"></output></label><input type="range" id="c-base" min="10" max="70" step="1" value="51"></div><div class="ctl"><label for="c-amp">Amplitude<output for="c-amp"></output></label><input type="range" id="c-amp" min="4" max="28" step="1" value="16"></div><div class="ctl"><label for="c-speed">Playback speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.1" max="4" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="restart">Release</button><button class="btn btn-ghost" data-action="half">Jump to half</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Use &#x27;Jump to half&#x27; to see the interleaved rows. That&#x27;s the most striking moment.</p>
+<p class="note">Each pendulum follows the small-angle pendulum equation with the length its real-world counterpart would need. The 3D lengths are scaled to fit the frame, and real pendulums also lose energy to friction and air.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "pendulum-wave", "controls": [{"id": "count", "label": "Pendulums", "min": 6, "max": 30, "step": 1, "value": 15}, {"id": "cycle", "label": "Cycle time", "min": 20, "max": 120, "step": 1, "value": 60, "unit": "s"}, {"id": "base", "label": "Swings of longest", "min": 10, "max": 70, "step": 1, "value": 51}, {"id": "amp", "label": "Amplitude", "min": 4, "max": 28, "step": 1, "value": 16, "unit": "\u00b0"}, {"id": "speed", "label": "Playback speed", "min": 0.1, "max": 4, "step": 0.05, "value": 1, "unit": "\u00d7"}], "tour": [{"text": "All fifteen released together, perfectly aligned.", "action": "restart", "set": {"count": 15, "cycle": 60, "base": 51, "speed": 1}}, {"text": "They drift apart into a travelling snake.", "set": {"speed": 1.4}}, {"text": "Halfway: two interleaved rows, swinging in opposition.", "action": "half", "set": {"speed": 0.5}}, {"text": "Thirty pendulums and slower swings make heavier, longer waves.", "action": "restart", "set": {"count": 30, "base": 20, "speed": 2}}, {"text": "Back to the classic minute.", "action": "restart", "set": {"count": 15, "base": 51, "speed": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

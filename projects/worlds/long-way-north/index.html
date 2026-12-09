@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee3">
+  <meta name="description" content="A field journal following the monarch butterfly from egg to wing, north and south across a single year.">
+  <title>Long Way North — a monarch field journal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2eee3;
+      --paper-deep: #e7e0d0;
+      --ink: #172e2c;
+      --muted: #60706a;
+      --line: #c8c6b4;
+      --moss: #687b58;
+      --moss-dark: #43583d;
+      --orange: #d96d36;
+      --orange-light: #f3b164;
+      --blue: #678a90;
+      --night: #193936;
+      --white: #fffdf7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --measure: 72rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:hover { color: var(--orange); }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; z-index: 20; top: .7rem; left: .7rem;
+      padding: .7rem 1rem; transform: translateY(-160%);
+      color: var(--white); background: var(--night); border-radius: 2px;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: min(var(--measure), calc(100% - 3rem)); margin-inline: auto; }
+    .topline {
+      min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); color: var(--muted); font-size: .68rem;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; color: var(--ink); font-weight: 800; letter-spacing: .13em; }
+    .brand-mark { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; color: var(--orange); }
+    .topline nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); }
+    .topline nav a { text-decoration: none; }
+    .topline nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .eyebrow { margin: 0 0 .85rem; color: var(--moss-dark); font-size: .67rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .hero { padding: clamp(3.5rem, 8vw, 7rem) 0 3.25rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 10ch; margin-bottom: 1.35rem; font: 500 clamp(3.7rem, 8vw, 7.5rem)/.9 var(--serif); letter-spacing: -.065em; }
+    h1 span { color: var(--orange); font-style: italic; }
+    .hero-copy { max-width: 32rem; color: #425650; font-size: clamp(1rem, 1.35vw, 1.16rem); }
+    .hero-copy strong { color: var(--ink); font-weight: 700; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin-top: 2rem; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-meta span::before { display: inline-block; width: .45rem; height: .45rem; margin-right: .55rem; border-radius: 50%; background: var(--orange); content: ""; vertical-align: .08em; }
+    .specimen {
+      position: relative; min-height: 22rem; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid #d3cbb7; background: #e4e3d1;
+      background-image: radial-gradient(ellipse at 50% 50%, rgba(255,253,247,.65), transparent 67%),
+        repeating-linear-gradient(0deg, transparent 0 37px, rgba(76,96,74,.08) 38px 39px),
+        repeating-linear-gradient(90deg, transparent 0 37px, rgba(76,96,74,.08) 38px 39px);
+    }
+    .specimen::before, .specimen::after { position: absolute; color: rgba(54,77,65,.46); font: .63rem var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .specimen::before { content: "N  44° 58′  /  W  93° 16′"; top: 1rem; left: 1rem; }
+    .specimen::after { content: "PLATE 01   ·   DANAUS PLEXIPPUS"; right: 1rem; bottom: 1rem; }
+    .specimen svg { width: min(100%, 27rem); height: auto; filter: drop-shadow(0 17px 11px rgba(46,49,34,.13)); }
+    .specimen-caption { position: absolute; right: 1rem; top: 2.7rem; max-width: 8rem; color: var(--muted); font: italic .75rem/1.4 var(--serif); text-align: right; }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+    section { scroll-margin-top: 1.5rem; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .section-head h2 { margin: 0; font: 500 clamp(2.2rem, 4vw, 3.8rem)/1 var(--serif); letter-spacing: -.04em; }
+    .section-head p { max-width: 26rem; margin: 0; color: var(--muted); font-size: .9rem; }
+    .life { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .life-cycle { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-width: 1px 0; }
+    .life-card { position: relative; min-height: 15rem; padding: 1.5rem 1.3rem 1.7rem; }
+    .life-card + .life-card { border-left: 1px solid var(--line); }
+    .life-card .number { display: block; margin-bottom: 1.2rem; color: var(--orange); font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
+    .life-card h3 { margin: .1rem 0 .5rem; font: 500 1.7rem var(--serif); }
+    .life-card p { max-width: 14rem; margin: 0; color: var(--muted); font-size: .83rem; }
+    .stage-art { width: 4.3rem; height: 4rem; margin-bottom: .8rem; }
+    .cycle-note { display: flex; align-items: start; gap: .75rem; margin: 1.2rem 0 0; color: var(--muted); font-size: .79rem; }
+    .cycle-note svg { flex: 0 0 1rem; margin-top: .12rem; color: var(--moss); }
+    .map-section { padding: clamp(3.6rem, 7vw, 6.2rem) 0; color: var(--paper); background: var(--night); }
+    .map-section .eyebrow { color: #c4b98d; }
+    .map-section .section-head p { color: #bdc8bd; }
+    .map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(15rem, .7fr); gap: 2.2rem; align-items: stretch; }
+    .map-frame { position: relative; padding: .75rem; border: 1px solid rgba(243,239,220,.25); background: #244744; }
+    .map-frame svg { display: block; width: 100%; height: auto; }
+    .map-label { fill: #d6d5bc; font: 14px var(--sans); letter-spacing: 2px; }
+    .map-small { fill: #b3c2b1; font: 11px var(--sans); letter-spacing: 1.4px; }
+    .route { fill: none; stroke: #f2a45a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 10; opacity: .18; transition: opacity .35s ease, stroke-width .35s ease; }
+    .route.is-active { opacity: 1; stroke-width: 5; }
+    .route-node { fill: #f2a45a; stroke: #244744; stroke-width: 3; }
+    .map-land { fill: #a7aa88; stroke: #d4d4b6; stroke-width: 2; }
+    .map-waterline { fill: none; stroke: rgba(234,232,203,.24); stroke-width: 1; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin: .9rem .25rem .1rem; color: #c4cfc3; font-size: .7rem; }
+    .legend-mark { display: inline-block; width: 1.5rem; margin-right: .45rem; border-top: 2px dashed var(--orange-light); vertical-align: .25em; }
+    .map-controls { display: grid; grid-template-columns: repeat(3,1fr); gap: .45rem; margin: 0 0 1.2rem; }
+    .map-controls button { min-height: 2.7rem; padding: .45rem .55rem; border: 1px solid rgba(243,239,220,.35); border-radius: 0; color: var(--paper); background: transparent; cursor: pointer; font-size: .76rem; }
+    .map-controls button:hover { background: rgba(255,255,255,.1); }
+    .map-controls button[aria-pressed="true"] { border-color: var(--orange-light); color: #211f17; background: var(--orange-light); font-weight: 800; }
+    .field-note { display: flex; min-height: 15rem; flex-direction: column; justify-content: space-between; padding: 1.45rem; border: 1px solid rgba(243,239,220,.22); }
+    .field-note .note-index { color: #c4b98d; font-size: .65rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .field-note h3 { margin: 1rem 0 .65rem; font: 500 1.9rem/1.1 var(--serif); }
+    .field-note p { color: #cbd3c7; font-size: .88rem; }
+    .field-note .note-foot { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(243,239,220,.2); color: #c4b98d; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+    .map-disclaimer { margin: 1rem 0 0; color: #bdc8bd; font-size: .71rem; }
+    .map-disclaimer strong { color: var(--paper); }
+    .season-story { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 7rem); align-items: start; }
+    .story-intro h2 { margin: 0; font: 500 clamp(2.3rem, 4vw, 3.7rem)/.98 var(--serif); letter-spacing: -.04em; }
+    .story-body { padding-top: .35rem; }
+    .story-body p { max-width: 42rem; color: #4f6059; font-size: .98rem; }
+    .story-body p + p { margin-top: 1rem; }
+    .pull-note { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--orange); color: var(--ink); background: #e9e4d6; font: italic 1.22rem/1.4 var(--serif); }
+    .habitat { padding: 0 0 clamp(3.5rem, 7vw, 6rem); }
+    .habitat-card { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; padding: clamp(1.5rem, 4vw, 3rem); background: #e5e4d3; }
+    .habitat-card h2 { margin: 0; font: 500 clamp(2rem, 3.5vw, 3.3rem)/1 var(--serif); }
+    .habitat-card p { margin: 0; color: #50615a; }
+    .plant-list { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .plant-list span { padding: .4rem .7rem; border: 1px solid #b8bba4; color: var(--moss-dark); font-size: .7rem; }
+    footer { padding: 1.6rem 0 2.5rem; border-top: 1px solid var(--line); }
+    .footer-grid { display: flex; justify-content: space-between; gap: 2rem; align-items: start; }
+    footer p { max-width: 42rem; margin: 0; color: var(--muted); font-size: .75rem; }
+    footer a { color: var(--ink); text-underline-offset: .2em; }
+    .folio { flex: 0 0 auto; color: var(--muted); font-size: .66rem; letter-spacing: .13em; text-transform: uppercase; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 2rem, var(--measure)); }
+      .topline { min-height: 3.8rem; }
+      .topline nav { gap: .8rem; font-size: .59rem; }
+      .topline nav a:last-child { display: none; }
+      .hero { padding-top: 3.2rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      h1 { max-width: 8ch; font-size: clamp(4rem, 16vw, 6.5rem); }
+      .specimen { min-height: 17rem; }
+      .specimen svg { width: min(90%, 23rem); }
+      .section-head { align-items: start; flex-direction: column; gap: .9rem; }
+      .life-cycle { grid-template-columns: repeat(2, 1fr); }
+      .life-card { min-height: 14rem; padding: 1.25rem .9rem; }
+      .life-card:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .life-card:nth-child(4) { border-top: 1px solid var(--line); }
+      .life-card:nth-child(2) { border-left: 1px solid var(--line); }
+      .map-layout { grid-template-columns: 1fr; gap: 1rem; }
+      .field-note { min-height: 12rem; }
+      .story-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .habitat-card { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    @media (max-width: 420px) {
+      .brand { gap: .35rem; font-size: .62rem; }
+      .topline nav a:nth-child(2) { display: none; }
+      .map-controls { gap: .3rem; }
+      .map-controls button { font-size: .68rem; }
+      .map-frame { padding: .35rem; }
+      .map-label { font-size: 17px; }
+      .footer-grid { flex-direction: column; gap: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+    @media print {
+      body { background: white; }
+      .topline nav, .map-controls { display: none; }
+      .map-section { color: var(--ink); background: white; border-block: 2px solid var(--ink); }
+      .map-section .section-head p, .field-note p, .map-disclaimer, .map-legend { color: var(--ink); }
+      .field-note { border-color: var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the field journal</a>
+  <header class="shell">
+    <div class="topline">
+      <a class="brand" href="#top" aria-label="Long Way North home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3v26M4 16h24M7.5 7.5l17 17m0-17-17 17" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg></span>
+        LONG WAY NORTH
+      </a>
+      <nav aria-label="Page sections"><a href="#stages">The stages</a><a href="#route">The route</a><a href="#habitat">Field care</a></nav>
+      <span>Field notes · 01</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A monarch field journal · one year, many wings</p>
+          <h1 id="title">Long Way <span>North</span></h1>
+          <p class="hero-copy">A life measured in transformations, carried across a continent. Follow the monarch from a small egg on milkweed to a southbound traveler finding winter in the mountains of central Mexico.</p>
+          <p class="hero-copy"><strong>One migration belongs to many lives.</strong> The year turns through several generations, while the final generation makes the long return journey.</p>
+          <div class="hero-meta"><span>Eastern monarch cycle</span><span>Illustrated field guide</span></div>
+        </div>
+        <figure class="specimen" aria-labelledby="specimen-caption">
+          <span class="specimen-caption" id="specimen-caption">Wing study, in the field light</span>
+          <svg viewBox="0 0 440 350" role="img" aria-labelledby="butterfly-title butterfly-desc">
+            <title id="butterfly-title">Illustration of a monarch butterfly</title>
+            <desc id="butterfly-desc">An original orange and black monarch illustration, shown with open wings and fine vein lines.</desc>
+            <defs>
+              <pattern id="winggrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#f7c37d" opacity=".4"/></pattern>
+            </defs>
+            <g stroke="#242b25" stroke-width="8" stroke-linejoin="round">
+              <path d="M215 171C180 97 92 54 56 78c-32 22-19 104 7 147 20 33 74 36 123 20-14 43-3 78 28 79 25 0 42-57 20-153Z" fill="#de7337"/>
+              <path d="M225 171c35-74 123-117 159-93 32 22 19 104-7 147-20 33-74 36-123 20 14 43 3 78-28 79-25 0-42-57-20-153Z" fill="#de7337"/>
+            </g>
+            <g fill="url(#winggrain)" opacity=".75"><path d="M62 83c-28 23-14 101 7 135 18 29 66 33 110 22l-1-22c-52-14-76-58-116-135Z"/><path d="M378 83c28 23 14 101-7 135-18 29-66 33-110 22l1-22c52-14 76-58 116-135Z"/></g>
+            <g fill="none" stroke="#252a23" stroke-width="3.4" opacity=".95">
+              <path d="M216 183 78 92m131 108L60 151m152 64L78 214m151-34 133-88m-131 108 151-49m-152 93 134-22m-147-69-31-86m39 97-3-114m17 123 29-96m-37 99 2 71m-28-69-27 77m60-71 32 56"/>
+              <path d="M198 160 143 91m102 69 55-69"/>
+            </g>
+            <g fill="#f7eee0" stroke="#232920" stroke-width="2">
+              <circle cx="70" cy="87" r="5"/><circle cx="91" cy="78" r="5"/><circle cx="114" cy="76" r="5"/><circle cx="138" cy="84" r="5"/><circle cx="163" cy="99" r="5"/><circle cx="181" cy="117" r="5"/>
+              <circle cx="370" cy="87" r="5"/><circle cx="349" cy="78" r="5"/><circle cx="326" cy="76" r="5"/><circle cx="302" cy="84" r="5"/><circle cx="277" cy="99" r="5"/><circle cx="259" cy="117" r="5"/>
+              <circle cx="93" cy="246" r="5"/><circle cx="116" cy="254" r="5"/><circle cx="140" cy="253" r="5"/><circle cx="163" cy="244" r="5"/>
+              <circle cx="347" cy="246" r="5"/><circle cx="324" cy="254" r="5"/><circle cx="300" cy="253" r="5"/><circle cx="277" cy="244" r="5"/>
+            </g>
+            <g fill="none" stroke="#252a23" stroke-width="5" stroke-linecap="round">
+              <path d="M213 150c-9-40-30-55-48-60m62 60c8-42 27-59 45-66"/>
+              <path d="M216 146c-2 49 1 75 5 107"/>
+            </g>
+            <ellipse cx="220" cy="170" rx="8" ry="13" fill="#f6d298" stroke="#252a23" stroke-width="4"/>
+            <path d="M212 180c-1 15 2 24 7 27 5-3 8-12 7-27" fill="#252a23"/>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="rule shell">
+
+    <section class="life shell" id="stages" aria-labelledby="stages-title">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / The turning body</p><h2 id="stages-title">Four forms, one beginning</h2></div>
+        <p>Each monarch passes through complete metamorphosis. From egg to adult takes about a month, though temperature can shift the pace.</p>
+      </div>
+      <div class="life-cycle">
+        <article class="life-card">
+          <span class="number">01 — EGG</span>
+          <svg class="stage-art" viewBox="0 0 72 64" role="img" aria-label="Tiny ribbed egg resting on a leaf"><path d="M5 48c18-17 38-24 62-17-12 17-34 25-62 17Z" fill="#80916b"/><path d="M13 47 57 34" stroke="#d7d9bd" stroke-width="1.4"/><ellipse cx="37" cy="30" rx="9" ry="12" fill="#f4eee0" stroke="#c5a87c" stroke-width="1.5"/><path d="M30 29c4-2 9-2 14 0m-13 4c4-2 9-2 13 0" fill="none" stroke="#c5a87c" stroke-width=".8"/></svg>
+          <h3>Egg</h3><p>Laid on milkweed, the only food plant for monarch caterpillars.</p>
+        </article>
+        <article class="life-card">
+          <span class="number">02 — CATERPILLAR</span>
+          <svg class="stage-art" viewBox="0 0 72 64" role="img" aria-label="Striped monarch caterpillar on a leaf"><path d="M6 50c18-14 39-20 61-14-13 14-34 21-61 14Z" fill="#80916b"/><path d="M12 49 57 38" stroke="#d7d9bd" stroke-width="1.2"/><path d="M20 35c1-8 8-12 15-8 6-5 14-2 15 5 7-1 11 5 7 10-6 8-34 8-40 2-3-3-2-7 3-9Z" fill="#f0e4b8" stroke="#25352d" stroke-width="1.4"/><path d="m24 29-3-8m25 6 5-9m-29 18h34m-35 7h34" stroke="#202d27" stroke-width="3"/><circle cx="52" cy="34" r="1.2" fill="#202d27"/></svg>
+          <h3>Caterpillar</h3><p>It feeds, sheds its skin, and stores energy for the change ahead.</p>
+        </article>
+        <article class="life-card">
+          <span class="number">03 — CHRYSALIS</span>
+          <svg class="stage-art" viewBox="0 0 72 64" role="img" aria-label="Green chrysalis hanging from a branch"><path d="M12 13h49" stroke="#687b58" stroke-width="3" stroke-linecap="round"/><path d="M36 15c0 6-4 7-7 11-5 7-6 22 1 29 4 4 9 4 13 0 7-7 6-22 1-29-3-4-8-5-8-11Z" fill="#91a781" stroke="#43583d" stroke-width="1.7"/><path d="M29 23c4 2 10 2 15 0m-17 23c6 3 12 3 18 0" fill="none" stroke="#c9d3aa" stroke-width="1.4"/><path d="m31 55 5 4 5-4" fill="none" stroke="#43583d" stroke-width="1.4"/></svg>
+          <h3>Chrysalis</h3><p>Inside the hanging case, the caterpillar reorganizes into a butterfly.</p>
+        </article>
+        <article class="life-card">
+          <span class="number">04 — ADULT</span>
+          <svg class="stage-art" viewBox="0 0 72 64" role="img" aria-label="Small orange butterfly with patterned wings"><g stroke="#27342d" stroke-width="2"><path d="M34 33C23 14 9 16 9 26c0 11 12 19 23 14-5 11 0 19 5 18 6-1 6-17-3-25Z" fill="#dd783c"/><path d="M38 33c11-19 25-17 25-7 0 11-12 19-23 14 5 11 0 19-5 18-6-1-6-17 3-25Z" fill="#dd783c"/></g><path d="M35 30c0-8-4-12-8-15m10 15c1-8 5-12 9-15m-10 19v15" fill="none" stroke="#27342d" stroke-width="1.5"/><circle cx="15" cy="26" r="2" fill="#f6eee0"/><circle cx="57" cy="26" r="2" fill="#f6eee0"/></svg>
+          <h3>Adult</h3><p>Wings open. Nectar fuels flight; milkweed starts the next generation.</p>
+        </article>
+      </div>
+      <p class="cycle-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5A5.5 5.5 0 0 0 3 4L2 6m0-3v3h3m-2 5a5.5 5.5 0 0 0 10 1l1-2m0 3V9h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The next generation begins where milkweed grows. The sequence repeats across the warm months.</span></p>
+    </section>
+
+    <section class="map-section" id="route" aria-labelledby="route-title">
+      <div class="shell">
+        <div class="section-head">
+          <div><p class="eyebrow">02 / The annual passage</p><h2 id="route-title">A route drawn in generations</h2></div>
+          <p>Choose a season to trace the broad north–south rhythm of the eastern monarch population.</p>
+        </div>
+        <div class="map-layout">
+          <div>
+            <div class="map-frame">
+              <svg viewBox="0 0 760 440" role="img" aria-labelledby="map-title map-desc">
+                <title id="map-title">Illustrative map of the monarch’s annual route</title>
+                <desc id="map-desc">A simplified illustrated North American map showing a spring movement north from central Mexico, summer generations across the United States, and an autumn movement south to central Mexico.</desc>
+                <path class="map-waterline" d="M36 86c114-38 183-19 266-38s206-30 416 13M26 315c129 37 217 20 327 39s224 31 363-4"/>
+                <path class="map-land" d="M90 69 157 54l40 17 49-3 28 19 59-8 39 14 46-8 44 17 33-1 29 22 37 8 22 24 27 9 18 29-5 20 24 22-7 31-27 15-9 26-35 9-17 31-25 14-11 37-23 14-17 48-23 17-33-14-7-34-18-23-20-3-14-27-28-14-4-24-25-12-8-31-28-9-21-21-31 4-22-15-29 6-18-14-44 4-19-13-46 12-28-13-40 11-30-15-36 12-28-26 8-19-16-28 14-23-3-22 23-14-5-21 25-17Z"/>
+                <path class="map-land" d="m421 250 29 1 19 12 9 22-18 18-17-7-14-16Z"/>
+                <path class="map-land" d="m345 334 25 11 22 20 15 9 11 28 22 11 10 21-10 12-20-13-16-26-18-17-16-21-21-11Z"/>
+                <path class="map-land" d="m446 195 17-13 28 2 16 8-9 9-34-1Z" opacity=".8"/>
+                <path class="map-land" d="m485 185 14-8 19 3 7 8-12 5-20-2Z" opacity=".8"/>
+                <path class="map-land" d="m510 193 12-7 17 5 4 8-14 5-16-3Z" opacity=".8"/>
+                <text class="map-label" x="330" y="167">CANADA</text>
+                <text class="map-label" x="324" y="267">UNITED STATES</text>
+                <text class="map-small" x="355" y="368">MEXICO</text>
+                <text class="map-small" x="474" y="218">GREAT LAKES</text>
+                <text class="map-small" x="584" y="335">ATLANTIC</text>
+                <path id="route-spring" class="route is-active" d="M351 353C326 323 348 295 360 269S373 218 382 187 396 147 414 131"/>
+                <path id="route-summer" class="route" d="M360 269C398 248 443 233 471 214s37-25 49-30m-160 85c-9-30-11-53-4-82"/>
+                <path id="route-autumn" class="route" d="M495 219C475 253 446 275 424 296s-47 40-73 57"/>
+                <circle class="route-node" cx="351" cy="353" r="7"/><circle class="route-node" cx="382" cy="187" r="6"/><circle class="route-node" cx="414" cy="131" r="6"/>
+                <text class="map-small" x="300" y="391">CENTRAL MEXICO</text>
+                <text class="map-small" x="422" y="118">NORTH</text>
+              </svg>
+              <div class="map-legend"><span><i class="legend-mark" aria-hidden="true"></i>Illustrated seasonal passage</span><span>● Wintering region</span></div>
+            </div>
+            <p class="map-disclaimer"><strong>Illustrative map, not live tracking.</strong> Coastlines, paths, timing, and locations are simplified to explain the broad seasonal pattern; this is not telemetry or a measured route.</p>
+          </div>
+          <aside class="field-note" aria-labelledby="note-title">
+            <div>
+              <span class="note-index" id="note-index">Field note · spring</span>
+              <h3 id="note-title">The return begins</h3>
+              <p id="note-copy" aria-live="polite">As days lengthen and warmth returns, the overwintering adults leave central Mexico and move north. They reproduce along the way, laying eggs on milkweed in the southern United States.</p>
+            </div>
+            <p class="note-foot" id="note-foot">Wintering generation · reproductive pause</p>
+          </aside>
+        </div>
+        <div class="map-controls" role="group" aria-label="Choose a seasonal phase" style="max-width: 29rem; margin-top: 1.25rem;">
+          <button type="button" data-season="spring" aria-pressed="true" aria-controls="route-spring note-copy">Spring return</button>
+          <button type="button" data-season="summer" aria-pressed="false" aria-controls="route-summer note-copy">Summer generations</button>
+          <button type="button" data-season="autumn" aria-pressed="false" aria-controls="route-autumn note-copy">Autumn passage</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="season-story shell" aria-labelledby="story-title">
+      <div class="story-grid">
+        <div class="story-intro"><p class="eyebrow">03 / The long-lived traveler</p><h2 id="story-title">A different kind of summer</h2></div>
+        <div class="story-body">
+          <p>Most summer monarchs live for a few weeks: they feed, reproduce, and pass the journey onward to the next generation. Across the year, about four generations emerge. The first moves north from Mexico; later generations breed farther north; the final generation turns south.</p>
+          <p>The southbound generation is biologically different. It enters reproductive diapause—a temporary pause in reproductive development—and conserves energy for migration. It can live for eight to nine months, far longer than its summer-born relatives.</p>
+          <p>This account follows the broad pattern described for eastern monarchs. Exact timing and the number of generations can vary with conditions; the drawn route above is a teaching illustration, not a record of individual tracks.</p>
+          <blockquote class="pull-note">One year’s northward expansion becomes the next year’s point of departure.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="habitat shell" id="habitat" aria-labelledby="habitat-title">
+      <div class="habitat-card">
+        <div><p class="eyebrow">A note for the observer</p><h2 id="habitat-title">Leave a little room for wings</h2></div>
+        <div><p>Milkweed feeds developing caterpillars; nectar-rich flowers fuel adult butterflies. A garden with native plants blooming across the growing season can offer food at more than one moment in the journey.</p><div class="plant-list" aria-label="Native nectar flowers mentioned by the source"><span>Goldenrod</span><span>Asters</span><span>Blazing star</span><span>Culver’s root</span></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <div class="footer-grid">
+      <p>Biology and seasonal-cycle notes are adapted from the <a href="https://www.fws.gov/story/2023-07/monarch-butterflies-emerge-closer-look-magnificent-life-cycle" target="_blank" rel="noopener noreferrer">U.S. Fish &amp; Wildlife Service, “Monarch Butterflies Emerge: A Closer Look into a Magnificent Life Cycle”</a>. Approximate timings are source-reported and vary with conditions. Map and all route marks are illustrative.</p>
+      <span class="folio">Long Way North · Field journal 01</span>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const entries = {
+        spring: {
+          title: "The return begins",
+          copy: "As days lengthen and warmth returns, the overwintering adults leave central Mexico and move north. They reproduce along the way, laying eggs on milkweed in the southern United States.",
+          foot: "Wintering generation · reproductive pause"
+        },
+        summer: {
+          title: "The journey is handed on",
+          copy: "The next generations emerge and breed farther north. Each adult lives for weeks, while the cycle continues through egg, caterpillar, chrysalis, and wing.",
+          foot: "Several generations · milkweed-dependent young"
+        },
+        autumn: {
+          title: "South, on borrowed time",
+          copy: "The final generation delays reproduction and travels toward the forested mountains of central Mexico. Cooler conditions and energy conservation help this generation live much longer.",
+          foot: "Overwintering generation · up to 8–9 months"
+        }
+      };
+      const buttons = [...document.querySelectorAll("[data-season]")];
+      const routes = [...document.querySelectorAll(".route")];
+      const title = document.getElementById("note-title");
+      const copy = document.getElementById("note-copy");
+      const foot = document.getElementById("note-foot");
+      const index = document.getElementById("note-index");
+      function setSeason(season) {
+        const entry = entries[season];
+        if (!entry) return;
+        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.season === season)));
+        routes.forEach(route => route.classList.toggle("is-active", route.id === `route-${season}`));
+        title.textContent = entry.title;
+        copy.textContent = entry.copy;
+        foot.textContent = entry.foot;
+        index.textContent = `Field note · ${season}`;
+      }
+      buttons.forEach((button, position) => {
+        button.addEventListener("click", () => setSeason(button.dataset.season));
+        button.addEventListener("keydown", event => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next = position;
+          if (event.key === "ArrowRight") next = (position + 1) % buttons.length;
+          if (event.key === "ArrowLeft") next = (position - 1 + buttons.length) % buttons.length;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = buttons.length - 1;
+          buttons[next].focus();
+          setSeason(buttons[next].dataset.season);
+        });
+      });
+    })();
+  </script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

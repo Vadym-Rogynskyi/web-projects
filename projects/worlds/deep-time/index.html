@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101716">
+<meta name="description" content="Deep Time: an illustrated field station for exploring dinosaur fossils in geological context.">
+<title>Deep Time — Field Notes from Below</title>
+<style>
+  :root{--ink:#101716;--ink2:#17211f;--paper:#eee8d8;--cream:#f8f4e9;--muted:#a9b1a4;--line:rgba(238,232,216,.17);--rust:#d78655;--ochre:#d9b66b;--sage:#97a890;--blue:#91b7ac;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+  *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.55}a{color:inherit}button{font:inherit}::selection{background:var(--ochre);color:var(--ink)}
+  .skip{position:absolute;left:1rem;top:-5rem;background:var(--cream);color:var(--ink);padding:.8rem 1rem;z-index:100}.skip:focus{top:1rem}a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}
+  .shell{max-width:1440px;margin:auto;padding:0 clamp(1.15rem,5vw,5.5rem)}
+  .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}.brand-mark{width:27px;height:27px;border:1px solid var(--ochre);border-radius:50%;display:grid;place-items:center;color:var(--ochre);font-family:var(--serif);font-size:1rem}.nav{display:flex;gap:clamp(1rem,3vw,2.7rem)}.nav a{font: .65rem var(--mono);letter-spacing:.12em;text-decoration:none;text-transform:uppercase;color:#c0c6ba}.nav a:hover{color:var(--ochre)}.issue{font: .63rem var(--mono);color:var(--muted);letter-spacing:.08em}
+  .hero{min-height:660px;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:clamp(2rem,6vw,6rem);padding-top:3rem;padding-bottom:4rem;position:relative}.eyebrow,.kicker{font: .66rem var(--mono);text-transform:uppercase;letter-spacing:.17em;color:var(--ochre)}.eyebrow:before{content:'';display:inline-block;width:30px;height:1px;background:var(--ochre);vertical-align:middle;margin-right:12px}.hero h1{font:clamp(4.5rem,10vw,9rem)/.82 var(--serif);font-weight:400;letter-spacing:-.075em;margin:1.5rem 0 1.6rem}.hero h1 span{display:block;color:var(--rust);font-style:italic;margin-left:.5em}.hero-copy{max-width:440px;font-size:1.03rem;color:#c6c9bd}.hero-copy strong{color:var(--cream);font-weight:500}.hero-actions{display:flex;align-items:center;gap:1.8rem;margin-top:2.2rem}.cta{display:inline-flex;align-items:center;gap:1rem;background:var(--ochre);color:var(--ink);padding:.95rem 1.15rem;text-decoration:none;text-transform:uppercase;font: .67rem var(--mono);letter-spacing:.08em;transition:transform .2s,background .2s}.cta:hover{transform:translateY(-2px);background:#e7ca8c}.cta .arrow{font-size:1.1rem}.quiet-link{color:var(--paper);text-decoration:none;font: .65rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #7e877c;padding-bottom:4px}.quiet-link:hover{color:var(--ochre)}
+  .hero-art{position:relative;min-width:0}.plate{width:100%;height:auto;display:block;overflow:visible}.plate-frame{border:1px solid rgba(238,232,216,.16);padding:10px;position:relative;background:#141d1b}.plate-frame:before,.plate-frame:after{content:'';position:absolute;width:13px;height:13px;border-color:var(--ochre);border-style:solid}.plate-frame:before{left:-1px;top:-1px;border-width:1px 0 0 1px}.plate-frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}.plate-caption{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;font: .6rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.plate-caption b{font-weight:400;color:var(--ochre)}.hero-note{position:absolute;left:-2rem;bottom:16%;background:var(--ochre);color:var(--ink);padding:.65rem .8rem;max-width:150px;font:.61rem/1.45 var(--mono);transform:rotate(-4deg)}.hero-note:after{content:'↗';position:absolute;right:-18px;top:-15px;font-size:1.4rem}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.05rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font: .61rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.ticker b{font-weight:400;color:var(--paper)}.ticker .dot{color:var(--rust);padding:0 .45rem}
+  .section{padding:clamp(4.5rem,9vw,8.5rem) 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3.3rem}.section h2{font:clamp(2.7rem,5.6vw,5rem)/.95 var(--serif);font-weight:400;letter-spacing:-.045em;margin:.75rem 0 0}.section-intro{max-width:480px;color:#b8beb2;font-size:.93rem;margin:0 0 .25rem}.section-intro strong{color:var(--cream);font-weight:500}
+  .strata-layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(275px,.68fr);border:1px solid var(--line);background:#141d1b}.strata-visual{padding:clamp(.7rem,2vw,1.35rem);border-right:1px solid var(--line);position:relative}.strata-visual svg{width:100%;height:auto;display:block}.strata-key{display:flex;justify-content:space-between;gap:1rem;padding:.75rem .4rem 0;color:var(--muted);font: .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase}.strata-detail{padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;min-height:400px}.detail-top{display:flex;justify-content:space-between;gap:1rem;align-items:center}.layer-index{font: .62rem var(--mono);letter-spacing:.12em;color:var(--ochre)}.sim-chip{font: .56rem var(--mono);text-transform:uppercase;letter-spacing:.07em;border:1px solid rgba(215,134,85,.5);color:#e3a17d;padding:.35rem .45rem}.detail-title{font:2.3rem/1 var(--serif);font-weight:400;margin:1.7rem 0 .7rem}.detail-meta{font:.62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}.detail-copy{color:#b9c0b4;font-size:.88rem;margin-top:1.2rem;min-height:7em}.layer-controls{display:flex;gap:.45rem;margin:1.4rem 0}.layer-button{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font: .66rem var(--mono);transition:background .2s,color .2s,border .2s}.layer-button[aria-pressed="true"]{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}.layer-button:hover{border-color:var(--ochre);color:var(--cream)}.layer-button[aria-pressed="true"]:hover{color:var(--ink)}.detail-note{border-top:1px solid var(--line);padding-top:1.1rem;color:#879187;font:.62rem/1.55 var(--mono)}
+  .strata-band{transition:opacity .35s,filter .35s}.strata-band.dim{opacity:.38}.strata-band.active{filter:brightness(1.24)}.strata-band.active .edge{stroke:#f2d387;stroke-width:3}.fossil{transition:opacity .3s}.fossil.hidden{opacity:.12}.pin-label{font:10px var(--mono);fill:#f2ead9;letter-spacing:.1em}.geo-label{font:9px var(--mono);fill:#eee8d8;opacity:.8;letter-spacing:.09em}.svg-grid{stroke:rgba(238,232,216,.13);stroke-width:1;stroke-dasharray:2 7}
+  .context-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center}.context-visual{background:#182320;border:1px solid var(--line);padding:1rem;position:relative}.context-visual svg{width:100%;height:auto;display:block}.context-stamp{position:absolute;right:1.2rem;top:1.2rem;border:1px solid var(--rust);color:var(--rust);padding:.45rem .55rem;font:.55rem var(--mono);letter-spacing:.11em;text-transform:uppercase;transform:rotate(5deg)}.context-text h2{max-width:570px}.context-text p{color:#b8beb2;max-width:490px}.context-text p:first-of-type{margin-top:1.5rem}.principles{margin-top:2rem;border-top:1px solid var(--line)}.principle{padding:1rem 0;display:grid;grid-template-columns:42px 1fr;gap:1rem;border-bottom:1px solid var(--line)}.principle-num{font:.65rem var(--mono);color:var(--rust);padding-top:.2rem}.principle h3{font:1.1rem var(--serif);font-weight:400;margin:0 0 .25rem}.principle p{margin:0;font-size:.78rem;color:#98a197}
+  .field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.field-card{background:var(--ink);padding:clamp(1.4rem,3vw,2.5rem);min-height:260px;display:flex;flex-direction:column}.field-card .card-num{font:.61rem var(--mono);letter-spacing:.12em;color:var(--rust)}.field-card h3{font:1.8rem var(--serif);font-weight:400;margin:2rem 0 .7rem}.field-card p{font-size:.83rem;color:#aeb6aa;margin:0}.card-mark{font:2rem var(--serif);color:var(--ochre);margin-top:auto;padding-top:1.4rem}
+  .closing{padding:5rem 0 5.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}.closing h2{font:clamp(2.8rem,5vw,5rem)/.94 var(--serif);font-weight:400;letter-spacing:-.04em;margin:.8rem 0 0;max-width:780px}.closing p{max-width:500px;color:#aeb6aa;font-size:.85rem}.source-link{display:inline-flex;align-items:center;gap:.55rem;color:var(--ochre);font: .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(217,182,107,.5);padding:.4rem 0}.source-link:hover{color:var(--cream);border-color:var(--cream)}.footer{padding:1.2rem 0 2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;color:#808b80;font:.58rem var(--mono);letter-spacing:.07em;text-transform:uppercase}.footer strong{font-weight:400;color:#bfc5b8}
+  @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;padding-top:4rem}.hero-copy{max-width:540px}.hero-art{max-width:760px;margin:1rem auto 0;width:100%}.hero-note{left:-.3rem}.section-head{grid-template-columns:1fr;gap:1.4rem}.strata-layout{grid-template-columns:1fr}.strata-visual{border-right:0;border-bottom:1px solid var(--line)}.strata-detail{min-height:0}.context-grid{grid-template-columns:1fr}.context-visual{max-width:700px}.closing{grid-template-columns:1fr}.closing .source-link{justify-self:start}}
+  @media(max-width:560px){.topbar{height:64px}.nav{gap:.85rem}.nav a{font-size:.55rem;letter-spacing:.05em}.issue{display:none}.hero{padding-top:3.3rem}.hero h1{font-size:clamp(4.4rem,20vw,6rem)}.hero-actions{gap:1rem;flex-wrap:wrap}.ticker{justify-content:flex-start}.section{padding:4.5rem 0}.field-grid{grid-template-columns:1fr}.field-card{min-height:220px}.field-card h3{margin-top:1.4rem}.plate-caption{font-size:.52rem}.hero-note{bottom:10%;font-size:.55rem;max-width:120px}.strata-key{font-size:.5rem}.detail-title{font-size:2rem}.footer{flex-direction:column}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the field site</a>
+<header class="shell topbar">
+  <a class="brand" href="#top" aria-label="Deep Time, home"><span class="brand-mark" aria-hidden="true">D</span><span>Field museum / 01</span></a>
+  <nav class="nav" aria-label="Main navigation"><a href="#layers">Strata</a><a href="#context">Context</a><a href="#fieldnotes">Field notes</a></nav>
+  <span class="issue">Specimen no. DT—001</span>
+</header>
+<main id="main">
+  <div class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">An illustrated excavation</div>
+        <h1 id="hero-title">Deep<span>Time.</span></h1>
+        <p class="hero-copy">A fossil is more than a shape in stone. <strong>Its position in the earth is part of the evidence.</strong> Read a layered landscape, one careful observation at a time.</p>
+        <div class="hero-actions"><a class="cta" href="#layers">Enter the cut <span class="arrow" aria-hidden="true">↘</span></a><a class="quiet-link" href="#context">Why context matters</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="plate-frame">
+          <svg class="plate" viewBox="0 0 760 465" role="img" aria-labelledby="hero-svg-title hero-svg-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="hero-svg-title">Illustrated cross-section of a fossil-bearing excavation</title><desc id="hero-svg-desc">A stylized cutaway of layered sediment with a fossilized vertebra and a field grid. The scene is illustrative, not a real site or measurement.</desc>
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263b35"/><stop offset="1" stop-color="#1a2925"/></linearGradient><pattern id="dots" width="18" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#f1d39a" opacity=".24"/><circle cx="13" cy="11" r=".8" fill="#10201d" opacity=".5"/></pattern><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line y2="10" stroke="#1d2923" stroke-width="2" opacity=".45"/></pattern></defs>
+            <rect width="760" height="465" fill="#111a18"/><rect x="0" y="0" width="760" height="175" fill="url(#sky)"/>
+            <circle cx="614" cy="77" r="38" fill="#d9b66b" opacity=".14"/><circle cx="614" cy="77" r="22" fill="#d9b66b" opacity=".18"/>
+            <path d="M0 148 Q110 122 224 151 T460 142 T760 135 L760 465 0 465Z" fill="#bd8054"/><path d="M0 148 Q110 122 224 151 T460 142 T760 135 L760 188 Q640 193 504 188 T260 195 T0 190Z" fill="#d09a62"/><path d="M0 205 Q140 194 276 206 T520 199 T760 211 L760 286 Q630 280 468 291 T230 280 T0 291Z" fill="#8c6b4e"/><path d="M0 298 Q160 280 322 301 T560 292 T760 300 L760 371 Q642 362 470 376 T210 365 T0 377Z" fill="#56685b"/><path d="M0 386 Q130 378 285 389 T516 382 T760 393 L760 465H0Z" fill="#344b45"/><path d="M0 148 Q110 122 224 151 T460 142 T760 135 L760 465 0 465Z" fill="url(#dots)"/><path d="M0 298 Q160 280 322 301 T560 292 T760 300 L760 371 Q642 362 470 376 T210 365 T0 377Z" fill="url(#hatch)" opacity=".55"/>
+            <g stroke="#efe1bc" fill="none" opacity=".35"><path d="M60 166v244M180 160v249M300 156v255M420 150v265M540 146v272M660 141v284"/><path d="M0 230h760M0 254h760"/></g>
+            <g transform="translate(366 323) rotate(-12)" fill="#e4c996" stroke="#5d4937" stroke-width="2"><path d="M-116 1c16-17 33-17 46-4 12 12 20 7 31-4 12-12 27-8 38 4 10 12 23 9 36-2 13-11 27-9 36 4 11 14 23 14 37 2l19 15c-14 16-28 20-45 9-15-9-24-6-38 7-13 11-27 9-39-3-11-12-20-12-32-1-14 12-30 12-42 0-12-11-24-13-41 2l-16-15z"/><ellipse cx="-80" cy="2" rx="11" ry="15"/><ellipse cx="-7" cy="-2" rx="12" ry="15"/><ellipse cx="67" cy="-1" rx="12" ry="15"/><path d="M-110 2L128 9" fill="none" stroke="#a67b52" stroke-width="3"/></g>
+            <g fill="#f1e8d4" font-family="monospace" font-size="11" letter-spacing="2"><text x="26" y="183">A / SILT &amp; FINE SAND</text><text x="26" y="247">B / FLOODPLAIN MUD</text><text x="26" y="341">C / BONE-BEARING BED</text><text x="26" y="427">D / OLDER SANDSTONE</text></g>
+            <g stroke="#d9b66b" fill="none" stroke-width="1.5"><path d="M486 329h101v-32"/><circle cx="486" cy="329" r="3" fill="#d9b66b"/></g><text x="594" y="293" fill="#d9b66b" font-family="monospace" font-size="10" letter-spacing="1.4">FOSSIL TRACE</text>
+            <g fill="none" stroke="#e9dfc9" stroke-width="1" opacity=".75"><path d="M624 186h80M624 186v-30M624 186v30M624 186h-30"/></g><text x="713" y="189" fill="#e9dfc9" font-family="monospace" font-size="9">N</text>
+            <rect x="16" y="16" width="728" height="433" fill="none" stroke="#f1e8d4" opacity=".16"/>
+          </svg>
+        </div>
+        <div class="plate-caption"><span>Cutaway study <b>01—A</b></span><span>Not to scale · illustrative</span></div>
+        <div class="hero-note">The layer is part of the specimen.</div>
+      </div>
+    </section>
+    <div class="ticker" aria-label="Illustration note"><span><b>Field station</b><span class="dot">/</span>imagined formation</span><span><b>All strata &amp; finds</b><span class="dot">/</span>simulated</span><span><b>Read slowly</b><span class="dot">/</span>look closely</span></div>
+  </div>
+
+  <section class="section shell" id="layers" aria-labelledby="layers-title">
+    <div class="section-head"><div><div class="kicker">01 / The section wall</div><h2 id="layers-title">A story in layers.</h2></div><p class="section-intro">Choose a band in this <strong>simulated geological section</strong>. Each selection reveals a short field interpretation. The sequence is an educational illustration—not a measured map or a real fossil locality.</p></div>
+    <div class="strata-layout">
+      <div class="strata-visual">
+        <svg id="strata-svg" viewBox="0 0 760 420" role="img" aria-labelledby="strata-title strata-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="strata-title">Interactive simulated strata diagram</title><desc id="strata-desc">Four stylized rock layers, labeled from younger upper beds to older lower beds. The highlighted fossil-bearing bed and fossil marker are illustrative.</desc>
+          <defs><pattern id="sediment-grain" width="22" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.1" fill="#f1dfbd" opacity=".35"/><circle cx="16" cy="13" r=".8" fill="#17211f" opacity=".38"/></pattern><pattern id="bed-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="8" stroke="#18221e" stroke-width="2" opacity=".32"/></pattern></defs>
+          <rect width="760" height="420" fill="#121b19"/>
+          <g class="strata-band" data-layer="1"><path d="M0 0h760v80q-120 16-245 0t-255 4T0 83Z" fill="#d09a62"/><path d="M0 0h760v80q-120 16-245 0t-255 4T0 83Z" fill="url(#sediment-grain)"/><path class="edge" d="M0 80q122 7 260 4t255-4 245 0" fill="none" stroke="#e4bb85" stroke-width="1"/><text class="geo-label" x="28" y="43">01 — UPPER SAND / SILT</text><text class="geo-label" x="685" y="46">YOUNGER</text></g>
+          <g class="strata-band" data-layer="2"><path d="M0 84q112 8 244 0t260 4 256 0v99q-140-8-262 5t-261-3T0 194Z" fill="#8e6b4d"/><path d="M0 84q112 8 244 0t260 4 256 0v99q-140-8-262 5t-261-3T0 194Z" fill="url(#sediment-grain)"/><path class="edge" d="M0 183q122 8 259-3t262-5 239 8" fill="none" stroke="#c69769" stroke-width="1"/><text class="geo-label" x="28" y="139">02 — FLOODPLAIN MUD</text></g>
+          <g class="strata-band active" data-layer="3"><path d="M0 194q104 11 237 2t268 2 255-6v116q-138-8-259 5t-261-5T0 318Z" fill="#586b5c"/><path d="M0 194q104 11 237 2t268 2 255-6v116q-138-8-259 5t-261-5T0 318Z" fill="url(#bed-hatch)"/><path d="M0 194q104 11 237 2t268 2 255-6v116q-138-8-259 5t-261-5T0 318Z" fill="url(#sediment-grain)"/><path class="edge" d="M0 312q140 10 260 3t259-5 241 2" fill="none" stroke="#9bb59b" stroke-width="1"/><text class="geo-label" x="28" y="229">03 — SIMULATED FOSSIL BED</text><g class="fossil" transform="translate(408 262) rotate(-9)" fill="#e8d3a8" stroke="#554638" stroke-width="2"><path d="M-74 1c13-14 24-14 34-3s18 9 27-2 21-8 30 1 18 7 29-2 20-6 28 4 16 10 25 1l12 12c-10 12-21 14-33 6s-18-3-28 6-20 8-29-2-16-9-25 0-22 10-32 1-18-10-31 2L-80 14z"/><circle cx="-52" cy="2" r="7"/><circle cx="0" cy="1" r="8"/><circle cx="53" cy="1" r="7"/></g><path d="M485 264h94v-22" fill="none" stroke="#d9b66b" stroke-width="1.5"/><circle cx="485" cy="264" r="3" fill="#d9b66b"/><text class="geo-label" x="585" y="238" fill="#d9b66b">FOSSIL (SIMULATED)</text></g>
+          <g class="strata-band" data-layer="4"><path d="M0 318q122 9 263-3t259 3 238-3v105H0Z" fill="#354d48"/><path d="M0 318q122 9 263-3t259 3 238-3v105H0Z" fill="url(#sediment-grain)"/><path class="edge" d="M0 318q122 9 263-3t259 3 238-3" fill="none" stroke="#80988b" stroke-width="1"/><text class="geo-label" x="28" y="370">04 — OLDER SANDSTONE</text><text class="geo-label" x="689" y="393">OLDER</text></g>
+          <g stroke="#ede4d0" stroke-dasharray="3 7" opacity=".23"><path d="M132 17v390M630 17v390"/><path d="M25 101h710M25 203h710M25 320h710"/></g>
+          <g fill="#d9b66b" font-family="monospace" font-size="10"><text x="22" y="407" letter-spacing="1.5">SIMULATED COLUMN · NOT TO SCALE</text></g>
+        </svg>
+        <div class="strata-key"><span>Top / younger beds</span><span>Bottom / older beds</span><span>Interpretive illustration</span></div>
+      </div>
+      <aside class="strata-detail" aria-live="polite" aria-atomic="true">
+        <div><div class="detail-top"><span class="layer-index" id="layer-index">BED 03 / 04</span><span class="sim-chip">Simulated context</span></div><h3 class="detail-title" id="layer-title">Bone-bearing bed</h3><div class="detail-meta" id="layer-meta">Illustrative sediment layer</div><p class="detail-copy" id="layer-copy">A fossil is shown in place within a layer. Its position and orientation are part of the evidence—record the relationship before the specimen is removed.</p></div>
+        <div><div class="layer-controls" role="group" aria-label="Select a simulated rock layer"><button class="layer-button" type="button" data-select-layer="1" aria-label="Select layer 1, upper sand and silt" aria-pressed="false">01</button><button class="layer-button" type="button" data-select-layer="2" aria-label="Select layer 2, floodplain mud" aria-pressed="false">02</button><button class="layer-button" type="button" data-select-layer="3" aria-label="Select layer 3, simulated fossil bed" aria-pressed="true">03</button><button class="layer-button" type="button" data-select-layer="4" aria-label="Select layer 4, older sandstone" aria-pressed="false">04</button></div><div class="detail-note">Use the numbered buttons or ← / → arrow keys to explore. Diagram and sequence are simulated; no real measurements are shown.</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section shell" id="context" aria-labelledby="context-title">
+    <div class="context-grid">
+      <div class="context-visual">
+        <span class="context-stamp">Diagram / illustrative</span>
+        <svg viewBox="0 0 620 440" role="img" aria-labelledby="grid-title grid-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="grid-title">Illustration of an excavation grid and fossil recording</title><desc id="grid-desc">A stylized overhead field grid with a marked fossil, compass, and notebook symbols. The arrangement is simulated and is not a real dig map.</desc>
+          <rect width="620" height="440" fill="#17221f"/><g stroke="#829187" stroke-width="1" opacity=".45"><path d="M74 62v306M160 62v306M246 62v306M332 62v306M418 62v306M504 62v306"/><path d="M74 62h430M74 138h430M74 214h430M74 290h430M74 368h430"/></g>
+          <g fill="#d9b66b" font-family="monospace" font-size="11" letter-spacing="1"><text x="75" y="45">A</text><text x="160" y="45">B</text><text x="246" y="45">C</text><text x="332" y="45">D</text><text x="418" y="45">E</text><text x="504" y="45">F</text><text x="39" y="68">01</text><text x="39" y="144">02</text><text x="39" y="220">03</text><text x="39" y="296">04</text><text x="39" y="374">05</text></g>
+          <path d="M290 175c16-20 33-21 48-7s27 16 43 2c17-15 30-14 43 1 11 13 22 14 35 2l16 15c-14 17-32 22-50 9-13-9-25-7-39 6-15 14-31 13-46-1-13-12-23-13-38 1l-16-16z" fill="#ceaa77" stroke="#e9d6af" stroke-width="2" transform="rotate(-12 382 188)"/><circle cx="380" cy="192" r="61" fill="none" stroke="#d78655" stroke-width="2" stroke-dasharray="4 5"/><path d="M438 145l65-49" stroke="#d78655" stroke-width="1.5"/><circle cx="438" cy="145" r="4" fill="#d78655"/><text x="506" y="91" fill="#e5a181" font-family="monospace" font-size="10" letter-spacing="1">FIND / C—02</text>
+          <g transform="translate(530 304)" stroke="#e9dfc9" fill="none"><circle r="28" opacity=".5"/><path d="M0-23V22M-22 0H22"/><path d="M0-24l-5 13 5-3 5 3z" fill="#d9b66b" stroke="#d9b66b"/></g><text x="526" y="348" fill="#e9dfc9" font-family="monospace" font-size="10">N</text>
+          <g transform="translate(83 330) rotate(-6)"><rect width="110" height="55" rx="2" fill="#d9b66b"/><path d="M12 13h78M12 22h78M12 31h58M12 40h66" stroke="#687163" stroke-width="1"/><text x="10" y="-7" fill="#d9b66b" font-family="monospace" font-size="9" letter-spacing="1">FIELD BOOK / SIMULATED</text></g>
+          <text x="74" y="410" fill="#9ca89b" font-family="monospace" font-size="9" letter-spacing="1.3">GRID SHOWN FOR TEACHING · NOT A SITE PLAN</text>
+        </svg>
+      </div>
+      <div class="context-text"><div class="kicker">02 / In place, in relation</div><h2 id="context-title">A bone is a clue.<br>The ground is its frame.</h2><p>Paleontology studies the history of life through fossils preserved in rock strata or other geological context. The surrounding evidence helps give a find its meaning.</p><p>During careful fieldwork, location, orientation, and layer relationships are documented before material is collected. These notes keep the fossil connected to the place that held it.</p>
+        <div class="principles"><article class="principle"><span class="principle-num">01</span><div><h3>Locate</h3><p>Mark where a fossil sits in the excavation grid.</p></div></article><article class="principle"><span class="principle-num">02</span><div><h3>Describe</h3><p>Record its position, orientation, and surrounding rock.</p></div></article><article class="principle"><span class="principle-num">03</span><div><h3>Preserve context</h3><p>Keep observations connected to the specimen for future study.</p></div></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="fieldnotes" aria-labelledby="notes-title">
+    <div class="section-head"><div><div class="kicker">03 / The field notebook</div><h2 id="notes-title">Three things to notice.</h2></div><p class="section-intro">A field interpretation starts with what is observable. These prompts use our <strong>fictional, simulated section</strong> to practice looking—not to report a real excavation.</p></div>
+    <div class="field-grid">
+      <article class="field-card"><span class="card-num">NOTE 01 / SEQUENCE</span><h3>What lies above?</h3><p>Compare the fossil-bearing band with layers above and below. In an undisturbed sedimentary sequence, position in the stack helps describe relative order; this diagram is not a dated geological record.</p><span class="card-mark" aria-hidden="true">↟</span></article>
+      <article class="field-card"><span class="card-num">NOTE 02 / MATERIAL</span><h3>What surrounds it?</h3><p>Look at the illustrated textures and boundaries. Sand, silt, and mud are teaching labels here, not a laboratory identification of an actual rock sample.</p><span class="card-mark" aria-hidden="true">∿</span></article>
+      <article class="field-card"><span class="card-num">NOTE 03 / RELATION</span><h3>Where is the find?</h3><p>A fossil's place and orientation are observations worth recording. A loose object without its original position can carry less information about its geological setting.</p><span class="card-mark" aria-hidden="true">⌖</span></article>
+    </div>
+  </section>
+
+  <section class="shell closing" aria-labelledby="closing-title"><div><div class="kicker">Keep the context</div><h2 id="closing-title">The record begins before the reveal.</h2><p>Field observations turn a fossil from an isolated object into evidence connected to its surroundings. The exhibits on this page are original illustrations for learning; their strata, finds, and excavation grid are simulated.</p><a class="source-link" href="https://www.nps.gov/subjects/fossils/paleontology-and-archeology.htm" target="_blank" rel="noopener noreferrer">Read the National Park Service source <span aria-hidden="true">↗</span></a></div><div aria-hidden="true" style="font:clamp(5rem,13vw,11rem)/.8 Georgia,serif;color:rgba(217,182,107,.15);letter-spacing:-.08em">DT</div></section>
+</main>
+<footer class="shell footer"><span><strong>Deep Time</strong> · Field museum / 01</span><span>Illustrative learning experience · No live data</span><span>Built to look closer</span></footer>
+<script>
+(() => {
+  const content = {
+    1: {title:'Upper sand & silt', meta:'Illustrative surface layer', copy:'The top band is shown as loose, fine-grained sediment. In this imagined section it sits above the other beds; the graphic does not represent a measured place or time span.'},
+    2: {title:'Floodplain mud', meta:'Simulated depositional setting', copy:'This layer is labeled as floodplain mud to suggest one possible kind of sedimentary setting. It is an educational prompt, not a claim about a real formation or the environment of a particular dinosaur.'},
+    3: {title:'Bone-bearing bed', meta:'Illustrative sediment layer', copy:'A fossil is shown in place within a layer. Its position and orientation are part of the evidence—record the relationship before the specimen is removed.'},
+    4: {title:'Older sandstone', meta:'Illustrative lower bed', copy:'The lowest band is drawn beneath the others to demonstrate relative order in a simplified stack. No numeric age, date, or actual stratigraphic correlation is implied.'}
+  };
+  const buttons = [...document.querySelectorAll('[data-select-layer]')];
+  const bands = [...document.querySelectorAll('.strata-band')];
+  const title = document.getElementById('layer-title');
+  const meta = document.getElementById('layer-meta');
+  const copy = document.getElementById('layer-copy');
+  const index = document.getElementById('layer-index');
+  function selectLayer(n, moveFocus=false) {
+    const d = content[n]; if (!d) return;
+    buttons.forEach(b => { const selected = Number(b.dataset.selectLayer) === n; b.setAttribute('aria-pressed', String(selected)); if(selected && moveFocus) b.focus(); });
+    bands.forEach(g => { const selected = Number(g.dataset.layer) === n; g.classList.toggle('active', selected); g.classList.toggle('dim', !selected); });
+    title.textContent = d.title; meta.textContent = d.meta; copy.textContent = d.copy; index.textContent = `BED 0${n} / 04`;
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => selectLayer(Number(button.dataset.selectLayer)));
+    button.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); selectLayer(Number(buttons[(i + 1) % buttons.length].dataset.selectLayer), true); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); selectLayer(Number(buttons[(i + buttons.length - 1) % buttons.length].dataset.selectLayer), true); }
+      if (e.key === 'Home') { e.preventDefault(); selectLayer(1, true); }
+      if (e.key === 'End') { e.preventDefault(); selectLayer(4, true); }
+    });
+  });
+})();
+</script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firefly Sync — Lab</title>
+<meta name="description" content="The interactive lab for Firefly Sync: Watch a meadow of fireflies, each flashing on its own clock, nudge one another until the whole field blinks as one. It&#x27;s a live model of how synchrony emerges in nature.">
+<meta name="theme-color" content="#060b09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Firefly Sync — Lab">
+<meta property="og:description" content="The interactive lab for Firefly Sync: Watch a meadow of fireflies, each flashing on its own clock, nudge one another until the whole field blinks as one. It&#x27;s a live model of how synchrony emerges in nature.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d7ff5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#060b09;--surface:#0c1612;--ink:#f2f7e8;--muted:#9db0a0;--accent:#d7ff5c;--accent2:#7cff9a;--line:rgba(215,255,92,.14);--display:'Fraunces', Georgia, serif;--body:'Instrument Sans', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:28px;--on-accent:#0b1404}.hero h1{font-style:italic}.brand-mark{background:radial-gradient(circle,#f4ffb0,#d7ff5c 40%,transparent 70%)}</style>
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Firefly Sync</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Hundreds of glowing yellow-green fireflies flashing together over a dark meadow — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Synchronising now</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Firefly Sync</h1><p class="intro">Tune how strongly fireflies respond to each other, how far they can see and how different their natural rhythms are. Click to add fireflies.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-coupling">Coupling strength<output for="c-coupling"></output></label><input type="range" id="c-coupling" min="0" max="0.3" step="0.005" value="0.09"></div><div class="ctl"><label for="c-radius">Sight radius<output for="c-radius"></output></label><input type="range" id="c-radius" min="0.1" max="3" step="0.05" value="1.1"></div><div class="ctl"><label for="c-spread">Rhythm spread<output for="c-spread"></output></label><input type="range" id="c-spread" min="0" max="0.4" step="0.01" value="0.06"></div><div class="ctl"><label for="c-freq">Flash rate<output for="c-freq"></output></label><input type="range" id="c-freq" min="0.2" max="1.6" step="0.05" value="0.6"></div><div class="ctl"><label for="c-count">Fireflies<output for="c-count"></output></label><input type="range" id="c-count" min="20" max="600" step="10" value="260"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="scatter">Scatter rhythms</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Try coupling 0.02 with a wide spread: small clusters form but never merge.</p>
+<p class="note">The fireflies follow a simplified mathematical model of pulse-coupled oscillators. Real firefly species differ in timing, flash patterns and how strongly they respond to neighbours.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "firefly-sync", "controls": [{"id": "coupling", "label": "Coupling strength", "min": 0, "max": 0.3, "step": 0.005, "value": 0.09}, {"id": "radius", "label": "Sight radius", "min": 0.1, "max": 3, "step": 0.05, "value": 1.1}, {"id": "spread", "label": "Rhythm spread", "min": 0, "max": 0.4, "step": 0.01, "value": 0.06}, {"id": "freq", "label": "Flash rate", "min": 0.2, "max": 1.6, "step": 0.05, "value": 0.6, "unit": "Hz"}, {"id": "count", "label": "Fireflies", "min": 20, "max": 600, "step": 10, "value": 260}], "tour": [{"text": "Every firefly starts out of step. Watch synchrony climb in the readouts.", "action": "scatter", "set": {"coupling": 0.09, "radius": 1.1, "spread": 0.06}}, {"text": "Fireflies can only see nearby flashes. With a small radius, local pockets sync first.", "action": "scatter", "set": {"radius": 0.4}}, {"text": "Weak coupling and mixed rhythms: synchrony never arrives.", "action": "scatter", "set": {"coupling": 0.015, "spread": 0.25, "radius": 1.1}}, {"text": "Strong coupling snaps the meadow into unison in seconds.", "action": "scatter", "set": {"coupling": 0.22, "spread": 0.05}}, {"text": "Back to a natural balance.", "set": {"coupling": 0.09, "spread": 0.06}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

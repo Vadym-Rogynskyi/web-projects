@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos Garden — Lab</title>
+<meta name="description" content="The interactive lab for Chaos Garden: Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.">
+<meta name="theme-color" content="#070409">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chaos Garden — Lab">
+<meta property="og:description" content="The interactive lab for Chaos Garden: Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5fa8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#070409;--surface:#120c18;--ink:#fbeefa;--muted:#b39fb3;--accent:#ff5fa8;--accent2:#46e0ff;--line:rgba(255,95,168,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'Space Grotesk', system-ui, sans-serif;--display-weight:700;--display-tracking:-.045em;--radius:14px;--on-accent:#16020c;--tagline-font:'Newsreader', Georgia, serif}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Chaos Garden</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A glowing pink and cyan Lorenz butterfly attractor made of thousands of particles — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Integrating equations now</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Chaos Garden</h1><p class="intro">Choose an attractor, nudge its parameter and adjust how long trails linger. Restart the twins to rerun the butterfly experiment. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-system">Attractor (0–4)<output for="c-system"></output></label><input type="range" id="c-system" min="0" max="4" step="1" value="0"></div><div class="ctl"><label for="c-k">System parameter<output for="c-k"></output></label><input type="range" id="c-k" min="0" max="1" step="0.01" value="0.36"></div><div class="ctl"><label for="c-speed">Time speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.3" max="4" step="0.1" value="1"></div><div class="ctl"><label for="c-trail">Trail length<output for="c-trail"></output></label><input type="range" id="c-trail" min="0" max="1" step="0.01" value="0.7"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="twins">Restart twins</button><button class="btn btn-ghost" data-action="next">Next attractor</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">For Lorenz, drop ρ below about 24.7 and the chaos can die away as the cloud settles onto fixed points.</p>
+<p class="note">Every particle follows the published differential equations of each system, integrated numerically in your browser. Numerical integration adds its own tiny errors, which in chaotic systems also grow over time.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "chaos-garden", "controls": [{"id": "system", "label": "Attractor (0\u20134)", "min": 0, "max": 4, "step": 1, "value": 0}, {"id": "k", "label": "System parameter", "min": 0, "max": 1, "step": 0.01, "value": 0.36}, {"id": "speed", "label": "Time speed", "min": 0.3, "max": 4, "step": 0.1, "value": 1}, {"id": "trail", "label": "Trail length", "min": 0, "max": 1, "step": 0.01, "value": 0.7}], "tour": [{"text": "The Lorenz attractor: two wings, and orbits that never exactly repeat.", "set": {"system": 0, "trail": 0.7}}, {"text": "Restarting the twins. Watch the red and blue sparks split apart.", "action": "twins"}, {"text": "Aizawa: a spinning sphere with a tube through its axis.", "set": {"system": 1}}, {"text": "Thomas: cyclically symmetric and labyrinthine.", "set": {"system": 2}}, {"text": "Halvorsen: a three-bladed chaotic propeller.", "set": {"system": 3}}, {"text": "R\u00f6ssler: one band that stretches and folds back on itself.", "set": {"system": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning — Lab</title>
+<meta name="description" content="The interactive lab for Lightning: A living thunderstorm over a sleeping city. Stepped leaders feel their way down branch by branch until one touches ground and the sky flashes white. Then start counting.">
+<meta name="theme-color" content="#06070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lightning — Lab">
+<meta property="og:description" content="The interactive lab for Lightning: A living thunderstorm over a sleeping city. Stepped leaders feel their way down branch by branch until one touches ground and the sky flashes white. Then start counting.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c9d4ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#06070d;--surface:#0f1220;--ink:#f3f5ff;--muted:#9aa1c2;--accent:#c9d4ff;--accent2:#ffd84d;--line:rgba(200,210,255,.14);--display:'Archivo Black', Impact, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:6px;--on-accent:#06070d}.hero h1{text-transform:uppercase;letter-spacing:-.01em}.btn-primary{background:#ffd84d;color:#111}.dot{background:#ffd84d}</style>
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Lightning</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Two branching lightning bolts striking a city skyline under heavy storm clouds — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Storm running</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Lightning</h1><p class="intro">Control how often the storm strikes, how branched its leaders are and how far away it is. Click anywhere on the sky to trigger a strike there.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-rate">Strike rate<output for="c-rate"></output></label><input type="range" id="c-rate" min="0" max="4" step="0.05" value="1"></div><div class="ctl"><label for="c-branch">Branchiness<output for="c-branch"></output></label><input type="range" id="c-branch" min="0" max="1.5" step="0.05" value="0.7"></div><div class="ctl"><label for="c-distance">Storm distance<output for="c-distance"></output></label><input type="range" id="c-distance" min="0.5" max="25" step="0.5" value="6"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="strike">Strike now</button><button class="btn btn-ghost" data-action="storm">Volley</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">The thunder countdown uses the speed of sound in air, about 343 m/s.</p>
+<p class="note">Strikes are simulated with a randomised branching model. Distances, timing and storm behaviour are illustrative and not real weather data. When thunder roars, go indoors.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "lightning", "controls": [{"id": "rate", "label": "Strike rate", "min": 0, "max": 4, "step": 0.05, "value": 1}, {"id": "branch", "label": "Branchiness", "min": 0, "max": 1.5, "step": 0.05, "value": 0.7}, {"id": "distance", "label": "Storm distance", "min": 0.5, "max": 25, "step": 0.5, "value": 6, "unit": "km"}], "tour": [{"text": "A storm six kilometres away. Watch for the leader, then count to the thunder.", "set": {"rate": 1, "distance": 6, "branch": 0.7}}, {"text": "Heavy branching: leaders search in many directions before one connects.", "action": "strike", "set": {"branch": 1.4}}, {"text": "The storm moves closer. Under 10 seconds to thunder means you're in striking range.", "set": {"distance": 2, "rate": 2}}, {"text": "A volley of strikes. Real storms can produce several flashes a minute.", "action": "storm"}, {"text": "The storm drifts away and calms.", "set": {"distance": 18, "rate": 0.6, "branch": 0.6}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

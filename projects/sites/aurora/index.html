@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora — Solar wind, written in light across a frozen sky.</title>
+<meta name="description" content="A real-time, shader-painted aurora over a mountain lake. Turn up the geomagnetic activity and watch the curtains brighten, turn red and spread toward the equator.">
+<meta name="theme-color" content="#020608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora — Solar wind, written in light across a frozen sky.">
+<meta property="og:description" content="A real-time, shader-painted aurora over a mountain lake. Turn up the geomagnetic activity and watch the curtains brighten, turn red and spread toward the equator.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235dffa8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#020608;--surface:#08141a;--ink:#e9fff6;--muted:#8fb3a8;--accent:#5dffa8;--accent2:#b37bff;--line:rgba(140,255,200,.14);--display:'Syne', system-ui, sans-serif;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.04em;--radius:18px;--on-accent:#02140b}.hero h1{text-transform:uppercase;text-shadow:0 0 40px rgba(93,255,168,.35)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-full home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Aurora</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A northern-lights observatory</span>
+<h1>Aurora</h1>
+<p class="tagline">Solar wind, written in light across a frozen sky.</p>
+<p class="desc">A real-time, shader-painted aurora over a mountain lake. Turn up the geomagnetic activity and watch the curtains brighten, turn red and spread toward the equator.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Simulated sky · always on</span><span class="chip">Sky &amp; Light</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Green and violet auroral curtains over dark mountains reflected in a still lake" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Simulated substorm · Kp ≈ 6</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Green and violet auroral curtains over dark mountains reflected in a still lake"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Tonight, simulated</span><h3>An aurora that never sets</h3><p class="muted" style="margin:0">Activity drifts on its own, like a real night, with quiet arcs, sudden brightenings and slow fades. Drag sideways to pan across the sky.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>The physics behind the glow</h2></div><p>Each part of the picture maps to something real happening 100 to 400 kilometres overhead.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Curtains and rays</h3><p>Electrons stream down along magnetic field lines, so auroras form tall vertical rays that hang like curtains.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Green below, red above</h3><p>Oxygen at roughly 100–250 km glows green. Higher up, thinner oxygen emits red, which shows mostly during strong storms.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Substorms on demand</h3><p>Trigger a substorm and the arcs surge, brighten and dance. Real substorms release energy stored in Earth&#x27;s magnetic tail.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Kp and latitude</h3><p>The stronger the geomagnetic activity, the farther from the poles the aurora can be seen. The readouts track it live.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Where the light comes from</span><p class="big reveal" style="margin-top:18px">Every aurora began as a <em>gust of the Sun</em> that took days to reach us.</p></div>
+<div class="text reveal"><p>The Sun constantly sheds a stream of charged particles called the solar wind. When a fast stream or a coronal mass ejection hits Earth&#x27;s magnetic field, energy is loaded into the magnetosphere, the magnetic bubble around our planet.</p><p>That energy is released in bursts. Electrons accelerated along magnetic field lines rain into the upper atmosphere around both poles in a ring called the auroral oval. When they hit oxygen and nitrogen, the atoms are excited and give off light at very specific colours.</p><p>During big storms the oval expands toward the equator. That&#x27;s why an aurora is a regular sight in Tromsø and Fairbanks, but only a rare gift in places like North Carolina.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>557.7 nm</strong><span>wavelength of the green oxygen line</span></div><div class="stat"><strong>630 nm</strong><span>wavelength of the red oxygen line, high altitude</span></div><div class="stat"><strong>0–9</strong><span>range of the Kp index of geomagnetic activity</span></div><div class="stat"><strong>~100 km</strong><span>typical lower edge of auroral curtains</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>From the Sun to your sky</h2></div><p>A real aurora is the end of a chain that starts 150 million km away.</p></div>
+<div class="steps"><div class="step reveal"><h3>Eruption</h3><p>A coronal mass ejection or fast solar-wind stream leaves the Sun and crosses space in about one to four days.</p></div><div class="step reveal"><h3>Loading</h3><p>If its magnetic field points southward, it couples with Earth&#x27;s field and pumps energy into the magnetotail.</p></div><div class="step reveal"><h3>Release</h3><p>Stored energy snaps back in a substorm, accelerating electrons down magnetic field lines toward the poles.</p></div><div class="step reveal"><h3>Glow</h3><p>The electrons collide with atmospheric oxygen and nitrogen, which shed the extra energy as green, red and violet light.</p></div></div></div></section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">Timeline</span><h2>Great auroral storms</h2></div><p>A few storms that pushed the aurora far toward the equator.</p></div>
+<div class="timeline"><div class="tl-item reveal"><b>1859</b><p>The Carrington Event. Auroras are reported in the tropics and telegraph lines spark.</p></div><div class="tl-item reveal"><b>1989</b><p>A March storm knocks out Québec&#x27;s power grid for about nine hours. Aurora is seen as far south as Texas.</p></div><div class="tl-item reveal"><b>2003</b><p>The Halloween storms disrupt satellites and reroute flights. Aurora is widely seen across the US.</p></div><div class="tl-item reveal"><b>May 2024</b><p>The strongest storm in two decades (G5). Phones capture aurora across much of the Northern Hemisphere.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Make your own geomagnetic storm</h2><p>Push Kp to 9, add a substorm and watch the red crown appear over the lake.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Aurora</a>
+<p style="margin-top:16px;max-width:40ch">A real-time, shader-painted aurora over a mountain lake. Turn up the geomagnetic activity and watch the curtains brighten, turn red and spread toward the equator.</p>
+<p class="note" style="margin-top:18px">The sky is a simulation. Kp values here are invented to drive the picture and are not a forecast. For real aurora forecasts, use NOAA&#x27;s Space Weather Prediction Center.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.swpc.noaa.gov/phenomena/aurora" rel="noopener">NOAA Space Weather Prediction Center — Aurora</a></li><li><a href="https://www.swpc.noaa.gov/products/planetary-k-index" rel="noopener">NOAA SWPC — Planetary K-index</a></li><li><a href="https://www.swpc.noaa.gov/noaa-scales-explanation" rel="noopener">NOAA SWPC — Space weather scales</a></li><li><a href="https://science.nasa.gov/sun/auroras/" rel="noopener">NASA Science — Auroras</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../moonwatch/">← Moonwatch</a><a class="chip" href="../shadow-clock/">Shadow Clock →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "aurora", "controls": [{"id": "kp", "label": "Base activity (Kp)", "min": 0, "max": 9, "step": 0.1, "value": 4.5}, {"id": "red", "label": "High-altitude red", "min": 0, "max": 1.5, "step": 0.05, "value": 0.7}, {"id": "speed", "label": "Curtain motion", "min": 0.2, "max": 4, "step": 0.05, "value": 1}], "tour": [{"text": "A quiet night: a faint green arc low over the mountains.", "set": {"kp": 1.5, "red": 0.2, "speed": 0.8}}, {"text": "Activity rises. The arc brightens and climbs the sky.", "set": {"kp": 4.5, "red": 0.5}}, {"text": "Substorm! Energy from Earth's magnetic tail is suddenly released.", "action": "substorm", "set": {"speed": 1.8}}, {"text": "A strong storm brings red oxygen emission high above the green.", "set": {"kp": 7.5, "red": 1.2, "speed": 1.2}}, {"text": "The storm fades and the sky settles back toward quiet.", "set": {"kp": 3, "red": 0.5, "speed": 0.9}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

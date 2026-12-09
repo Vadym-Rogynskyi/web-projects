@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a31">
+  <meta name="description" content="An interactive, illustrated field guide to tectonic boundaries and the layers beneath our feet.">
+  <title>Strata — A Tectonic Field Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a31;
+      --muted: #62716e;
+      --paper: #eee9dc;
+      --paper-light: #faf8f1;
+      --line: #d4cdbd;
+      --rust: #bb5938;
+      --gold: #d3a251;
+      --sea: #83b9b5;
+      --forest: #42665c;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    button { font: inherit; }
+    .page-shell { max-width: 1440px; margin: 0 auto; overflow: hidden; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; padding: 24px clamp(20px, 5vw, 76px); border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-size: 12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .brand-mark { display:grid; width:28px; height:28px; place-items:center; border:1px solid var(--ink); border-radius:50%; font-family:var(--serif); font-size:17px; font-weight:400; letter-spacing:0; }
+    .topbar nav { display:flex; gap:clamp(15px,3vw,38px); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    .topbar nav a { text-decoration:none; color:#52635f; }
+    .topbar nav a:hover { color:var(--rust); }
+    .topbar nav a:focus-visible, a:focus-visible, button:focus-visible { outline:3px solid #b84f2f; outline-offset:4px; border-radius:2px; }
+    .hero { position:relative; padding: clamp(54px,9vw,128px) clamp(20px,9vw,132px) 74px; background:#172a31; color:#f5f0e4; isolation:isolate; }
+    .hero:after { content:""; position:absolute; z-index:-1; right:-110px; top:-160px; width:520px; height:520px; border:1px solid #6c8581; border-radius:50%; box-shadow:0 0 0 36px #172a31, 0 0 0 37px #435c59, 0 0 0 83px #172a31, 0 0 0 84px #344d4a; opacity:.38; }
+    .eyebrow { margin:0 0 20px; color:#d6a456; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:850px; margin-bottom:24px; font:400 clamp(54px,9.5vw,126px)/.91 var(--serif); letter-spacing:-.055em; }
+    .hero-copy { max-width:570px; margin:0; color:#d4ded7; font: 17px/1.65 var(--serif); }
+    .hero-bottom { display:flex; align-items:center; gap:16px; margin-top:42px; color:#b6c5bd; font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .hero-bottom:before { content:""; width:46px; height:1px; background:var(--gold); }
+    main { padding:0 clamp(20px,7vw,100px); }
+    .section { padding: clamp(60px,8vw,104px) 0; border-bottom:1px solid var(--line); }
+    .section-kicker { margin:0 0 14px; color:var(--rust); font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h2 { margin-bottom:18px; font:400 clamp(34px,5vw,58px)/1.03 var(--serif); letter-spacing:-.035em; }
+    .section-intro { max-width:610px; margin:0; color:#556561; font:16px/1.7 var(--serif); }
+    .explore-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:34px; }
+    .sim-note { flex:0 0 auto; display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid #c7beaa; border-radius:2px; color:#56645f; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .sim-note span { display:block; width:7px; height:7px; background:var(--rust); border-radius:50%; }
+    .boundary-controls { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 17px; padding:0; border:0; }
+    .boundary-controls legend { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .mode-button { min-width:126px; padding:13px 18px; border:1px solid #b8b5a8; background:transparent; color:#52615d; cursor:pointer; font-size:11px; font-weight:750; letter-spacing:.09em; text-transform:uppercase; transition:background-color .2s,color .2s,border-color .2s; }
+    .mode-button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:#f7f1e4; }
+    .mode-button:hover:not([aria-pressed="true"]) { border-color:var(--rust); color:var(--rust); }
+    .diagram-frame { border:1px solid #c9c1b1; background:#e6e0d2; }
+    .diagram-topline { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:15px 18px; border-bottom:1px solid #c9c1b1; color:#5d6c66; font-size:9px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .diagram-topline .not-live { color:var(--rust); }
+    .cross-section { display:block; width:100%; height:auto; min-height:220px; }
+    .cross-section text { font-family:var(--sans); }
+    .cross-section .label { fill:#172a31; font-size:13px; font-weight:700; letter-spacing:.06em; }
+    .cross-section .small-label { fill:#24383d; font-size:10px; font-weight:650; letter-spacing:.1em; }
+    .cross-section .light-label { fill:#f7f0df; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .cross-section .leader { stroke:#23373a; stroke-width:1; fill:none; }
+    .cross-section .motion-arrow { stroke:#b95637; stroke-width:3; fill:none; marker-end:url(#arrow); }
+    .cross-section .variant { display:none; }
+    .cross-section[data-mode="convergent"] .convergent,
+    .cross-section[data-mode="divergent"] .divergent,
+    .cross-section[data-mode="transform"] .transform { display:inline; }
+    .diagram-caption { display:flex; justify-content:space-between; gap:25px; padding:16px 18px 19px; border-top:1px solid #c9c1b1; color:#53625e; font:14px/1.5 var(--serif); }
+    .diagram-caption strong { color:var(--ink); font-weight:600; }
+    .mode-summary { max-width:430px; text-align:right; }
+    .legend { display:flex; flex-wrap:wrap; gap:16px 24px; padding:15px 18px; border-top:1px solid #c9c1b1; color:#5d6964; font-size:9px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .legend-item { display:flex; align-items:center; gap:8px; }
+    .swatch { width:20px; height:8px; display:inline-block; }
+    .swatch.crust { background:#d2a04c; } .swatch.mantle { background:#bd6748; } .swatch.water { background:#86b9b6; } .swatch.fault { height:2px; background:#334b48; }
+    .figure-hint { margin:14px 0 0; color:#69756f; font-size:11px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .field-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:42px; background:#c9c1b1; border:1px solid #c9c1b1; }
+    .field-card { min-height:248px; padding:29px clamp(20px,3vw,38px); background:var(--paper-light); }
+    .field-no { display:block; margin-bottom:36px; color:var(--rust); font:italic 18px var(--serif); }
+    .field-card h3 { margin-bottom:12px; font:400 25px/1.1 var(--serif); }
+    .field-card p { margin:0; color:#5c6a65; font-size:13px; line-height:1.7; }
+    .layers-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(36px,8vw,110px); align-items:start; }
+    .layer-stack { display:flex; flex-direction:column; border:1px solid #c9c1b1; }
+    .layer { display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:center; min-height:80px; padding:15px 19px; border-bottom:1px solid #c9c1b1; background:var(--paper-light); }
+    .layer:last-child { border-bottom:0; }
+    .layer-mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid #a7ae9f; border-radius:50%; color:var(--rust); font:italic 16px var(--serif); }
+    .layer strong { display:block; margin-bottom:4px; font:400 18px var(--serif); }
+    .layer small { color:#68746e; font-size:11px; line-height:1.4; }
+    .reading-note { padding:25px 28px; border-left:3px solid var(--rust); background:#e4dece; color:#52615d; font:15px/1.7 var(--serif); }
+    .reading-note strong { color:var(--ink); }
+    .source-box { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:22px; padding:32px 0 52px; }
+    .source-copy { max-width:700px; }
+    .source-copy p { margin:0; color:#5e6a64; font:14px/1.6 var(--serif); }
+    .source-copy a { color:#8e402b; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .source-label { display:block; margin-bottom:8px; color:var(--rust); font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .footer-meta { color:#758078; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+    @media (max-width:760px) {
+      .topbar { padding-top:18px; padding-bottom:18px; }
+      .topbar nav { gap:13px; font-size:9px; }
+      .hero { padding-top:70px; padding-bottom:58px; }
+      .explore-head { align-items:start; flex-direction:column; }
+      .field-grid { grid-template-columns:1fr; }
+      .field-card { min-height:0; }
+      .field-no { margin-bottom:18px; }
+      .layers-layout { grid-template-columns:1fr; gap:28px; }
+      .diagram-caption { flex-direction:column; }
+      .mode-summary { text-align:left; }
+    }
+    @media (max-width:440px) {
+      .topbar nav { gap:10px; letter-spacing:.06em; }
+      .topbar nav a:last-child { display:none; }
+      .mode-button { flex:1; min-width:calc(50% - 8px); }
+      .diagram-topline { align-items:flex-start; flex-direction:column; gap:6px; }
+      .cross-section { min-height:160px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Strata, back to top"><span class="brand-mark" aria-hidden="true">S</span><span>Strata / Field notes</span></a>
+      <nav aria-label="Page navigation"><a href="#explore">Explore</a><a href="#field-notes">Field notes</a><a href="#layers">Layers</a></nav>
+    </header>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">A pocket guide to a restless surface</p>
+      <h1 id="hero-title">Read the<br>moving ground.</h1>
+      <p class="hero-copy">Earth’s surface is a patchwork in motion. Follow the seams between plates, then look beneath them to see how a boundary leaves its mark.</p>
+      <div class="hero-bottom">Geology, section by section <span aria-hidden="true">·</span> No field kit required</div>
+    </section>
+    <main>
+      <section class="section" id="explore" aria-labelledby="explore-title">
+        <div class="explore-head">
+          <div>
+            <p class="section-kicker">01 / Interactive cross-section</p>
+            <h2 id="explore-title">Choose a boundary.</h2>
+            <p class="section-intro">Move between three ways plates meet. The section redraws to emphasize the motion and structures associated with each setting.</p>
+          </div>
+          <div class="sim-note"><span aria-hidden="true"></span> Schematic · not to scale</div>
+        </div>
+        <fieldset class="boundary-controls" aria-label="Select a plate boundary type" aria-describedby="control-help">
+          <legend>Plate boundary type</legend>
+          <button class="mode-button" type="button" data-mode="convergent" aria-pressed="true">Convergent</button>
+          <button class="mode-button" type="button" data-mode="divergent" aria-pressed="false">Divergent</button>
+          <button class="mode-button" type="button" data-mode="transform" aria-pressed="false">Transform</button>
+        </fieldset>
+        <figure class="diagram-frame" aria-labelledby="diagram-heading">
+          <div class="diagram-topline"><span id="diagram-heading">Field plate / <span id="diagram-type">Convergent margin</span></span><span class="not-live">Illustrative model · no live measurements</span></div>
+          <svg class="cross-section" id="cross-section" data-mode="convergent" viewBox="0 0 900 440" role="img" aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="svg-title">Illustrated cross-section of a convergent plate boundary</title>
+            <desc id="svg-desc">A schematic oceanic plate descends beneath an upper plate. A trench, a volcano, the crust, and mantle are labeled. All geometry is illustrative and not to scale.</desc>
+            <defs>
+              <linearGradient id="mantle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c66b49"/><stop offset="1" stop-color="#9d4a38"/></linearGradient>
+              <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ae60"/><stop offset="1" stop-color="#bd7e47"/></linearGradient>
+              <pattern id="stripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#735b43" stroke-opacity=".18" stroke-width="2"/></pattern>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#b95637" stroke-width="1.5"/></marker>
+            </defs>
+            <rect width="900" height="440" fill="#e6e0d2"/>
+            <path d="M0 0H900V140H0Z" fill="#d5e3dc"/>
+            <path d="M0 138H900" stroke="#93b9b3" stroke-width="2"/>
+            <g class="variant convergent">
+              <path d="M0 137H305L357 144L390 172L406 158L425 143H900V194L0 194Z" fill="#d5a653"/>
+              <path d="M0 194H900V440H0Z" fill="url(#mantle)"/>
+              <path d="M0 137H305L357 144L390 172L406 158L425 143H900V168L415 179L392 188L370 168L344 157L0 157Z" fill="url(#land)"/>
+              <path d="M0 137H305L357 144L390 172L406 158L425 143H900V168L415 179L392 188L370 168L344 157L0 157Z" fill="url(#stripes)"/>
+              <path d="M0 207L399 202Q425 200 444 213L747 348L733 371L427 234Q408 225 391 227L0 232Z" fill="#324d50"/>
+              <path d="M0 213L397 208Q420 207 438 220L738 354" fill="none" stroke="#84b8b3" stroke-width="5"/>
+              <path d="M507 161Q531 117 556 161Z" fill="#9d5038"/><path d="M523 150Q531 119 540 150Z" fill="#e7c56f"/>
+              <path d="M523 130V100M548 140V113" stroke="#bb5938" stroke-width="3" stroke-dasharray="4 5"/>
+              <path class="motion-arrow" d="M230 92H335"/><path class="motion-arrow" d="M700 92H600"/>
+              <text class="small-label" x="56" y="80">OCEANIC PLATE</text><text class="small-label" x="650" y="80">UPPER PLATE</text>
+              <text class="label" x="337" y="211">Trench</text><path class="leader" d="M380 205L395 181"/>
+              <text class="label" x="516" y="99">Volcanic arc</text><path class="leader" d="M544 106L537 125"/>
+              <text class="light-label" x="570" y="254" transform="rotate(24 570 254)">DESCENDING PLATE</text>
+              <text class="light-label" x="61" y="329">MANTLE</text><text class="small-label" x="670" y="151">CRUST</text>
+              <text class="small-label" x="58" y="112">PLATE MOTION</text>
+            </g>
+            <g class="variant divergent">
+              <path d="M0 137H382L421 159L450 184L479 159L518 137H900V440H0Z" fill="url(#mantle)"/>
+              <path d="M0 137H382L421 159L450 184L479 159L518 137H900V167L511 163L476 184L450 201L424 184L389 163L0 167Z" fill="url(#land)"/>
+              <path d="M0 137H382L421 159L450 184L479 159L518 137H900V167L511 163L476 184L450 201L424 184L389 163L0 167Z" fill="url(#stripes)"/>
+              <path d="M431 440L438 223L450 190L462 223L469 440Z" fill="#e2a650" opacity=".9"/>
+              <path class="motion-arrow" d="M408 111H300"/><path class="motion-arrow" d="M493 111H600"/>
+              <path d="M450 377V226" stroke="#f1ca78" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#arrow)"/>
+              <text class="small-label" x="75" y="83">PLATE MOVES AWAY</text><text class="small-label" x="645" y="83">PLATE MOVES AWAY</text>
+              <text class="label" x="378" y="216">Rift / spreading zone</text><path class="leader" d="M453 207V188"/>
+              <text class="light-label" x="563" y="291">UPWELLING MANTLE</text><text class="small-label" x="64" y="153">CRUST</text>
+              <text class="small-label" x="57" y="337">MANTLE</text>
+            </g>
+            <g class="variant transform">
+              <path d="M0 137H900V440H0Z" fill="url(#mantle)"/>
+              <path d="M0 137H420L449 149L475 137H900V177H475L449 190L420 177H0Z" fill="url(#land)"/>
+              <path d="M0 137H420L449 149L475 137H900V177H475L449 190L420 177H0Z" fill="url(#stripes)"/>
+              <path d="M451 128L428 181L456 214L431 260L463 292L439 343L465 390" fill="none" stroke="#334b48" stroke-width="7"/>
+              <path class="motion-arrow" d="M315 112H200"/><path class="motion-arrow" d="M565 199H682"/>
+              <text class="small-label" x="134" y="87">PLATE SLIDES</text><text class="small-label" x="650" y="222">PLATE SLIDES</text>
+              <text class="label" x="472" y="270">Fault zone</text><path class="leader" d="M466 263L451 250"/>
+              <text class="small-label" x="67" y="159">CRUST</text><text class="light-label" x="73" y="325">MANTLE</text>
+              <text class="small-label" x="375" y="409">SIDEWAYS MOTION ALONG A FRACTURE</text>
+            </g>
+            <path d="M0 420H900" stroke="#172a31" stroke-opacity=".16"/>
+            <text class="small-label" x="22" y="429">SURFACE</text>
+          </svg>
+          <figcaption class="diagram-caption"><strong id="caption-title">One plate descends beneath another.</strong><span class="mode-summary" id="mode-summary">At a convergent margin, collision can form a subduction zone; USGS describes descent at 2–8 cm per year.</span></figcaption>
+          <div class="legend" aria-label="Diagram legend"><span class="legend-item"><i class="swatch crust" aria-hidden="true"></i> Crust / upper plate</span><span class="legend-item"><i class="swatch mantle" aria-hidden="true"></i> Mantle (schematic)</span><span class="legend-item"><i class="swatch water" aria-hidden="true"></i> Water / ocean</span><span class="legend-item"><i class="swatch fault" aria-hidden="true"></i> Boundary / fault</span></div>
+        </figure>
+        <p class="figure-hint">Illustration is a teaching schematic. Shapes, distances, boundaries, and vertical proportions are simulated and not to scale; no live measurements are shown.</p>
+        <p class="sr-only" id="control-help">Use the left and right arrow keys to change boundary type. Home selects convergent and End selects transform.</p>
+      </section>
+      <section class="section" id="field-notes" aria-labelledby="notes-title">
+        <p class="section-kicker">02 / Field notes</p>
+        <h2 id="notes-title">Three motions.<br>Three signatures.</h2>
+        <p class="section-intro">A boundary is a place to ask what the plates are doing. Keep the motion in view as you read the section above.</p>
+        <div class="field-grid">
+          <article class="field-card"><span class="field-no">01 — Convergent</span><h3>Meet &amp; descend</h3><p>Plates move toward one another. In subduction, one plate is thrust beneath the other and descends into the mantle. USGS links subduction zones with powerful earthquakes, tsunamis, volcanic eruptions, and landslides.</p></article>
+          <article class="field-card"><span class="field-no">02 — Divergent</span><h3>Separate &amp; open</h3><p>Plates move apart. Read the central opening as a simplified spreading boundary, not a surveyed place or a measured rate. This diagram emphasizes separation and rising mantle, not a specific site.</p></article>
+          <article class="field-card"><span class="field-no">03 — Transform</span><h3>Slide &amp; shear</h3><p>Plates slide past one another. The stepped line marks a simplified fault zone; the paired arrows show relative motion, not a real fault trace or instrument reading.</p></article>
+        </div>
+      </section>
+      <section class="section" id="layers" aria-labelledby="layers-title">
+        <div class="layers-layout">
+          <div>
+            <p class="section-kicker">03 / Beneath the line</p>
+            <h2 id="layers-title">A small guide to the section.</h2>
+            <p class="section-intro">Use the labels as a reading key. The artwork separates broad zones so the boundary stays legible.</p>
+          </div>
+          <div>
+            <div class="layer-stack" aria-label="Diagram reading key">
+              <div class="layer"><span class="layer-mark" aria-hidden="true">01</span><div><strong>Surface</strong><small>The top line and the relief of the schematic.</small></div></div>
+              <div class="layer"><span class="layer-mark" aria-hidden="true">02</span><div><strong>Crust &amp; plates</strong><small>The upper layers that meet, separate, or slide past.</small></div></div>
+              <div class="layer"><span class="layer-mark" aria-hidden="true">03</span><div><strong>Mantle</strong><small>The deeper region shown beneath the plates.</small></div></div>
+            </div>
+            <p class="reading-note"><strong>Field habit:</strong> first trace each arrow, then locate the boundary, and only then name the surface features. Diagram labels are simplified for orientation, not a claim that Earth’s interior has sharp, uniform bands everywhere.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="source-box" id="source">
+        <div class="source-copy"><span class="source-label">Source &amp; further reading</span><p>Boundary motions, the definition of subduction, the stated 2–8 cm/year descent rate, and the associated hazards are based on the <a href="https://www.usgs.gov/special-topics/subduction-zone-science/science/introduction-subduction-zones-amazing-events" target="_blank" rel="noopener noreferrer">U.S. Geological Survey’s Introduction to Subduction Zones</a>. The diagrams on this page are original illustrative schematics, not USGS data or measurements.</p></div>
+        <span class="footer-meta">Strata · Field guide 001</span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const labels = {
+        convergent: {
+          type: 'Convergent margin',
+          title: 'One plate descends beneath another.',
+          summary: 'At a convergent margin, collision can form a subduction zone; USGS describes descent at 2–8 cm per year.',
+          svgTitle: 'Illustrated cross-section of a convergent plate boundary',
+          svgDesc: 'A schematic oceanic plate descends beneath an upper plate. A trench, a volcano, the crust, and mantle are labeled. All geometry is illustrative and not to scale.'
+        },
+        divergent: {
+          type: 'Divergent margin',
+          title: 'Plates move apart.',
+          summary: 'The drawing emphasizes separation and a central opening; its shapes and dimensions are illustrative, not measured.',
+          svgTitle: 'Illustrated cross-section of a divergent plate boundary',
+          svgDesc: 'Two schematic plates move apart around a central opening, with an upwelling mantle zone shown beneath. All geometry is illustrative and not to scale.'
+        },
+        transform: {
+          type: 'Transform margin',
+          title: 'Plates slide past one another.',
+          summary: 'Opposing arrows indicate relative sideways motion along a simplified fault zone; no real fault trace is depicted.',
+          svgTitle: 'Illustrated cross-section of a transform plate boundary',
+          svgDesc: 'Two schematic crustal blocks slide in opposite directions along a stepped fault. All geometry is illustrative and not to scale.'
+        }
+      };
+      const buttons = Array.from(document.querySelectorAll('.mode-button'));
+      const svg = document.getElementById('cross-section');
+      const title = document.getElementById('diagram-type');
+      const caption = document.getElementById('caption-title');
+      const summary = document.getElementById('mode-summary');
+      const svgTitle = document.getElementById('svg-title');
+      const svgDesc = document.getElementById('svg-desc');
+      function select(mode, focusButton) {
+        const copy = labels[mode];
+        if (!copy) return;
+        svg.dataset.mode = mode;
+        title.textContent = copy.type;
+        caption.textContent = copy.title;
+        summary.textContent = copy.summary;
+        svgTitle.textContent = copy.svgTitle;
+        svgDesc.textContent = copy.svgDesc;
+        buttons.forEach((button) => {
+          const active = button.dataset.mode === mode;
+          button.setAttribute('aria-pressed', String(active));
+          if (active && focusButton) button.focus();
+        });
+      }
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => select(button.dataset.mode, false));
+        button.addEventListener('keydown', (event) => {
+          let next = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % buttons.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + buttons.length) % buttons.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = buttons.length - 1;
+          if (next !== null) {
+            event.preventDefault();
+            select(buttons[next].dataset.mode, true);
+          }
+        });
+      });
+    })();
+  </script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

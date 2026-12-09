@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Clock — The oldest clock in the world, running on today&#x27;s Sun.</title>
+<meta name="description" content="A bronze sundial in a 3D garden, lit by the Sun&#x27;s actual position over Hickory, NC, calculated each frame with NOAA&#x27;s solar equations. Speed up the day, travel to the solstice, or move the dial to another latitude.">
+<meta name="theme-color" content="#f3ead9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shadow Clock — The oldest clock in the world, running on today&#x27;s Sun.">
+<meta property="og:description" content="A bronze sundial in a 3D garden, lit by the Sun&#x27;s actual position over Hickory, NC, calculated each frame with NOAA&#x27;s solar equations. Speed up the day, travel to the solstice, or move the dial to another latitude.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b5651d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead9;--surface:#fbf5ea;--ink:#2a1f12;--muted:#7a6a55;--accent:#b5651d;--accent2:#2f5d50;--line:rgba(42,31,18,.14);--display:'Playfair Display', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:800;--display-tracking:-.025em;--radius:10px;--on-accent:#fff8ee;--grain:.08}.hero .tagline{font-style:italic}.brand-mark{background:radial-gradient(circle at 35% 35%,#ffe3a1,#b5651d 60%,#6b3a10)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Shadow Clock</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A sundial for Hickory, North Carolina</span>
+<h1>Shadow Clock</h1>
+<p class="tagline">The oldest clock in the world, running on today&#x27;s Sun.</p>
+<p class="desc">A bronze sundial in a 3D garden, lit by the Sun&#x27;s actual position over Hickory, NC, calculated each frame with NOAA&#x27;s solar equations. Speed up the day, travel to the solstice, or move the dial to another latitude.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Sun position computed live</span><span class="chip">Sky &amp; Light</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A brass horizontal sundial on a stone pedestal casting a long afternoon shadow on a lawn" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Afternoon shadow · Hickory, NC</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A brass horizontal sundial on a stone pedestal casting a long afternoon shadow on a lawn"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">The garden, right now</span><h3>Where the Sun is over Hickory</h3><p class="muted" style="margin:0">The shadow on this dial is where it would fall in a real garden in Hickory right now. At night the dial goes dark and the readouts show tomorrow&#x27;s sunrise. Drag to walk around it.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>More than a garden ornament</h2></div><p>A sundial is a working model of Earth&#x27;s rotation, its tilt and its slightly elliptical orbit. This one shows all three.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real Sun, real shadow</h3><p>Solar altitude and azimuth come from NOAA&#x27;s equations and drive a 3D light with soft shadows.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Sundial vs. clock</h3><p>The dial reads apparent solar time. The readouts show how far it differs from your clock, and why.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Seasons in seconds</h3><p>Run a time-lapse or jump to the summer solstice and see how the arc of the Sun changes.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Any latitude</h3><p>Move the dial toward the equator or the poles. The gnomon tilts and the hour lines redraw to match.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Telling time by shadow</span><p class="big reveal" style="margin-top:18px">For thousands of years, <em>noon</em> simply meant the moment the shadow was shortest.</p></div>
+<div class="text reveal"><p>The first shadow clocks were upright sticks and obelisks. Egyptian shadow clocks date back more than 3,000 years. The breakthrough came when dial makers tilted the gnomon to point at the celestial pole, parallel to Earth&#x27;s axis. With that tilt, the shadow sweeps around at an even 15° per hour of solar time.</p><p>Until the 19th century, every town kept its own local solar time. Railways changed that. Trains needed shared timetables, and in 1883 North American railroads adopted standard time zones, so clocks stopped following the local Sun.</p><p>That&#x27;s why a sundial in Hickory, about 6° west of the Eastern time zone&#x27;s central meridian, usually reads around 25 minutes behind the clock, plus or minus the equation of time.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>15°</strong><span>the shadow&#x27;s sweep per hour on a polar-aligned gnomon</span></div><div class="stat"><strong>35.7° N</strong><span>Hickory&#x27;s latitude, which is also the gnomon&#x27;s angle</span></div><div class="stat"><strong>±16 min</strong><span>how far the equation of time can push a sundial</span></div><div class="stat"><strong>1883</strong><span>North American railroads adopt standard time zones</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>From the clock to a shadow</h2></div><p>Each frame, Shadow Clock does what an almanac does, then lets the graphics card cast the shadow.</p></div>
+<div class="steps"><div class="step reveal"><h3>Find the Sun&#x27;s place</h3><p>From the date it computes the Sun&#x27;s ecliptic longitude, declination and the equation of time.</p></div><div class="step reveal"><h3>Turn it into a sky position</h3><p>Combined with Hickory&#x27;s latitude and longitude, that gives the hour angle, then altitude and azimuth.</p></div><div class="step reveal"><h3>Light the garden</h3><p>A directional light is placed along that line, and its shadow map draws the gnomon&#x27;s shadow on the dial.</p></div></div></div></section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">Timeline</span><h2>A year of shadows in Hickory</h2></div><p>Approximate figures for 35.7° N. Use the lab to check any date.</p></div>
+<div class="timeline"><div class="tl-item reveal"><b>Dec solstice</b><p>The Sun peaks only about 31° high at noon. Shadows are long all day, and daylight lasts about 9 h 45 m.</p></div><div class="tl-item reveal"><b>Mar equinox</b><p>The Sun rises due east and sets due west, about 12 hours apart.</p></div><div class="tl-item reveal"><b>Jun solstice</b><p>The noon Sun climbs to about 78°, the shadow almost disappears, and the day lasts about 14 h 30 m.</p></div><div class="tl-item reveal"><b>Early Nov</b><p>The equation of time peaks near +16 minutes, so sundials run furthest ahead of mean solar time.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Put the Sun on fast-forward</h2><p>Watch a whole day&#x27;s shadow sweep in under a minute, then compare December with June.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Shadow Clock</a>
+<p style="margin-top:16px;max-width:40ch">A bronze sundial in a 3D garden, lit by the Sun&#x27;s actual position over Hickory, NC, calculated each frame with NOAA&#x27;s solar equations. Speed up the day, travel to the solstice, or move the dial to another latitude.</p>
+<p class="note" style="margin-top:18px">Sun position, sunrise, sunset and the equation of time use NOAA&#x27;s published solar-calculator equations and are accurate to about a minute. Clock times show in your device&#x27;s time zone, while the default location is Hickory, NC.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://gml.noaa.gov/grad/solcalc/" rel="noopener">NOAA Global Monitoring Laboratory — Solar Calculator</a></li><li><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">NOAA GML — Solar Calculation Details</a></li><li><a href="https://en.wikipedia.org/wiki/Sundial" rel="noopener">Wikipedia — Sundial</a></li><li><a href="https://en.wikipedia.org/wiki/Equation_of_time" rel="noopener">Wikipedia — Equation of time</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../aurora/">← Aurora</a><a class="chip" href="../lightning/">Lightning →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "shadow-clock", "controls": [{"id": "lapse", "label": "Time-lapse", "min": 0, "max": 2, "step": 0.05, "value": 0, "unit": "h/s"}, {"id": "days", "label": "Date offset", "min": -183, "max": 183, "step": 1, "value": 0, "unit": "days"}, {"id": "lat", "label": "Latitude", "min": -66, "max": 66, "step": 0.1, "value": 35.7, "unit": "\u00b0"}, {"id": "lon", "label": "Longitude", "min": -180, "max": 180, "step": 0.1, "value": -81.3, "unit": "\u00b0"}], "tour": [{"text": "This is the Sun over Hickory right now.", "action": "now", "set": {"lapse": 0, "lat": 35.7}}, {"text": "Time-lapse: the shadow sweeps steadily around the dial.", "set": {"lapse": 1}}, {"text": "June solstice: the Sun climbs high and the shadow shrinks.", "action": "solstice", "set": {"lapse": 0.6}}, {"text": "At the equator the gnomon lies almost flat.", "set": {"lat": 0}}, {"text": "Near the Arctic Circle the gnomon stands tall and the summer Sun barely sets.", "set": {"lat": 64}}, {"text": "Home again: Hickory, right now.", "action": "now", "set": {"lapse": 0, "lat": 35.7}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

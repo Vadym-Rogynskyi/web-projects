@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "tesseract",
+  "name": "Tesseract",
+  "tagline": "Shapes with one more direction than our world allows.",
+  "description": "Five regular 4D shapes turn through hyperspace while you watch their 3D shadows fold inside out. Live, interactive and running without you.",
+  "category": "Math & Pattern",
+  "kicker": "A museum of the fourth dimension",
+  "accent": "#29e7ff",
+  "accent2": "#ff4fd8"
+ },
+ {
+  "slug": "moonwatch",
+  "name": "Moonwatch",
+  "tagline": "Tonight's Moon, worked out from your clock and lit in 3D.",
+  "description": "Moonwatch computes the Moon's real phase, illumination and distance from your device's clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.",
+  "category": "Sky & Light",
+  "kicker": "The Moon, calculated for this moment",
+  "accent": "#e8dcc2",
+  "accent2": "#7f9cff"
+ },
+ {
+  "slug": "aurora",
+  "name": "Aurora",
+  "tagline": "Solar wind, written in light across a frozen sky.",
+  "description": "A real-time, shader-painted aurora over a mountain lake. Turn up the geomagnetic activity and watch the curtains brighten, turn red and spread toward the equator.",
+  "category": "Sky & Light",
+  "kicker": "A northern-lights observatory",
+  "accent": "#5dffa8",
+  "accent2": "#b37bff"
+ },
+ {
+  "slug": "shadow-clock",
+  "name": "Shadow Clock",
+  "tagline": "The oldest clock in the world, running on today's Sun.",
+  "description": "A bronze sundial in a 3D garden, lit by the Sun's actual position over Hickory, NC, calculated each frame with NOAA's solar equations. Speed up the day, travel to the solstice, or move the dial to another latitude.",
+  "category": "Sky & Light",
+  "kicker": "A sundial for Hickory, North Carolina",
+  "accent": "#b5651d",
+  "accent2": "#2f5d50"
+ },
+ {
+  "slug": "lightning",
+  "name": "Lightning",
+  "tagline": "Five miles of air, torn open in a millisecond.",
+  "description": "A living thunderstorm over a sleeping city. Stepped leaders feel their way down branch by branch until one touches ground and the sky flashes white. Then start counting.",
+  "category": "Sky & Light",
+  "kicker": "Storm laboratory",
+  "accent": "#c9d4ff",
+  "accent2": "#ffd84d"
+ },
+ {
+  "slug": "firefly-sync",
+  "name": "Firefly Sync",
+  "tagline": "Hundreds of strangers. No conductor. One rhythm.",
+  "description": "Watch a meadow of fireflies, each flashing on its own clock, nudge one another until the whole field blinks as one. It's a live model of how synchrony emerges in nature.",
+  "category": "Living Systems",
+  "kicker": "A meadow that learns to keep time",
+  "accent": "#d7ff5c",
+  "accent2": "#7cff9a"
+ },
+ {
+  "slug": "waggle",
+  "name": "Waggle",
+  "tagline": "A map to the flowers, danced in the dark.",
+  "description": "Inside a dark hive, a forager tells her sisters where the flowers are with a figure-eight dance. Waggle runs the dance live on a honeycomb beside a map of the meadow, with the Sun's real position over Hickory, NC steering every turn.",
+  "category": "Living Systems",
+  "kicker": "The honeybee dance, decoded",
+  "accent": "#e09100",
+  "accent2": "#2a1a06"
+ },
+ {
+  "slug": "turing-skins",
+  "name": "Turing Skins",
+  "tagline": "How a leopard gets its spots, computed in real time.",
+  "description": "Two invisible chemicals react and spread across a living surface, and out of nothing grow spots, stripes, coral and dividing cells. Paint with your cursor and the pattern heals around you.",
+  "category": "Living Systems",
+  "kicker": "Alan Turing's last great idea, alive",
+  "accent": "#c2531b",
+  "accent2": "#1d1712"
+ },
+ {
+  "slug": "golden-angle",
+  "name": "Golden Angle",
+  "tagline": "One angle, repeated a thousand times, makes a flower.",
+  "description": "A sunflower head grows seed by seed, each one turned 137.5\u00b0 from the last. Nudge the angle by a fraction of a degree and the perfect spirals collapse into spokes. Golden Angle shows why plants count in Fibonacci numbers.",
+  "category": "Math & Pattern",
+  "kicker": "The geometry of a sunflower",
+  "accent": "#d98a00",
+  "accent2": "#c1121f"
+ },
+ {
+  "slug": "chaos-garden",
+  "name": "Chaos Garden",
+  "tagline": "Simple rules. Unpredictable futures. Impossible beauty.",
+  "description": "Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.",
+  "category": "Math & Pattern",
+  "kicker": "A greenhouse of strange attractors",
+  "accent": "#ff5fa8",
+  "accent2": "#46e0ff"
+ },
+ {
+  "slug": "infinite-coastline",
+  "name": "Infinite Coastline",
+  "tagline": "One line of algebra. A coastline that never ends.",
+  "description": "Ride an automatic dive into the Mandelbrot set, the most famous shape in mathematics, from Seahorse Valley to Elephant Valley and down to hidden mini-Mandelbrots. It's rendered live on your graphics card, with every pixel calculated as you fall.",
+  "category": "Math & Pattern",
+  "kicker": "An autopilot for the Mandelbrot set",
+  "accent": "#ffcf6e",
+  "accent2": "#6ea8ff"
+ },
+ {
+  "slug": "bell-curve-machine",
+  "name": "Bell Curve Machine",
+  "tagline": "Every bead is a coin toss. Together, they draw a law of nature.",
+  "description": "A live Galton board. Beads rain through rows of pegs, bouncing left or right at random, and pile up into the bell-shaped normal curve. Tilt the odds, add rows and compare the sample with the theory in real time.",
+  "category": "Math & Pattern",
+  "kicker": "Randomness, organised",
+  "accent": "#ff5a36",
+  "accent2": "#1d2b4f"
+ },
+ {
+  "slug": "snowflake-foundry",
+  "name": "Snowflake Foundry",
+  "tagline": "Every snowflake is a weather diary, written in six directions.",
+  "description": "Grow snow crystals live on a hexagonal grid, one molecule-scale step at a time. Change the humidity and vapour flow and the foundry turns out plates, stars and ferny dendrites, each one different.",
+  "category": "Physics & Matter",
+  "kicker": "A workshop for growing ice",
+  "accent": "#9fd8ff",
+  "accent2": "#ffffff"
+ },
+ {
+  "slug": "pendulum-wave",
+  "name": "Pendulum Wave",
+  "tagline": "Fifteen pendulums, one minute, a hundred patterns.",
+  "description": "A row of pendulums, each a little shorter than the last, starts in a line and dissolves into snakes, braids and interleaved rows before snapping back into perfect alignment. It's pure physics, rendered in 3D.",
+  "category": "Physics & Matter",
+  "kicker": "A kinetic sculpture made of timing",
+  "accent": "#8fb5ff",
+  "accent2": "#ff8fd0"
+ },
+ {
+  "slug": "shadow-zone",
+  "name": "Shadow Zone",
+  "tagline": "Nobody has been below 12 km. Earthquakes have been everywhere.",
+  "description": "Trigger an earthquake anywhere on the planet and trace its P and S waves as they bend, refract and vanish through the mantle and core. The shadows they leave on the far side are how we discovered that Earth's core is liquid, and that a solid one hides inside it.",
+  "category": "Physics & Matter",
+  "kicker": "Seeing inside Earth with earthquakes",
+  "accent": "#ff7a45",
+  "accent2": "#6ebeff"
+ }
+]

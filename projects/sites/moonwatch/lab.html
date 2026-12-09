@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonwatch — Lab</title>
+<meta name="description" content="The interactive lab for Moonwatch: Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moonwatch — Lab">
+<meta property="og:description" content="The interactive lab for Moonwatch: Moonwatch computes the Moon&#x27;s real phase, illumination and distance from your device&#x27;s clock, then lights a 3D Moon to match. You can also fast-forward a month in seconds.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e8dcc2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060c;--surface:#0e1120;--ink:#eef0f7;--muted:#9aa2bd;--accent:#e8dcc2;--accent2:#7f9cff;--line:rgba(220,225,255,.12);--display:'Cormorant Garamond', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:500;--display-tracking:-.01em;--radius:4px;--on-accent:#05060c}.hero h1{font-style:italic;font-weight:500}.btn{border-radius:2px}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Moonwatch</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A cratered 3D Moon lit from the side against a dark starfield — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Calculated from your clock</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Moonwatch</h1><p class="intro">The Moon here starts at this exact moment. Shift the date, run a time-lapse, or jump to the next full or new Moon. Drag to turn the globe.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-offset">Start date offset<output for="c-offset"></output></label><input type="range" id="c-offset" min="-30" max="30" step="0.5" value="0"></div><div class="ctl"><label for="c-lapse">Time-lapse speed<output for="c-lapse"></output></label><input type="range" id="c-lapse" min="0" max="30" step="0.5" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="now">Back to now</button><button class="btn btn-ghost" data-action="full">Next full Moon</button><button class="btn btn-ghost" data-action="new">Next new Moon</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Time-lapse is in days per 10 seconds. Set it to 30 to watch a whole cycle in about ten seconds.</p>
+<p class="note">Phase, illumination and distance come from a low-precision lunar formula and are accurate to within a few hours and roughly a thousand kilometres. For exact times, check the U.S. Naval Observatory.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "moonwatch", "controls": [{"id": "offset", "label": "Start date offset", "min": -30, "max": 30, "step": 0.5, "value": 0, "unit": "days"}, {"id": "lapse", "label": "Time-lapse speed", "min": 0, "max": 30, "step": 0.5, "value": 0, "unit": "d/10s"}], "tour": [{"text": "This is the Moon right now, lit from the Sun's real direction.", "set": {"lapse": 0}}, {"text": "Time-lapse on: watch a whole month of phases go by.", "set": {"lapse": 20}}, {"text": "Jumping to the next full Moon: Sun behind us, the whole face lit.", "action": "full", "set": {"lapse": 0}}, {"text": "Easing forward: the shadow returns from the other side as the Moon wanes.", "set": {"lapse": 6}}, {"text": "And back to this moment.", "action": "now", "set": {"lapse": 0}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

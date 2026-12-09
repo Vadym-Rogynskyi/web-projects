@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell Curve Machine — Every bead is a coin toss. Together, they draw a law of nature.</title>
+<meta name="description" content="A live Galton board. Beads rain through rows of pegs, bouncing left or right at random, and pile up into the bell-shaped normal curve. Tilt the odds, add rows and compare the sample with the theory in real time.">
+<meta name="theme-color" content="#f7f5f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bell Curve Machine — Every bead is a coin toss. Together, they draw a law of nature.">
+<meta property="og:description" content="A live Galton board. Beads rain through rows of pegs, bouncing left or right at random, and pile up into the bell-shaped normal curve. Tilt the odds, add rows and compare the sample with the theory in real time.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f7f5f0;--surface:#ffffff;--ink:#1d2b4f;--muted:#5f6b85;--accent:#ff5a36;--accent2:#1d2b4f;--line:rgba(29,43,79,.14);--display:'Libre Caslon Display', Georgia, serif;--body:'Libre Franklin', system-ui, sans-serif;--display-weight:400;--display-tracking:-.015em;--radius:6px;--on-accent:#ffffff;--grain:.04}.hero-picture{aspect-ratio:21/9}.stat strong{font-family:'Libre Franklin',sans-serif;font-weight:700}</style>
+
+</head>
+<body class="layout-stack home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bell Curve Machine</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Randomness, organised</span>
+<h1>Bell Curve Machine</h1>
+<p class="tagline">Every bead is a coin toss. Together, they draw a law of nature.</p>
+<p class="desc">A live Galton board. Beads rain through rows of pegs, bouncing left or right at random, and pile up into the bell-shaped normal curve. Tilt the odds, add rows and compare the sample with the theory in real time.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Beads falling now</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A Galton board with dark pegs and orange histogram bars forming a bell curve, overlaid with a dashed normal curve" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">2,600 beads · 14 rows</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A Galton board with dark pegs and orange histogram bars forming a bell curve, overlaid with a dashed normal curve"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">On the board</span><h3>Chaos in, order out</h3><p class="muted" style="margin:0">Each bead meets one peg per row and goes left or right with equal chance, unless you tilt the odds. Nobody can predict where one bead will land, but after a few hundred the shape is unmistakable. The dashed line is the curve mathematics predicts.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What the machine teaches</h2></div><p>This is the central idea of statistics, in a form you can watch.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>The binomial</h3><p>Landing in bin k means exactly k right-bounces out of n rows. That count follows the binomial distribution.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>The normal curve</h3><p>As rows increase, the binomial&#x27;s shape approaches the smooth normal curve: the central limit theorem at work.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Sample vs. theory</h3><p>Readouts compare the beads&#x27; actual mean and spread with the theoretical values, live.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Tilted odds</h3><p>Bias the pegs and the whole curve slides sideways, while staying bell-shaped.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Victorian England</span><p class="big reveal" style="margin-top:18px">Francis Galton called the normal curve <em>the supreme law of Unreason</em>.</p></div>
+<div class="text reveal"><p>Francis Galton built his &#x27;quincunx&#x27; to show why so many measurements, from heights to errors in astronomy, cluster in the same bell shape. Shot poured through a grid of pins and settled into a curve every time.</p><p>The explanation is the central limit theorem. Whenever an outcome is the sum of many small, independent influences, its distribution tends toward the normal curve, whatever those influences look like individually.</p><p>That theorem underlies confidence intervals, polling margins, quality control and much of the analytics in business and science. Galton himself put statistics to troubling uses in eugenics, a reminder that a powerful tool can serve bad ideas. The mathematics is sound. The conclusions people draw from it are a separate question.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>n·p</strong><span>theoretical mean landing bin</span></div><div class="stat"><strong>√(n·p·(1−p))</strong><span>theoretical standard deviation</span></div><div class="stat"><strong>68%</strong><span>of beads land within 1σ of the mean (for large n)</span></div><div class="stat"><strong>95%</strong><span>land within about 2σ</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>From coin tosses to a curve</h2></div><p>Three ideas take you from one bead to the law of large numbers.</p></div>
+<div class="steps"><div class="step reveal"><h3>Count the rights</h3><p>With n rows, a bead&#x27;s final bin equals the number of times it bounced right. Order doesn&#x27;t matter, only the count.</p></div><div class="step reveal"><h3>Count the paths</h3><p>There&#x27;s 1 path to the edge bins and many to the middle. The number of paths to bin k is &#x27;n choose k&#x27;, from Pascal&#x27;s triangle.</p></div><div class="step reveal"><h3>Let n grow</h3><p>With more rows, the binomial histogram becomes smoother and approaches a normal curve with the same mean and spread.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run your own experiment</h2><p>Drop a thousand beads at once, tilt the board, or shrink it to four rows and watch the theory struggle.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Bell Curve Machine</a>
+<p style="margin-top:16px;max-width:40ch">A live Galton board. Beads rain through rows of pegs, bouncing left or right at random, and pile up into the bell-shaped normal curve. Tilt the odds, add rows and compare the sample with the theory in real time.</p>
+<p class="note" style="margin-top:18px">Each bounce uses your browser&#x27;s random-number generator. Real Galton boards are affected by bead collisions and peg spacing. This one is an ideal version where every bounce is independent.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Galton_board" rel="noopener">Wikipedia — Galton board</a></li><li><a href="https://en.wikipedia.org/wiki/Central_limit_theorem" rel="noopener">Wikipedia — Central limit theorem</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm" rel="noopener">NIST/SEMATECH e-Handbook of Statistical Methods — Normal Distribution</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm" rel="noopener">NIST/SEMATECH e-Handbook — Binomial Distribution</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../infinite-coastline/">← Infinite Coastline</a><a class="chip" href="../snowflake-foundry/">Snowflake Foundry →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "bell-curve-machine", "controls": [{"id": "rows", "label": "Peg rows", "min": 4, "max": 24, "step": 1, "value": 14}, {"id": "bias", "label": "Chance of bouncing right", "min": 0.1, "max": 0.9, "step": 0.01, "value": 0.5}, {"id": "rate", "label": "Beads per second", "min": 0, "max": 120, "step": 1, "value": 30}, {"id": "speed", "label": "Fall speed", "min": 0.3, "max": 4, "step": 0.1, "value": 1.6}], "tour": [{"text": "A fair board: equal chance left or right at every peg.", "action": "reset", "set": {"rows": 14, "bias": 0.5, "rate": 40}}, {"text": "A thousand more beads arrive. The sample now hugs the theoretical curve.", "action": "thousand"}, {"text": "Tilted pegs: 70% chance of going right. The bell slides over.", "set": {"bias": 0.7}}, {"text": "Only five rows: too few for a smooth curve.", "set": {"rows": 5, "bias": 0.5}}, {"text": "Twenty-four rows: the normal approximation becomes excellent.", "set": {"rows": 24}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

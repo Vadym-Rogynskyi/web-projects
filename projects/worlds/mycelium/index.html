@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee4">
+  <meta name="description" content="A field guide to mycorrhizae, fine roots, and fungal hyphae beneath a forest floor.">
+  <title>Mycelium — Field notes from below</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f1eee4;
+      --paper-deep: #e7e3d6;
+      --ink: #202820;
+      --muted: #687064;
+      --moss: #344b37;
+      --moss-dark: #202e25;
+      --moss-light: #93a17e;
+      --lichen: #c4cf9a;
+      --rust: #c65b3d;
+      --ochre: #d4a55a;
+      --line: rgba(32,40,32,.19);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --measure: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 64px), var(--measure)); margin-inline: auto; }
+    .topbar { height: 72px; border-bottom: 1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+    .wordmark { display:flex; gap:11px; align-items:center; font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .mark { width:26px; height:26px; }
+    .nav { display:flex; gap:29px; font-size:11px; letter-spacing:.13em; text-transform:uppercase; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:var(--ink); }
+    .hero { min-height: 610px; padding: 83px 0 56px; display:grid; grid-template-columns:.95fr 1.05fr; align-items:center; gap:44px; position:relative; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--rust); font: 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow::before { content:''; width:23px; height:1px; background:currentColor; }
+    h1 { font: 400 clamp(62px, 8.2vw, 110px)/.86 var(--serif); letter-spacing:-.065em; margin:25px 0 23px; }
+    h1 em { font-weight:400; color:var(--moss); }
+    .hero-copy { max-width:410px; color:#4e574d; font: 17px/1.7 var(--serif); }
+    .hero-meta { display:flex; gap:26px; margin-top:36px; padding-top:17px; border-top:1px solid var(--line); max-width:410px; }
+    .hero-meta span { display:block; font: 9px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .hero-meta strong { display:block; margin-top:7px; font: 12px var(--sans); font-weight:600; }
+    .hero-art { position:relative; height:440px; background:var(--moss-dark); overflow:hidden; border-radius: 48% 48% 4px 4px / 18% 18% 4px 4px; }
+    .hero-art svg { width:100%; height:100%; display:block; }
+    .hero-art-note { position:absolute; bottom:15px; right:17px; color:#d5d5b7; font:9px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .hero-index { position:absolute; top:24px; right:4px; writing-mode:vertical-rl; color:var(--muted); font:9px var(--mono); letter-spacing:.14em; }
+    .divider { display:flex; align-items:center; gap:14px; color:var(--muted); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .divider::after { content:''; height:1px; background:var(--line); flex:1; }
+    .divider .seed { color:var(--rust); font-size:16px; }
+    section { scroll-margin-top:30px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:25px; margin:27px 0 26px; }
+    .section-head h2 { font:400 clamp(35px,4.2vw,54px)/1 var(--serif); letter-spacing:-.045em; margin:10px 0 0; }
+    .section-head p { max-width:340px; margin:0 0 3px; color:var(--muted); font:14px/1.6 var(--serif); }
+    .field { padding:71px 0 78px; }
+    .explorer { background:#e7e4d8; border:1px solid rgba(32,40,32,.12); display:grid; grid-template-columns:minmax(0, 1fr) 286px; min-height:460px; }
+    .diagram-side { min-width:0; border-right:1px solid var(--line); }
+    .diagram-tools { min-height:54px; padding:11px 17px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .tool-label { color:var(--muted); font:9px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .switches { display:flex; gap:7px; }
+    .switch { appearance:none; border:1px solid var(--line); border-radius:2px; padding:8px 10px; background:transparent; color:var(--muted); cursor:pointer; font:9px var(--mono); letter-spacing:.05em; }
+    .switch[aria-pressed="true"] { background:var(--moss); color:var(--paper); border-color:var(--moss); }
+    .diagram { background:#eeeade; min-height:351px; position:relative; overflow:hidden; }
+    .diagram svg { width:100%; height:100%; min-height:351px; display:block; }
+    .floor-line { stroke:#6e715b; stroke-width:2; }
+    .soil-contour { fill:none; stroke:#b9b19c; stroke-width:1; opacity:.5; }
+    .root-line { fill:none; stroke:#785b42; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+    .root-fine { fill:none; stroke:#947355; stroke-width:2; stroke-linecap:round; opacity:.9; }
+    .hypha { fill:none; stroke:#82916c; stroke-width:1.7; stroke-linecap:round; stroke-dasharray:2 5; }
+    .spore { fill:#d0a65e; stroke:#5e644a; stroke-width:1; }
+    .plant-stem { stroke:#3e5b41; stroke-width:5; fill:none; stroke-linecap:round; }
+    .leaf { fill:#6e8558; stroke:#344b37; stroke-width:1; }
+    .svg-label { fill:#485142; font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .svg-sub { fill:#747665; font:9px var(--mono); }
+    .interactive { cursor:pointer; }
+    .interactive:focus .node-ring, .interactive:hover .node-ring { stroke:var(--rust); stroke-width:3; }
+    .node-ring { fill:#f1eee4; stroke:#58664e; stroke-width:1.6; transition:stroke .2s ease,stroke-width .2s ease; }
+    .node-core { fill:var(--rust); }
+    .network-off .hypha-layer, .roots-off .root-layer { opacity:.12; }
+    .root-layer, .hypha-layer { transition:opacity .25s ease; }
+    .diagram-caption { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:11px 17px; border-top:1px solid var(--line); color:var(--muted); font:9px/1.4 var(--mono); letter-spacing:.02em; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; }
+    .legend span { display:flex; gap:6px; align-items:center; }
+    .swatch { width:15px; height:2px; display:inline-block; background:#785b42; }
+    .swatch.hypha { border-top:1px dotted #82916c; background:none; }
+    .inspector { padding:25px 22px; background:#e1dfd1; display:flex; flex-direction:column; }
+    .inspector-kicker { color:var(--rust); font:9px var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+    .inspector h3 { font:400 29px/1.06 var(--serif); letter-spacing:-.035em; margin:17px 0 12px; }
+    .inspector p { font:13px/1.65 var(--serif); color:#54594e; margin:0; }
+    .inspector-rule { height:1px; background:var(--line); margin:22px 0 14px; }
+    .inspector small { margin-top:auto; color:var(--muted); font:9px/1.55 var(--mono); }
+    .instruct { margin-top:20px; display:flex; align-items:center; gap:9px; color:var(--muted); font:10px var(--mono); }
+    .keycap { border:1px solid var(--line); padding:3px 6px; border-radius:2px; color:var(--ink); }
+    .notes { padding:68px 0 81px; background:var(--moss-dark); color:var(--paper); }
+    .notes .eyebrow { color:var(--lichen); }
+    .notes .section-head p { color:#bdc0ae; }
+    .notes .section-head h2 { color:var(--paper); }
+    .note-grid { border-top:1px solid rgba(241,238,228,.22); display:grid; grid-template-columns:repeat(3,1fr); }
+    .note { padding:24px 25px 5px 0; min-height:207px; }
+    .note + .note { border-left:1px solid rgba(241,238,228,.22); padding-left:25px; }
+    .note-num { color:var(--lichen); font:10px var(--mono); letter-spacing:.12em; }
+    .note h3 { margin:23px 0 10px; font:400 25px/1.05 var(--serif); }
+    .note p { margin:0; max-width:290px; color:#c5c6b8; font:13px/1.65 var(--serif); }
+    .fieldcraft { padding:76px 0 83px; }
+    .fieldcraft-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:70px; }
+    .fieldcraft-intro h2 { font:400 clamp(37px,4.4vw,58px)/.97 var(--serif); letter-spacing:-.05em; margin:12px 0 18px; }
+    .fieldcraft-intro p { max-width:330px; color:var(--muted); font:14px/1.65 var(--serif); }
+    .protocol { border-top:1px solid var(--line); }
+    .protocol-row { border-bottom:1px solid var(--line); display:grid; grid-template-columns:54px 1fr; gap:16px; padding:19px 0; }
+    .protocol-row .num { color:var(--rust); font:10px var(--mono); padding-top:4px; }
+    .protocol-row h3 { margin:0 0 6px; font:400 19px var(--serif); }
+    .protocol-row p { margin:0; color:var(--muted); font:12px/1.55 var(--serif); max-width:500px; }
+    .source { padding:27px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-start; gap:20px; font:10px/1.6 var(--mono); color:var(--muted); }
+    .source p { margin:0; max-width:750px; }
+    .source a { color:var(--moss); }
+    .source .endmark { color:var(--rust); white-space:nowrap; }
+    footer { background:var(--moss-dark); color:#c9cabb; padding:21px 0; font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; }
+    .sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+    @media (max-width:800px) {
+      .wrap { width:min(calc(100% - 40px),var(--measure)); }
+      .hero { grid-template-columns:1fr 1fr; gap:25px; min-height:550px; padding-top:60px; }
+      .hero-art { height:390px; }
+      .hero-index { display:none; }
+      .explorer { grid-template-columns:1fr 240px; }
+      .fieldcraft-layout { gap:35px; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:calc(100% - 36px); }
+      .topbar { height:60px; }
+      .nav { gap:13px; font-size:9px; }
+      .hero { display:flex; flex-direction:column; align-items:stretch; padding:56px 0 38px; gap:28px; }
+      .hero-copy { font-size:16px; }
+      .hero-art { height:335px; width:100%; border-radius:48% 48% 3px 3px / 15% 15% 3px 3px; }
+      .hero-meta { margin-top:25px; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:12px; }
+      .section-head p { font-size:13px; }
+      .field { padding:52px 0 60px; }
+      .explorer { grid-template-columns:1fr; }
+      .diagram-side { border-right:0; }
+      .diagram-tools { align-items:flex-start; flex-direction:column; }
+      .diagram { min-height:270px; }
+      .diagram svg { min-height:270px; }
+      .inspector { min-height:215px; border-top:1px solid var(--line); }
+      .inspector small { margin-top:20px; }
+      .notes { padding:55px 0 61px; }
+      .note-grid { grid-template-columns:1fr; }
+      .note { min-height:auto; padding:20px 0 22px; }
+      .note + .note { border-left:0; border-top:1px solid rgba(241,238,228,.22); padding:20px 0 22px; }
+      .note h3 { margin:13px 0 7px; }
+      .fieldcraft { padding:56px 0 63px; }
+      .fieldcraft-layout { grid-template-columns:1fr; gap:28px; }
+      .source { flex-direction:column; }
+      footer .wrap { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="#top" aria-label="Mycelium field guide home">
+      <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26V15m0 3-7-7m7 4 7-8m-7 14-6 3m6-8 7 5" fill="none" stroke="#344b37" stroke-width="1.7" stroke-linecap="round"/><circle cx="15" cy="14" r="2.5" fill="#c65b3d"/><circle cx="8" cy="10" r="1.6" fill="#82916c"/><circle cx="22" cy="7" r="1.6" fill="#82916c"/></svg>
+      Mycelium / field guide
+    </a>
+    <nav class="nav" aria-label="Main navigation"><a href="#explore">Explore</a><a href="#notes">Field notes</a><a href="#practice">Observe</a></nav>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <div class="eyebrow">A small atlas of the unseen</div>
+          <h1 id="title">Below<br>the <em>leafline.</em></h1>
+          <p class="hero-copy">A field guide to the fine roots and fungal threads that share the dark, damp architecture of a woodland floor.</p>
+          <div class="hero-meta" aria-label="Guide details"><div><span>Habitat</span><strong>Temperate woodland</strong></div><div><span>Field note</span><strong>01 / root companions</strong></div></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a woodland floor and the root-and-hypha network below it">
+          <svg viewBox="0 0 520 440" role="img" aria-labelledby="hero-svg-title hero-svg-desc" preserveAspectRatio="xMidYMid slice">
+            <title id="hero-svg-title">A cross-section through a forest floor</title>
+            <desc id="hero-svg-desc">A stylized sapling rises above layers of soil. Fine roots and pale fungal threads branch beneath the surface, with small rounded fruiting bodies in the soil.</desc>
+            <defs><linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#394936"/><stop offset="1" stop-color="#202e25"/></linearGradient><pattern id="grain" width="37" height="35" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="#d2c796" opacity=".25"/><circle cx="29" cy="19" r="1" fill="#d2c796" opacity=".18"/><path d="M15 28l4-2" stroke="#c7bd8a" opacity=".15"/></pattern></defs>
+            <rect width="520" height="440" fill="url(#earth)"/><rect y="157" width="520" height="283" fill="url(#grain)"/>
+            <path d="M0 163q76-16 139 0t130-1q74-18 131 1t120-4v18q-61 21-132 3t-123 3q-76 15-134-3T0 186z" fill="#876c45" opacity=".8"/>
+            <path d="M0 165q73-15 140 0t130 0q77-18 131 0t119-5" fill="none" stroke="#bd9b60" stroke-width="2"/>
+            <g fill="#b58e58" opacity=".9"><path d="M72 155q-14-15-8-25 8 8 10 23m3 1q-1-19 12-26 2 15-8 28"/><path d="M382 159q-11-18-3-28 10 12 8 25m4 3q7-19 22-21-3 17-17 24"/><path d="M225 162q-7-12-2-20 8 9 5 21"/></g>
+            <path d="M258 168C249 131 258 98 253 63m2 53c-25-13-42-28-54-48m53 65c26-20 43-35 55-62" fill="none" stroke="#9e9564" stroke-width="7" stroke-linecap="round"/>
+            <path d="M253 69q-30-36-68-12 14 31 67 18m8-15q30-39 62-11-17 31-64 25m-10-37q5-29 29-34 8 23-25 37" fill="#71865e" stroke="#26392a" stroke-width="2"/>
+            <g fill="none" stroke="#baa07a" stroke-linecap="round"><path d="M257 170q-19 36-10 78t-23 59q-13 18-14 65" stroke-width="5"/><path d="M255 186q20 31 9 67t22 63q15 22 8 66" stroke-width="4"/><path d="M248 236q-35 7-59 32t-51 16m109-59q31 0 52 22t56 14m-98 62q-32-10-47 9t-16 37m89-63q32 7 41 33t35 27" stroke-width="2.3"/><path d="M203 268l-15 22m-50-7-11 19m124-46 14-20m-50 95-20 13m115-51 22-13m-57 36 11 23" stroke-width="1.6"/></g>
+            <g fill="none" stroke="#8caa82" stroke-width="1.1" stroke-dasharray="2 6" stroke-linecap="round" opacity=".94"><path d="M80 255q37 25 66 2t66 8q29 27 48-3t47-13q30 8 54 32t63-5m-290 57q30-23 58-13t47 24q25 18 54-13t55-4q37 11 69 33m-220-116q33 1 37 27t35 33q25 6 26-19t36-23m31 91q15-34 44-25t37-12m-212-28q-7 31-34 40t-37 34m155-138q-16 22-6 38t33 25"/></g>
+            <g fill="#d1aa67" stroke="#e1c58f" stroke-width="1"><circle cx="137" cy="331" r="4"/><circle cx="361" cy="275" r="3.5"/><circle cx="290" cy="362" r="4.5"/><circle cx="191" cy="223" r="3"/></g>
+            <text x="29" y="211" fill="#d4c7a4" font-family="monospace" font-size="9" letter-spacing="1.3">LITTER / HUMUS</text><text x="29" y="404" fill="#8e9a7b" font-family="monospace" font-size="9" letter-spacing="1.3">ROOT ZONE</text>
+            <path d="M29 220h37M29 413h37" stroke="#c65b3d" stroke-width="1"/>
+          </svg>
+          <div class="hero-art-note">Illustrative cutaway · not to scale</div>
+        </div>
+        <div class="hero-index" aria-hidden="true">PLATE 01 — ROOT / HYPHA / SOIL</div>
+      </section>
+      <div class="divider"><span class="seed">✳</span> Beneath the surface / Field plate one</div>
+    </div>
+
+    <section class="field wrap" id="explore" aria-labelledby="explore-title">
+      <div class="section-head"><div><div class="eyebrow">An illustrated field plate</div><h2 id="explore-title">Follow a thread.</h2></div><p>Choose a marked point to meet one part of this partnership. This is a simplified, illustrative diagram—not a map or live measurement.</p></div>
+      <div class="explorer">
+        <div class="diagram-side">
+          <div class="diagram-tools"><span class="tool-label">01 / Select a point to inspect</span><div class="switches" role="group" aria-label="Show or hide diagram layers"><button type="button" class="switch" data-layer="roots" aria-pressed="true">Root lines</button><button type="button" class="switch" data-layer="network" aria-pressed="true">Hyphae</button></div></div>
+          <div class="diagram" id="diagram">
+            <svg viewBox="0 0 720 360" role="img" aria-labelledby="diagram-title diagram-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="diagram-title">Illustrative underground roots and fungal hyphae</title>
+              <desc id="diagram-desc">Above a wavy soil line are two simplified plants. Below it, brown roots branch and fine dashed green hyphae weave around them. Four keyboard-accessible markers identify a fine root, a hyphal thread, an exchange zone, and a fungal spore.</desc>
+              <rect width="720" height="360" fill="#eeeade"/>
+              <path class="soil-contour" d="M0 210q110-35 220 0t220 0 280 0M0 279q100-27 205 0t220 0 295 0M0 329q118-29 236 0t235 0 249 0"/>
+              <path class="floor-line" d="M0 122q105-12 205 0t205 0 205 0 105-4" fill="none"/>
+              <g aria-hidden="true"><path class="plant-stem" d="M165 122V45m0 42q-22-24-48-22 6 29 48 31m0-20q25-30 51-21-11 29-50 31"/><path class="leaf" d="M164 66Q124 25 105 53q17 29 59 24zm3-11q27-39 57-20-10 34-53 34z"/><path class="plant-stem" d="M523 122V60m0 40q-20-24-43-19 10 26 43 28"/><path class="leaf" d="M523 77q-34-38-52-13 16 27 50 22m5-2q20-31 44-18-9 28-45 27z"/></g>
+              <text class="svg-label" x="118" y="24">PLANT A</text><text class="svg-label" x="490" y="38">PLANT B</text><text class="svg-sub" x="20" y="145">LITTER LAYER</text><text class="svg-sub" x="20" y="177">SOIL / ROOT ZONE</text>
+              <g class="root-layer">
+                <path class="root-line" d="M165 123q-4 48 20 84t-10 51q-27 22-37 63m26-106q-29 6-53 28t-39 25m121-38q28 17 21 42t-4 49m-30-120q17 6 39 1"/>
+                <path class="root-fine" d="M175 206q22 3 37 20m-74-10q-17 1-29 18m77 67q-18 8-28 28m74-7q10 14 8 30m-99-7q-19 6-28 23m-36-59q-22 2-31 16m141-125q21-9 33-28M523 123q-10 52 10 74t-2 47q-10 24-3 51m-4-58q-27 11-38 32t-36 28m79-50q26 3 41 23t36 18m-73 9q21 15 23 38"/>
+                <path class="root-line" d="M523 123q-10 52 10 74t-2 47q-10 24-3 51"/>
+              </g>
+              <g class="hypha-layer">
+                <path class="hypha" d="M72 245q31 22 63 8t58 18q18 27 41 10t23-42q4-23 30-19t38 27q15 23 43 14t48 16q26 22 53-2t54 4q29 11 59-9"/>
+                <path class="hypha" d="M86 314q30-24 57-14t49 32q24 25 54 3t42-10q22 8 45 28t47-8q28-31 53-12t44 9q28 1 61-22"/>
+                <path class="hypha" d="M145 168q36 10 48 34t41 20q29-1 34-28t31-31q27-4 42 20t43 11q29-13 51 12t55 17"/>
+                <path class="hypha" d="M219 333q-3-34 20-47t40-7q22 9 23 31m87-101q-15 23-4 43t37 24m-219-99q-22 14-13 34t36 26m173 122q4-29 28-38t44-2"/>
+                <path class="hypha" d="M303 146q8 26-6 43t-7 38m118 19q17-28 43-24t40 20m-330 42q8 23-10 40t-34 18m282-76q-16 21-9 44t30 29"/>
+                <circle class="spore" cx="299" cy="298" r="5"/><circle class="spore" cx="455" cy="181" r="4"/><circle class="spore" cx="105" cy="279" r="3"/>
+              </g>
+              <g class="interactive" role="button" tabindex="0" aria-label="Fine root: select for details" data-point="root" transform="translate(185 231)"><circle class="node-ring" r="11"/><circle class="node-core" r="3"/><text class="sr-only">Fine root</text></g>
+              <g class="interactive" role="button" tabindex="0" aria-label="Hyphal thread: select for details" data-point="hypha" transform="translate(378 230)"><circle class="node-ring" r="11"/><circle class="node-core" r="3"/><text class="sr-only">Hyphal thread</text></g>
+              <g class="interactive" role="button" tabindex="0" aria-label="Root–fungus partnership: select for details" data-point="exchange" transform="translate(522 254)"><circle class="node-ring" r="11"/><circle class="node-core" r="3"/><text class="sr-only">Root–fungus partnership</text></g>
+              <g class="interactive" role="button" tabindex="0" aria-label="Fungal spore: select for details" data-point="spore" transform="translate(299 298)"><circle class="node-ring" r="11"/><circle class="node-core" r="3"/><text class="sr-only">Fungal spore</text></g>
+            </svg>
+          </div>
+          <div class="diagram-caption"><div class="legend" aria-label="Diagram legend"><span><i class="swatch" aria-hidden="true"></i> root</span><span><i class="swatch hypha" aria-hidden="true"></i> hypha</span></div><span>Illustrative network · not to scale</span></div>
+        </div>
+        <aside class="inspector" aria-live="polite" aria-atomic="true">
+          <div class="inspector-kicker" id="inspect-kicker">Field note / 00</div><h3 id="inspect-title">A world in threads</h3><p id="inspect-copy">Select any circled point in the plate. Use Tab to move between markers, then Enter or Space to open a note.</p>
+          <div class="inspector-rule"></div><small id="inspect-detail">The drawing is a conceptual guide to root–fungus associations. Pathways and positions are illustrative.</small>
+        </aside>
+      </div>
+      <p class="instruct"><span class="keycap">TAB</span> move between points <span class="keycap">ENTER</span> inspect</p>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">A pocket glossary</div><h2 id="notes-title">The small parts.</h2></div><p>Three useful words for reading the living soil beneath your boots.</p></div>
+        <div class="note-grid">
+          <article class="note"><div class="note-num">01 / ROOT TIP</div><h3>The fine frontier</h3><p>Young, fine roots are the meeting place in many mycorrhizal partnerships. Look for delicate rootlets, not just the thick woody roots.</p></article>
+          <article class="note"><div class="note-num">02 / HYPHA</div><h3>A thread of fungus</h3><p>Hyphae are the slender filaments of a fungus. In a mycorrhizal association, these threads extend the soil contact available to a root.</p></article>
+          <article class="note"><div class="note-num">03 / MYCORRHIZA</div><h3>A two-way relation</h3><p>The plant supplies carbon to its fungal partner. The fungus can help the plant take up water and nutrients, including nitrogen and phosphorus.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fieldcraft wrap" id="practice" aria-labelledby="practice-title">
+      <div class="fieldcraft-layout">
+        <div class="fieldcraft-intro"><div class="eyebrow">A gentle field practice</div><h2 id="practice-title">Look closer.<br>Leave it whole.</h2><p>The forest floor is a habitat, not a display case. A little patience reveals more than pulling things apart.</p></div>
+        <div class="protocol" aria-label="Three steps for observing the forest floor">
+          <article class="protocol-row"><div class="num">01</div><div><h3>Pause at the surface</h3><p>Notice leaf litter, moss, fallen wood, and where the soil stays shaded and moist. Observe without lifting the ground layer.</p></div></article>
+          <article class="protocol-row"><div class="num">02</div><div><h3>Trace what you can see</h3><p>Follow a visible root or a mushroom back toward its surroundings. A fruiting body is one visible part of a fungus; the diagram's filaments are illustrative.</p></div></article>
+          <article class="protocol-row"><div class="num">03</div><div><h3>Record the conditions</h3><p>Note the habitat, season, and what was actually visible. Do not treat an illustration as a field measurement or an identification key.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap source" id="source">
+      <p><strong>Reading behind this guide:</strong> Jurgensen, M., Richter, D., Trettin, C. C. &amp; Davis, M. “Mycorrhizae” (2000), USDA Forest Service, Southern Research Station. The source describes mycorrhizae as partnerships between certain soil fungi and fine root tips; fungal hyphae increase root contact with soil, and fungi receive carbon. <a href="https://research.fs.usda.gov/treesearch/9995" target="_blank" rel="noopener noreferrer">Read the Forest Service source ↗</a></p>
+      <span class="endmark">END OF PLATE / 01</span>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>MYCELIUM / AN ILLUSTRATED FIELD GUIDE</span><span>All diagrams are illustrative · No live data</span></div></footer>
+  <script>
+    (() => {
+      const entries = {
+        root: { kicker: 'Field note / 01', title: 'Fine root', copy: 'The root tip is a common meeting place for mycorrhizae: a partnership between certain soil fungi and fine roots.', detail: 'Mycorrhizal fungi can contribute to plant water and nutrient uptake. USDA Forest Service.' },
+        hypha: { kicker: 'Field note / 02', title: 'Hyphal thread', copy: 'A hypha is a slender fungal filament. Many threads together form a branching mycelium, extending through the soil around roots.', detail: 'In mycorrhizae, hyphae increase the root’s surface contact with soil. This diagram is illustrative, not a field map.' },
+        exchange: { kicker: 'Field note / 03', title: 'A partnership', copy: 'In this association, the plant supplies carbon to the fungus. The fungus can help the plant take up water and nutrients, including nitrogen and phosphorus.', detail: 'A summary of Jurgensen et al., USDA Forest Service, 2000. The drawing does not show measured exchange.' },
+        spore: { kicker: 'Field note / 04', title: 'Fungal spore', copy: 'Spores are one way fungi reproduce and disperse. Their shapes and sizes vary widely; the small dots here are a visual shorthand, not an identification.', detail: 'Illustrative symbol only. No species, abundance, or observation is represented.' }
+      };
+      const title = document.getElementById('inspect-title');
+      const copy = document.getElementById('inspect-copy');
+      const kicker = document.getElementById('inspect-kicker');
+      const detail = document.getElementById('inspect-detail');
+      function inspect(key) {
+        const entry = entries[key]; if (!entry) return;
+        kicker.textContent = entry.kicker; title.textContent = entry.title;
+        copy.textContent = entry.copy; detail.textContent = entry.detail;
+      }
+      document.querySelectorAll('.interactive[data-point]').forEach(node => {
+        node.addEventListener('click', () => inspect(node.dataset.point));
+        node.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); inspect(node.dataset.point); }
+        });
+      });
+      document.querySelectorAll('.switch[data-layer]').forEach(button => {
+        button.addEventListener('click', () => {
+          const active = button.getAttribute('aria-pressed') === 'true';
+          button.setAttribute('aria-pressed', String(!active));
+          const diagram = document.getElementById('diagram');
+          diagram.classList.toggle(button.dataset.layer + '-off', active);
+        });
+      });
+    })();
+  </script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

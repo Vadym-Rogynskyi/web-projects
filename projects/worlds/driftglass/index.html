@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091c27">
+  <meta name="description" content="Driftglass is an illustrated field atlas of plankton: tiny drifters, imagined in color and line, never mistaken for micrographs.">
+  <title>Driftglass — an illustrated plankton atlas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --deep: #091c27;
+      --deep-2: #102b37;
+      --ink: #eaf1e8;
+      --muted: #a7b9b6;
+      --sea: #85e0ca;
+      --coral: #f58e70;
+      --sun: #f2d88b;
+      --line: rgba(234,241,232,.18);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--deep); color: var(--ink); font: 16px/1.55 var(--sans); }
+    a { color: var(--sea); text-underline-offset: .22em; }
+    a:hover { color: var(--sun); }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 3px; }
+    .skip { position: absolute; top: .75rem; left: .75rem; z-index: 10; padding: .7rem 1rem; background: var(--sun); color: var(--deep); transform: translateY(-180%); }
+    .skip:focus { transform: translateY(0); }
+    .wrap { width: min(1160px, calc(100% - 3rem)); margin-inline: auto; }
+    .topline { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 0; border-bottom:1px solid var(--line); font: .72rem var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+    .brand { display:flex; align-items:center; gap:.65rem; color:var(--ink); text-decoration:none; letter-spacing:.18em; }
+    .brand-mark { width:1rem; height:1rem; border:1px solid var(--sea); border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:inline-block; box-shadow:inset 0 0 0 3px var(--deep), inset 0 0 0 4px var(--sea); }
+    .topline nav { display:flex; gap:1.6rem; }
+    .topline nav a { color:var(--muted); text-decoration:none; }
+    .topline nav a:hover { color:var(--ink); }
+    .hero { min-height:580px; display:grid; grid-template-columns: 1.03fr .97fr; gap:2rem; align-items:center; padding:4rem 0 5rem; }
+    .eyebrow, .kicker { color:var(--sea); text-transform:uppercase; letter-spacing:.16em; font: .72rem var(--mono); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font: clamp(4.5rem, 10vw, 8.5rem)/.84 var(--serif); letter-spacing:-.075em; margin:.55rem 0 1.8rem; font-weight:400; }
+    h1 span { display:block; padding-left:.48em; color:var(--sea); font-style:italic; }
+    .hero-copy { max-width:34rem; color:#d4dfdb; font-size:1.12rem; }
+    .hero-copy strong { color:var(--ink); font-weight:600; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:.85rem 1.15rem; border:1px solid var(--sea); color:var(--deep); background:var(--sea); text-decoration:none; font: .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; transition:transform .2s, background .2s; }
+    .button:hover { background:var(--sun); border-color:var(--sun); color:var(--deep); transform:translateY(-2px); }
+    .button.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+    .button.ghost:hover { border-color:var(--sea); color:var(--sea); }
+    .hero-art { position:relative; min-height:400px; display:grid; place-items:center; isolation:isolate; }
+    .hero-art::before { content:""; position:absolute; width:min(37vw,390px); aspect-ratio:1; border:1px solid rgba(133,224,202,.25); border-radius:50%; box-shadow:0 0 0 35px rgba(133,224,202,.025),0 0 0 90px rgba(133,224,202,.02); z-index:-1; }
+    .hero-art svg { width:min(100%,500px); overflow:visible; }
+    .orbit { fill:none; stroke:rgba(133,224,202,.28); stroke-width:1; stroke-dasharray:2 8; }
+    .hero-caption { position:absolute; bottom:1rem; right:1rem; color:var(--muted); font: .65rem var(--mono); letter-spacing:.08em; text-align:right; text-transform:uppercase; }
+    .ticker { overflow:hidden; border-block:1px solid var(--line); padding:.85rem 0; color:var(--sun); font: .68rem var(--mono); letter-spacing:.15em; text-transform:uppercase; white-space:nowrap; }
+    .ticker span { display:inline-block; padding-inline:1.4rem; }
+    section { padding:5.5rem 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:2.3rem; }
+    h2 { max-width:730px; margin-bottom:0; font: clamp(2.5rem, 6vw, 5rem)/.95 var(--serif); font-weight:400; letter-spacing:-.045em; }
+    .section-intro { max-width:28rem; color:var(--muted); margin:0; }
+    .atlas { background:#0d232e; border-block:1px solid var(--line); }
+    .filterbar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-bottom:1.6rem; }
+    .filter-label { margin-right:.4rem; color:var(--muted); font: .68rem var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+    .filter { border:1px solid var(--line); border-radius:999px; padding:.6rem .95rem; background:transparent; color:var(--ink); font: .74rem var(--mono); cursor:pointer; }
+    .filter[aria-pressed="true"] { background:var(--sea); border-color:var(--sea); color:var(--deep); }
+    .filter:hover:not([aria-pressed="true"]) { border-color:var(--sea); }
+    .atlas-status { min-height:1.5rem; margin:0 0 1.1rem; color:var(--muted); font: .72rem var(--mono); }
+    .specimens { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .specimen { border:1px solid var(--line); background:var(--deep); min-width:0; transition:border-color .2s, transform .2s; }
+    .specimen:hover { border-color:rgba(133,224,202,.65); transform:translateY(-3px); }
+    .specimen[hidden] { display:none; }
+    .specimen-art { height:255px; display:grid; place-items:center; overflow:hidden; position:relative; background:radial-gradient(ellipse at 50% 55%, rgba(133,224,202,.12), transparent 65%), linear-gradient(145deg,#112f3b,#0a1c27); }
+    .specimen-art::after { content:"ILLUSTRATION / NOT A MICROGRAPH"; position:absolute; left:1rem; bottom:.8rem; color:rgba(234,241,232,.65); font: .55rem var(--mono); letter-spacing:.1em; }
+    .specimen-art svg { width:88%; height:90%; }
+    .specimen-body { padding:1.2rem 1.25rem 1.4rem; }
+    .specimen-meta { display:flex; justify-content:space-between; gap:.7rem; color:var(--sea); font: .62rem var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+    .specimen h3 { margin:.65rem 0 .1rem; font: 1.8rem/1.1 var(--serif); font-weight:400; }
+    .latin { color:var(--muted); font: italic .85rem var(--serif); }
+    .specimen p { color:#c0cfca; font-size:.9rem; margin:.9rem 0 0; }
+    .tag { color:var(--sun); }
+    .note { display:grid; grid-template-columns:1fr 1fr; border-block:1px solid var(--line); margin-top:2rem; }
+    .note > div { padding:1.3rem 1.5rem 1.3rem 0; color:var(--muted); font-size:.88rem; }
+    .note > div + div { padding-left:1.5rem; border-left:1px solid var(--line); }
+    .note b { display:block; margin-bottom:.35rem; color:var(--ink); font: .68rem var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .fieldnotes { display:grid; grid-template-columns:.8fr 1.2fr; gap:4rem; align-items:start; }
+    .fieldnotes h2 { margin-bottom:1.5rem; }
+    .fieldnotes .lead { max-width:25rem; color:var(--muted); }
+    .note-list { border-top:1px solid var(--line); }
+    .note-row { display:grid; grid-template-columns:4.3rem 1fr; gap:1rem; padding:1.25rem 0; border-bottom:1px solid var(--line); }
+    .note-index { color:var(--coral); font: .75rem var(--mono); }
+    .note-row h3 { margin:0 0 .35rem; font:1.3rem var(--serif); font-weight:400; }
+    .note-row p { margin:0; color:var(--muted); font-size:.92rem; }
+    .taxonomy { background:var(--sea); color:var(--deep); }
+    .taxonomy .kicker { color:#24645c; }
+    .taxonomy .section-intro { color:#28564f; }
+    .taxo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:2.5rem; background:rgba(9,28,39,.24); border:1px solid rgba(9,28,39,.24); }
+    .taxo-card { padding:1.6rem; background:var(--sea); min-height:195px; }
+    .taxo-card .num { color:#24645c; font: .7rem var(--mono); }
+    .taxo-card h3 { margin:1rem 0 .5rem; font:1.65rem var(--serif); font-weight:400; }
+    .taxo-card p { margin:0; max-width:19rem; color:#28564f; font-size:.9rem; }
+    .footnote { margin:1.4rem 0 0; color:#28564f; font: .7rem var(--mono); }
+    footer { padding:2rem 0 3rem; }
+    .footer-line { display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; border-top:1px solid var(--line); padding-top:1.5rem; }
+    .footer-title { font:1.4rem var(--serif); }
+    .footer-copy { max-width:36rem; margin:0; color:var(--muted); font-size:.78rem; }
+    .source-link { display:inline-block; margin-top:.65rem; }
+    .endmark { color:var(--sea); font: .65rem var(--mono); text-transform:uppercase; letter-spacing:.13em; white-space:nowrap; }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; padding:4rem 0 3.5rem; gap:.5rem; }
+      .hero-art { min-height:330px; grid-row:1; }
+      .hero-art svg { max-width:400px; }
+      .hero-art::before { width:270px; }
+      .hero-text { grid-row:2; }
+      .specimens { grid-template-columns:repeat(2,1fr); }
+      .specimen:last-child { grid-column:1/-1; }
+      .fieldnotes { grid-template-columns:1fr; gap:2rem; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 2rem,1160px); }
+      .topline { align-items:flex-start; }
+      .topline nav { gap:.8rem; font-size:.62rem; }
+      .topline nav a:last-child { display:none; }
+      .hero { padding-top:2.4rem; }
+      .hero-art { min-height:280px; }
+      h1 { font-size:5rem; }
+      section { padding:4rem 0; }
+      .specimens { grid-template-columns:1fr; }
+      .specimen:last-child { grid-column:auto; }
+      .note { grid-template-columns:1fr; }
+      .note > div { padding:1.1rem 0; }
+      .note > div + div { border-left:0; border-top:1px solid var(--line); padding-left:0; }
+      .taxo-grid { grid-template-columns:1fr; }
+      .taxo-card { min-height:0; }
+      .footer-line { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to atlas</a>
+  <header class="wrap">
+    <div class="topline">
+      <a class="brand" href="#top" aria-label="Driftglass home"><span class="brand-mark" aria-hidden="true"></span>DRIFTGLASS</a>
+      <nav aria-label="Main navigation"><a href="#atlas">The atlas</a><a href="#fieldnotes">Field notes</a><a href="#sort">How to sort</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="top" class="wrap hero">
+      <div class="hero-text">
+        <div class="eyebrow">A small atlas of ocean drifters · No. 01</div>
+        <h1>Small worlds.<span>Wide water.</span></h1>
+        <p class="hero-copy"><strong>Plankton are drifters, not a single kind of creature.</strong> Meet a few imagined forms from the near-invisible majority: rendered in line and color, with wonder intact and the microscope left behind.</p>
+        <div class="hero-actions"><a class="button" href="#atlas">Explore the atlas <span aria-hidden="true">↘</span></a><a class="button ghost" href="#fieldnotes">Read the field notes</a></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration of a radiating plankton form; a stylized drawing, not a micrograph">
+        <svg viewBox="0 0 500 430" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+          <title id="hero-svg-title">A glassy drifting form</title><desc id="hero-svg-desc">A stylized radial organism with a coral center, mint rays, and dotted orbit rings.</desc>
+          <circle class="orbit" cx="250" cy="215" r="182"/><circle class="orbit" cx="250" cy="215" r="143"/>
+          <g fill="none" stroke="#85e0ca" stroke-width="2" opacity=".9">
+            <path d="M250 94v-38m0 318v-38M129 215H91m318 0h-38M164 129l-27-27m226 226-27-27m0-172 27-27M137 328l27-27"/>
+            <path d="M250 75c-42 31-64 83-65 140 1 58 23 109 65 140 42-31 64-82 65-140-1-57-23-109-65-140Z"/>
+            <path d="M111 215c31-42 83-64 139-65 58 1 109 23 140 65-31 42-82 64-140 65-56-1-108-23-139-65Z"/>
+            <path d="M151 116c44 1 92 31 126 74 32 45 46 99 34 141-44-1-92-31-126-74-32-45-46-99-34-141Z"/>
+            <path d="M349 116c-44 1-92 31-126 74-32 45-46 99-34 141 44-1 92-31 126-74 32-45 46-99 34-141Z"/>
+          </g>
+          <circle cx="250" cy="215" r="35" fill="#f58e70"/><circle cx="250" cy="215" r="17" fill="#f2d88b"/>
+          <g fill="#f2d88b"><circle cx="170" cy="190" r="3"/><circle cx="333" cy="248" r="4"/><circle cx="240" cy="326" r="3"/><circle cx="205" cy="99" r="3"/><circle cx="378" cy="164" r="2"/></g>
+        </svg>
+        <div class="hero-caption">Artist's interpretation<br>Not a micrograph</div>
+      </div>
+    </div>
+    <div class="ticker" aria-label="A reminder that plankton drift with tides and currents"><span>Carried by currents</span> · <span>Drawn from curiosity</span> · <span>Illustration, not observation</span> · <span>Carried by currents</span> · <span>Drawn from curiosity</span></div>
+
+    <section id="atlas" class="atlas">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Specimen cabinet</div><h2>Meet the drift<br>between the waves.</h2></div>
+          <p class="section-intro">An illustrated sampler of planktonic shapes. These are stylized visual studies—not photographs, scientific plates, or depictions of measured specimens.</p>
+        </div>
+        <div class="filterbar" role="group" aria-label="Filter illustrated specimens by group">
+          <span class="filter-label">View group</span>
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All forms</button>
+          <button class="filter" type="button" data-filter="phyto" aria-pressed="false">Phytoplankton</button>
+          <button class="filter" type="button" data-filter="zoo" aria-pressed="false">Zooplankton</button>
+        </div>
+        <p class="atlas-status" id="atlas-status" role="status" aria-live="polite">Showing all three illustrated forms.</p>
+        <div class="specimens" id="specimens">
+          <article class="specimen" data-group="phyto">
+            <div class="specimen-art">
+              <svg viewBox="0 0 300 220" role="img" aria-labelledby="diatom-title diatom-desc">
+                <title id="diatom-title">Amber glass diatom illustration</title><desc id="diatom-desc">A symmetrical oval shell with fine radial grooves, drawn in amber and pale mint.</desc>
+                <defs><radialGradient id="dia" cx="40%" cy="35%"><stop stop-color="#f2d88b" stop-opacity=".85"/><stop offset="1" stop-color="#f58e70" stop-opacity=".2"/></radialGradient></defs>
+                <ellipse cx="150" cy="108" rx="76" ry="93" fill="url(#dia)" stroke="#f2d88b" stroke-width="2"/>
+                <ellipse cx="150" cy="108" rx="62" ry="78" fill="none" stroke="#f2d88b" stroke-width="1"/>
+                <g stroke="#f2d88b" stroke-width="1" opacity=".72"><path d="M150 16v184M130 18l40 180M110 25l80 166M92 39l116 138M78 58l144 100M75 83l150 50M75 133l150-50M78 158l144-100M92 177 208 39M110 191l80-166M130 198l40-180"/></g>
+                <path d="M150 27c-23 28-34 55-34 81 0 27 11 55 34 84 23-29 34-57 34-84 0-26-11-53-34-81Z" fill="none" stroke="#eaf1e8" stroke-opacity=".7"/>
+                <circle cx="150" cy="108" r="5" fill="#85e0ca"/>
+              </svg>
+            </div>
+            <div class="specimen-body"><div class="specimen-meta"><span>01 · Phytoplankton</span><span class="tag">Silica geometry</span></div><h3>Amber lattice</h3><div class="latin">Diatom-inspired form</div><p>A shell-like symmetry in warm glass tones. Diatoms are one familiar kind of phytoplankton; this design is an artistic abstraction, not a species portrait.</p></div>
+          </article>
+          <article class="specimen" data-group="zoo">
+            <div class="specimen-art">
+              <svg viewBox="0 0 300 220" role="img" aria-labelledby="cope-title cope-desc">
+                <title id="cope-title">Mint copepod illustration</title><desc id="cope-desc">A long segmented body with paired antennae, small limbs, and a forked tail.</desc>
+                <g fill="none" stroke="#85e0ca" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M139 63C114 39 88 30 62 34M150 61c14-29 38-40 69-36" stroke-width="3"/>
+                  <path d="M145 56c-26 2-43 22-44 52-1 44 18 77 47 83 25-8 43-39 45-78 2-33-16-57-44-57Z" fill="#85e0ca" fill-opacity=".14" stroke-width="2.5"/>
+                  <path d="M105 89c28 14 57 15 88 0M101 111c31 13 62 14 94 0M108 137c26 12 54 12 79 0M118 160c21 8 40 8 59 0" stroke-width="1.4"/>
+                  <path d="M110 105 79 121l-16 23m42-22-27 27-8 25m104-69 31 16 16 23m-42-22 28 27 8 25" stroke-width="2"/>
+                  <path d="m145 190-10 19m21-19 11 19" stroke-width="2.5"/>
+                </g>
+                <circle cx="132" cy="77" r="4" fill="#f58e70"/><circle cx="167" cy="77" r="4" fill="#f58e70"/>
+                <g fill="#f2d88b"><circle cx="58" cy="34" r="3"/><circle cx="222" cy="25" r="3"/></g>
+              </svg>
+            </div>
+            <div class="specimen-body"><div class="specimen-meta"><span>02 · Zooplankton</span><span class="tag">Current rider</span></div><h3>Thread-tail</h3><div class="latin">Copepod-inspired form</div><p>A tiny crustacean-shaped traveler with fine feelers and a segmented body. The lines are invented for this atlas; they do not show measured anatomy.</p></div>
+          </article>
+          <article class="specimen" data-group="zoo">
+            <div class="specimen-art">
+              <svg viewBox="0 0 300 220" role="img" aria-labelledby="radio-title radio-desc">
+                <title id="radio-title">Coral radiolaria-inspired illustration</title><desc id="radio-desc">A glowing central orb surrounded by an airy, spiked geometric halo.</desc>
+                <g stroke="#f58e70" stroke-width="1.5" fill="none" opacity=".82">
+                  <circle cx="150" cy="108" r="63"/><circle cx="150" cy="108" r="45"/><circle cx="150" cy="108" r="25"/>
+                  <path d="m150 20 10 42 35-31-13 43 47-6-35 31 43 20-45 4 26 40-42-20 2 47-28-37-26 39-1-48-42 17 25-38-46-7 44-19-35-32 46 7-11-44 34 31Z"/>
+                  <path d="m150 20 0 176m-87-88h174m-62-62-50 124m0-124 50 124m-103-51 141-47m-141 0 141 47" stroke-opacity=".6"/>
+                </g>
+                <circle cx="150" cy="108" r="20" fill="#f58e70" fill-opacity=".55"/><circle cx="150" cy="108" r="8" fill="#f2d88b"/>
+                <g fill="#85e0ca"><circle cx="68" cy="63" r="3"/><circle cx="235" cy="82" r="2.5"/><circle cx="213" cy="170" r="3"/><circle cx="91" cy="168" r="2"/></g>
+              </svg>
+            </div>
+            <div class="specimen-body"><div class="specimen-meta"><span>03 · Planktonic form</span><span class="tag">Open structure</span></div><h3>Rose window</h3><div class="latin">Radiolarian-inspired form</div><p>A delicate radial architecture imagined as a floating window. Its ornamental geometry is illustrative, not a representation of an observed micrograph.</p></div>
+          </article>
+        </div>
+        <div class="note"><div><b>What is plankton?</b> Organisms carried along by tides and currents, rather than swimming strongly enough to move against them. Many are microscopic; not all are.</div><div><b>Studio note</b> Every specimen above is an original, stylized SVG drawing. Names describe inspiration, not identified samples. No live observations or measurements are shown.</div></div>
+      </div>
+    </section>
+
+    <section id="fieldnotes" class="wrap">
+      <div class="fieldnotes">
+        <div><div class="kicker">02 / Field notes</div><h2>A way of life, not a body plan.</h2><p class="lead">“Plankton” tells us how an organism travels through water. It does not describe one shape, one family, or one scale.</p></div>
+        <div class="note-list">
+          <article class="note-row"><div class="note-index">NOTE 01</div><div><h3>Drifting is the clue</h3><p>Plankton are carried by tides and currents. Some drift for their whole lives; some only while young, before they grow into stronger swimmers.</p></div></article>
+          <article class="note-row"><div class="note-index">NOTE 02</div><div><h3>Two broad ways to sort</h3><p>Phytoplankton are plant-like organisms that use photosynthesis. Zooplankton are animal plankton, including tiny animals and the young of larger ones.</p></div></article>
+          <article class="note-row"><div class="note-index">NOTE 03</div><div><h3>Small does not mean simple</h3><p>Plankton span many forms and sizes. A microscope can reveal details, but our illustrated cabinet is a designed interpretation—not a substitute for one.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sort" class="taxonomy">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">03 / A pocket guide</div><h2>Three questions for a drifting thing.</h2></div><p class="section-intro">A simple way to orient yourself before reaching for a species name. These categories are broad guideposts, not a complete classification key.</p></div>
+        <div class="taxo-grid">
+          <article class="taxo-card"><div class="num">01 — MOTION</div><h3>Does it drift?</h3><p>Plankton are defined by being carried along with water movement, not by a shared silhouette.</p></article>
+          <article class="taxo-card"><div class="num">02 — ROLE</div><h3>What kind of life?</h3><p>Phytoplankton make food through photosynthesis; zooplankton are animal plankton.</p></article>
+          <article class="taxo-card"><div class="num">03 — SCALE</div><h3>How small is small?</h3><p>Many plankton are microscopic, though the broader group also includes larger drifters.</p></article>
+        </div>
+        <p class="footnote">Illustrations and all visual diagrams on this page are simulated / illustrative—not live measurements, maps, sample records, or actual micrographs.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-line"><div><div class="footer-title">A clearer look at the unseen.</div><p class="footer-copy">Driftglass is an illustration-led learning microsite. Scientific facts on this page are based on NOAA National Ocean Service's introduction to plankton.</p><a class="source-link" href="https://oceanservice.noaa.gov/facts/plankton.html" target="_blank" rel="noopener noreferrer">Source: NOAA Ocean Service — What are plankton? <span aria-hidden="true">↗</span></a></div><div class="endmark">DRIFTGLASS · FIELD ATLAS 01</div></div>
+  </footer>
+  <script>
+    (() => {
+      const filters = [...document.querySelectorAll('.filter')];
+      const cards = [...document.querySelectorAll('.specimen')];
+      const status = document.getElementById('atlas-status');
+      const labels = { all: 'all three illustrated forms', phyto: 'the phytoplankton-inspired form', zoo: 'both zooplankton-inspired forms' };
+      function showGroup(group) {
+        filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === group)));
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = group === 'all' || card.dataset.group === group;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        status.textContent = `Showing ${labels[group]}. ${visible} ${visible === 1 ? 'illustrated form' : 'illustrated forms'}.`;
+      }
+      filters.forEach((button, index) => {
+        button.addEventListener('click', () => showGroup(button.dataset.filter));
+        button.addEventListener('keydown', (event) => {
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % filters.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + filters.length) % filters.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = filters.length - 1;
+          filters[next].focus();
+        });
+      });
+    })();
+  </script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

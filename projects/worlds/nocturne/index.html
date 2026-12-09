@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<meta name="description" content="Nocturne is a quiet field guide to welcoming moths and other night pollinators into the garden.">
+<title>Nocturne — A garden after hours</title>
+<style>
+  :root{color-scheme:dark;--ink:#101722;--ink-2:#17212b;--paper:#f1eadb;--muted:#b7b4ac;--lime:#d9e6a2;--lilac:#c8b9dc;--coral:#dc9c7c;--line:rgba(241,234,219,.18);--serif:Georgia,'Times New Roman',serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:5px;border-radius:3px}
+  .skip{position:absolute;left:1rem;top:-5rem;z-index:10;background:var(--paper);color:var(--ink);padding:.7rem 1rem}.skip:focus{top:1rem}
+  .wrap{width:min(1160px,calc(100% - 3rem));margin:auto}
+  .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+  .brand{font-weight:700;letter-spacing:.22em;text-decoration:none;display:flex;align-items:center;gap:.7rem}
+  .brand-mark{width:17px;height:17px;border:1px solid var(--lime);border-radius:50%;display:inline-block;position:relative}.brand-mark:after{content:"";position:absolute;width:8px;height:8px;background:var(--lime);border-radius:50%;left:3px;top:3px;box-shadow:5px -3px 0 var(--ink)}
+  nav{display:flex;gap:2rem}nav a{text-decoration:none;color:var(--muted);transition:color .2s}nav a:hover{color:var(--paper)}
+  .eyebrow{font-size:.68rem;font-weight:650;letter-spacing:.19em;text-transform:uppercase;color:var(--lime);margin:0 0 1rem}
+  .hero{padding:clamp(3.3rem,8vw,7rem) 0 4.5rem;display:grid;grid-template-columns:.78fr 1.22fr;gap:2rem;align-items:center;min-height:630px}
+  h1,h2,h3,p{margin-top:0}h1{font:400 clamp(4.6rem,10vw,9rem)/.83 var(--serif);letter-spacing:-.065em;margin:0 0 2rem}h1 span{display:block;color:var(--lilac);font-style:italic;padding-left:.62em}
+  .hero-copy{max-width:420px;color:#d1cec7;font-size:1.06rem}.hero-copy strong{color:var(--paper);font-weight:550}
+  .hero-actions{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin-top:2rem}
+  .mode-button{appearance:none;border:1px solid rgba(217,230,162,.65);background:transparent;color:var(--lime);font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+  .mode-button:hover{background:var(--lime);color:var(--ink)}
+  .scroll-link{font-size:.74rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+  .stage{position:relative;isolation:isolate;overflow:hidden;min-height:455px;border:1px solid rgba(241,234,219,.14);border-radius:48% 48% 3px 3px / 38% 38% 3px 3px;background:radial-gradient(ellipse at 48% 73%,rgba(116,128,89,.24),transparent 44%),radial-gradient(ellipse at 52% 25%,rgba(116,103,145,.22),transparent 52%),linear-gradient(165deg,#26313a,#151d28 62%,#111922);transition:background .7s ease}
+  .stage:before{content:"";position:absolute;inset:0;opacity:.17;background-image:radial-gradient(#fff 0.6px,transparent .8px);background-size:31px 35px;mask-image:linear-gradient(#000,transparent 82%);pointer-events:none}
+  .stage[data-mode="day"]{background:radial-gradient(ellipse at 50% 80%,rgba(135,152,95,.3),transparent 45%),radial-gradient(ellipse at 78% 20%,rgba(219,176,119,.26),transparent 46%),linear-gradient(165deg,#64695d,#333c3a 64%,#202a2b)}
+  .stage[data-mode="day"]:before{opacity:.05}
+  .scene-art{position:absolute;inset:1rem 1rem 2rem;width:calc(100% - 2rem);height:calc(100% - 3rem)}
+  .scene-label{position:absolute;bottom:1rem;left:1.25rem;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:#d7d2c7}
+  .scene-tag{position:absolute;right:1.25rem;bottom:1rem;color:#ded7c5;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+  .scene-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+  .hero-note{font:italic 1.02rem var(--serif);color:var(--muted);margin-top:2.2rem}
+  .section{padding:6rem 0;border-top:1px solid var(--line)}
+  .section-head{display:grid;grid-template-columns:.55fr 1fr;gap:2rem;margin-bottom:3rem;align-items:start}
+  .section-index{font-size:.68rem;letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+  h2{font:400 clamp(2.5rem,5vw,4.4rem)/.98 var(--serif);letter-spacing:-.045em;margin:0;max-width:720px}
+  .intro{max-width:440px;color:var(--muted);margin:1.4rem 0 0;font-size:.94rem}
+  .plant-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .plant{padding:1.5rem 1.3rem 1.65rem 0;min-height:180px;position:relative}.plant+.plant{padding-left:1.4rem;border-left:1px solid var(--line)}
+  .plant-number{font:italic 1rem var(--serif);color:var(--coral)}.plant h3{font:400 1.55rem var(--serif);margin:1.3rem 0 .4rem}.plant p{font-size:.83rem;color:var(--muted);max-width:300px;margin:0}
+  .plant-foot{font-size:.69rem;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);margin-top:1rem}
+  .habitat{background:#17212b}
+  .habitat-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .habitat h2{max-width:440px}.habitat-copy{color:#c8c6be;max-width:480px}.habitat-copy p{margin:0 0 1rem}
+  .principles{list-style:none;padding:0;margin:2rem 0 0;border-top:1px solid var(--line)}.principles li{padding:1rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2.3rem 1fr;gap:.6rem;font-size:.86rem;color:var(--muted)}.principles b{font:italic 1rem var(--serif);color:var(--lime);font-weight:400}
+  .closing{display:grid;grid-template-columns:.7fr 1.3fr;gap:2rem;align-items:center;padding:5.5rem 0}
+  .closing h2{max-width:350px}.closing-copy{max-width:500px;color:var(--muted)}.closing-copy p{margin:0 0 1.2rem}
+  .source-link{color:var(--lime);font-size:.8rem;text-underline-offset:4px}.source-note{font-size:.7rem;color:#969993;margin-top:1rem}
+  footer{border-top:1px solid var(--line);padding:1.2rem 0 2rem;display:flex;justify-content:space-between;gap:1rem;color:#92958f;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase}
+  .petal{transform-origin:center;animation:drift 7s ease-in-out infinite}.petal:nth-child(2n){animation-delay:-3.5s}.moth{transform-origin:center;animation:float 5s ease-in-out infinite}.firefly{animation:glow 3s ease-in-out infinite alternate}
+  @keyframes drift{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(3deg) translateY(-5px)}}@keyframes float{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(5px,-7px) rotate(4deg)}}@keyframes glow{to{opacity:.28;filter:drop-shadow(0 0 7px #dfd391)}}
+  [data-mode="day"] .stars{opacity:.08}[data-mode="day"] .firefly{opacity:.25}
+  @media(max-width:760px){.wrap{width:min(100% - 2rem,580px)}.topbar{height:64px}nav{gap:1rem}nav a{font-size:.65rem}.hero{grid-template-columns:1fr;gap:2.6rem;padding:4rem 0 3.5rem;min-height:auto}.hero-copy{font-size:1rem}.stage{min-height:390px;grid-row:2;border-radius:42% 42% 3px 3px / 27% 27% 3px 3px}.hero-note{margin-top:1.7rem}.section{padding:4.5rem 0}.section-head{grid-template-columns:1fr;gap:1rem;margin-bottom:2.2rem}.plant-grid{grid-template-columns:1fr}.plant{min-height:0;padding:1.3rem 0}.plant+.plant{padding:1.3rem 0;border-left:0;border-top:1px solid var(--line)}.plant h3{margin:.65rem 0 .35rem}.habitat-layout{grid-template-columns:1fr;gap:2rem}.closing{grid-template-columns:1fr;gap:1.5rem;padding:4rem 0}footer{font-size:.58rem}}
+  @media(max-width:420px){nav{gap:.7rem}.topbar{letter-spacing:.1em}.brand{gap:.45rem}.stage{min-height:340px}.scene-art{inset:.4rem .4rem 2rem;width:calc(100% - .8rem);height:calc(100% - 2.4rem)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap topbar">
+  <a class="brand" href="#top" aria-label="Nocturne, home"><span class="brand-mark" aria-hidden="true"></span> NOCTURNE</a>
+  <nav aria-label="Main navigation"><a href="#planting">Planting</a><a href="#habitat">Habitat</a><a href="#fieldnote">Field note</a></nav>
+</header>
+<main id="main">
+  <div class="wrap" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">A small garden after hours</p>
+        <h1 id="title">When<br>the <span>garden</span><br>stirs.</h1>
+        <p class="hero-copy">The day has its visitors. Nocturne makes room for the ones arriving later: <strong>moths and other night-flying pollinators</strong>, moving through a garden shaped by scent, shelter, and soft light.</p>
+        <div class="hero-actions"><button class="mode-button" id="modeButton" type="button" aria-pressed="false" aria-controls="gardenScene">Switch to day</button><a class="scroll-link" href="#planting">Explore the planting notes ↓</a></div>
+        <p class="hero-note">A living garden begins with a little room to roam.</p>
+      </div>
+      <div class="stage" id="gardenScene" data-mode="night" role="img" aria-label="Illustrative night garden with pale flowers, grasses, and visiting moths. Use the scene button to change between night and day palettes.">
+        <svg class="scene-art" viewBox="0 0 620 470" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="stem" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bdcb91"/><stop offset="1" stop-color="#71806d"/></linearGradient>
+            <linearGradient id="petal" x1="0" x2="1"><stop stop-color="#fcf3dd"/><stop offset="1" stop-color="#c9bddb"/></linearGradient>
+            <radialGradient id="halo"><stop stop-color="#e2dfa9" stop-opacity=".36"/><stop offset="1" stop-color="#e2dfa9" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="stars" fill="#e8e2c8" opacity=".72"><circle cx="102" cy="71" r="1.5"/><circle cx="473" cy="63" r="1.2"/><circle cx="393" cy="111" r="1"/><circle cx="169" cy="133" r="1.3"/><circle cx="526" cy="166" r="1"/><circle cx="292" cy="72" r="1"/><circle cx="84" cy="185" r="1"/></g>
+          <ellipse cx="319" cy="434" rx="234" ry="26" fill="#080e14" opacity=".6"/>
+          <g fill="none" stroke="url(#stem)" stroke-width="3" stroke-linecap="round">
+            <path d="M170 438Q173 317 147 195"/><path d="M169 430Q203 325 236 240"/><path d="M232 437Q229 326 290 166"/><path d="M325 440Q321 315 377 207"/><path d="M397 438Q385 322 469 214"/><path d="M450 437Q438 330 510 266"/><path d="M270 439Q295 327 340 264"/>
+            <path d="M165 358q-42-30-54-72m70 117q49-48 73-52m-20-54q-47-37-55-78m113 150q-45-27-65-23m141 52q45-51 85-59m-61-57q48-35 86-31m-167 98q-36-36-38-72" stroke-width="2" opacity=".85"/>
+          </g>
+          <g fill="#85937a" opacity=".78"><path d="M110 286q-38-40-8-58 31 27 8 58m72 119q27-53 61-40-9 36-61 40m-39-52q-44-21-37-52 33 11 37 52m204 76q27-53 62-41-11 37-62 41m80-103q29-51 57-35-12 34-57 35m-216 97q-32-48-4-63 28 35 4 63"/></g>
+          <g class="petal" transform="translate(145 190)"><circle r="45" fill="url(#halo)"/><g fill="url(#petal)"><ellipse cy="-20" rx="11" ry="23"/><ellipse cy="-20" rx="11" ry="23" transform="rotate(60)"/><ellipse cy="-20" rx="11" ry="23" transform="rotate(120)"/><ellipse cy="-20" rx="11" ry="23" transform="rotate(180)"/><ellipse cy="-20" rx="11" ry="23" transform="rotate(240)"/><ellipse cy="-20" rx="11" ry="23" transform="rotate(300)"/></g><circle r="7" fill="#d9c48d"/></g>
+          <g class="petal" transform="translate(290 160) scale(.78)"><circle r="48" fill="url(#halo)"/><g fill="#eadfc3"><ellipse cy="-22" rx="12" ry="24"/><ellipse cy="-22" rx="12" ry="24" transform="rotate(60)"/><ellipse cy="-22" rx="12" ry="24" transform="rotate(120)"/><ellipse cy="-22" rx="12" ry="24" transform="rotate(180)"/><ellipse cy="-22" rx="12" ry="24" transform="rotate(240)"/><ellipse cy="-22" rx="12" ry="24" transform="rotate(300)"/></g><circle r="7" fill="#d1bb83"/></g>
+          <g class="petal" transform="translate(468 208) scale(.72)"><g fill="#d9d4e1"><ellipse cy="-18" rx="10" ry="22"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(72)"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(144)"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(216)"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(288)"/></g><circle r="6" fill="#ddbd83"/></g>
+          <g class="petal" transform="translate(377 204) scale(.58)"><g fill="#f5eddb"><ellipse cy="-18" rx="10" ry="22"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(72)"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(144)"/><ellipse cy="-18" rx="10" rx="10" ry="22" transform="rotate(216)"/><ellipse cy="-18" rx="10" ry="22" transform="rotate(288)"/></g><circle r="6" fill="#ddbd83"/></g>
+          <g class="moth" transform="translate(386 298) rotate(-12)" fill="#ded7c4" opacity=".93"><path d="M0 0C-14-32-53-43-59-24c-5 16 18 31 53 31C-29 24-38 48-22 48-8 47-2 23 0 8 2 23 8 47 22 48c16 0 7-24-10-41 35 0 58-15 53-31C59-43 20-32 0 0Z"/><path d="M0 2v31" stroke="#6b6871" stroke-width="2"/><path d="M-3-1q-15-22-25-26m31 26q15-22 25-26" fill="none" stroke="#9a8e9e" stroke-width="1.5"/></g>
+          <g class="moth" transform="translate(208 282) scale(.56) rotate(14)" fill="#cbc4d2"><path d="M0 0C-14-32-53-43-59-24c-5 16 18 31 53 31C-29 24-38 48-22 48-8 47-2 23 0 8 2 23 8 47 22 48c16 0 7-24-10-41 35 0 58-15 53-31C59-43 20-32 0 0Z"/><path d="M0 2v31" stroke="#706b79" stroke-width="2"/></g>
+          <g class="firefly" fill="#ded99e"><circle cx="116" cy="324" r="2.5"/><circle cx="497" cy="313" r="2"/><circle cx="331" cy="256" r="2"/></g>
+          <path d="M84 438q18-18 30-2 14-22 27 1 18-27 34-1 16-20 30 2m152 1q16-21 31-1 15-26 31-1 15-19 29 1 13-21 26 0" fill="none" stroke="#64715f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="scene-label" id="sceneLabel">After dusk · the garden opens</span><span class="scene-tag">Illustrative scene</span>
+      </div>
+    </section>
+  </div>
+  <section class="section" id="planting" aria-labelledby="planting-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-index">01 / A considered palette</span><div><h2 id="planting-title">Plant for the<br>late arrivals.</h2><p class="intro">Night visitors follow different cues. Make their route through the garden easy to find, with flowers that open late and spaces that stay welcoming.</p></div></div>
+      <div class="plant-grid">
+        <article class="plant"><span class="plant-number">01</span><h3>Evening primrose</h3><p>Let late-opening blooms brighten the edges of a path and bring a little evening color.</p><div class="plant-foot">Late-blooming form</div></article>
+        <article class="plant"><span class="plant-number">02</span><h3>Garden phlox</h3><p>Plant in loose drifts. Clusters of flowers offer a clear, generous landing place.</p><div class="plant-foot">Flower clusters</div></article>
+        <article class="plant"><span class="plant-number">03</span><h3>Native grasses</h3><p>Leave a quiet corner uncut for cover, resting places, and a more layered garden floor.</p><div class="plant-foot">Shelter &amp; structure</div></article>
+      </div>
+      <p class="source-note">Plant choices are illustrative, not a regional planting prescription. Match species to your local conditions.</p>
+    </div>
+  </section>
+  <section class="section habitat" id="habitat" aria-labelledby="habitat-title">
+    <div class="wrap habitat-layout">
+      <div><span class="section-index">02 / Leave a little wild</span><h2 id="habitat-title">A garden is more than its blooms.</h2></div>
+      <div class="habitat-copy"><p>Moths need places to feed, rest, and complete their life cycle. A welcoming garden has more than a flower list: it has layers, quiet corners, and a gentler approach to nighttime lighting.</p><p>Start small. Keep a patch of stems through the season, grow plants suited to your place, and let the garden have some dark hours.</p>
+        <ol class="principles"><li><b>01</b><span><strong>Layer the planting.</strong> Mix flowers with low cover and taller stems.</span></li><li><b>02</b><span><strong>Leave room to rest.</strong> Keep a modest, undisturbed corner.</span></li><li><b>03</b><span><strong>Keep nights quiet.</strong> Use only the lighting you need, directed where it serves a purpose.</span></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="wrap closing" id="fieldnote" aria-labelledby="fieldnote-title">
+    <div><span class="section-index">03 / Field note</span><h2 id="fieldnote-title">Look a little closer.</h2></div>
+    <div class="closing-copy"><p>Many moths visit flowers after dark. The U.S. Forest Service describes moth-visited flowers as often pale or white, fragrant, and open in the late afternoon or at night. Some moths hover; others land.</p><p>Consider this page a field sketch, not a live view: the scene is illustrative, the changing palette is a visual day/night mode, and no visitor counts or live observations are shown.</p><a class="source-link" href="https://www.fs.usda.gov/wildflowers/pollinators/animals/moths.shtml" target="_blank" rel="noopener noreferrer">Read the U.S. Forest Service guide to moth pollination ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>Nocturne · Garden notes for the night shift</span><span>Illustration &amp; scene are simulated</span></footer>
+<script>
+(() => {
+  const button = document.getElementById('modeButton');
+  const scene = document.getElementById('gardenScene');
+  const label = document.getElementById('sceneLabel');
+  button.addEventListener('click', () => {
+    const isDay = scene.dataset.mode !== 'day';
+    scene.dataset.mode = isDay ? 'day' : 'night';
+    button.setAttribute('aria-pressed', String(isDay));
+    button.textContent = isDay ? 'Switch to night' : 'Switch to day';
+    label.textContent = isDay ? 'Daylight · a quieter palette' : 'After dusk · the garden opens';
+    scene.setAttribute('aria-label', isDay
+      ? 'Illustrative day garden with pale flowers, grasses, and visiting moths. Use the scene button to change between night and day palettes.'
+      : 'Illustrative night garden with pale flowers, grasses, and visiting moths. Use the scene button to change between night and day palettes.');
+  });
+})();
+</script>
+<a href="../../" style="position:fixed;right:18px;bottom:18px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;background:rgba(10,14,14,.82);color:#e8efe6;border:1px solid rgba(230,240,230,.28);text-decoration:none;backdrop-filter:blur(8px)" aria-label="Back to all projects">← All projects</a>
+</body>
+</html>

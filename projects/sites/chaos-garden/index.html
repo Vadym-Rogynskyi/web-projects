@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos Garden — Simple rules. Unpredictable futures. Impossible beauty.</title>
+<meta name="description" content="Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.">
+<meta name="theme-color" content="#070409">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chaos Garden — Simple rules. Unpredictable futures. Impossible beauty.">
+<meta property="og:description" content="Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5fa8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#070409;--surface:#120c18;--ink:#fbeefa;--muted:#b39fb3;--accent:#ff5fa8;--accent2:#46e0ff;--line:rgba(255,95,168,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'Space Grotesk', system-ui, sans-serif;--display-weight:700;--display-tracking:-.045em;--radius:14px;--on-accent:#16020c;--tagline-font:'Newsreader', Georgia, serif}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Chaos Garden</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A greenhouse of strange attractors</span>
+<h1>Chaos Garden</h1>
+<p class="tagline">Simple rules. Unpredictable futures. Impossible beauty.</p>
+<p class="desc">Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Integrating equations now</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A glowing pink and cyan Lorenz butterfly attractor made of thousands of particles" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Lorenz system · ρ = 28</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A glowing pink and cyan Lorenz butterfly attractor made of thousands of particles"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">The garden</span><h3>Two seeds, one billionth apart</h3><p class="muted" style="margin:0">The red and blue sparks start almost exactly together and follow identical equations. For a while they travel as one. Then, suddenly, they don&#x27;t. The readout tracks the gap between them.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>Five attractors in bloom</h2></div><p>Each is a set of three equations describing how a point moves. All are deterministic, yet impossible to predict far ahead.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Lorenz</h3><p>The original butterfly, from a 1963 simplified model of convection in the atmosphere.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Rössler &amp; Halvorsen</h3><p>A single folding band and a three-lobed propeller: different routes to chaos.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Thomas &amp; Aizawa</h3><p>A cyclically symmetric lattice of loops and a spinning apple-shaped vortex.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>The butterfly test</h3><p>A live experiment in sensitive dependence: how long two nearly identical starts stay together.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">1961, a rounded number</span><p class="big reveal" style="margin-top:18px">Edward Lorenz typed <em>0.506</em> instead of 0.506127, and the weather changed.</p></div>
+<div class="text reveal"><p>MIT meteorologist Edward Lorenz was running a simple computer weather model. To restart a run partway through, he typed in a value from a printout that had been rounded to three decimal places. The new forecast started out matching the old one, then drifted, and within simulated weeks it was completely different.</p><p>He had discovered that some deterministic systems amplify tiny differences exponentially. In 1963 he published a three-equation model of convection that showed this behaviour, and the shape its solutions trace in 3D became the emblem of chaos theory.</p><p>His 1972 talk title asked whether the flap of a butterfly&#x27;s wings in Brazil could set off a tornado in Texas. The butterfly effect stuck.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1963</strong><span>Lorenz publishes Deterministic Nonperiodic Flow</span></div><div class="stat"><strong>3</strong><span>variables are enough for chaos in a continuous system</span></div><div class="stat"><strong>~2.06</strong><span>fractal dimension of the Lorenz attractor (estimate)</span></div><div class="stat"><strong>10⁻⁹</strong><span>starting gap between the twin particles</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the garden is grown</h2></div><p>Every frame, every particle takes several small steps forward in time.</p></div>
+<div class="steps"><div class="step reveal"><h3>Read the equations</h3><p>Each system defines dx/dt, dy/dt and dz/dt: how fast a point moves in each direction from wherever it is now.</p></div><div class="step reveal"><h3>Step forward</h3><p>The cloud uses small Euler steps. The twin particles use the more accurate Runge–Kutta method so that their divergence is real, not numerical.</p></div><div class="step reveal"><h3>Draw with memory</h3><p>Instead of clearing each frame, the canvas fades slowly, so particles leave glowing trails that reveal the attractor&#x27;s shape.</p></div></div></div></section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">Timeline</span><h2>Chaos, a short history</h2></div><p>From the three-body problem to weather forecasting.</p></div>
+<div class="timeline"><div class="tl-item reveal"><b>1890</b><p>Henri Poincaré shows that the three-body problem can behave unpredictably, an early glimpse of chaos.</p></div><div class="tl-item reveal"><b>1963</b><p>Edward Lorenz publishes his convection model and its strange attractor.</p></div><div class="tl-item reveal"><b>1975</b><p>Li and Yorke&#x27;s paper &quot;Period Three Implies Chaos&quot; gives the field its name.</p></div><div class="tl-item reveal"><b>1976</b><p>Otto Rössler introduces a simpler attractor with a single fold.</p></div><div class="tl-item reveal"><b>1990s–today</b><p>Ensemble weather forecasting runs many slightly different starts to measure uncertainty, an applied answer to the butterfly effect.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Plant a different garden</h2><p>Switch attractors, tune their parameters and rerun the twin experiment as often as you like.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Chaos Garden</a>
+<p style="margin-top:16px;max-width:40ch">Six thousand particles flow through five famous chaotic systems in 3D. Two of them start a billionth of a unit apart, and you can watch the butterfly effect pull them to opposite sides of the garden.</p>
+<p class="note" style="margin-top:18px">Every particle follows the published differential equations of each system, integrated numerically in your browser. Numerical integration adds its own tiny errors, which in chaotic systems also grow over time.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2" rel="noopener">Lorenz, E. N. (1963), Deterministic Nonperiodic Flow, Journal of the Atmospheric Sciences</a></li><li><a href="https://en.wikipedia.org/wiki/Lorenz_system" rel="noopener">Wikipedia — Lorenz system</a></li><li><a href="https://en.wikipedia.org/wiki/R%C3%B6ssler_attractor" rel="noopener">Wikipedia — Rössler attractor</a></li><li><a href="https://en.wikipedia.org/wiki/Thomas%27_cyclically_symmetric_attractor" rel="noopener">Wikipedia — Thomas&#x27; cyclically symmetric attractor</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../golden-angle/">← Golden Angle</a><a class="chip" href="../infinite-coastline/">Infinite Coastline →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "chaos-garden", "controls": [{"id": "system", "label": "Attractor (0\u20134)", "min": 0, "max": 4, "step": 1, "value": 0}, {"id": "k", "label": "System parameter", "min": 0, "max": 1, "step": 0.01, "value": 0.36}, {"id": "speed", "label": "Time speed", "min": 0.3, "max": 4, "step": 0.1, "value": 1}, {"id": "trail", "label": "Trail length", "min": 0, "max": 1, "step": 0.01, "value": 0.7}], "tour": [{"text": "The Lorenz attractor: two wings, and orbits that never exactly repeat.", "set": {"system": 0, "trail": 0.7}}, {"text": "Restarting the twins. Watch the red and blue sparks split apart.", "action": "twins"}, {"text": "Aizawa: a spinning sphere with a tube through its axis.", "set": {"system": 1}}, {"text": "Thomas: cyclically symmetric and labyrinthine.", "set": {"system": 2}}, {"text": "Halvorsen: a three-bladed chaotic propeller.", "set": {"system": 3}}, {"text": "R\u00f6ssler: one band that stretches and folds back on itself.", "set": {"system": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

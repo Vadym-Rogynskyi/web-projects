@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake Foundry — Every snowflake is a weather diary, written in six directions.</title>
+<meta name="description" content="Grow snow crystals live on a hexagonal grid, one molecule-scale step at a time. Change the humidity and vapour flow and the foundry turns out plates, stars and ferny dendrites, each one different.">
+<meta name="theme-color" content="#04080f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snowflake Foundry — Every snowflake is a weather diary, written in six directions.">
+<meta property="og:description" content="Grow snow crystals live on a hexagonal grid, one molecule-scale step at a time. Change the humidity and vapour flow and the foundry turns out plates, stars and ferny dendrites, each one different.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%239fd8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#04080f;--surface:#0b1524;--ink:#eef6ff;--muted:#93a8c4;--accent:#9fd8ff;--accent2:#ffffff;--line:rgba(159,216,255,.16);--display:'Bodoni Moda', Didot, serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:500;--display-tracking:-.02em;--radius:2px;--on-accent:#04080f}.hero h1{font-style:italic}.hero-picture{aspect-ratio:21/9}</style>
+
+</head>
+<body class="layout-stack home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Snowflake Foundry</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A workshop for growing ice</span>
+<h1>Snowflake Foundry</h1>
+<p class="tagline">Every snowflake is a weather diary, written in six directions.</p>
+<p class="desc">Grow snow crystals live on a hexagonal grid, one molecule-scale step at a time. Change the humidity and vapour flow and the foundry turns out plates, stars and ferny dendrites, each one different.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Growing crystals now</span><span class="chip">Physics &amp; Matter</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A glowing six-armed blue-white snow crystal with branching dendrites on a dark background" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Reiter model · stellar dendrite</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A glowing six-armed blue-white snow crystal with branching dendrites on a dark background"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">On the bench</span><h3>Watch a crystal grow from a single seed</h3><p class="muted" style="margin:0">It starts as one frozen cell. Water vapour diffuses toward it, freezes onto the edges, and the six arms race outward. When a crystal fills the frame, the foundry starts a new one with fresh conditions.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What the foundry does</h2></div><p>A snowflake&#x27;s shape is set by temperature, humidity and the path it takes through the cloud. The foundry lets you play with the ingredients.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>True hexagonal grid</h3><p>Ice crystals are hexagonal because of how water molecules bond. The model runs on a hex lattice so the six-fold symmetry arises on its own.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Vapour you can see</h3><p>Faint blue haze shows water vapour. Watch it thin out near the crystal as the ice draws it in.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>An endless gallery</h3><p>When a crystal reaches full size, the foundry picks new conditions and grows the next. No two are the same.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Habit detection</h3><p>Readouts classify each crystal&#x27;s habit, from flat plates to stellar dendrites, as it grows.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Letters from the sky</span><p class="big reveal" style="margin-top:18px">Ukichiro Nakaya called snow crystals <em>letters sent from heaven</em>.</p></div>
+<div class="text reveal"><p>In the 1930s the Japanese physicist Ukichiro Nakaya became the first person to grow snow crystals in a laboratory. He found that their shape depends mostly on temperature and humidity: thin plates near −2 °C, columns near −5 °C, plates again near −15 °C with ferny stars when the air is very moist.</p><p>That means each snowflake records the conditions it fell through. A crystal that tumbled through several layers of air can have a plate centre, star-shaped arms and plate-like tips.</p><p>Why are the six arms so alike? Each arm experiences almost exactly the same conditions at the same moment. They aren&#x27;t communicating. They&#x27;re just growing in the same weather.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>6</strong><span>fold symmetry, from the hexagonal ice lattice</span></div><div class="stat"><strong>−15 °C</strong><span>the temperature where stellar dendrites grow best</span></div><div class="stat"><strong>1936</strong><span>Nakaya grows the first artificial snowflake</span></div><div class="stat"><strong>~10¹⁸</strong><span>water molecules in a typical snow crystal</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model grows ice</h2></div><p>Clifford Reiter&#x27;s 2005 model uses three numbers and one rule per cell.</p></div>
+<div class="steps"><div class="step reveal"><h3>Sort the cells</h3><p>Every cell holds an amount of water. Cells that are ice, or that touch ice, are &#x27;receptive&#x27;. All others are free air.</p></div><div class="step reveal"><h3>Add and diffuse</h3><p>Receptive cells gain a little water (γ), as if vapour were condensing. Water in free air spreads to its neighbours at a rate set by α.</p></div><div class="step reveal"><h3>Freeze</h3><p>Any cell whose water reaches 1 becomes ice. Tips that stick out into fresh vapour grow fastest, which makes branches.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Design your own snowflake</h2><p>Set vapour, diffusion and condensation, or roll random conditions and see what the sky would make.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Snowflake Foundry</a>
+<p style="margin-top:16px;max-width:40ch">Grow snow crystals live on a hexagonal grid, one molecule-scale step at a time. Change the humidity and vapour flow and the foundry turns out plates, stars and ferny dendrites, each one different.</p>
+<p class="note" style="margin-top:18px">Crystals are grown with Clifford Reiter&#x27;s cellular-automaton model, a simplification of real vapour diffusion and attachment. Its shapes are lifelike but its settings don&#x27;t map directly onto real temperatures.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="http://www.snowcrystals.com/" rel="noopener">Kenneth G. Libbrecht, Caltech — SnowCrystals.com</a></li><li><a href="https://doi.org/10.1016/j.chaos.2004.06.071" rel="noopener">Reiter, C. A. (2005), A local cellular model for snow crystal growth, Chaos, Solitons &amp; Fractals</a></li><li><a href="https://scijinks.gov/snowflakes/" rel="noopener">NOAA SciJinks — How do snowflakes form?</a></li><li><a href="https://en.wikipedia.org/wiki/Snowflake" rel="noopener">Wikipedia — Snowflake</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../bell-curve-machine/">← Bell Curve Machine</a><a class="chip" href="../pendulum-wave/">Pendulum Wave →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "snowflake-foundry", "controls": [{"id": "beta", "label": "Background vapour \u03b2", "min": 0.3, "max": 0.9, "step": 0.01, "value": 0.55}, {"id": "gamma", "label": "Condensation \u03b3", "min": 0.0001, "max": 0.008, "step": 0.0001, "value": 0.0025}, {"id": "alpha", "label": "Diffusion \u03b1", "min": 0.3, "max": 2.6, "step": 0.05, "value": 1.2}, {"id": "speed", "label": "Steps per frame", "min": 1, "max": 30, "step": 1, "value": 10}], "tour": [{"text": "Moist air and steady condensation: a classic stellar dendrite.", "set": {"beta": 0.55, "gamma": 0.0025, "alpha": 1.2}}, {"text": "Drier air: growth slows and the crystal stays plate-like.", "set": {"beta": 0.4, "gamma": 0.0012, "alpha": 1.0}}, {"text": "Very humid air: long, ferny arms branch again and again.", "set": {"beta": 0.75, "gamma": 0.0035, "alpha": 1.6}}, {"text": "Random weather: no one knows what the sky will make.", "action": "random"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

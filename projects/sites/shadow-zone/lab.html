@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Zone — Lab</title>
+<meta name="description" content="The interactive lab for Shadow Zone: Trigger an earthquake anywhere on the planet and trace its P and S waves as they bend, refract and vanish through the mantle and core. The shadows they leave on the far side are how we discovered that Earth&#x27;s core is liquid, and that a solid one hides inside it.">
+<meta name="theme-color" content="#0c0907">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shadow Zone — Lab">
+<meta property="og:description" content="The interactive lab for Shadow Zone: Trigger an earthquake anywhere on the planet and trace its P and S waves as they bend, refract and vanish through the mantle and core. The shadows they leave on the far side are how we discovered that Earth&#x27;s core is liquid, and that a solid one hides inside it.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7a45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0c0907;--surface:#17110c;--ink:#fbf1e6;--muted:#b59f88;--accent:#ff7a45;--accent2:#6ebeff;--line:rgba(255,170,120,.15);--display:'Oswald', Impact, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.01em;--radius:4px;--on-accent:#1a0a02;--tagline-font:'IBM Plex Serif', Georgia, serif}.hero h1{text-transform:uppercase}</style>
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Shadow Zone</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A cross-section of Earth with orange P-wave and blue S-wave rays curving through the mantle and core from an earthquake at the top — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Rays traced live</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Shadow Zone</h1><p class="intro">Click the globe to set off an earthquake. Control how many rays are traced, how fast time runs, and whether S waves are shown.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-rays">Rays per wave type<output for="c-rays"></output></label><input type="range" id="c-rays" min="6" max="60" step="1" value="30"></div><div class="ctl"><label for="c-speed">Time speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="8" step="0.1" value="2.5"></div><div class="ctl"><label for="c-showS">Show S waves (0/1)<output for="c-showS"></output></label><input type="range" id="c-showS" min="0" max="1" step="1" value="1"></div><div class="ctl"><label for="c-loop">Repeat quakes (0/1)<output for="c-loop"></output></label><input type="range" id="c-loop" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="quake">New earthquake</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set speed low and watch the S waves: every one of them dies at the orange outer core.</p>
+<p class="note">Rays are traced through a simplified, smooth velocity model inspired by PREM. The shadow zones emerge from the physics, but their edges in this model (about 96°–145°) differ from the observed ~104°–140° because real Earth has more layers and detail.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "shadow-zone", "controls": [{"id": "rays", "label": "Rays per wave type", "min": 6, "max": 60, "step": 1, "value": 30}, {"id": "speed", "label": "Time speed", "min": 0.2, "max": 8, "step": 0.1, "value": 2.5, "unit": "min/s"}, {"id": "showS", "label": "Show S waves (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "loop", "label": "Repeat quakes (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "An earthquake at the top of the globe. P waves (orange) race ahead of S waves (blue).", "action": "quake", "set": {"speed": 2, "showS": 1, "rays": 30}}, {"text": "Watch the S waves reach the outer core and stop. Liquid can't carry shear.", "set": {"speed": 1.2}}, {"text": "Only P waves now. Notice the band on the far side where hardly any arrive: the P shadow zone.", "action": "quake", "set": {"showS": 0, "rays": 50, "speed": 3}}, {"text": "The rays that reach that shadow have touched the inner core, Lehmann's discovery.", "set": {"speed": 4}}, {"text": "Another earthquake, somewhere new.", "action": "quake", "set": {"showS": 1, "rays": 30, "speed": 2.5}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

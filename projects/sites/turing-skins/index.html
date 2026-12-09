@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Skins — How a leopard gets its spots, computed in real time.</title>
+<meta name="description" content="Two invisible chemicals react and spread across a living surface, and out of nothing grow spots, stripes, coral and dividing cells. Paint with your cursor and the pattern heals around you.">
+<meta name="theme-color" content="#f4ecdf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Turing Skins — How a leopard gets its spots, computed in real time.">
+<meta property="og:description" content="Two invisible chemicals react and spread across a living surface, and out of nothing grow spots, stripes, coral and dividing cells. Paint with your cursor and the pattern heals around you.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c2531b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4ecdf;--surface:#fbf6ee;--ink:#1d1712;--muted:#6b5d4f;--accent:#c2531b;--accent2:#1d1712;--line:rgba(29,23,18,.14);--display:'DM Serif Display', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:20px;--on-accent:#fff7ee;--grain:.09}.hero h1 em,.hero h1{font-style:italic}.live-canvas{background:#e8dcc8}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Turing Skins</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Alan Turing&#x27;s last great idea, alive</span>
+<h1>Turing Skins</h1>
+<p class="tagline">How a leopard gets its spots, computed in real time.</p>
+<p class="desc">Two invisible chemicals react and spread across a living surface, and out of nothing grow spots, stripes, coral and dividing cells. Paint with your cursor and the pattern heals around you.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Reacting on your GPU</span><span class="chip">Living Systems</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="An organic labyrinth of glossy cream and dark stripes resembling animal skin" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Gray–Scott · labyrinth regime</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="An organic labyrinth of glossy cream and dark stripes resembling animal skin"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Under the microscope</span><h3>A pattern that draws itself</h3><p class="muted" style="margin:0">Every pixel holds two chemicals, A and B. B eats A to make more B, A is constantly topped up, and B slowly decays. Both diffuse, but at different speeds. That&#x27;s all, and a pattern appears.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>Six skins, one equation</h2></div><p>The same two lines of chemistry produce wildly different patterns depending on just two numbers: feed and kill.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Spots and stripes</h3><p>Leopard rosettes and zebra mazes come from neighbouring regions of the same parameter map.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Self-repair</h3><p>Paint over the pattern and watch it grow back. The structure is a stable state the chemistry returns to.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Living motion</h3><p>Some settings never settle. Spots divide like cells, worms wander, coral keeps branching.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>GPU-fast</h3><p>Hundreds of thousands of cells update dozens of times per frame, entirely on your graphics card.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">1952</span><p class="big reveal" style="margin-top:18px">Two years before his death, Turing asked how a <em>perfectly uniform</em> embryo could become patterned.</p></div>
+<div class="text reveal"><p>In The Chemical Basis of Morphogenesis, Alan Turing proposed something counter-intuitive. Diffusion usually smooths things out, yet two chemicals that react and diffuse at different rates can spontaneously break symmetry and form stable spots or stripes.</p><p>The key is an activator that boosts itself over short distances and an inhibitor that spreads faster and suppresses it farther away. Local activation plus long-range inhibition carves a uniform field into a repeating pattern.</p><p>For decades the idea was mostly theoretical. Since 1995, biologists have linked Turing-type mechanisms to stripes on zebrafish and marine angelfish, the spacing of feathers and hair follicles, and the ridges on the roof of a mouse&#x27;s mouth.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1952</strong><span>Turing publishes The Chemical Basis of Morphogenesis</span></div><div class="stat"><strong>2</strong><span>chemicals and 2 parameters make every pattern here</span></div><div class="stat"><strong>2:1</strong><span>ratio of diffusion rates, A to B, used in this model</span></div><div class="stat"><strong>1993</strong><span>John Pearson maps the Gray–Scott pattern zoo</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>The recipe</h2></div><p>At every pixel, every step, the GPU does four things.</p></div>
+<div class="steps"><div class="step reveal"><h3>Diffuse</h3><p>A and B each spread toward the average of their neighbours. A spreads twice as fast as B.</p></div><div class="step reveal"><h3>React</h3><p>Where B meets A, the reaction A + 2B → 3B converts A into more B.</p></div><div class="step reveal"><h3>Feed</h3><p>Fresh A is fed in everywhere at rate F, as if from the bloodstream.</p></div><div class="step reveal"><h3>Kill</h3><p>B is removed at rate F + k. The balance of feed and kill picks the pattern.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Paint with chemistry</h2><p>Switch skins, fine-tune feed and kill, and draw seeds of B with your cursor.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Turing Skins</a>
+<p style="margin-top:16px;max-width:40ch">Two invisible chemicals react and spread across a living surface, and out of nothing grow spots, stripes, coral and dividing cells. Paint with your cursor and the pattern heals around you.</p>
+<p class="note" style="margin-top:18px">Patterns come from the Gray–Scott reaction–diffusion model. It&#x27;s a mathematical illustration of Turing&#x27;s mechanism, not a model of any specific animal&#x27;s real chemistry or genes.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1098/rstb.1952.0012" rel="noopener">Turing, A. M. (1952), The Chemical Basis of Morphogenesis</a></li><li><a href="https://doi.org/10.1126/science.261.5118.189" rel="noopener">Pearson, J. E. (1993), Complex Patterns in a Simple System, Science</a></li><li><a href="https://doi.org/10.1126/science.1179047" rel="noopener">Kondo, S. &amp; Miura, T. (2010), Reaction-Diffusion Model as a Framework for Understanding Biological Pattern Formation, Science</a></li><li><a href="https://www.karlsims.com/rd.html" rel="noopener">Karl Sims — Reaction-Diffusion Tutorial</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../waggle/">← Waggle</a><a class="chip" href="../golden-angle/">Golden Angle →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "turing-skins", "controls": [{"id": "preset", "label": "Skin (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 1}, {"id": "feed", "label": "Feed offset (\u00d70.001)", "min": -6, "max": 6, "step": 0.1, "value": 0}, {"id": "kill", "label": "Kill offset (\u00d70.001)", "min": -4, "max": 4, "step": 0.1, "value": 0}, {"id": "speed", "label": "Steps per frame", "min": 1, "max": 40, "step": 1, "value": 16}], "tour": [{"text": "Zebra labyrinth: stripes wander until they fill the whole skin.", "set": {"preset": 1, "feed": 0, "kill": 0}}, {"text": "Leopard spots: the same chemistry, a slightly different balance.", "set": {"preset": 0}}, {"text": "Coral: branching fronts that never quite stop growing.", "set": {"preset": 2}}, {"text": "Mitosis: spots that grow, split in two, and keep dividing.", "set": {"preset": 5}}, {"text": "Wandering worms: restless, moving filaments.", "set": {"preset": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

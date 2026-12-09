@@ -1,0 +1,232 @@
+{
+ "routes": [
+  {
+   "path": "/",
+   "title": "Projects \u2014 26 living websites"
+  },
+  {
+   "path": "/abyssal/",
+   "title": "Abyssal \u2014 The Deep Ocean Observatory"
+  },
+  {
+   "path": "/sites/tesseract/",
+   "title": "Tesseract \u2014 Home"
+  },
+  {
+   "path": "/sites/tesseract/lab.html",
+   "title": "Tesseract \u2014 Lab"
+  },
+  {
+   "path": "/sites/tesseract/guide.html",
+   "title": "Tesseract \u2014 Guide"
+  },
+  {
+   "path": "/sites/moonwatch/",
+   "title": "Moonwatch \u2014 Home"
+  },
+  {
+   "path": "/sites/moonwatch/lab.html",
+   "title": "Moonwatch \u2014 Lab"
+  },
+  {
+   "path": "/sites/moonwatch/guide.html",
+   "title": "Moonwatch \u2014 Guide"
+  },
+  {
+   "path": "/sites/aurora/",
+   "title": "Aurora \u2014 Home"
+  },
+  {
+   "path": "/sites/aurora/lab.html",
+   "title": "Aurora \u2014 Lab"
+  },
+  {
+   "path": "/sites/aurora/guide.html",
+   "title": "Aurora \u2014 Guide"
+  },
+  {
+   "path": "/sites/shadow-clock/",
+   "title": "Shadow Clock \u2014 Home"
+  },
+  {
+   "path": "/sites/shadow-clock/lab.html",
+   "title": "Shadow Clock \u2014 Lab"
+  },
+  {
+   "path": "/sites/shadow-clock/guide.html",
+   "title": "Shadow Clock \u2014 Guide"
+  },
+  {
+   "path": "/sites/lightning/",
+   "title": "Lightning \u2014 Home"
+  },
+  {
+   "path": "/sites/lightning/lab.html",
+   "title": "Lightning \u2014 Lab"
+  },
+  {
+   "path": "/sites/lightning/guide.html",
+   "title": "Lightning \u2014 Guide"
+  },
+  {
+   "path": "/sites/firefly-sync/",
+   "title": "Firefly Sync \u2014 Home"
+  },
+  {
+   "path": "/sites/firefly-sync/lab.html",
+   "title": "Firefly Sync \u2014 Lab"
+  },
+  {
+   "path": "/sites/firefly-sync/guide.html",
+   "title": "Firefly Sync \u2014 Guide"
+  },
+  {
+   "path": "/sites/waggle/",
+   "title": "Waggle \u2014 Home"
+  },
+  {
+   "path": "/sites/waggle/lab.html",
+   "title": "Waggle \u2014 Lab"
+  },
+  {
+   "path": "/sites/waggle/guide.html",
+   "title": "Waggle \u2014 Guide"
+  },
+  {
+   "path": "/sites/turing-skins/",
+   "title": "Turing Skins \u2014 Home"
+  },
+  {
+   "path": "/sites/turing-skins/lab.html",
+   "title": "Turing Skins \u2014 Lab"
+  },
+  {
+   "path": "/sites/turing-skins/guide.html",
+   "title": "Turing Skins \u2014 Guide"
+  },
+  {
+   "path": "/sites/golden-angle/",
+   "title": "Golden Angle \u2014 Home"
+  },
+  {
+   "path": "/sites/golden-angle/lab.html",
+   "title": "Golden Angle \u2014 Lab"
+  },
+  {
+   "path": "/sites/golden-angle/guide.html",
+   "title": "Golden Angle \u2014 Guide"
+  },
+  {
+   "path": "/sites/chaos-garden/",
+   "title": "Chaos Garden \u2014 Home"
+  },
+  {
+   "path": "/sites/chaos-garden/lab.html",
+   "title": "Chaos Garden \u2014 Lab"
+  },
+  {
+   "path": "/sites/chaos-garden/guide.html",
+   "title": "Chaos Garden \u2014 Guide"
+  },
+  {
+   "path": "/sites/infinite-coastline/",
+   "title": "Infinite Coastline \u2014 Home"
+  },
+  {
+   "path": "/sites/infinite-coastline/lab.html",
+   "title": "Infinite Coastline \u2014 Lab"
+  },
+  {
+   "path": "/sites/infinite-coastline/guide.html",
+   "title": "Infinite Coastline \u2014 Guide"
+  },
+  {
+   "path": "/sites/bell-curve-machine/",
+   "title": "Bell Curve Machine \u2014 Home"
+  },
+  {
+   "path": "/sites/bell-curve-machine/lab.html",
+   "title": "Bell Curve Machine \u2014 Lab"
+  },
+  {
+   "path": "/sites/bell-curve-machine/guide.html",
+   "title": "Bell Curve Machine \u2014 Guide"
+  },
+  {
+   "path": "/sites/snowflake-foundry/",
+   "title": "Snowflake Foundry \u2014 Home"
+  },
+  {
+   "path": "/sites/snowflake-foundry/lab.html",
+   "title": "Snowflake Foundry \u2014 Lab"
+  },
+  {
+   "path": "/sites/snowflake-foundry/guide.html",
+   "title": "Snowflake Foundry \u2014 Guide"
+  },
+  {
+   "path": "/sites/pendulum-wave/",
+   "title": "Pendulum Wave \u2014 Home"
+  },
+  {
+   "path": "/sites/pendulum-wave/lab.html",
+   "title": "Pendulum Wave \u2014 Lab"
+  },
+  {
+   "path": "/sites/pendulum-wave/guide.html",
+   "title": "Pendulum Wave \u2014 Guide"
+  },
+  {
+   "path": "/sites/shadow-zone/",
+   "title": "Shadow Zone \u2014 Home"
+  },
+  {
+   "path": "/sites/shadow-zone/lab.html",
+   "title": "Shadow Zone \u2014 Lab"
+  },
+  {
+   "path": "/sites/shadow-zone/guide.html",
+   "title": "Shadow Zone \u2014 Guide"
+  },
+  {
+   "path": "/worlds/mycelium/",
+   "title": "Mycelium \u2014 A Forest Underfoot"
+  },
+  {
+   "path": "/worlds/canopy/",
+   "title": "Canopy \u2014 Rainforest Layers"
+  },
+  {
+   "path": "/worlds/blue-archive/",
+   "title": "Blue Archive \u2014 Glacier Field Notes"
+  },
+  {
+   "path": "/worlds/drift/",
+   "title": "Drift \u2014 Whale Migration Atlas"
+  },
+  {
+   "path": "/worlds/deep-time/",
+   "title": "Deep Time \u2014 The Paleontology Dig"
+  },
+  {
+   "path": "/worlds/magma/",
+   "title": "Magma \u2014 Volcano Observatory"
+  },
+  {
+   "path": "/worlds/nocturne/",
+   "title": "Nocturne \u2014 The Night Pollinator Garden"
+  },
+  {
+   "path": "/worlds/long-way-north/",
+   "title": "Long Way North \u2014 Monarch Migration"
+  },
+  {
+   "path": "/worlds/driftglass/",
+   "title": "Driftglass \u2014 Plankton Microscope"
+  },
+  {
+   "path": "/worlds/strata/",
+   "title": "Strata \u2014 Earth in Cross-Section"
+  }
+ ]
+}
