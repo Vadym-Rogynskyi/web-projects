@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predator &amp; Prey — More rabbits feed more foxes, more foxes mean fewer rabbits, and round it goes.</title>
+<meta name="description" content="An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Predator &amp; Prey — More rabbits feed more foxes, more foxes mean fewer rabbits, and round it goes.">
+<meta property="og:description" content="An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e0661f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#e0661f;--accent2:#5c8a2a;--line:rgba(29,36,48,.12);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Predator &amp; Prey</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Boom and bust on an island</span>
+<h1>Predator &amp; Prey</h1>
+<p class="tagline">More rabbits feed more foxes, more foxes mean fewer rabbits, and round it goes.</p>
+<p class="desc">An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Ecosystem running</span><span class="chip">Living Systems</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A green island in a blue sea dotted with white rabbits and orange foxes, with a floating chart of two oscillating population lines" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Season 25</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">White dots are rabbits, orange cones are foxes. Grass turns brown where it&#x27;s been eaten. The brown line on the chart is rabbits; orange is foxes.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;grass&quot;: 1, &quot;foxHunger&quot;: 1, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;reset&quot;}'>
+<span class="kicker">Chapter 1</span><h2>A quiet island</h2><p>Grass grows, rabbits graze and a few foxes hunt.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Rabbit boom</h2><p>With food everywhere, rabbits multiply fast.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Fox boom</h2><p>More rabbits mean well-fed foxes, and fox numbers climb, a little behind.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Crash</h2><p>Foxes eat the rabbits faster than they breed. Rabbits crash, then foxes starve.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: &quot;drought&quot;}'>
+<span class="kicker">Chapter 5</span><h2>Drought</h2><p>Wipe out the grass and see what happens to both species.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A green island in a blue sea dotted with white rabbits and orange foxes, with a floating chart of two oscillating population lines"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Hares and lynx</span><p class="big reveal" style="margin-top:18px">For a century, fur traders <em>recorded a 10-year rhythm.</em></p></div><div class="text reveal"><p>The Hudson&#x27;s Bay Company&#x27;s records of snowshoe hare and Canada lynx pelts show both species rising and falling about every ten years, the lynx lagging behind the hare.</p><p>In the 1920s Alfred Lotka and Vito Volterra independently wrote equations for predator–prey systems. Their solutions cycle forever: prey grow, predators follow, prey crash, predators crash.</p><p>Real cycles are messier. Food supply, disease and chance all play a part, which agent-based models like this one can capture.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~10 years</strong><span>hare–lynx population cycle</span></div><div class="stat"><strong>1925–26</strong><span>Lotka and Volterra&#x27;s equations</span></div><div class="stat"><strong>2</strong><span>species, plus grass</span></div><div class="stat"><strong>0</strong><span>plans: every pattern emerges</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>More rabbits feed more foxes, more foxes mean fewer rabbits, and round it goes.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Every animal simulated</h3><p>Each rabbit and fox moves, eats, breeds and dies.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Live chart</h3><p>Populations plotted as the seasons pass.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Tune the island</h3><p>Make grass grow faster or foxes hungrier.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Disasters</h3><p>Trigger a drought or cull the foxes.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run the island</h2><p>Change grass growth, fox hunger and speed, or cause a drought.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Predator &amp; Prey</a>
+<p style="margin-top:16px;max-width:40ch">An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.</p>
+<p class="note" style="margin-top:18px">An agent-based model with made-up birth, hunting and energy rules. It reproduces the predator–prey cycles described by Lotka and Volterra, not the behaviour of any real population.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations" rel="noopener">Wikipedia — Lotka–Volterra equations</a></li><li><a href="https://en.wikipedia.org/wiki/Isle_Royale#Wolves_and_moose" rel="noopener">Wikipedia — Isle Royale wolf–moose study</a></li><li><a href="https://en.wikipedia.org/wiki/Snowshoe_hare" rel="noopener">Wikipedia — Snowshoe hare</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../menger-sponge/">← Menger Sponge</a><a class="chip" href="../magnetic-field/">Magnetic Field →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "predator-prey", "controls": [{"id": "grass", "label": "Grass growth", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "foxHunger", "label": "Fox hunger", "min": 0.4, "max": 2, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Rabbits, foxes and grass in balance.", "set": {"grass": 1, "foxHunger": 1, "speed": 1}}, {"text": "Fast-growing grass: bigger rabbit booms.", "set": {"grass": 2.2, "speed": 1.5}}, {"text": "Hungry foxes: fewer foxes survive.", "set": {"foxHunger": 1.6, "grass": 1}}, {"text": "A drought.", "set": {"foxHunger": 1}, "action": "drought"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

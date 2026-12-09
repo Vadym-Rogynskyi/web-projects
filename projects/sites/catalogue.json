@@ -388,5 +388,85 @@
   "kicker": "The electricity of the heart",
   "accent": "#ff5c8a",
   "accent2": "#ffe08a"
+ },
+ {
+  "slug": "volcano",
+  "name": "Volcano",
+  "tagline": "Pressure builds in the dark beneath a mountain until the rock gives way.",
+  "description": "A stratovolcano sliced open in 3D: a glowing magma chamber, a conduit to the crater and a sky that fills with ash when it erupts. Dial the Volcanic Explosivity Index from gentle lava flows to a Tambora-scale blast.",
+  "category": "Earth & Deep Time",
+  "kicker": "Inside a stratovolcano",
+  "accent": "#ff7a2f",
+  "accent2": "#ffd166"
+ },
+ {
+  "slug": "tsunami",
+  "name": "Tsunami",
+  "tagline": "In deep water it's barely a metre high and moves as fast as a jet. Near shore it grows into a wall.",
+  "description": "An undersea earthquake lifts the sea surface and the shallow-water equations carry the wave across a 400-kilometre ocean in 3D. Watch it race over deep water, slow and grow on the continental shelf, and pile into a bay.",
+  "category": "Ocean",
+  "kicker": "A wave the size of an ocean",
+  "accent": "#ffc21a",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "game-of-life",
+  "name": "Life on a Torus",
+  "tagline": "Four rules, no players, and a universe that builds gliders and guns on a doughnut.",
+  "description": "John Conway's Game of Life running on the surface of a 3D torus, so its edges wrap and gliders can circle forever. Cells rise and change colour as they age; seed it at random, fire a glider gun or drop an acorn that runs for thousands of generations.",
+  "category": "Math & Pattern",
+  "kicker": "Conway's Game of Life",
+  "accent": "#39ff88",
+  "accent2": "#ff3d81"
+ },
+ {
+  "slug": "epicycles",
+  "name": "Epicycles",
+  "tagline": "Any closed drawing is just circles turning on circles.",
+  "description": "Watch dozens of spinning circles, each riding on the last, trace a heart, a star, a leaf or a butterfly in 3D. Their sizes and speeds come from a Fourier transform of the shape; add more circles and the drawing sharpens.",
+  "category": "Math & Pattern",
+  "kicker": "Drawing with circles",
+  "accent": "#ff5c8a",
+  "accent2": "#7c8cff"
+ },
+ {
+  "slug": "menger-sponge",
+  "name": "Menger Sponge",
+  "tagline": "Keep carving holes in a cube forever and you get infinite surface wrapped around nothing.",
+  "description": "Build Karl Menger's famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.",
+  "category": "Math & Pattern",
+  "kicker": "A fractal with no volume",
+  "accent": "#c792ff",
+  "accent2": "#5ef0d0"
+ },
+ {
+  "slug": "predator-prey",
+  "name": "Predator & Prey",
+  "tagline": "More rabbits feed more foxes, more foxes mean fewer rabbits, and round it goes.",
+  "description": "An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.",
+  "category": "Living Systems",
+  "kicker": "Boom and bust on an island",
+  "accent": "#e0661f",
+  "accent2": "#5c8a2a"
+ },
+ {
+  "slug": "magnetic-field",
+  "name": "Magnetic Field",
+  "tagline": "Sprinkle iron on paper over two magnets and the invisible becomes a drawing.",
+  "description": "Two bar magnets on a sheet of paper in 3D. Field lines are traced through their combined field, glowing beads flow along them from north to south, and thousands of iron filings line up. Turn and flip one magnet to watch attraction become repulsion.",
+  "category": "Physics & Matter",
+  "kicker": "Invisible lines of force",
+  "accent": "#ff5a4f",
+  "accent2": "#5fb4ff"
+ },
+ {
+  "slug": "cloud-chamber",
+  "name": "Cloud Chamber",
+  "tagline": "Particles you can't see leave trails you can.",
+  "description": "A 3D cloud chamber in the dark, lit from the side. Alpha particles from a radioactive source leave short, thick tracks; electrons leave thin, wandering ones; and every few seconds a cosmic-ray muon from the upper atmosphere slices straight across.",
+  "category": "Physics & Matter",
+  "kicker": "Seeing radiation",
+  "accent": "#9fd8ff",
+  "accent2": "#ffe08a"
  }
 ]

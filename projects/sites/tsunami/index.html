@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsunami — In deep water it&#x27;s barely a metre high and moves as fast as a jet. Near shore it grows into a wall.</title>
+<meta name="description" content="An undersea earthquake lifts the sea surface and the shallow-water equations carry the wave across a 400-kilometre ocean in 3D. Watch it race over deep water, slow and grow on the continental shelf, and pile into a bay.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tsunami — In deep water it&#x27;s barely a metre high and moves as fast as a jet. Near shore it grows into a wall.">
+<meta property="og:description" content="An undersea earthquake lifts the sea surface and the shallow-water equations carry the wave across a 400-kilometre ocean in 3D. Watch it race over deep water, slow and grow on the continental shelf, and pile into a bay.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffc21a;--accent2:#5fd0ff;--line:rgba(160,210,255,.16);--display:'Instrument Serif', Georgia, serif;--body:'Public Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tsunami</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">A wave the size of an ocean</span>
+<h1>Tsunami</h1>
+<p class="tagline">In deep water it&#x27;s barely a metre high and moves as fast as a jet. Near shore it grows into a wall.</p>
+<p class="desc">An undersea earthquake lifts the sea surface and the shallow-water equations carry the wave across a 400-kilometre ocean in 3D. Watch it race over deep water, slow and grow on the continental shelf, and pile into a bay.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Shallow-water solver</span><span class="chip">Ocean</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A 3D ocean surface with a bright ring-shaped wave spreading from an earthquake toward a green coastline with a bay" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">18 minutes after the quake</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Light colours are sea surface above normal, dark below. The seafloor beneath shows the deep basin, the slope and the shallow shelf.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;uplift&quot;: 1.5, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;quake&quot;}'>
+<span class="kicker">Chapter 1</span><h2>The earthquake</h2><p>A fault on the seafloor slips and lifts the water above it by a metre or two, across tens of kilometres.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.4}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Racing across the deep</h2><p>In 4 km of water the wave travels about 700 km/h, but you could barely notice it from a ship.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>The shelf</h2><p>As the water gets shallower, the wave slows and its energy piles into a taller wave.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Into the bay</h2><p>Bays and harbours can focus the wave even more. The Japanese word tsunami means &#x27;harbour wave&#x27;.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;shelf&quot;: 1.6}, &quot;action&quot;: &quot;quake&quot;}'>
+<span class="kicker">Chapter 5</span><h2>A wider shelf</h2><p>Change the shelf and watch how the coast&#x27;s shape changes the wave.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A 3D ocean surface with a bright ring-shaped wave spreading from an earthquake toward a green coastline with a bay"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">2004 and 2011</span><p class="big reveal" style="margin-top:18px">Tsunamis are rare, <em>but they cross whole oceans.</em></p></div><div class="text reveal"><p>On 26 December 2004 a magnitude 9.1 earthquake off Sumatra launched a tsunami that struck coasts around the Indian Ocean, killing more than 200,000 people. On 11 March 2011 the magnitude 9.0 Tōhoku earthquake sent waves over Japan&#x27;s sea walls.</p><p>A tsunami isn&#x27;t a wind wave. The whole water column moves, from the surface to the seabed, and its wavelength can be hundreds of kilometres.</p><p>Warning centres now use seafloor pressure sensors called DART buoys to detect tsunamis in the open ocean and issue alerts.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~700 km/h</strong><span>tsunami speed in 4 km deep water</span></div><div class="stat"><strong>100s of km</strong><span>typical tsunami wavelength</span></div><div class="stat"><strong>√(g·h)</strong><span>speed in shallow-water theory</span></div><div class="stat"><strong>2004</strong><span>Indian Ocean tsunami</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>In deep water it&#x27;s barely a metre high and moves as fast as a jet. Near shore it grows into a wall.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real wave speed</h3><p>Speed follows √(g × depth): faster in deep water, slower near shore.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Shoaling</h3><p>Watch the wave grow as it slows on the shelf.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Arrival time</h3><p>The readout shows how long it takes to reach the coast.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Shape the coast</h3><p>Change the shelf width and quake size.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Make a wave</h2><p>Change the uplift, shelf width and speed of time, then trigger another quake.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Tsunami</a>
+<p style="margin-top:16px;max-width:40ch">An undersea earthquake lifts the sea surface and the shallow-water equations carry the wave across a 400-kilometre ocean in 3D. Watch it race over deep water, slow and grow on the continental shelf, and pile into a bay.</p>
+<p class="note" style="margin-top:18px">The wave obeys the linear shallow-water equations on a 2 km grid over an invented coastline. It shows real speeds and shoaling, but not breaking or flooding on land. Heights are exaggerated in the 3D view.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.tsunami.gov/" rel="noopener">NOAA — Tsunami (tsunami.gov)</a></li><li><a href="https://en.wikipedia.org/wiki/Tsunami" rel="noopener">Wikipedia — Tsunami</a></li><li><a href="https://en.wikipedia.org/wiki/Shallow_water_equations" rel="noopener">Wikipedia — Shallow water equations</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../volcano/">← Volcano</a><a class="chip" href="../game-of-life/">Life on a Torus →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tsunami", "controls": [{"id": "uplift", "label": "Seafloor uplift", "min": 0.5, "max": 3, "step": 0.1, "value": 1.5, "unit": "m"}, {"id": "shelf", "label": "Shelf width", "min": 0.5, "max": 1.8, "step": 0.05, "value": 1}, {"id": "speed", "label": "Simulation speed", "min": 0.3, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "A quake lifts the sea surface.", "set": {"uplift": 1.5, "shelf": 1, "speed": 1}, "action": "quake"}, {"text": "The wave races outward over deep water.", "set": {"speed": 1.5}}, {"text": "It slows and grows on the shelf.", "set": {"speed": 1}}, {"text": "A wider shelf and a bigger quake.", "set": {"shelf": 1.6, "uplift": 2.5}, "action": "quake"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

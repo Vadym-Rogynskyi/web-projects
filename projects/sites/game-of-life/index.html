@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life on a Torus — Four rules, no players, and a universe that builds gliders and guns on a doughnut.</title>
+<meta name="description" content="John Conway&#x27;s Game of Life running on the surface of a 3D torus, so its edges wrap and gliders can circle forever. Cells rise and change colour as they age; seed it at random, fire a glider gun or drop an acorn that runs for thousands of generations.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Life on a Torus — Four rules, no players, and a universe that builds gliders and guns on a doughnut.">
+<meta property="og:description" content="John Conway&#x27;s Game of Life running on the surface of a 3D torus, so its edges wrap and gliders can circle forever. Cells rise and change colour as they age; seed it at random, fire a glider gun or drop an acorn that runs for thousands of generations.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2339ff88'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#39ff88;--accent2:#ff3d81;--line:rgba(255,255,255,.12);--display:'JetBrains Mono', ui-monospace, monospace;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:4px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Life on a Torus</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Conway&#x27;s Game of Life</span>
+<h1>Life on a Torus</h1>
+<p class="tagline">Four rules, no players, and a universe that builds gliders and guns on a doughnut.</p>
+<p class="desc">John Conway&#x27;s Game of Life running on the surface of a 3D torus, so its edges wrap and gliders can circle forever. Cells rise and change colour as they age; seed it at random, fire a glider gun or drop an acorn that runs for thousands of generations.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Generations ticking</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A dark doughnut covered in glowing coloured blocks of living cells, some tall and blue, others short and cyan" fetchpriority="high"><figcaption class="chip">Generation 140</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A dark doughnut covered in glowing coloured blocks of living cells, some tall and blue, others short and cyan — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>4</strong><span>rules</span></div><div class="tile t-stat reveal"><strong>1970</strong><span>introduced in Scientific American</span></div><div class="tile t-stat reveal"><strong>30</strong><span>generations between gliders from the Gosper gun</span></div><div class="tile t-stat reveal"><strong>5,206</strong><span>generations before the acorn settles</span></div>
+<div class="tile t-story reveal"><span class="kicker">Zero-player game</span><p class="big">In 1970 John Conway <em>found a universe in four rules.</em></p><p>Martin Gardner introduced Conway&#x27;s Game of Life in Scientific American in October 1970. Each square on a grid is alive or dead; at each step, a dead cell with exactly three live neighbours is born, and a live cell survives only with two or three.</p><p>From these rules come blinkers, still lifes and gliders, patterns that crawl across the grid. Bill Gosper found the first &#x27;gun&#x27;, which emits a glider every 30 generations, proving patterns can grow forever.</p><p>Life turns out to be Turing complete: with enough space you could build a working computer inside it.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Count</b><span>For every cell, count the live neighbours among its eight.</span></li><li><b>Apply the rules</b><span>Birth on 3; survival on 2 or 3; death otherwise.</span></li><li><b>Wrap</b><span>Neighbours past an edge come from the opposite side, making a torus.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Exact rules</h3><p>Born with 3 neighbours, survive with 2 or 3, otherwise die.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>A world without edges</h3><p>On a torus, gliders that leave one side come back on the other.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Famous patterns</h3><p>The Gosper glider gun, gliders and the long-lived acorn.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Age colours</h3><p>See which structures are stable and which are fleeting.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Play god</h3><p>Change the speed, reseed the world and drop in famous patterns.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Life on a Torus</a>
+<p style="margin-top:16px;max-width:40ch">John Conway&#x27;s Game of Life running on the surface of a 3D torus, so its edges wrap and gliders can circle forever. Cells rise and change colour as they age; seed it at random, fire a glider gun or drop an acorn that runs for thousands of generations.</p>
+<p class="note" style="margin-top:18px">This is exactly Conway&#x27;s rules (B3/S23) on a 120 × 48 grid with wrap-around edges. Drawing it on a torus stretches cells on the outside of the ring, which doesn&#x27;t change the rules.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" rel="noopener">Wikipedia — Conway&#x27;s Game of Life</a></li><li><a href="https://conwaylife.com/wiki/Gosper_glider_gun" rel="noopener">LifeWiki — Gosper glider gun</a></li><li><a href="https://conwaylife.com/wiki/Acorn" rel="noopener">LifeWiki — Acorn</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tsunami/">← Tsunami</a><a class="chip" href="../epicycles/">Epicycles →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "game-of-life", "controls": [{"id": "rate", "label": "Generations per second", "min": 1, "max": 40, "step": 1, "value": 10}, {"id": "density", "label": "Random density", "min": 0.05, "max": 0.6, "step": 0.01, "value": 0.3}], "tour": [{"text": "A random world settles into stable and oscillating structures.", "set": {"rate": 10}, "action": "random"}, {"text": "The Gosper glider gun: a new glider every 30 generations.", "set": {"rate": 16}, "action": "gun"}, {"text": "The acorn: seven cells, thousands of generations.", "set": {"rate": 24}, "action": "acorn"}, {"text": "Gliders racing around the torus.", "set": {"rate": 12}, "action": "glider"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

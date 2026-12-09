@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epicycles — Any closed drawing is just circles turning on circles.</title>
+<meta name="description" content="Watch dozens of spinning circles, each riding on the last, trace a heart, a star, a leaf or a butterfly in 3D. Their sizes and speeds come from a Fourier transform of the shape; add more circles and the drawing sharpens.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epicycles — Any closed drawing is just circles turning on circles.">
+<meta property="og:description" content="Watch dozens of spinning circles, each riding on the last, trace a heart, a star, a leaf or a butterfly in 3D. Their sizes and speeds come from a Fourier transform of the shape; add more circles and the drawing sharpens.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff5c8a;--accent2:#7c8cff;--line:rgba(200,160,255,.16);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Epicycles</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Drawing with circles</span><span class="chip"><span class="dot"></span>Circles turning</span><span class="chip">Math &amp; Pattern</span></div>
+<h1 class="ed-title">Epicycles</h1>
+<div class="ed-deck"><p class="tagline">Any closed drawing is just circles turning on circles.</p><p class="desc">Watch dozens of spinning circles, each riding on the last, trace a heart, a star, a leaf or a butterfly in 3D. Their sizes and speeds come from a Fourier transform of the shape; add more circles and the drawing sharpens.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A chain of thin blue circles stacked in 3D with a pink pen tracing a glowing heart shape" fetchpriority="high"><figcaption class="wrap">60 circles drawing a heart</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Five shapes</b>A heart, a star, a leaf, a butterfly and a square.</li><li><b>Add circles</b>From a single wobble to a crisp outline.</li><li><b>3D stack</b>Each circle sits a little in front of the last, so the chain becomes a spiral tower.</li><li><b>Error readout</b>See how much of the shape is still missing.</li></ol></aside>
+<article class="ed-article"><span class="kicker">From planets to JPEGs</span><h2>Epicycles began as astronomy and <em>ended up in every phone.</em></h2>
+<div class="ed-cols"><p>Ancient astronomers like Ptolemy explained the looping paths of planets with epicycles: circles riding on circles. The idea was wrong about the Solar System but right about mathematics.</p><p>In 1807 Joseph Fourier claimed that any reasonable function could be built from sines and cosines. For a closed curve in the plane, each term is a circle turning at a whole-number speed.</p><p>Fourier analysis now compresses images and music, sharpens MRI scans and lets your phone separate a voice from noise.</p></div>
+<blockquote class="pull reveal">Ptolemy used circles on circles to chase the planets. Fourier proved they can chase anything.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A chain of thin blue circles stacked in 3D with a pink pen tracing a glowing heart shape"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The biggest circle turns slowest; tiny fast circles add the corners. The fading line is the pen&#x27;s trail.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1807</strong><span>Fourier presents his series</span></div><div class="stat"><strong>512</strong><span>points sampled from each shape</span></div><div class="stat"><strong>200</strong><span>circles available</span></div><div class="stat"><strong>1</strong><span>biggest circle doing most of the work</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Sample</h3><p>Take 512 evenly spaced points around the shape as complex numbers.</p></div><div class="step reveal"><h3>Transform</h3><p>A discrete Fourier transform turns them into circles with a size, speed and starting angle.</p></div><div class="step reveal"><h3>Spin</h3><p>Chain the biggest circles tip to tail and follow the last one.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Draw with circles</h2><p>Change the number of circles, the speed and the shape.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Epicycles</a>
+<p style="margin-top:16px;max-width:40ch">Watch dozens of spinning circles, each riding on the last, trace a heart, a star, a leaf or a butterfly in 3D. Their sizes and speeds come from a Fourier transform of the shape; add more circles and the drawing sharpens.</p>
+<p class="note" style="margin-top:18px">The circles come from an exact discrete Fourier transform of 512 points on each shape. Keeping only the biggest circles gives the best approximation for that number of terms.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Fourier_series" rel="noopener">Wikipedia — Fourier series</a></li><li><a href="https://en.wikipedia.org/wiki/Deferent_and_epicycle" rel="noopener">Wikipedia — Deferent and epicycle</a></li><li><a href="https://en.wikipedia.org/wiki/Discrete_Fourier_transform" rel="noopener">Wikipedia — Discrete Fourier transform</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../game-of-life/">← Life on a Torus</a><a class="chip" href="../menger-sponge/">Menger Sponge →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "epicycles", "controls": [{"id": "terms", "label": "Circles", "min": 1, "max": 200, "step": 1, "value": 40}, {"id": "speed", "label": "Speed", "min": 0.1, "max": 4, "step": 0.05, "value": 1}, {"id": "shape", "label": "Shape (0\u20134)", "min": 0, "max": 4, "step": 1, "value": 0}], "tour": [{"text": "Forty circles drawing a heart.", "set": {"terms": 40, "shape": 0, "speed": 1}, "action": "clear"}, {"text": "Just five circles: a rough sketch.", "set": {"terms": 5}, "action": "clear"}, {"text": "A butterfly needs many more.", "set": {"terms": 120, "shape": 3}, "action": "clear"}, {"text": "A star's sharp points.", "set": {"terms": 80, "shape": 1}, "action": "clear"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

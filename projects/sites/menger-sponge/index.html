@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menger Sponge — Keep carving holes in a cube forever and you get infinite surface wrapped around nothing.</title>
+<meta name="description" content="Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menger Sponge — Keep carving holes in a cube forever and you get infinite surface wrapped around nothing.">
+<meta property="og:description" content="Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c792ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c792ff;--accent2:#5ef0d0;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-full home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Menger Sponge</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A fractal with no volume</span>
+<h1>Menger Sponge</h1>
+<p class="tagline">Keep carving holes in a cube forever and you get infinite surface wrapped around nothing.</p>
+<p class="desc">Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Fractal spinning</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A metallic cube riddled with square tunnels at three scales, glowing in purple and blue" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Level 3 · 8,000 cubes</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A metallic cube riddled with square tunnels at three scales, glowing in purple and blue"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Every cube has been split into 27 and seven removed, three times over. Spread the pieces apart to see the structure.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Keep carving holes in a cube forever and you get infinite surface wrapped around nothing.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Level by level</h3><p>Go from one cube to 20, 400 and 8,000.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Explode it</h3><p>Pull the cubes apart to see the gaps.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Strange numbers</h3><p>Volume heads to zero; surface area heads to infinity.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Fractal dimension</h3><p>About 2.727: more than a surface, less than a solid.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Self-similar</span><p class="big reveal" style="margin-top:18px">Zoom into any corner <em>and you find the whole sponge again.</em></p></div>
+<div class="text reveal"><p>In 1926 Austrian mathematician Karl Menger described this shape while studying what &#x27;dimension&#x27; really means. Each step multiplies the number of cubes by 20 and shrinks each one by 3.</p><p>After n steps the volume is (20/27)ⁿ of the original, which tends to zero. But each step opens new tunnels, adding surface, which grows without limit.</p><p>Its fractal dimension, log 20 / log 3 ≈ 2.727, measures how its detail scales. A Menger sponge&#x27;s cross-sections and faces are themselves fractals, like the Sierpiński carpet.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>20ⁿ</strong><span>cubes at level n</span></div><div class="stat"><strong>(20/27)ⁿ</strong><span>volume remaining</span></div><div class="stat"><strong>≈ 2.727</strong><span>fractal dimension</span></div><div class="stat"><strong>1926</strong><span>Karl Menger describes it</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Split</h3><p>Divide each cube into a 3 × 3 × 3 grid of 27 smaller cubes.</p></div><div class="step reveal"><h3>Carve</h3><p>Remove the centre cube and the six in the middle of each face.</p></div><div class="step reveal"><h3>Repeat</h3><p>Do the same to each of the 20 cubes left.</p></div></div></div></section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">Timeline</span><h2>The fractal family</h2></div><p>Shapes that inspired fractal geometry.</p></div>
+<div class="timeline"><div class="tl-item reveal"><b>1883</b><p>Georg Cantor&#x27;s middle-thirds set.</p></div><div class="tl-item reveal"><b>1915</b><p>Wacław Sierpiński&#x27;s triangle and carpet.</p></div><div class="tl-item reveal"><b>1926</b><p>Karl Menger&#x27;s sponge.</p></div><div class="tl-item reveal"><b>1975</b><p>Benoît Mandelbrot coins the word &#x27;fractal&#x27;.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Carve deeper</h2><p>Change the level, explode the cubes and spin the sponge.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Menger Sponge</a>
+<p style="margin-top:16px;max-width:40ch">Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.</p>
+<p class="note" style="margin-top:18px">Levels 0 to 3 are built exactly from real cubes. The true Menger sponge is the limit after infinitely many steps, which no screen can show.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Menger_sponge" rel="noopener">Wikipedia — Menger sponge</a></li><li><a href="https://en.wikipedia.org/wiki/Fractal_dimension" rel="noopener">Wikipedia — Fractal dimension</a></li><li><a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_carpet" rel="noopener">Wikipedia — Sierpiński carpet</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../epicycles/">← Epicycles</a><a class="chip" href="../predator-prey/">Predator &amp; Prey →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "menger-sponge", "controls": [{"id": "level", "label": "Level", "min": 0, "max": 3, "step": 1, "value": 3}, {"id": "explode", "label": "Explode", "min": 0, "max": 2, "step": 0.05, "value": 0}, {"id": "spin", "label": "Spin", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Level 3: 8,000 cubes and only 41% of the volume.", "set": {"level": 3, "explode": 0}}, {"text": "Back to one cube.", "set": {"level": 0}}, {"text": "Level 1: 20 cubes.", "set": {"level": 1}}, {"text": "Level 3, exploded.", "set": {"level": 3, "explode": 1.2}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

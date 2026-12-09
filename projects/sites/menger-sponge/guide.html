@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menger Sponge — Guide</title>
+<meta name="description" content="How a shape can have a non-whole dimension.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menger Sponge — Guide">
+<meta property="og:description" content="How a shape can have a non-whole dimension.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c792ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c792ff;--accent2:#5ef0d0;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Menger Sponge</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Fractals and dimension</h1><p>How a shape can have a non-whole dimension.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A metallic cube riddled with square tunnels at three scales, glowing in purple and blue" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Scaling dimension</a><a href="#s1">Volume and surface</a><a href="#s2">Fractals in nature</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Scaling dimension</h2><p>Shrink a line by 3 and you need 3 copies to rebuild it: dimension 1. A square needs 9 = 3²: dimension 2. A cube needs 27 = 3³: dimension 3.</p><p>The Menger sponge needs 20 copies of itself at one-third scale, so its dimension d satisfies 3ᵈ = 20, giving d ≈ 2.727.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Volume and surface</h2><p>Each step keeps 20 of 27 cubes, so volume shrinks by 20/27 each time. Meanwhile new tunnel walls appear, and the surface area grows without limit.</p><p>At level 3, about 41% of the volume remains while the surface has more than tripled.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Fractals in nature</h2><p>Lungs, river networks, coastlines and broccoli have fractal-like structure over a range of scales, packing huge surface or length into limited space.</p><p>Fractal antennas in phones use self-similar shapes to work at many frequencies.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Fractal</dt><dd>A shape with detail at every scale.</dd></div><div class="surface"><dt>Self-similarity</dt><dd>Parts look like the whole.</dd></div><div class="surface"><dt>Sierpiński carpet</dt><dd>The 2D version: a square with its centre removed, repeated.</dd></div><div class="surface"><dt>Fractal dimension</dt><dd>A measure of how detail grows as you zoom in.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why stop at level 3?</summary><p>Level 4 would need 160,000 cubes, too many to draw smoothly in a browser.</p></details><details><summary>Is level 3 hollow?</summary><p>No; it&#x27;s full of tunnels, and every face shows the Sierpiński carpet pattern.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Menger_sponge" rel="noopener">Wikipedia — Menger sponge</a></li><li><a href="https://en.wikipedia.org/wiki/Fractal_dimension" rel="noopener">Wikipedia — Fractal dimension</a></li><li><a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_carpet" rel="noopener">Wikipedia — Sierpiński carpet</a></li></ul><p class="note">Levels 0 to 3 are built exactly from real cubes. The true Menger sponge is the limit after infinitely many steps, which no screen can show.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Menger Sponge</a>
+<p style="margin-top:16px;max-width:40ch">Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.</p>
+<p class="note" style="margin-top:18px">Levels 0 to 3 are built exactly from real cubes. The true Menger sponge is the limit after infinitely many steps, which no screen can show.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Menger_sponge" rel="noopener">Wikipedia — Menger sponge</a></li><li><a href="https://en.wikipedia.org/wiki/Fractal_dimension" rel="noopener">Wikipedia — Fractal dimension</a></li><li><a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_carpet" rel="noopener">Wikipedia — Sierpiński carpet</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../epicycles/">← Epicycles</a><a class="chip" href="../predator-prey/">Predator &amp; Prey →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "menger-sponge", "controls": [{"id": "level", "label": "Level", "min": 0, "max": 3, "step": 1, "value": 3}, {"id": "explode", "label": "Explode", "min": 0, "max": 2, "step": 0.05, "value": 0}, {"id": "spin", "label": "Spin", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Level 3: 8,000 cubes and only 41% of the volume.", "set": {"level": 3, "explode": 0}}, {"text": "Back to one cube.", "set": {"level": 0}}, {"text": "Level 1: 20 cubes.", "set": {"level": 1}}, {"text": "Level 3, exploded.", "set": {"level": 3, "explode": 1.2}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

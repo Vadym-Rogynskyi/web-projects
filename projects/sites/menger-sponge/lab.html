@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menger Sponge — Lab</title>
+<meta name="description" content="The interactive lab for Menger Sponge: Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menger Sponge — Lab">
+<meta property="og:description" content="The interactive lab for Menger Sponge: Build Karl Menger&#x27;s famous fractal level by level in 3D, up to 8,000 glowing cubes. Each step removes the centre and face-centres of every cube; watch the volume shrink, the surface explode and the shape take on a dimension between 2 and 3.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c792ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c792ff;--accent2:#5ef0d0;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Menger Sponge</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A metallic cube riddled with square tunnels at three scales, glowing in purple and blue — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Fractal spinning</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Menger Sponge</h1><p class="intro">Choose a level from 0 to 3, spread the cubes apart and set the spin. Drag to orbit and scroll to fly inside.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-level">Level<output for="c-level"></output></label><input type="range" id="c-level" min="0" max="3" step="1" value="3"></div><div class="ctl"><label for="c-explode">Explode<output for="c-explode"></output></label><input type="range" id="c-explode" min="0" max="2" step="0.05" value="0"></div><div class="ctl"><label for="c-spin">Spin<output for="c-spin"></output></label><input type="range" id="c-spin" min="0" max="3" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="deeper">Deeper</button><button class="btn btn-ghost" data-action="shallower">Shallower</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Explode a level 3 sponge and zoom in: each cluster is a tiny level 2 sponge.</p>
+<p class="note">Levels 0 to 3 are built exactly from real cubes. The true Menger sponge is the limit after infinitely many steps, which no screen can show.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "menger-sponge", "controls": [{"id": "level", "label": "Level", "min": 0, "max": 3, "step": 1, "value": 3}, {"id": "explode", "label": "Explode", "min": 0, "max": 2, "step": 0.05, "value": 0}, {"id": "spin", "label": "Spin", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Level 3: 8,000 cubes and only 41% of the volume.", "set": {"level": 3, "explode": 0}}, {"text": "Back to one cube.", "set": {"level": 0}}, {"text": "Level 1: 20 cubes.", "set": {"level": 1}}, {"text": "Level 3, exploded.", "set": {"level": 3, "explode": 1.2}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

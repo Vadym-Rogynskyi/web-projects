@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predator &amp; Prey — Lab</title>
+<meta name="description" content="The interactive lab for Predator &amp; Prey: An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Predator &amp; Prey — Lab">
+<meta property="og:description" content="The interactive lab for Predator &amp; Prey: An island of grass, rabbits and foxes simulated animal by animal in 3D. Rabbits graze and breed; foxes hunt and starve. A live chart floating above the island shows the populations chasing each other in cycles.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e0661f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#e0661f;--accent2:#5c8a2a;--line:rgba(29,36,48,.12);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Predator &amp; Prey</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A green island in a blue sea dotted with white rabbits and orange foxes, with a floating chart of two oscillating population lines — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Ecosystem running</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Predator &amp; Prey</h1><p class="intro">Set how fast grass regrows, how quickly foxes get hungry and the simulation speed. Reset, cause a drought or cull the foxes. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-grass">Grass growth<output for="c-grass"></output></label><input type="range" id="c-grass" min="0.2" max="3" step="0.05" value="1"></div><div class="ctl"><label for="c-foxHunger">Fox hunger<output for="c-foxHunger"></output></label><input type="range" id="c-foxHunger" min="0.4" max="2" step="0.05" value="1"></div><div class="ctl"><label for="c-speed">Speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="3" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">Reset island</button><button class="btn btn-ghost" data-action="drought">Drought</button><button class="btn btn-ghost" data-action="cull">Cull foxes</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Make foxes less hungry: they over-hunt and both populations can crash.</p>
+<p class="note">An agent-based model with made-up birth, hunting and energy rules. It reproduces the predator–prey cycles described by Lotka and Volterra, not the behaviour of any real population.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "predator-prey", "controls": [{"id": "grass", "label": "Grass growth", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "foxHunger", "label": "Fox hunger", "min": 0.4, "max": 2, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Rabbits, foxes and grass in balance.", "set": {"grass": 1, "foxHunger": 1, "speed": 1}}, {"text": "Fast-growing grass: bigger rabbit booms.", "set": {"grass": 2.2, "speed": 1.5}}, {"text": "Hungry foxes: fewer foxes survive.", "set": {"foxHunger": 1.6, "grass": 1}}, {"text": "A drought.", "set": {"foxHunger": 1}, "action": "drought"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
