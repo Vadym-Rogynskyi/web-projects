@@ -718,5 +718,95 @@
   "kicker": "Patterns in the primes",
   "accent": "#7aa8ff",
   "accent2": "#ffc857"
+ },
+ {
+  "slug": "forest-fire",
+  "name": "Forest Fire",
+  "tagline": "Plant one more tree in a hundred and a spark that fizzled now burns the whole forest.",
+  "description": "A 3D forest of 14,400 trees burns from its western edge. Fire jumps only between neighbouring trees, so whether it crosses the forest depends on how densely it is planted. Near 59% the outcome flips: a sharp threshold from percolation theory.",
+  "category": "Math & Pattern",
+  "kicker": "Percolation",
+  "accent": "#ff7a1a",
+  "accent2": "#7fd36b"
+ },
+ {
+  "slug": "brownian-motion",
+  "name": "Brownian Motion",
+  "tagline": "A pollen grain that will not sit still, because invisible molecules never stop hitting it.",
+  "description": "Thousands of fast molecules fly through a 3D box and bounce off one large golden grain. No single hit moves it much, but their imbalance makes the grain wander along a jagged path: the motion Robert Brown saw in 1827 and Einstein explained in 1905.",
+  "category": "Physics & Matter",
+  "kicker": "The proof of atoms",
+  "accent": "#ffc84a",
+  "accent2": "#6fd0ff"
+ },
+ {
+  "slug": "double-pendulum",
+  "name": "Double Pendulum",
+  "tagline": "Same equations, a millionth of a radian apart, and within seconds they no longer agree.",
+  "description": "Three double pendulums are released from almost the same angle, each differing by one millionth of a radian. They swing together at first, then split into completely different wild paths, while their energy stays constant.",
+  "category": "Physics & Matter",
+  "kicker": "Deterministic chaos",
+  "accent": "#ff5c8a",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "soap-film",
+  "name": "Soap Film",
+  "tagline": "Stretch a soap film between two rings and it finds the smallest surface possible, until it can't.",
+  "description": "A shimmering soap film hangs between two rings in 3D. It takes the shape of a catenoid, the minimal surface. Pull the rings apart and the waist narrows until, past 1.325 ring radii, no catenoid exists and the film snaps into two flat discs.",
+  "category": "Physics & Matter",
+  "kicker": "Minimal surfaces",
+  "accent": "#c792ff",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "hilbert-curve",
+  "name": "Hilbert Curve",
+  "tagline": "One unbroken line visits every cell of a cube and never crosses itself.",
+  "description": "A rainbow line folds through a 3D cube, visiting every one of up to 32,768 cells exactly once. Each order doubles the detail; in the limit the curve fills the cube. Watch it draw itself.",
+  "category": "Math & Pattern",
+  "kicker": "Filling space",
+  "accent": "#c792ff",
+  "accent2": "#5fffd0"
+ },
+ {
+  "slug": "sofar-channel",
+  "name": "SOFAR Channel",
+  "tagline": "A kilometre down, sound gets trapped and can cross an entire ocean.",
+  "description": "Trace sound rays from a whale through a cross-section of deep ocean. Sound is slowest near 1,300 m, so rays launched there bend back and forth around that depth without touching the surface or floor: the SOFAR channel.",
+  "category": "Ocean",
+  "kicker": "The ocean's whispering gallery",
+  "accent": "#fff2a8",
+  "accent2": "#ff7a5c"
+ },
+ {
+  "slug": "black-smoker",
+  "name": "Black Smoker",
+  "tagline": "At 350 \u00b0C, mineral smoke pours from a chimney on the dark sea floor, and life gathers around it.",
+  "description": "A hydrothermal vent chimney on the deep sea floor, ringed by tube worms. Superheated fluid rises as a black buoyant plume that widens as it mixes and bends with the current. Change the temperature and current.",
+  "category": "Ocean",
+  "kicker": "Life without sunlight",
+  "accent": "#ff6a2a",
+  "accent2": "#e8e0d0"
+ },
+ {
+  "slug": "seafloor-spreading",
+  "name": "Seafloor Spreading",
+  "tagline": "The ocean floor keeps a record of every time Earth's magnetic field flipped.",
+  "description": "New crust forms at a glowing mid-ocean ridge and moves away on both sides. As it cools it locks in the magnetic field's direction, creating mirror-image red and blue stripes, while older crust sinks deeper.",
+  "category": "Earth & Deep Time",
+  "kicker": "A tape recorder of the field",
+  "accent": "#d8483a",
+  "accent2": "#3a6ed8"
+ },
+ {
+  "slug": "ocean-conveyor",
+  "name": "Ocean Conveyor",
+  "tagline": "A thousand-year loop of water that carries heat around the planet.",
+  "description": "Follow glowing water around a 3D globe: warm surface currents flow north in the Atlantic, sink near Greenland, creep along the bottom to Antarctica and rise again in the Indian and Pacific Oceans. Add meltwater and watch the loop slow.",
+  "category": "Ocean",
+  "kicker": "Thermohaline circulation",
+  "accent": "#ff6a3a",
+  "accent2": "#3a8aff"
  }
 ]

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seafloor Spreading — Lab</title>
+<meta name="description" content="The interactive lab for Seafloor Spreading: New crust forms at a glowing mid-ocean ridge and moves away on both sides. As it cools it locks in the magnetic field&#x27;s direction, creating mirror-image red and blue stripes, while older crust sinks deeper.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seafloor Spreading — Lab">
+<meta property="og:description" content="The interactive lab for Seafloor Spreading: New crust forms at a glowing mid-ocean ridge and moves away on both sides. As it cools it locks in the magnetic field&#x27;s direction, creating mirror-image red and blue stripes, while older crust sinks deeper.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8483a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#d8483a;--accent2:#3a6ed8;--line:rgba(170,190,215,.15);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Seafloor Spreading</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A ridge with orange glow in the middle and symmetrical red and blue stripes running parallel to it on both sides, sloping downward — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Mid-ocean ridge</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Seafloor Spreading</h1><p class="intro">Set the half-spreading rate and how often the field reverses. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-rate">Half-spreading rate (cm/yr)<output for="c-rate"></output></label><input type="range" id="c-rate" min="0.5" max="10" step="0.1" value="3"></div><div class="ctl"><label for="c-flips">Reversal frequency<output for="c-flips"></output></label><input type="range" id="c-flips" min="0.2" max="3" step="0.05" value="1"></div><div class="ctl"><label for="c-speed">Speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reroll">New reversal history</button><button class="btn btn-ghost" data-action="slow">Slow ridge</button><button class="btn btn-ghost" data-action="fast">Fast ridge</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Faster spreading spreads the same history over a wider area.</p>
+<p class="note">Reversals are random with an average interval you control; real reversal history is irregular. Depth follows the Parsons–Sclater rule d ≈ 2,500 + 350√t m, with vertical exaggeration.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "seafloor-spreading", "controls": [{"id": "rate", "label": "Half-spreading rate (cm/yr)", "min": 0.5, "max": 10, "step": 0.1, "value": 3}, {"id": "flips", "label": "Reversal frequency", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "A ridge spreading at 3 cm/yr.", "set": {"rate": 3}}, {"text": "A fast Pacific-style ridge.", "action": "fast"}, {"text": "A slow Atlantic-style ridge.", "action": "slow"}, {"text": "More frequent reversals.", "set": {"flips": 2.5, "rate": 3}, "action": "reroll"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

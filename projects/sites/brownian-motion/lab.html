@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brownian Motion — Lab</title>
+<meta name="description" content="The interactive lab for Brownian Motion: Thousands of fast molecules fly through a 3D box and bounce off one large golden grain. No single hit moves it much, but their imbalance makes the grain wander along a jagged path: the motion Robert Brown saw in 1827 and Einstein explained in 1905.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brownian Motion — Lab">
+<meta property="og:description" content="The interactive lab for Brownian Motion: Thousands of fast molecules fly through a 3D box and bounce off one large golden grain. No single hit moves it much, but their imbalance makes the grain wander along a jagged path: the motion Robert Brown saw in 1827 and Einstein explained in 1905.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffc84a;--accent2:#6fd0ff;--line:rgba(160,210,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Brownian Motion</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A golden faceted sphere inside a box of blue glowing points, trailing a jagged orange path — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Grain in a molecular gas</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Brownian Motion</h1><p class="intro">Change the temperature and grain size, or hide the molecules. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-temp">Temperature<output for="c-temp"></output></label><input type="range" id="c-temp" min="0.3" max="3" step="0.05" value="1"></div><div class="ctl"><label for="c-size">Grain size<output for="c-size"></output></label><input type="range" id="c-size" min="0.6" max="1.8" step="0.05" value="1"></div><div class="ctl"><label for="c-show">Show molecules (0/1)<output for="c-show"></output></label><input type="range" id="c-show" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">Return to centre</button><button class="btn btn-ghost" data-action="hide">Hide or show molecules</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Compare a small grain at high temperature with a large one at low temperature.</p>
+<p class="note">Molecules are far fewer and far larger than real water molecules, and collisions are simple elastic bounces. The grain&#x27;s response is exaggerated so its wandering is visible in seconds.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "brownian-motion", "controls": [{"id": "temp", "label": "Temperature", "min": 0.3, "max": 3, "step": 0.05, "value": 1}, {"id": "size", "label": "Grain size", "min": 0.6, "max": 1.8, "step": 0.05, "value": 1}, {"id": "show", "label": "Show molecules (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "The grain wanders among molecules.", "set": {"temp": 1, "size": 1}}, {"text": "Heat it: faster molecules, bigger kicks.", "set": {"temp": 2.6}}, {"text": "A bigger grain barely moves.", "set": {"size": 1.8, "temp": 1}}, {"text": "Hide the molecules: this is what Brown saw.", "set": {"show": 0, "size": 1}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

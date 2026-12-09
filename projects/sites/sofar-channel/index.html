@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFAR Channel — A kilometre down, sound gets trapped and can cross an entire ocean.</title>
+<meta name="description" content="Trace sound rays from a whale through a cross-section of deep ocean. Sound is slowest near 1,300 m, so rays launched there bend back and forth around that depth without touching the surface or floor: the SOFAR channel.">
+<meta name="theme-color" content="#020b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOFAR Channel — A kilometre down, sound gets trapped and can cross an entire ocean.">
+<meta property="og:description" content="Trace sound rays from a whale through a cross-section of deep ocean. Sound is slowest near 1,300 m, so rays launched there bend back and forth around that depth without touching the surface or floor: the SOFAR channel.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23fff2a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#020b14;--surface:#08192a;--ink:#e6f4ff;--muted:#8fb0c8;--accent:#fff2a8;--accent2:#ff7a5c;--line:rgba(120,200,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#00161d}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>SOFAR Channel</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">The ocean&#x27;s whispering gallery</span>
+<h1>SOFAR Channel</h1>
+<p class="tagline">A kilometre down, sound gets trapped and can cross an entire ocean.</p>
+<p class="desc">Trace sound rays from a whale through a cross-section of deep ocean. Sound is slowest near 1,300 m, so rays launched there bend back and forth around that depth without touching the surface or floor: the SOFAR channel.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Sound rays in the deep ocean</span><span class="chip">Ocean</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="An ocean cross-section with yellow wave-like lines oscillating around a central depth and a few red lines bouncing off the surface" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Trapped sound rays</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Yellow rays stay trapped. Red rays hit the surface or the sea floor.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;depth&quot;: 1300, &quot;spread&quot;: 12}, &quot;action&quot;: &quot;axis&quot;}'>
+<span class="kicker">Chapter 1</span><h2>The deep sound channel</h2><p>A whale calls at 1,300 m, where sound travels slowest.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;spread&quot;: 10}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Bent back</h2><p>Rays heading up or down meet faster water and curve back toward the axis.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;spread&quot;: 20}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Escaping rays</h2><p>Steeper rays reach the surface or floor and lose energy (red).</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;depth&quot;: 150, &quot;spread&quot;: 12}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Calling near the surface</h2><p>From shallow water, most sound is not trapped.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="An ocean cross-section with yellow wave-like lines oscillating around a central depth and a few red lines bouncing off the surface"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Listening across oceans</span><p class="big reveal" style="margin-top:18px">The ocean has a <em>built-in telephone line.</em></p></div><div class="text reveal"><p>Sound speed in the sea depends on temperature and pressure. Near the surface, warm water makes sound fast; deep down, pressure makes it fast again. In between, around 1 km down, it is slowest.</p><p>Rays bend toward slower sound, so sound starting near that depth is focused there. Maurice Ewing found the channel in the 1940s and used it to hear small explosions thousands of kilometres away.</p><p>Some whales&#x27; low calls may travel far using similar paths. The channel is also used to monitor nuclear tests and ocean temperature.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~1,300 m</strong><span>typical channel depth</span></div><div class="stat"><strong>~1,480–1,500 m/s</strong><span>speed of sound in seawater</span></div><div class="stat"><strong>1,000s of km</strong><span>range of trapped sound</span></div><div class="stat"><strong>1940s</strong><span>channel discovered</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A kilometre down, sound gets trapped and can cross an entire ocean.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real ray physics</h3><p>Rays bend toward slower sound, like light in a lens.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Munk profile</h3><p>The standard model of deep-ocean sound speed.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Trapped or not</h3><p>See which launch angles stay in the channel.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Ocean-wide range</h3><p>Trapped sound can travel thousands of kilometres.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Trace the sound</h2><p>Move the whale and change the spread.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>SOFAR Channel</a>
+<p style="margin-top:16px;max-width:40ch">Trace sound rays from a whale through a cross-section of deep ocean. Sound is slowest near 1,300 m, so rays launched there bend back and forth around that depth without touching the surface or floor: the SOFAR channel.</p>
+<p class="note" style="margin-top:18px">Rays follow the standard ray equations in the canonical Munk sound-speed profile, over 200 km and 5 km depth. Real oceans vary with latitude and season; the whale is decorative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/SOFAR_channel" rel="noopener">Wikipedia — SOFAR channel</a></li><li><a href="https://en.wikipedia.org/wiki/Underwater_acoustics" rel="noopener">Wikipedia — Underwater acoustics</a></li><li><a href="https://en.wikipedia.org/wiki/Speed_of_sound#Seawater" rel="noopener">Wikipedia — Speed of sound (seawater)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hilbert-curve/">← Hilbert Curve</a><a class="chip" href="../black-smoker/">Black Smoker →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "sofar-channel", "controls": [{"id": "depth", "label": "Source depth (m)", "min": 50, "max": 4500, "step": 10, "value": 1300}, {"id": "spread", "label": "Launch spread (\u00b0)", "min": 2, "max": 25, "step": 0.5, "value": 12}, {"id": "rays", "label": "Rays", "min": 3, "max": 41, "step": 2, "value": 21}], "tour": [{"text": "Calling from the channel axis.", "set": {"depth": 1300, "spread": 12}, "action": "axis"}, {"text": "Wider angles: some rays escape.", "set": {"spread": 22}}, {"text": "Deep source at 3,000 m.", "set": {"depth": 3000, "spread": 10}}, {"text": "Near the surface little is trapped.", "set": {"depth": 150, "spread": 12}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soap Film — Stretch a soap film between two rings and it finds the smallest surface possible, until it can&#x27;t.</title>
+<meta name="description" content="A shimmering soap film hangs between two rings in 3D. It takes the shape of a catenoid, the minimal surface. Pull the rings apart and the waist narrows until, past 1.325 ring radii, no catenoid exists and the film snaps into two flat discs.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soap Film — Stretch a soap film between two rings and it finds the smallest surface possible, until it can&#x27;t.">
+<meta property="og:description" content="A shimmering soap film hangs between two rings in 3D. It takes the shape of a catenoid, the minimal surface. Pull the rings apart and the waist narrows until, past 1.325 ring radii, no catenoid exists and the film snaps into two flat discs.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c792ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c792ff;--accent2:#5fd0ff;--line:rgba(200,160,255,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Soap Film</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Minimal surfaces</span>
+<h1>Soap Film</h1>
+<p class="tagline">Stretch a soap film between two rings and it finds the smallest surface possible, until it can&#x27;t.</p>
+<p class="desc">A shimmering soap film hangs between two rings in 3D. It takes the shape of a catenoid, the minimal surface. Pull the rings apart and the waist narrows until, past 1.325 ring radii, no catenoid exists and the film snaps into two flat discs.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Catenoid between rings</span><span class="chip">Physics &amp; Matter</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="An hourglass-shaped iridescent soap film stretched between two metal rings" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A catenoid</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="An hourglass-shaped iridescent soap film stretched between two metal rings"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Drag the ring gap slider. Past 1.325 the film can no longer hold its shape.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Stretch a soap film between two rings and it finds the smallest surface possible, until it can&#x27;t.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Exact shape</h3><p>The catenoid from the calculus of variations.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Iridescence</h3><p>Thin-film interference colours.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Collapse</h3><p>See the limit where no minimal surface exists.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Area readout</h3><p>Compare the film area with two discs.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Nature&#x27;s optimiser</span><p class="big reveal" style="margin-top:18px">A soap film is <em>maths you can blow.</em></p></div>
+<div class="text reveal"><p>Surface tension pulls a soap film to the smallest area it can have for its boundary. Between two rings, that shape is a catenoid, found by Leonhard Euler in 1744.</p><p>The belgian physicist Joseph Plateau studied soap films for years, and the question of finding minimal surfaces became known as Plateau&#x27;s problem.</p><p>The catenoid only exists while the rings are close enough. Beyond a separation of about 1.325 ring radii, the film breaks and two flat discs remain.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1744</strong><span>Euler finds the catenoid</span></div><div class="stat"><strong>1.325</strong><span>maximum gap / ring radius</span></div><div class="stat"><strong>~10 nm–1 µm</strong><span>soap film thickness</span></div><div class="stat"><strong>0</strong><span>mean curvature of a minimal surface</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Stretch</h3><p>Two rings hold the film.</p></div><div class="step reveal"><h3>Minimise</h3><p>Surface tension finds the smallest area.</p></div><div class="step reveal"><h3>Snap</h3><p>Too far apart, the film breaks.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Pull the rings</h2><p>Find the breaking point.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Soap Film</a>
+<p style="margin-top:16px;max-width:40ch">A shimmering soap film hangs between two rings in 3D. It takes the shape of a catenoid, the minimal surface. Pull the rings apart and the waist narrows until, past 1.325 ring radii, no catenoid exists and the film snaps into two flat discs.</p>
+<p class="note" style="margin-top:18px">The shape is the exact catenoid r = a·cosh(z/a). Colours use thin-film interference for three wavelengths with a simplified thickness that drains over time; the collapse itself is instant rather than animated.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Catenoid" rel="noopener">Wikipedia — Catenoid</a></li><li><a href="https://en.wikipedia.org/wiki/Minimal_surface" rel="noopener">Wikipedia — Minimal surface</a></li><li><a href="https://en.wikipedia.org/wiki/Thin-film_interference" rel="noopener">Wikipedia — Thin-film interference</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../double-pendulum/">← Double Pendulum</a><a class="chip" href="../hilbert-curve/">Hilbert Curve →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "soap-film", "controls": [{"id": "gap", "label": "Gap / ring radius", "min": 0.2, "max": 1.5, "step": 0.005, "value": 1}, {"id": "drain", "label": "Drain speed", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "A catenoid between two rings.", "set": {"gap": 1}, "action": "redip"}, {"text": "Closer to the limit, the waist narrows.", "set": {"gap": 1.25}}, {"text": "At about 1.325 the film is on the edge.", "action": "edge"}, {"text": "Past the limit: two flat discs.", "action": "snap"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

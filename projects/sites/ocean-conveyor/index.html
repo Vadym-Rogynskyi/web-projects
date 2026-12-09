@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Conveyor — A thousand-year loop of water that carries heat around the planet.</title>
+<meta name="description" content="Follow glowing water around a 3D globe: warm surface currents flow north in the Atlantic, sink near Greenland, creep along the bottom to Antarctica and rise again in the Indian and Pacific Oceans. Add meltwater and watch the loop slow.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ocean Conveyor — A thousand-year loop of water that carries heat around the planet.">
+<meta property="og:description" content="Follow glowing water around a 3D globe: warm surface currents flow north in the Atlantic, sink near Greenland, creep along the bottom to Antarctica and rise again in the Indian and Pacific Oceans. Add meltwater and watch the loop slow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6a3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ff6a3a;--accent2:#3a8aff;--line:rgba(160,210,255,.16);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ocean Conveyor</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Thermohaline circulation</span><span class="chip"><span class="dot"></span>Global conveyor</span><span class="chip">Ocean</span></div>
+<h1 class="ed-title">Ocean Conveyor</h1>
+<div class="ed-deck"><p class="tagline">A thousand-year loop of water that carries heat around the planet.</p><p class="desc">Follow glowing water around a 3D globe: warm surface currents flow north in the Atlantic, sink near Greenland, creep along the bottom to Antarctica and rise again in the Indian and Pacific Oceans. Add meltwater and watch the loop slow.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A globe with a looping line of orange surface particles and blue deep particles circling through the Atlantic, Southern, Indian and Pacific oceans" fetchpriority="high"><figcaption class="wrap">The global conveyor</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Global loop</b>Surface and deep branches through four oceans.</li><li><b>Sinking</b>Cold, salty water sinks in the North Atlantic.</li><li><b>Meltwater</b>Fresh water makes it lighter and harder to sink.</li><li><b>Strength</b>Shown in sverdrups: million cubic metres per second.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The great ocean conveyor</span><h2>Salt and heat <em>drive a planetary current.</em></h2>
+<div class="ed-cols"><p>Seawater gets denser when it is colder or saltier. In the far North Atlantic, surface water loses heat to the air and becomes dense enough to sink, feeding a slow deep current.</p><p>Wallace Broecker popularised the picture of a global conveyor belt in 1987. The Atlantic part, the AMOC, moves about 17 million cubic metres of water per second at 26°N.</p><p>Large amounts of fresh water from melting ice can make surface water too light to sink, weakening the circulation. Past weakenings are linked to abrupt climate changes.</p></div>
+<blockquote class="pull reveal">Every litre of deep water is a letter posted centuries ago.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A globe with a looping line of orange surface particles and blue deep particles circling through the Atlantic, Southern, Indian and Pacific oceans"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Orange is warm surface water; blue is cold deep water. Add meltwater to weaken the sinking.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~17 Sv</strong><span>AMOC strength at 26°N</span></div><div class="stat"><strong>~1,000 years</strong><span>one full loop</span></div><div class="stat"><strong>1 Sv</strong><span>1 million m³ per second</span></div><div class="stat"><strong>1987</strong><span>Broecker&#x27;s conveyor picture</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Warm north</h3><p>Surface water flows north and releases heat.</p></div><div class="step reveal"><h3>Sink</h3><p>Cold, salty water sinks near Greenland.</p></div><div class="step reveal"><h3>Return</h3><p>Deep water spreads and slowly rises elsewhere.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Follow the water</h2><p>Add meltwater and see what changes.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Ocean Conveyor</a>
+<p style="margin-top:16px;max-width:40ch">Follow glowing water around a 3D globe: warm surface currents flow north in the Atlantic, sink near Greenland, creep along the bottom to Antarctica and rise again in the Indian and Pacific Oceans. Add meltwater and watch the loop slow.</p>
+<p class="note" style="margin-top:18px">The path is a simplified sketch of the global overturning circulation, and continents are rough shapes. The response to meltwater is illustrative, not a climate model forecast.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Thermohaline_circulation" rel="noopener">Wikipedia — Thermohaline circulation</a></li><li><a href="https://en.wikipedia.org/wiki/Atlantic_meridional_overturning_circulation" rel="noopener">Wikipedia — Atlantic meridional overturning circulation</a></li><li><a href="https://rapid.ac.uk/" rel="noopener">RAPID AMOC monitoring project</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../seafloor-spreading/">← Seafloor Spreading</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "ocean-conveyor", "controls": [{"id": "strength", "label": "Overturning strength", "min": 0, "max": 1.5, "step": 0.05, "value": 1}, {"id": "fresh", "label": "Meltwater", "min": 0, "max": 1, "step": 0.05, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "The conveyor today.", "set": {"strength": 1, "fresh": 0}, "action": "normal"}, {"text": "Add meltwater.", "action": "melt"}, {"text": "Shut down almost completely.", "set": {"fresh": 0.95}}, {"text": "Restore.", "action": "normal"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Pendulum — Same equations, a millionth of a radian apart, and within seconds they no longer agree.</title>
+<meta name="description" content="Three double pendulums are released from almost the same angle, each differing by one millionth of a radian. They swing together at first, then split into completely different wild paths, while their energy stays constant.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Double Pendulum — Same equations, a millionth of a radian apart, and within seconds they no longer agree.">
+<meta property="og:description" content="Three double pendulums are released from almost the same angle, each differing by one millionth of a radian. They swing together at first, then split into completely different wild paths, while their energy stays constant.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff5c8a;--accent2:#5fd0ff;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Double Pendulum</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Deterministic chaos</span>
+<h1>Double Pendulum</h1>
+<p class="tagline">Same equations, a millionth of a radian apart, and within seconds they no longer agree.</p>
+<p class="desc">Three double pendulums are released from almost the same angle, each differing by one millionth of a radian. They swing together at first, then split into completely different wild paths, while their energy stays constant.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Three nearly identical pendulums</span><span class="chip">Physics &amp; Matter</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Each colour starts 0.000001 radians from the others. Watch the trails split apart.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="Three coloured double pendulums swinging from a pivot, each tracing a different looping trail" loading="lazy"><figcaption class="chip">Paths diverging</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">The butterfly effect</span><p class="big">Chaos is order <em>you cannot predict.</em></p><div class="cols"><p>A single pendulum is the model of regularity. Hang a second pendulum from the first and the system can become chaotic: its future depends so sensitively on the starting state that any tiny error grows until prediction fails.</p><p>This is deterministic chaos. Nothing random is involved; the rules are exact. Edward Lorenz found the same behaviour in weather models in 1963.</p><p>At small angles the double pendulum behaves regularly. Raise it high and chaos takes over.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Same equations, a millionth of a radian apart, and within seconds they no longer agree.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Sensitive dependence</h3><p>Tiny differences grow exponentially.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Exact physics</h3><p>Full equations of motion, not an animation.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Energy check</h3><p>Total energy is shown and stays constant.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Calm or wild</h3><p>Small swings stay predictable; big ones go chaotic.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>0.000001 rad</strong><span>difference between copies</span></div><div class="stat"><strong>4</strong><span>variables: two angles, two speeds</span></div><div class="stat"><strong>600</strong><span>integration steps per second</span></div><div class="stat"><strong>1963</strong><span>Lorenz describes chaos in weather</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Release</h3><p>All copies start almost together.</p></div><div class="step reveal"><h3>Separate</h3><p>Small differences grow exponentially.</p></div><div class="step reveal"><h3>Diverge</h3><p>Within seconds their paths are unrelated.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Release the pendulums</h2><p>Try calm and wild starts.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Double Pendulum</a>
+<p style="margin-top:16px;max-width:40ch">Three double pendulums are released from almost the same angle, each differing by one millionth of a radian. They swing together at first, then split into completely different wild paths, while their energy stays constant.</p>
+<p class="note" style="margin-top:18px">Ideal frictionless pendulums with point masses on massless rods, solved with a fourth-order Runge–Kutta method at 600 steps a second. Energy is conserved to many digits.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Double_pendulum" rel="noopener">Wikipedia — Double pendulum</a></li><li><a href="https://www.myphysicslab.com/pendulum/double-pendulum-en.html" rel="noopener">myPhysicsLab — Double pendulum</a></li><li><a href="https://en.wikipedia.org/wiki/Chaos_theory" rel="noopener">Wikipedia — Chaos theory</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../brownian-motion/">← Brownian Motion</a><a class="chip" href="../soap-film/">Soap Film →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "double-pendulum", "controls": [{"id": "angle", "label": "Starting angle (\u00b0)", "min": 10, "max": 179, "step": 1, "value": 120}, {"id": "copies", "label": "Copies", "min": 1, "max": 5, "step": 1, "value": 3}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Three copies, almost identical.", "set": {"angle": 120, "copies": 3}, "action": "release"}, {"text": "Small swings stay together.", "action": "calm"}, {"text": "Large swings split fast.", "action": "wild"}, {"text": "Five copies make the spread clear.", "set": {"copies": 5}, "action": "release"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
