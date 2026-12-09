@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superbugs — Give bacteria a wall of antibiotic and they&#x27;ll evolve a way through.</title>
+<meta name="description" content="Bacteria spread across a giant 3D Petri dish striped with bands of more and more antibiotic toward the middle: none, then 1×, 10×, 100× and 1,000×. They pile up at each boundary until a resistant mutant appears and floods the next band, evolution happening in front of you.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Superbugs — Give bacteria a wall of antibiotic and they&#x27;ll evolve a way through.">
+<meta property="og:description" content="Bacteria spread across a giant 3D Petri dish striped with bands of more and more antibiotic toward the middle: none, then 1×, 10×, 100× and 1,000×. They pile up at each boundary until a resistant mutant appears and floods the next band, evolution happening in front of you.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d23cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#d23cff;--accent2:#ffb454;--line:rgba(170,190,215,.15);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Superbugs</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Evolution in a dish</span><span class="chip"><span class="dot"></span>Bacteria evolving</span><span class="chip">Living Systems</span></div>
+<h1 class="ed-title">Superbugs</h1>
+<div class="ed-deck"><p class="tagline">Give bacteria a wall of antibiotic and they&#x27;ll evolve a way through.</p><p class="desc">Bacteria spread across a giant 3D Petri dish striped with bands of more and more antibiotic toward the middle: none, then 1×, 10×, 100× and 1,000×. They pile up at each boundary until a resistant mutant appears and floods the next band, evolution happening in front of you.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A long rectangular dish with coloured bands of bacteria advancing from both ends toward the middle, white, then yellow, orange, red and purple" fetchpriority="high"><figcaption class="wrap">Resistance spreading inward</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Five drug bands</b>From none to 1,000× the lethal dose.</li><li><b>Mutations</b>A chance of a resistance step with every division.</li><li><b>Fronts</b>Watch populations stall and then break through.</li><li><b>Tune it</b>Change the mutation rate and growth speed.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The MEGA-plate</span><h2>In 2016, Harvard researchers <em>filmed evolution.</em></h2>
+<div class="ed-cols"><p>Michael Baym, Roy Kishony and colleagues built a 60 × 120 cm Petri dish with bands of the antibiotic trimethoprim, increasing toward the middle. They released E. coli at both ends and filmed what happened.</p><p>The bacteria spread until they hit the first band they couldn&#x27;t survive. Then, after a pause, a mutant lineage broke through and spread. Step by step, in about 11 days, they reached the 1,000× band in the centre.</p><p>Antibiotic resistance is a growing global health threat. Using antibiotics only when needed, and finishing prescribed courses, slows its spread.</p></div>
+<blockquote class="pull reveal">It took the bacteria about eleven days to evolve resistance to a thousand times the dose that killed their ancestors.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A long rectangular dish with coloured bands of bacteria advancing from both ends toward the middle, white, then yellow, orange, red and purple"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">White bacteria have no resistance; yellow, orange, red and purple survive higher doses. Dark stripes are bands of more antibiotic.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~11 days</strong><span>to reach the centre in the 2016 experiment</span></div><div class="stat"><strong>1,000×</strong><span>the highest dose band</span></div><div class="stat"><strong>60 × 120 cm</strong><span>size of the MEGA-plate</span></div><div class="stat"><strong>5</strong><span>bands of antibiotic</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Spread</h3><p>Bacteria colonise empty neighbouring spots.</p></div><div class="step reveal"><h3>Mutate</h3><p>Each division has a small chance of one more step of resistance.</p></div><div class="step reveal"><h3>Select</h3><p>They can only grow where they resist the local dose.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run the experiment</h2><p>Change the mutation rate and growth speed, or start over.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Superbugs</a>
+<p style="margin-top:16px;max-width:40ch">Bacteria spread across a giant 3D Petri dish striped with bands of more and more antibiotic toward the middle: none, then 1×, 10×, 100× and 1,000×. They pile up at each boundary until a resistant mutant appears and floods the next band, evolution happening in front of you.</p>
+<p class="note" style="margin-top:18px">Inspired by the MEGA-plate experiment (Baym et al., 2016). Here bacteria are cells on a grid with a simple chance of gaining one step of resistance when they divide; real resistance evolves through many different mutations at different rates.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1126/science.aag0822" rel="noopener">Baym, M. et al. (2016), Spatiotemporal microbial evolution on antibiotic landscapes, Science</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" rel="noopener">WHO — Antimicrobial resistance</a></li><li><a href="https://www.cdc.gov/antimicrobial-resistance/about/index.html" rel="noopener">CDC — About antimicrobial resistance</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../jellyfish/">← Jellyfish</a><a class="chip" href="../honeycomb/">Honeycomb →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "bacteria", "controls": [{"id": "mutation", "label": "Mutation rate", "min": 0.2, "max": 4, "step": 0.05, "value": 1}, {"id": "growth", "label": "Growth speed", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Bacteria spread from both ends.", "set": {"mutation": 1, "growth": 1}, "action": "reset"}, {"text": "Faster mutation: quicker breakthroughs.", "set": {"mutation": 3}}, {"text": "Slower mutation: long stalls.", "set": {"mutation": 0.4}}, {"text": "Start over.", "set": {"mutation": 1}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

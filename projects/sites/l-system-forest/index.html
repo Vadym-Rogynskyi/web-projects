@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-System Forest — A few rewriting rules, applied again and again, grow a whole forest.</title>
+<meta name="description" content="Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L-System Forest — A few rewriting rules, applied again and again, grow a whole forest.">
+<meta property="og:description" content="Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234f8a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#4f8a2a;--accent2:#e0672c;--line:rgba(29,36,48,.12);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>L-System Forest</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Trees written as code</span><span class="chip"><span class="dot"></span>Forest growing</span><span class="chip">Living Systems</span></div>
+<h1 class="ed-title">L-System Forest</h1>
+<div class="ed-deck"><p class="tagline">A few rewriting rules, applied again and again, grow a whole forest.</p><p class="desc">Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A small forest of 3D branching trees with green leaf clusters on a grassy meadow" fetchpriority="high"><figcaption class="wrap">Generation 5, summer</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Three species</b>Different rules give different shapes.</li><li><b>Generations</b>Each step multiplies the branches.</li><li><b>Seasons</b>Leaves change colour through the year.</li><li><b>Rule display</b>See the rewriting rule in the readout.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Algorithmic botany</span><h2>In 1968 a biologist <em>wrote plants as grammar.</em></h2>
+<div class="ed-cols"><p>Aristid Lindenmayer, a Hungarian biologist, studied how algae and plants grow cell by cell. He invented a simple formal language in which each symbol is replaced by a string of symbols at every step: an L-system.</p><p>Read the symbols as turtle-drawing commands (draw forward, turn, save position, return) and the strings become branching plants. With Przemysław Prusinkiewicz, the idea grew into the book The Algorithmic Beauty of Plants (1990).</p><p>L-systems are still used to grow trees and plants in films, games and architecture.</p></div>
+<blockquote class="pull reveal">F → FF. X → F[+X][−X]FX. Write it enough times and it becomes a tree.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A small forest of 3D branching trees with green leaf clusters on a grassy meadow"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Each branch is the symbol F; brackets start and end side branches. Leaves sit where branches end.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1968</strong><span>Lindenmayer introduces L-systems</span></div><div class="stat"><strong>1990</strong><span>The Algorithmic Beauty of Plants</span></div><div class="stat"><strong>thousands</strong><span>of branch segments from a one-line rule</span></div><div class="stat"><strong>4</strong><span>seasons</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Start</h3><p>Begin with a single symbol, X.</p></div><div class="step reveal"><h3>Rewrite</h3><p>Replace every X and F with its rule, all at once.</p></div><div class="step reveal"><h3>Draw</h3><p>Read the final string as turtle commands in 3D.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Grow a forest</h2><p>Change the species, generation and season.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>L-System Forest</a>
+<p style="margin-top:16px;max-width:40ch">Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.</p>
+<p class="note" style="margin-top:18px">Trees are generated with 3D bracketed L-systems plus a little randomness. They show how simple rules can create plant-like branching, not the growth of a particular species.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="http://algorithmicbotany.org/papers/#abop" rel="noopener">Prusinkiewicz &amp; Lindenmayer, The Algorithmic Beauty of Plants (free PDF)</a></li><li><a href="https://en.wikipedia.org/wiki/L-system" rel="noopener">Wikipedia — L-system</a></li><li><a href="https://en.wikipedia.org/wiki/Aristid_Lindenmayer" rel="noopener">Wikipedia — Aristid Lindenmayer</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../dandelion/">← Dandelion</a><a class="chip" href="../penrose/">Penrose Tiling →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "l-system-forest", "controls": [{"id": "gen", "label": "Generations", "min": 1, "max": 6, "step": 1, "value": 4}, {"id": "kind", "label": "Species (0\u20132)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "season", "label": "Season", "min": 0, "max": 0.99, "step": 0.01, "value": 0.25}], "tour": [{"text": "An oak-like forest in summer.", "set": {"kind": 0, "gen": 4, "season": 0.3}}, {"text": "One more generation.", "action": "grow"}, {"text": "Pine-like trees.", "set": {"kind": 1, "gen": 4}}, {"text": "Autumn.", "set": {"season": 0.6}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

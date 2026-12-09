@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron — Lab</title>
+<meta name="description" content="The interactive lab for Neuron: A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neuron — Lab">
+<meta property="og:description" content="The interactive lab for Neuron: A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd36e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd36e;--accent2:#c792ff;--line:rgba(200,160,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Neuron</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A purple neuron with branching dendrites and a cream-coloured myelinated axon, a glowing pulse travelling along it and a yellow voltage spike above — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Membrane voltage live</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Neuron</h1><p class="intro">Set the stimulus strength and myelin. Fire a single spike or a train. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-stim">Stimulus (µA/cm²)<output for="c-stim"></output></label><input type="range" id="c-stim" min="0" max="40" step="0.5" value="10"></div><div class="ctl"><label for="c-myelin">Myelin (0/1)<output for="c-myelin"></output></label><input type="range" id="c-myelin" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="fire">Fire</button><button class="btn btn-ghost" data-action="train">Spike train</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Lower the stimulus below about 3: nothing happens. Spikes are all-or-nothing.</p>
+<p class="note">The voltage trace solves the original Hodgkin–Huxley equations for the squid giant axon. The 3D cell and the conduction speeds shown are illustrative; real neurons vary enormously.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "neuron", "controls": [{"id": "stim", "label": "Stimulus (\u00b5A/cm\u00b2)", "min": 0, "max": 40, "step": 0.5, "value": 10}, {"id": "myelin", "label": "Myelin (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "A single action potential.", "set": {"stim": 10}, "action": "fire"}, {"text": "A spike train.", "action": "train"}, {"text": "No myelin: slow conduction.", "set": {"myelin": 0}, "action": "fire"}, {"text": "Too weak: nothing.", "set": {"stim": 2, "myelin": 1}, "action": "fire"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

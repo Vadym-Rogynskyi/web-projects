@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Spiral — Guide</title>
+<meta name="description" content="The atoms of arithmetic.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prime Spiral — Guide">
+<meta property="og:description" content="The atoms of arithmetic.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237aa8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7aa8ff;--accent2:#ffc857;--line:rgba(170,180,255,.16);--display:'JetBrains Mono', ui-monospace, monospace;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Prime Spiral</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Prime numbers</h1><p>The atoms of arithmetic.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A square spiral of glowing coloured pillars rising from a dark plane, clustering along diagonal lines" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">What primes are</a><a href="#s1">How many?</a><a href="#s2">Why the lines?</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">What primes are</h2><p>A prime has exactly two divisors: 1 and itself. Every whole number above 1 factors uniquely into primes.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">How many?</h2><p>Euclid proved there are infinitely many. The prime number theorem says the count up to N is about N / ln N.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Why the lines?</h2><p>Many quadratic formulas avoid small prime factors and so hit primes more often. Their values lie on diagonals of the Ulam spiral.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Prime</dt><dd>A number with exactly two divisors.</dd></div><div class="surface"><dt>Sieve of Eratosthenes</dt><dd>An ancient method to find primes.</dd></div><div class="surface"><dt>Quadratic</dt><dd>A polynomial with an n² term.</dd></div><div class="surface"><dt>ln N</dt><dd>The natural logarithm of N.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Are there patterns that predict primes?</summary><p>Partial ones; no simple formula gives all primes.</p></details><details><summary>Why 40,000?</summary><p>Enough to see patterns while staying fast in a browser.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Ulam_spiral" rel="noopener">Wikipedia — Ulam spiral</a></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Wikipedia — Prime number theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes" rel="noopener">Wikipedia — Sieve of Eratosthenes</a></li></ul><p class="note">Primes are found exactly with the sieve of Eratosthenes. Pillar heights and colours scale with the logarithm of each prime, for display only.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Prime Spiral</a>
+<p style="margin-top:16px;max-width:40ch">Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam&#x27;s square spiral the primes cluster on diagonals; in Sacks&#x27; round spiral they trace curves. Height grows with each prime&#x27;s size.</p>
+<p class="note" style="margin-top:18px">Primes are found exactly with the sieve of Eratosthenes. Pillar heights and colours scale with the logarithm of each prime, for display only.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Ulam_spiral" rel="noopener">Wikipedia — Ulam spiral</a></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Wikipedia — Prime number theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes" rel="noopener">Wikipedia — Sieve of Eratosthenes</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../penrose/">← Penrose Tiling</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "prime-spiral", "controls": [{"id": "n", "label": "Numbers", "min": 500, "max": 40000, "step": 500, "value": 20000}, {"id": "style", "label": "Spiral (0 Ulam, 1 Sacks)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "The Ulam spiral.", "set": {"n": 20000}, "action": "ulam"}, {"text": "Primes cluster on diagonals.", "set": {"n": 40000}}, {"text": "The Sacks spiral.", "action": "sacks"}, {"text": "A small spiral.", "set": {"n": 2000}, "action": "ulam"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron — A nerve impulse is a wave of salt rushing through tiny gates.</title>
+<meta name="description" content="A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neuron — A nerve impulse is a wave of salt rushing through tiny gates.">
+<meta property="og:description" content="A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd36e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd36e;--accent2:#c792ff;--line:rgba(200,160,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Neuron</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">The spark of thought</span>
+<h1>Neuron</h1>
+<p class="tagline">A nerve impulse is a wave of salt rushing through tiny gates.</p>
+<p class="desc">A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Membrane voltage live</span><span class="chip">Living Systems</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A purple neuron with branching dendrites and a cream-coloured myelinated axon, a glowing pulse travelling along it and a yellow voltage spike above" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">An action potential in flight</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">The yellow trace is membrane voltage. The glowing spot is the impulse travelling down the axon.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;stim&quot;: 10, &quot;myelin&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 1</span><h2>Resting</h2><p>At rest the inside of the cell sits about 65 mV more negative than the outside.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;fire&quot;}'>
+<span class="kicker">Chapter 2</span><h2>Threshold</h2><p>A strong enough stimulus opens voltage-gated sodium channels. Sodium rushes in and the voltage shoots up to about +40 mV.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Recovery</h2><p>Potassium channels open, potassium flows out, and the voltage plunges back, briefly overshooting.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;myelin&quot;: 1}, &quot;action&quot;: &quot;fire&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Myelin</h2><p>Fatty myelin insulates the axon. The impulse jumps from gap to gap, up to about 100 m/s.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;myelin&quot;: 0}, &quot;action&quot;: &quot;fire&quot;}'>
+<span class="kicker">Chapter 5</span><h2>No myelin</h2><p>Without it the impulse crawls along at a few metres a second, as in multiple sclerosis lesions or very thin fibres.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A purple neuron with branching dendrites and a cream-coloured myelinated axon, a glowing pulse travelling along it and a yellow voltage spike above"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Squid and voltage</span><p class="big reveal" style="margin-top:18px">In 1952, two scientists <em>explained the nerve impulse with four equations.</em></p></div><div class="text reveal"><p>Alan Hodgkin and Andrew Huxley studied the squid giant axon, a nerve fibre almost a millimetre thick. By clamping its voltage and measuring the currents, they worked out how sodium and potassium channels open and close.</p><p>Their model predicted the shape and speed of the action potential without any adjustable fudge, and won the 1963 Nobel Prize.</p><p>Every thought, heartbeat signal and movement in your body relies on this same mechanism, repeated billions of times a second.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>−65 mV</strong><span>resting potential</span></div><div class="stat"><strong>~1 ms</strong><span>width of a spike</span></div><div class="stat"><strong>up to ~100 m/s</strong><span>speed in myelinated nerves</span></div><div class="stat"><strong>~86 billion</strong><span>neurons in a human brain</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A nerve impulse is a wave of salt rushing through tiny gates.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Hodgkin–Huxley</h3><p>The Nobel-winning equations, computed live.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Ion gates</h3><p>Watch sodium and potassium gates open and close.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Myelin</h3><p>Toggle insulation and compare conduction.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Spike trains</h3><p>Hold the stimulus for repeated firing.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Fire the neuron</h2><p>Change stimulus strength, toggle myelin and fire single spikes or trains.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Neuron</a>
+<p style="margin-top:16px;max-width:40ch">A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.</p>
+<p class="note" style="margin-top:18px">The voltage trace solves the original Hodgkin–Huxley equations for the squid giant axon. The 3D cell and the conduction speeds shown are illustrative; real neurons vary enormously.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" rel="noopener">Hodgkin &amp; Huxley (1952), J. Physiol.</a></li><li><a href="https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model" rel="noopener">Wikipedia — Hodgkin–Huxley model</a></li><li><a href="https://en.wikipedia.org/wiki/Action_potential" rel="noopener">Wikipedia — Action potential</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cave/">← Limestone Cave</a><a class="chip" href="../jellyfish/">Jellyfish →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "neuron", "controls": [{"id": "stim", "label": "Stimulus (\u00b5A/cm\u00b2)", "min": 0, "max": 40, "step": 0.5, "value": 10}, {"id": "myelin", "label": "Myelin (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "A single action potential.", "set": {"stim": 10}, "action": "fire"}, {"text": "A spike train.", "action": "train"}, {"text": "No myelin: slow conduction.", "set": {"myelin": 0}, "action": "fire"}, {"text": "Too weak: nothing.", "set": {"stim": 2, "myelin": 1}, "action": "fire"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

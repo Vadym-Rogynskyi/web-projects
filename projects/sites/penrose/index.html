@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penrose Tiling — Two shapes that cover a floor forever, and never make the same pattern twice.</title>
+<meta name="description" content="Grow a Penrose tiling in 3D by repeatedly splitting triangles in the golden ratio. Gold fat rhombs and blue thin rhombs fill a tenfold star with a pattern that never repeats, while a ripple rolls across the tiles and the readout closes in on φ.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Penrose Tiling — Two shapes that cover a floor forever, and never make the same pattern twice.">
+<meta property="og:description" content="Grow a Penrose tiling in 3D by repeatedly splitting triangles in the golden ratio. Gold fat rhombs and blue thin rhombs fill a tenfold star with a pattern that never repeats, while a ripple rolls across the tiles and the readout closes in on φ.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb84d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffb84d;--accent2:#4f7cff;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Penrose Tiling</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Order without repetition</span>
+<h1>Penrose Tiling</h1>
+<p class="tagline">Two shapes that cover a floor forever, and never make the same pattern twice.</p>
+<p class="desc">Grow a Penrose tiling in 3D by repeatedly splitting triangles in the golden ratio. Gold fat rhombs and blue thin rhombs fill a tenfold star with a pattern that never repeats, while a ripple rolls across the tiles and the readout closes in on φ.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Tiles rippling</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A tenfold star of gold and blue rhombus tiles in a never-repeating pattern, with a ripple raising some tiles" fetchpriority="high"><figcaption class="chip">Six subdivisions</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A tenfold star of gold and blue rhombus tiles in a never-repeating pattern, with a ripple raising some tiles — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>2</strong><span>tile shapes</span></div><div class="tile t-stat reveal"><strong>φ ≈ 1.618</strong><span>fat-to-thin ratio in the limit</span></div><div class="tile t-stat reveal"><strong>2011</strong><span>Nobel Prize for quasicrystals</span></div><div class="tile t-stat reveal"><strong>2023</strong><span>the single-tile &#x27;hat&#x27; discovered</span></div>
+<div class="tile t-story reveal"><span class="kicker">Impossible crystals</span><p class="big">A tiling invented for fun <em>predicted a Nobel Prize.</em></p><p>In the 1970s Roger Penrose found small sets of tiles that cover the plane only in patterns that never repeat. His rhomb version uses just two shapes with angles of 72° and 36°.</p><p>In 1982 Dan Shechtman saw tenfold symmetry in the diffraction pattern of an aluminium–manganese alloy, something thought impossible for crystals. These quasicrystals turned out to be atomic versions of Penrose-like order, and Shechtman won the 2011 Nobel Prize in Chemistry.</p><p>In 2023, mathematicians found the &#x27;hat&#x27;, a single shape that also tiles only aperiodically.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Start</b><span>Ten triangles form a wheel.</span></li><li><b>Split</b><span>Each triangle is cut into two or three smaller ones in the golden ratio.</span></li><li><b>Repeat</b><span>Pairs of triangles form fat and thin rhombs.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Subdivision</h3><p>Each step splits every triangle by the golden ratio.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Never repeats</h3><p>No shift of the pattern lines up with itself.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Fivefold symmetry</h3><p>Ten-pointed stars appear everywhere.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Golden ratio</h3><p>Fat ÷ thin tends to φ.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Deflate the tiling</h3><p>Change the number of subdivisions and the ripple.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Penrose Tiling</a>
+<p style="margin-top:16px;max-width:40ch">Grow a Penrose tiling in 3D by repeatedly splitting triangles in the golden ratio. Gold fat rhombs and blue thin rhombs fill a tenfold star with a pattern that never repeats, while a ripple rolls across the tiles and the readout closes in on φ.</p>
+<p class="note" style="margin-top:18px">Built exactly with the Robinson-triangle subdivision method for Penrose&#x27;s P3 rhomb tiling. Each rhomb is drawn as two triangles.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Penrose_tiling" rel="noopener">Wikipedia — Penrose tiling</a></li><li><a href="https://preshing.com/20110831/penrose-tiling-explained/" rel="noopener">Preshing — Penrose tiling explained</a></li><li><a href="https://en.wikipedia.org/wiki/Quasicrystal" rel="noopener">Wikipedia — Quasicrystal</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../l-system-forest/">← L-System Forest</a><a class="chip" href="../prime-spiral/">Prime Spiral →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "penrose", "controls": [{"id": "level", "label": "Subdivisions", "min": 1, "max": 7, "step": 1, "value": 6}, {"id": "wave", "label": "Ripple", "min": 0, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Six subdivisions: thousands of tiles.", "set": {"level": 6, "wave": 1}}, {"text": "Back to the start.", "set": {"level": 2}}, {"text": "Seven subdivisions.", "set": {"level": 7}}, {"text": "Still tiles, no ripple.", "set": {"wave": 0}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

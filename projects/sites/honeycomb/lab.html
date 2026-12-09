@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honeycomb — Lab</title>
+<meta name="description" content="The interactive lab for Honeycomb: A 3D honeycomb under construction, with bees buzzing over golden wax cells slowly filling with honey. Slide from round cells to hexagons and see why bees end up with six sides, the shape mathematicians proved is the most efficient way to divide a surface into equal cells.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Honeycomb — Lab">
+<meta property="og:description" content="The interactive lab for Honeycomb: A 3D honeycomb under construction, with bees buzzing over golden wax cells slowly filling with honey. Slide from round cells to hexagons and see why bees end up with six sides, the shape mathematicians proved is the most efficient way to divide a surface into equal cells.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#f2c14e;--accent2:#e08a12;--line:rgba(255,180,120,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Honeycomb</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Golden hexagonal wax honeycomb cells partly filled with glossy amber honey, with bees hovering above — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Bees at work</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Honeycomb</h1><p class="intro">Morph cells from round to hexagonal, fill them with honey and rebuild the comb. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-hex">Cell shape (0 round → 1 hexagon)<output for="c-hex"></output></label><input type="range" id="c-hex" min="0" max="1" step="0.01" value="0.85"></div><div class="ctl"><label for="c-honey">Honey<output for="c-honey"></output></label><input type="range" id="c-honey" min="0" max="1" step="0.01" value="0.6"></div><div class="ctl"><label for="c-build">Building speed<output for="c-build"></output></label><input type="range" id="c-build" min="0.2" max="3" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="round">Round</button><button class="btn btn-ghost" data-action="hex">Hexagonal</button><button class="btn btn-ghost" data-action="rebuild">Rebuild</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set the shape to round: see the wasted gaps between circles.</p>
+<p class="note">Cell geometry is exact; the transition from round to hexagonal is a visual blend inspired by the theory that warm wax flows into hexagons. Bees and honey filling are animations.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "honeycomb", "controls": [{"id": "hex", "label": "Cell shape (0 round \u2192 1 hexagon)", "min": 0, "max": 1, "step": 0.01, "value": 0.85}, {"id": "honey", "label": "Honey", "min": 0, "max": 1, "step": 0.01, "value": 0.6}, {"id": "build", "label": "Building speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "A hexagonal comb filling with honey.", "set": {"hex": 1, "honey": 0.6}}, {"text": "Round cells leave gaps.", "set": {"hex": 0}}, {"text": "Hexagons share every wall.", "set": {"hex": 1}}, {"text": "Rebuilding from the centre.", "set": {"honey": 0.9}, "action": "rebuild"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

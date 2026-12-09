@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Spiral — Write the numbers in a spiral and the primes line up in ways nobody fully understands.</title>
+<meta name="description" content="Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam&#x27;s square spiral the primes cluster on diagonals; in Sacks&#x27; round spiral they trace curves. Height grows with each prime&#x27;s size.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prime Spiral — Write the numbers in a spiral and the primes line up in ways nobody fully understands.">
+<meta property="og:description" content="Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam&#x27;s square spiral the primes cluster on diagonals; in Sacks&#x27; round spiral they trace curves. Height grows with each prime&#x27;s size.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237aa8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7aa8ff;--accent2:#ffc857;--line:rgba(170,180,255,.16);--display:'JetBrains Mono', ui-monospace, monospace;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Prime Spiral</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Patterns in the primes</span>
+<h1>Prime Spiral</h1>
+<p class="tagline">Write the numbers in a spiral and the primes line up in ways nobody fully understands.</p>
+<p class="desc">Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam&#x27;s square spiral the primes cluster on diagonals; in Sacks&#x27; round spiral they trace curves. Height grows with each prime&#x27;s size.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Primes lit</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Each pillar is a prime number. Diagonal streaks are quadratic formulas like n² + n + 41 that produce many primes.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A square spiral of glowing coloured pillars rising from a dark plane, clustering along diagonal lines" loading="lazy"><figcaption class="chip">Ulam spiral, 20,000 numbers</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">A doodle in a meeting</span><p class="big">In 1963, Stanisław Ulam <em>got bored in a lecture.</em></p><div class="cols"><p>The mathematician Stanisław Ulam doodled the counting numbers in a square spiral and circled the primes. They fell on diagonal lines far more often than chance would suggest. The pattern made the cover of Scientific American.</p><p>The diagonals correspond to quadratic polynomials such as 4n² + bn + c. Some, like Euler&#x27;s n² + n + 41, produce primes unusually often, and the spiral makes them visible.</p><p>Primes thin out as numbers grow: about one in ln N numbers near N is prime. The Riemann hypothesis, still unproven, is about how precisely they follow that rule.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Write the numbers in a spiral and the primes line up in ways nobody fully understands.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Ulam spiral</h3><p>Numbers wound in a square spiral.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Sacks spiral</h3><p>Numbers on a round spiral, one turn per square.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>40,000 numbers</h3><p>Sieved exactly in your browser.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Prime count</h3><p>Compare with the N / ln N estimate.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1963</strong><span>Ulam&#x27;s spiral</span></div><div class="stat"><strong>n² + n + 41</strong><span>Euler&#x27;s prime-rich polynomial</span></div><div class="stat"><strong>~N / ln N</strong><span>primes up to N</span></div><div class="stat"><strong>4,203</strong><span>primes below 40,000</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Sieve</h3><p>Cross out multiples of 2, 3, 5… what remains are primes.</p></div><div class="step reveal"><h3>Place</h3><p>Put each number on the spiral.</p></div><div class="step reveal"><h3>Raise</h3><p>Turn every prime into a glowing pillar.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Hunt for patterns</h2><p>Change how many numbers are placed and switch spirals.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Prime Spiral</a>
+<p style="margin-top:16px;max-width:40ch">Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam&#x27;s square spiral the primes cluster on diagonals; in Sacks&#x27; round spiral they trace curves. Height grows with each prime&#x27;s size.</p>
+<p class="note" style="margin-top:18px">Primes are found exactly with the sieve of Eratosthenes. Pillar heights and colours scale with the logarithm of each prime, for display only.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Ulam_spiral" rel="noopener">Wikipedia — Ulam spiral</a></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Wikipedia — Prime number theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes" rel="noopener">Wikipedia — Sieve of Eratosthenes</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../penrose/">← Penrose Tiling</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "prime-spiral", "controls": [{"id": "n", "label": "Numbers", "min": 500, "max": 40000, "step": 500, "value": 20000}, {"id": "style", "label": "Spiral (0 Ulam, 1 Sacks)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "The Ulam spiral.", "set": {"n": 20000}, "action": "ulam"}, {"text": "Primes cluster on diagonals.", "set": {"n": 40000}}, {"text": "The Sacks spiral.", "action": "sacks"}, {"text": "A small spiral.", "set": {"n": 2000}, "action": "ulam"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

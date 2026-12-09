@@ -628,5 +628,95 @@
   "kicker": "Stone that grows",
   "accent": "#ffc27a",
   "accent2": "#7ac8ff"
+ },
+ {
+  "slug": "neuron",
+  "name": "Neuron",
+  "tagline": "A nerve impulse is a wave of salt rushing through tiny gates.",
+  "description": "A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin\u2013Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.",
+  "category": "Living Systems",
+  "kicker": "The spark of thought",
+  "accent": "#ffd36e",
+  "accent2": "#c792ff"
+ },
+ {
+  "slug": "jellyfish",
+  "name": "Jellyfish",
+  "tagline": "No brain, no bones, no heart, and still among the most efficient swimmers in the sea.",
+  "description": "A bloom of glowing moon jellies drifts through deep blue water in 3D. Each bell squeezes, shoots water out and glides, while its tentacles trail behind as soft chains. Tune the pulse rate, the glow and the number of jellies.",
+  "category": "Ocean",
+  "kicker": "Pulses in the dark",
+  "accent": "#4fe3ff",
+  "accent2": "#ff6fd8"
+ },
+ {
+  "slug": "bacteria",
+  "name": "Superbugs",
+  "tagline": "Give bacteria a wall of antibiotic and they'll evolve a way through.",
+  "description": "Bacteria spread across a giant 3D Petri dish striped with bands of more and more antibiotic toward the middle: none, then 1\u00d7, 10\u00d7, 100\u00d7 and 1,000\u00d7. They pile up at each boundary until a resistant mutant appears and floods the next band, evolution happening in front of you.",
+  "category": "Living Systems",
+  "kicker": "Evolution in a dish",
+  "accent": "#d23cff",
+  "accent2": "#ffb454"
+ },
+ {
+  "slug": "honeycomb",
+  "name": "Honeycomb",
+  "tagline": "The hexagon stores the most honey for the least wax.",
+  "description": "A 3D honeycomb under construction, with bees buzzing over golden wax cells slowly filling with honey. Slide from round cells to hexagons and see why bees end up with six sides, the shape mathematicians proved is the most efficient way to divide a surface into equal cells.",
+  "category": "Math & Pattern",
+  "kicker": "Why bees build hexagons",
+  "accent": "#f2c14e",
+  "accent2": "#e08a12"
+ },
+ {
+  "slug": "echolocation",
+  "name": "Echolocation",
+  "tagline": "In total darkness, a bat finds a moth by listening to its own voice bounce back.",
+  "description": "Follow a bat through a dark 3D forest as it hunts a moth by sonar. Each call spreads out as a sphere of sound, the echo returns from the moth, and as the bat closes in its calls speed up into a rapid feeding buzz.",
+  "category": "Living Systems",
+  "kicker": "Seeing with sound",
+  "accent": "#5fd0ff",
+  "accent2": "#ffb454"
+ },
+ {
+  "slug": "dandelion",
+  "name": "Dandelion",
+  "tagline": "A dandelion seed is a parachute that's mostly holes, and that's exactly why it flies.",
+  "description": "Blow on a 3D dandelion clock and watch 150 seeds drift away on the wind. Each hangs under a pappus of about 100 bristles; air rushing through the gaps forms a stable ring vortex above it, slowing the fall so breezes can carry seeds far across the meadow.",
+  "category": "Living Systems",
+  "kicker": "Flying on a ring of air",
+  "accent": "#2f8fd8",
+  "accent2": "#6a9a3a"
+ },
+ {
+  "slug": "l-system-forest",
+  "name": "L-System Forest",
+  "tagline": "A few rewriting rules, applied again and again, grow a whole forest.",
+  "description": "Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.",
+  "category": "Living Systems",
+  "kicker": "Trees written as code",
+  "accent": "#4f8a2a",
+  "accent2": "#e0672c"
+ },
+ {
+  "slug": "penrose",
+  "name": "Penrose Tiling",
+  "tagline": "Two shapes that cover a floor forever, and never make the same pattern twice.",
+  "description": "Grow a Penrose tiling in 3D by repeatedly splitting triangles in the golden ratio. Gold fat rhombs and blue thin rhombs fill a tenfold star with a pattern that never repeats, while a ripple rolls across the tiles and the readout closes in on \u03c6.",
+  "category": "Math & Pattern",
+  "kicker": "Order without repetition",
+  "accent": "#ffb84d",
+  "accent2": "#4f7cff"
+ },
+ {
+  "slug": "prime-spiral",
+  "name": "Prime Spiral",
+  "tagline": "Write the numbers in a spiral and the primes line up in ways nobody fully understands.",
+  "description": "Up to 40,000 numbers are laid out in a 3D spiral and every prime rises as a glowing pillar. In Ulam's square spiral the primes cluster on diagonals; in Sacks' round spiral they trace curves. Height grows with each prime's size.",
+  "category": "Math & Pattern",
+  "kicker": "Patterns in the primes",
+  "accent": "#7aa8ff",
+  "accent2": "#ffc857"
  }
 ]

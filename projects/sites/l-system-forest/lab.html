@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-System Forest — Lab</title>
+<meta name="description" content="The interactive lab for L-System Forest: Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L-System Forest — Lab">
+<meta property="og:description" content="The interactive lab for L-System Forest: Grow oak-like, pine-like and bushy trees in 3D from Lindenmayer systems: short strings of symbols rewritten generation after generation into thousands of branches. Change the species, add generations and watch the seasons sweep from spring green to autumn orange to winter snow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234f8a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#4f8a2a;--accent2:#e0672c;--line:rgba(29,36,48,.12);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>L-System Forest</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A small forest of 3D branching trees with green leaf clusters on a grassy meadow — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Forest growing</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">L-System Forest</h1><p class="intro">Pick a species, the number of generations and the season. Grow or prune with the buttons. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-gen">Generations<output for="c-gen"></output></label><input type="range" id="c-gen" min="1" max="6" step="1" value="4"></div><div class="ctl"><label for="c-kind">Species (0–2)<output for="c-kind"></output></label><input type="range" id="c-kind" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-season">Season<output for="c-season"></output></label><input type="range" id="c-season" min="0" max="0.99" step="0.01" value="0.25"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="grow">Grow</button><button class="btn btn-ghost" data-action="prune">Prune</button><button class="btn btn-ghost" data-action="kind">Next species</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Go from generation 3 to 6 and watch the branch count multiply.</p>
+<p class="note">Trees are generated with 3D bracketed L-systems plus a little randomness. They show how simple rules can create plant-like branching, not the growth of a particular species.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "l-system-forest", "controls": [{"id": "gen", "label": "Generations", "min": 1, "max": 6, "step": 1, "value": 4}, {"id": "kind", "label": "Species (0\u20132)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "season", "label": "Season", "min": 0, "max": 0.99, "step": 0.01, "value": 0.25}], "tour": [{"text": "An oak-like forest in summer.", "set": {"kind": 0, "gen": 4, "season": 0.3}}, {"text": "One more generation.", "action": "grow"}, {"text": "Pine-like trees.", "set": {"kind": 1, "gen": 4}}, {"text": "Autumn.", "set": {"season": 0.6}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron — Guide</title>
+<meta name="description" content="Channels, spikes and myelin.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neuron — Guide">
+<meta property="og:description" content="Channels, spikes and myelin.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd36e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd36e;--accent2:#c792ff;--line:rgba(200,160,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Neuron</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>How neurons signal</h1><p>Channels, spikes and myelin.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A purple neuron with branching dendrites and a cream-coloured myelinated axon, a glowing pulse travelling along it and a yellow voltage spike above" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">All or nothing</a><a href="#s1">Refractory period</a><a href="#s2">Myelin and disease</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">All or nothing</h2><p>Below threshold, the membrane returns quietly to rest. Above it, the positive feedback of opening sodium channels produces a full spike.</p><p>Stronger stimuli don&#x27;t make bigger spikes, just more of them.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Refractory period</h2><p>Just after a spike, sodium channels are inactivated, so another spike can&#x27;t start immediately. That keeps impulses moving forward.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Myelin and disease</h2><p>Myelin is made by glial cells wrapping the axon. Damage to it, as in multiple sclerosis, slows or blocks conduction.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Action potential</dt><dd>A brief spike in membrane voltage.</dd></div><div class="surface"><dt>Ion channel</dt><dd>A protein pore that lets specific ions through.</dd></div><div class="surface"><dt>Myelin</dt><dd>Insulating layers around an axon.</dd></div><div class="surface"><dt>Node of Ranvier</dt><dd>A gap in the myelin where the impulse is regenerated.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is this a human neuron?</summary><p>The equations are for squid axon; human neurons are similar in principle.</p></details><details><summary>Why half speed?</summary><p>The cell runs at half speed so you can follow each spike.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" rel="noopener">Hodgkin &amp; Huxley (1952), J. Physiol.</a></li><li><a href="https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model" rel="noopener">Wikipedia — Hodgkin–Huxley model</a></li><li><a href="https://en.wikipedia.org/wiki/Action_potential" rel="noopener">Wikipedia — Action potential</a></li></ul><p class="note">The voltage trace solves the original Hodgkin–Huxley equations for the squid giant axon. The 3D cell and the conduction speeds shown are illustrative; real neurons vary enormously.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Neuron</a>
+<p style="margin-top:16px;max-width:40ch">A 3D neuron with branching dendrites, a myelinated axon and a live voltage trace computed from the Hodgkin–Huxley equations. Fire it and watch sodium gates open, the voltage spike, and the signal leap down the axon between gaps in the myelin.</p>
+<p class="note" style="margin-top:18px">The voltage trace solves the original Hodgkin–Huxley equations for the squid giant axon. The 3D cell and the conduction speeds shown are illustrative; real neurons vary enormously.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" rel="noopener">Hodgkin &amp; Huxley (1952), J. Physiol.</a></li><li><a href="https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model" rel="noopener">Wikipedia — Hodgkin–Huxley model</a></li><li><a href="https://en.wikipedia.org/wiki/Action_potential" rel="noopener">Wikipedia — Action potential</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cave/">← Limestone Cave</a><a class="chip" href="../jellyfish/">Jellyfish →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "neuron", "controls": [{"id": "stim", "label": "Stimulus (\u00b5A/cm\u00b2)", "min": 0, "max": 40, "step": 0.5, "value": 10}, {"id": "myelin", "label": "Myelin (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "A single action potential.", "set": {"stim": 10}, "action": "fire"}, {"text": "A spike train.", "action": "train"}, {"text": "No myelin: slow conduction.", "set": {"myelin": 0}, "action": "fire"}, {"text": "Too weak: nothing.", "set": {"stim": 2, "myelin": 1}, "action": "fire"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
