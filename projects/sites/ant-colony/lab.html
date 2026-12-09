@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ant Colony — Lab</title>
+<meta name="description" content="The interactive lab for Ant Colony: Seven hundred harvester ants search the ground around their nest in 3D. Each one only smells the ground in front of it, but scent trails laid by successful foragers get stronger with every trip, until the colony carries seeds home along clear highways.">
+<meta name="theme-color" content="#f4ecdc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ant Colony — Lab">
+<meta property="og:description" content="The interactive lab for Ant Colony: Seven hundred harvester ants search the ground around their nest in 3D. Each one only smells the ground in front of it, but scent trails laid by successful foragers get stronger with every trip, until the colony carries seeds home along clear highways.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d2541f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4ecdc;--surface:#fffaf0;--ink:#2b1d10;--muted:#7d6a52;--accent:#d2541f;--accent2:#5c8a2a;--line:rgba(43,29,16,.14);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.04em;--radius:14px;--on-accent:#fff8f0;--grain:.05}.chapter h3{color:#d2541f}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ant Colony</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A sandy patch of ground seen from above with a nest mound in the middle and dark ants travelling along glowing orange trails to piles of green seeds — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Foragers out</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Ant Colony</h1><p class="intro">Set evaporation, how randomly ants wander and the simulation speed. Add food, wipe all scent or start a new colony. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-evap">Evaporation rate<output for="c-evap"></output></label><input type="range" id="c-evap" min="0.001" max="0.03" step="0.001" value="0.008"></div><div class="ctl"><label for="c-wander">Wandering<output for="c-wander"></output></label><input type="range" id="c-wander" min="0.05" max="1" step="0.01" value="0.35"></div><div class="ctl"><label for="c-speed">Steps per frame<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="6" step="1" value="2"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="food">Drop food</button><button class="btn btn-ghost" data-action="wipe">Wipe all scent</button><button class="btn btn-ghost" data-action="reset">New colony</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Press &#x27;Wipe all scent&#x27; while trails are strong, then watch the colony rebuild them from scratch.</p>
+<p class="note">A simplified model of trail-laying ants: two scents, simple steering and evaporation. Real ants also use landmarks, the Sun and step counting; here, loaded ants that lose the trail head roughly toward the nest, a stand-in for that path integration.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "ant-colony", "controls": [{"id": "evap", "label": "Evaporation rate", "min": 0.001, "max": 0.03, "step": 0.001, "value": 0.008}, {"id": "wander", "label": "Wandering", "min": 0.05, "max": 1, "step": 0.01, "value": 0.35}, {"id": "speed", "label": "Steps per frame", "min": 1, "max": 6, "step": 1, "value": 2}], "tour": [{"text": "Foragers follow the food trails to the seed piles.", "set": {"evap": 0.008, "wander": 0.35, "speed": 3}}, {"text": "All scent wiped. The colony has to find its food again.", "action": "wipe"}, {"text": "Fast evaporation: trails can barely form.", "set": {"evap": 0.025}}, {"text": "Slow evaporation and new food: a new highway forms.", "action": "food", "set": {"evap": 0.006}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mycelium — Most of a fungus is invisible: a web of threads finer than hair, feeling its way through the dark.</title>
+<meta name="description" content="Watch a fungal network grow through a block of forest soil in 3D. Its threads branch, steer toward buried wood, fuse into a web and carry nutrients back and forth, until mushrooms push up through the fallen leaves.">
+<meta name="theme-color" content="#f1ebdf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mycelium — Most of a fungus is invisible: a web of threads finer than hair, feeling its way through the dark.">
+<meta property="og:description" content="Watch a fungal network grow through a block of forest soil in 3D. Its threads branch, steer toward buried wood, fuse into a web and carry nutrients back and forth, until mushrooms push up through the fallen leaves.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b5532a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f1ebdf;--surface:#fbf7ef;--ink:#2a2118;--muted:#776a5a;--accent:#b5532a;--accent2:#4f7a4a;--line:rgba(42,33,24,.14);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.02em;--radius:6px;--on-accent:#fff7ef;--grain:.07;--tagline-font:'DM Serif Display', Georgia, serif}.ed-title{color:#2a2118}.ed-title::after{content:'';display:inline-block;width:.18em;height:.18em;border-radius:50%;background:#b5532a;margin-left:.06em}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Mycelium</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The network under the forest floor</span><span class="chip"><span class="dot"></span>Growing underground</span><span class="chip">Living Systems</span></div>
+<h1 class="ed-title">Mycelium</h1>
+<div class="ed-deck"><p class="tagline">Most of a fungus is invisible: a web of threads finer than hair, feeling its way through the dark.</p><p class="desc">Watch a fungal network grow through a block of forest soil in 3D. Its threads branch, steer toward buried wood, fuse into a web and carry nutrients back and forth, until mushrooms push up through the fallen leaves.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A glowing web of white fungal threads spreading through a translucent block of dark soil toward buried pieces of wood, with mushrooms standing on fallen leaves above" fetchpriority="high"><figcaption class="wrap">Network after 700 growth steps</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Branching tips</b>Each hypha grows only at its tip, and branches more where food is plentiful.</li><li><b>Fusion</b>Threads that meet can join, turning a tree of branches into a connected web.</li><li><b>Finding wood</b>Tips steer toward buried logs, reach them and slowly digest them.</li><li><b>Fruiting</b>When the network is big enough, mushrooms rise through the litter to release spores.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Hidden giants</span><h2>One of the largest living things on Earth is <em>a fungus you can barely see.</em></h2>
+<div class="ed-cols"><p>A fungus grows as hyphae, tubes a few thousandths of a millimetre wide that extend at their tips and branch as they go. Together they form the mycelium, a mesh that can thread through soil, wood and leaf litter for metres or kilometres.</p><p>In the Blue Mountains of Oregon, a single honey fungus (Armillaria ostoyae) has been traced across roughly nine square kilometres of forest. Most of it is underground, and its age is estimated in the thousands of years.</p><p>Fungi are the forest&#x27;s great recyclers, breaking down wood that few other organisms can digest. Many also partner with plant roots as mycorrhizae, trading minerals and water for sugars. Most land plants depend on such partnerships.</p></div>
+<blockquote class="pull reveal">The mushroom is just the fruit. The organism is the web beneath your feet.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A glowing web of white fungal threads spreading through a translucent block of dark soil toward buried pieces of wood, with mushrooms standing on fallen leaves above"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Under the leaves</span><h3>A network finding its way</h3><p class="muted" style="margin:0">Bright tips are growing hyphae. Green sparks are nutrients moving through the web. Logs lose colour as they are eaten.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>2–10 µm</strong><span>typical width of a single hypha</span></div><div class="stat"><strong>~9 km²</strong><span>area of Oregon&#x27;s giant honey fungus</span></div><div class="stat"><strong>Most</strong><span>land plants form partnerships with root fungi</span></div><div class="stat"><strong>1 tip</strong><span>where each hypha grows, extending forward</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model grows</h2></div><p>A handful of rules, applied to hundreds of tips at once.</p></div><div class="steps"><div class="step reveal"><h3>Extend</h3><p>Each tip moves forward a little, keeping most of its heading with a small random wobble.</p></div><div class="step reveal"><h3>Sense and branch</h3><p>Tips bend toward the nearest wood and branch more often once they are well fed.</p></div><div class="step reveal"><h3>Fuse and fruit</h3><p>A tip that meets another hypha may fuse with it. As total length grows, mushrooms appear on the surface.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Grow your own</h2><p>Speed up growth, change how often tips branch, bury more wood and start again from a spore.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Mycelium</a>
+<p style="margin-top:16px;max-width:40ch">Watch a fungal network grow through a block of forest soil in 3D. Its threads branch, steer toward buried wood, fuse into a web and carry nutrients back and forth, until mushrooms push up through the fallen leaves.</p>
+<p class="note" style="margin-top:18px">Growth is a simplified model: tips extend, branch, sense food and fuse, as real hyphae do, but rates, thickness and scale are not those of a specific species. Mushrooms appear on a simple size threshold.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Mycelium" rel="noopener">Wikipedia — Mycelium</a></li><li><a href="https://en.wikipedia.org/wiki/Hypha" rel="noopener">Wikipedia — Hypha</a></li><li><a href="https://en.wikipedia.org/wiki/Armillaria_ostoyae" rel="noopener">Wikipedia — Armillaria ostoyae</a></li><li><a href="https://en.wikipedia.org/wiki/Mycorrhiza" rel="noopener">Wikipedia — Mycorrhiza</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../orrery/">← Orrery</a><a class="chip" href="../ant-colony/">Ant Colony →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "mycelium", "controls": [{"id": "growth", "label": "Growth steps per frame", "min": 1, "max": 8, "step": 1, "value": 3}, {"id": "branching", "label": "Branching rate", "min": 0.005, "max": 0.06, "step": 0.001, "value": 0.025}, {"id": "smell", "label": "Sense of smell (chemotropism)", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "A spore germinates and hyphae fan out through the soil.", "action": "regrow", "set": {"growth": 4, "branching": 0.025}}, {"text": "Tips sniff out buried wood and branch where they feed.", "set": {"smell": 2}}, {"text": "More branching: a denser, bushier network.", "set": {"branching": 0.05}}, {"text": "A fresh log is buried. Watch the network redirect toward it.", "action": "feed", "set": {"branching": 0.025}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

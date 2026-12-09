@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery — Eight planets exactly where they are today, swinging around the Sun.</title>
+<meta name="description" content="A 3D orrery driven by NASA JPL&#x27;s orbital elements. Every planet starts where it really is right now. Fast-forward through the years, watch Earth lap Mars and Jupiter, and jump to the next time Mars swings close.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orrery — Eight planets exactly where they are today, swinging around the Sun.">
+<meta property="og:description" content="A 3D orrery driven by NASA JPL&#x27;s orbital elements. Every planet starts where it really is right now. Fast-forward through the years, watch Earth lap Mars and Jupiter, and jump to the next time Mars swings close.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc857'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffc857;--accent2:#ff7f5c;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:22px;--on-accent:#1a1000}.bento .t-title h1{background:linear-gradient(90deg,#ffc857,#ff7f5c);-webkit-background-clip:text;background-clip:text;color:transparent}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Orrery</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">The Solar System, live</span>
+<h1>Orrery</h1>
+<p class="tagline">Eight planets exactly where they are today, swinging around the Sun.</p>
+<p class="desc">A 3D orrery driven by NASA JPL&#x27;s orbital elements. Every planet starts where it really is right now. Fast-forward through the years, watch Earth lap Mars and Jupiter, and jump to the next time Mars swings close.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Planets at today&#x27;s positions</span><span class="chip">Sky &amp; Light</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A glowing Sun surrounded by coloured planets on their orbit lines, with Saturn&#x27;s rings visible and a dashed line joining Earth and Mars" fetchpriority="high"><figcaption class="chip">Today&#x27;s planetary positions</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A glowing Sun surrounded by coloured planets on their orbit lines, with Saturn&#x27;s rings visible and a dashed line joining Earth and Mars — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Right now</span><h3>Today&#x27;s sky, from above</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>~780 days</strong><span>average time between Mars close approaches</span></div><div class="tile t-stat reveal"><strong>8.3 min</strong><span>light travel time from the Sun to Earth</span></div><div class="tile t-stat reveal"><strong>1800–2050</strong><span>years these orbital elements are valid for</span></div><div class="tile t-stat reveal"><strong>6</strong><span>orbital elements per planet</span></div>
+<div class="tile t-story reveal"><span class="kicker">Clockwork heavens</span><p class="big">Kepler gave us three laws. <em>Today they still place every planet.</em></p><p>In the early 1600s Johannes Kepler showed that planets move on ellipses with the Sun at one focus, sweep equal areas in equal times, and have periods that grow with their distance in a precise way.</p><p>Each planet&#x27;s orbit can be described by six numbers, its orbital elements. They change slowly because the planets tug on each other, so astronomers publish both the values and their rates of change. This site uses the JPL table prepared by E. M. Standish.</p><p>Because Earth moves faster than Mars, it catches up with it every 780 days on average. Near those moments Mars is closest, biggest in a telescope and best placed for launching spacecraft.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How a planet is placed</h3><ol><li><b>Update the elements</b><span>Size, shape, tilt and orientation of each orbit drift slowly; the date sets their current values.</span></li><li><b>Solve Kepler&#x27;s equation</b><span>M = E − e·sin E links time (the mean anomaly M) to the planet&#x27;s position on its ellipse.</span></li><li><b>Rotate into place</b><span>The point on the ellipse is turned into the plane of Earth&#x27;s orbit, then compressed for display.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>True positions</h3><p>Kepler&#x27;s equation is solved for each planet at the simulated date.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Time machine</h3><p>Run the clock forward or backward between the years 1800 and 2050.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Mars close approaches</h3><p>Jump straight to the next time Earth and Mars are nearest.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Live distances</h3><p>Earth–Mars and Earth–Jupiter distances, and how long light takes to cross.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Run the Solar System</h3><p>Change the clock speed, jump a year, return to today or skip to the next Mars close approach.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Orrery</a>
+<p style="margin-top:16px;max-width:40ch">A 3D orrery driven by NASA JPL&#x27;s orbital elements. Every planet starts where it really is right now. Fast-forward through the years, watch Earth lap Mars and Jupiter, and jump to the next time Mars swings close.</p>
+<p class="note" style="margin-top:18px">Positions come from JPL&#x27;s approximate Keplerian elements, accurate to a fraction of a degree between 1800 and 2050. Distances are square-root compressed and planet sizes are enlarged, so the whole system fits on screen.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" rel="noopener">NASA JPL Solar System Dynamics — Approximate Positions of the Planets (E. M. Standish)</a></li><li><a href="https://en.wikipedia.org/wiki/Opposition_(astronomy)" rel="noopener">Wikipedia — Opposition (astronomy)</a></li><li><a href="https://en.wikipedia.org/wiki/Kepler%27s_equation" rel="noopener">Wikipedia — Kepler&#x27;s equation</a></li><li><a href="https://en.wikipedia.org/wiki/Orbital_elements" rel="noopener">Wikipedia — Orbital elements</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../black-hole/">← Black Hole</a><a class="chip" href="../mycelium/">Mycelium →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "orrery", "controls": [{"id": "speed", "label": "Days per second", "min": -120, "max": 120, "step": 1, "value": 4}, {"id": "labels", "label": "Labels (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Today: every planet where it really is.", "action": "now", "set": {"speed": 4}}, {"text": "Faster: the inner planets race, the giants barely move.", "set": {"speed": 60}}, {"text": "Next Mars close approach: Earth catches up with Mars.", "action": "mars", "set": {"speed": 2}}, {"text": "Running backwards in time.", "set": {"speed": -40}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

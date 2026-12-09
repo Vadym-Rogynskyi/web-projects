@@ -248,5 +248,65 @@
   "kicker": "Vortices behind islands, seen from orbit",
   "accent": "#7fd3ff",
   "accent2": "#ff8a6a"
+ },
+ {
+  "slug": "murmuration",
+  "name": "Murmuration",
+  "tagline": "Thousands of birds, no leader, one shape that breathes across the sky.",
+  "description": "Over three thousand starlings swirl above a reed bed at sunset in 3D. Each bird watches only its seven nearest neighbours, yet the flock folds, ripples and splits as one, and a peregrine falcon dives in to make the whole sky flinch.",
+  "category": "Living Systems",
+  "kicker": "Starlings at dusk",
+  "accent": "#ffb26b",
+  "accent2": "#b49cff"
+ },
+ {
+  "slug": "black-hole",
+  "name": "Black Hole",
+  "tagline": "A place where space falls inward faster than light can climb out.",
+  "description": "Fly around a black hole whose image is computed by tracing light through curved spacetime, pixel by pixel. Its glowing disk wraps over the top and under the bottom, one side burns brighter because it rushes toward you, and the stars behind are smeared into rings.",
+  "category": "Sky & Light",
+  "kicker": "Light, bent by gravity",
+  "accent": "#ff9a3c",
+  "accent2": "#7aa8ff"
+ },
+ {
+  "slug": "orrery",
+  "name": "Orrery",
+  "tagline": "Eight planets exactly where they are today, swinging around the Sun.",
+  "description": "A 3D orrery driven by NASA JPL's orbital elements. Every planet starts where it really is right now. Fast-forward through the years, watch Earth lap Mars and Jupiter, and jump to the next time Mars swings close.",
+  "category": "Sky & Light",
+  "kicker": "The Solar System, live",
+  "accent": "#ffc857",
+  "accent2": "#ff7f5c"
+ },
+ {
+  "slug": "mycelium",
+  "name": "Mycelium",
+  "tagline": "Most of a fungus is invisible: a web of threads finer than hair, feeling its way through the dark.",
+  "description": "Watch a fungal network grow through a block of forest soil in 3D. Its threads branch, steer toward buried wood, fuse into a web and carry nutrients back and forth, until mushrooms push up through the fallen leaves.",
+  "category": "Living Systems",
+  "kicker": "The network under the forest floor",
+  "accent": "#b5532a",
+  "accent2": "#4f7a4a"
+ },
+ {
+  "slug": "ant-colony",
+  "name": "Ant Colony",
+  "tagline": "No ant knows the way. Together, they find the shortest road.",
+  "description": "Seven hundred harvester ants search the ground around their nest in 3D. Each one only smells the ground in front of it, but scent trails laid by successful foragers get stronger with every trip, until the colony carries seeds home along clear highways.",
+  "category": "Living Systems",
+  "kicker": "Swarm intelligence",
+  "accent": "#d2541f",
+  "accent2": "#5c8a2a"
+ },
+ {
+  "slug": "ocean-swell",
+  "name": "Ocean Swell",
+  "tagline": "Thirty waves of different lengths, travelling together, become the sea.",
+  "description": "A living 3D ocean built from a real wave spectrum. Set the wind and watch the sea build from ripples to a gale, with each wave travelling at the speed physics demands for its length, while a buoy rides the swell and reports its height.",
+  "category": "Ocean",
+  "kicker": "How wind makes waves",
+  "accent": "#ffc21a",
+  "accent2": "#5fd0ff"
  }
 ]
