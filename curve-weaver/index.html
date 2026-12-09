@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curve Weaver · Automata · Vadym Rogynskyi</title>
+<meta name="description" content="Hilbert, dragon, Gosper and Koch curves draw themselves line by line.">
+<meta property="og:title" content="Curve Weaver · Automata">
+<meta property="og:description" content="Hilbert, dragon, Gosper and Koch curves draw themselves line by line.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/curve-weaver.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--hue:320;--acc:hsl(var(--hue) 95% 64%);--acc2:hsl(calc(var(--hue) + 60) 90% 66%);--ink:#EEF1F7;--muted:#9AA3B5;--glass:rgba(12,15,24,.58);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070C;color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.hero{position:fixed;left:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);max-width:min(440px,calc(100vw - 28px));padding:22px 24px 20px;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:opacity .5s,transform .5s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero.min{opacity:.0;transform:translateY(-12px);pointer-events:none}
+.kick{font:500 .7rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.88;margin:12px 0 10px;background:linear-gradient(100deg,#fff 20%,var(--acc) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:0 0 14px;color:#C9CFDB;font-size:.95rem;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:500 1rem/1.1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.how{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.bar button,.bar a{font:600 .8rem "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:var(--acc);color:#05070C}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);font:500 .78rem "JetBrains Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 14px;border-radius:10px;backdrop-filter:blur(10px);opacity:0;transform:translateY(-8px);transition:.4s;max-width:300px}
+.toast.show{opacity:1;transform:none}
+@media (max-width:640px){.bar{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;justify-content:flex-start;width:calc(100vw - 20px);scrollbar-width:none}.bar button,.bar a{padding:9px 11px;white-space:nowrap;flex:none}.hero{padding:16px 16px 14px}.desc{font-size:.85rem}.how{display:none}.toast{top:auto;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.kick i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Curve Weaver live simulation"></canvas>
+<div class="vignette"></div>
+<section class="hero" id="hero">
+  <div class="kick"><i></i>Automata · 28 · Fractal curves</div>
+  <h1>Curve Weaver</h1>
+  <p class="desc">Space-filling and fractal curves are drawn one segment at a time from L-system rules: the Hilbert curve, Heighway dragon, Gosper flowsnake, Koch snowflake and Sierpinski arrowhead.</p>
+  <div class="stats" id="stats"></div>
+  <p class="how">A new curve starts when the last one finishes.</p>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="bar" aria-label="Simulation controls">
+  <a href="../#automata" title="Back to all projects">← Projects</a>
+  <button id="bAuto" class="on" aria-pressed="true">◉ Autopilot</button>
+  <button id="bPause" aria-pressed="false">❚❚ Pause</button>
+  <button id="bSeed">↻ Reseed</button>
+  <button id="bSpeed">1× Speed</button>
+  <button id="bHide">Hide panel</button>
+</nav>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const RI=(a,b)=>Math.floor(R(a,b+1));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const TAU=Math.PI*2;
+const HUE=320;
+const statEl=document.getElementById('stats');
+function stats(o){statEl.innerHTML=Object.entries(o).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent='Autopilot → '+m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const mouse={x:-1,y:-1,down:false,moved:0};
+cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=performance.now()});
+cv.addEventListener('pointerdown',e=>{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;S.click&&S.click(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>mouse.down=false);
+/* ---------- simulation ---------- */
+const S=(()=>{let pts=[],i=0,kind=0,kinds=['Hilbert curve','dragon curve','Gosper flowsnake','Koch snowflake','Sierpinski arrowhead'],order=0;
+function lsys(ax,rules,n){let s=ax;for(let k=0;k<n;k++)s=[...s].map(c=>rules[c]||c).join('');return s}
+function turtle(s,ang,start=0){let x=0,y=0,a=start;const p=[[0,0]];for(const c of s){if(c==='F'||c==='G'||c==='A'||c==='B'){x+=Math.cos(a);y+=Math.sin(a);p.push([x,y])}else if(c==='+')a+=ang;else if(c==='-')a-=ang}return p}
+function build(){const k=kinds[kind];let s,p;if(k==='Hilbert curve'){order=W<700?5:6;s=lsys('A',{A:'+BF-AFA-FB+',B:'-AF+BFB+FA-'},order);s=s.replace(/A|B/g,'');p=turtle(s,Math.PI/2)}
+ if(k==='dragon curve'){order=13;p=turtle(lsys('FX',{X:'X+YF+',Y:'-FX-Y'},order).replace(/X|Y/g,''),Math.PI/2)}
+ if(k==='Gosper flowsnake'){order=4;p=turtle(lsys('A',{A:'A-B--B+A++AA+B-',B:'+A-BB--B-A++A+B'},order),Math.PI/3)}
+ if(k==='Koch snowflake'){order=5;p=turtle(lsys('F--F--F',{F:'F+F--F+F'},order),Math.PI/3)}
+ if(k==='Sierpinski arrowhead'){order=7;p=turtle(lsys('A',{A:'B-A-B',B:'A+B+A'},order),Math.PI/3)}
+ let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;p.forEach(([x,y])=>{mnx=Math.min(mnx,x);mny=Math.min(mny,y);mxx=Math.max(mxx,x);mxy=Math.max(mxy,y)});const s2=Math.min((W*.8)/(mxx-mnx||1),(H*.78)/(mxy-mny||1));pts=p.map(([x,y])=>[W/2+(x-(mnx+mxx)/2)*s2,H/2+(y-(mny+mxy)/2)*s2]);i=0;ctx.fillStyle='#05070C';ctx.fillRect(0,0,W,H)}
+function reset(){build()}
+function step(){const sp=Math.max(4,pts.length/600|0);ctx.lineWidth=Math.max(1,Math.min(3,1200/Math.sqrt(pts.length)/6));ctx.lineCap='round';for(let k=0;k<sp&&i<pts.length-1;k++,i++){ctx.strokeStyle=`hsl(${HUE+i/pts.length*260} 90% 62%)`;ctx.beginPath();ctx.moveTo(...pts[i]);ctx.lineTo(...pts[i+1]);ctx.stroke()}}
+function draw(){}
+function auto(){if(i<pts.length-1)return '';kind=(kind+1)%kinds.length;build();return 'drawing a '+kinds[kind]}
+function stats(){return{Curve:kinds[kind],Segments:pts.length,Drawn:(i/(pts.length-1)*100|0)+'%'}}
+function resize(){build()}
+return{reset,step,draw,auto,stats,resize}})();
+
+/* ---------- runtime ---------- */
+let paused=false,auto=true,speed=1,last=performance.now(),autoT=0,statT=0;
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.resize&&S.resize()}
+addEventListener('resize',resize);
+const AUTO_EVERY=3;
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){
+    for(let i=0;i<speed;i++)S.step(dt);
+    if(auto){autoT+=dt*speed;if(autoT>AUTO_EVERY){autoT=0;const m=S.auto();if(m)toast(m)}}
+  }
+  S.draw();
+  statT+=dt;if(statT>.25){statT=0;stats(S.stats())}
+  requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id);
+$('bAuto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);e.currentTarget.setAttribute('aria-pressed',auto)};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ Play':'❚❚ Pause';e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSeed').onclick=()=>{S.reset();autoT=0};
+$('bSpeed').onclick=e=>{speed=speed===1?2:speed===2?4:1;e.currentTarget.textContent=speed+'× Speed'};
+$('bHide').onclick=e=>{const h=$('hero').classList.toggle('min');e.currentTarget.textContent=h?'Show panel':'Hide panel'};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();$('bPause').click()}if(e.key==='r')$('bSeed').click();if(e.key==='a')$('bAuto').click();if(e.key==='h')$('bHide').click()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){speed=1}
+resize();S.reset();stats(S.stats());requestAnimationFrame(frame);
+</script>
+</body>
+</html>

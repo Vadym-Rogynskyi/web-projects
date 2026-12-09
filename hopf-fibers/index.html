@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hopf Fibers · Automata · Vadym Rogynskyi</title>
+<meta name="description" content="Circles from a 4D sphere, linked so that every pair interlocks.">
+<meta property="og:title" content="Hopf Fibers · Automata">
+<meta property="og:description" content="Circles from a 4D sphere, linked so that every pair interlocks.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/hopf-fibers.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--hue:265;--acc:hsl(var(--hue) 95% 64%);--acc2:hsl(calc(var(--hue) + 60) 90% 66%);--ink:#EEF1F7;--muted:#9AA3B5;--glass:rgba(12,15,24,.58);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070C;color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.hero{position:fixed;left:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);max-width:min(440px,calc(100vw - 28px));padding:22px 24px 20px;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:opacity .5s,transform .5s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero.min{opacity:.0;transform:translateY(-12px);pointer-events:none}
+.kick{font:500 .7rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.88;margin:12px 0 10px;background:linear-gradient(100deg,#fff 20%,var(--acc) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{margin:0 0 14px;color:#C9CFDB;font-size:.95rem;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:500 1rem/1.1 "JetBrains Mono",monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.how{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.bar button,.bar a{font:600 .8rem "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:var(--acc);color:#05070C}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;right:clamp(14px,3vw,36px);top:clamp(14px,3vw,36px);font:500 .78rem "JetBrains Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--acc);padding:10px 14px;border-radius:10px;backdrop-filter:blur(10px);opacity:0;transform:translateY(-8px);transition:.4s;max-width:300px}
+.toast.show{opacity:1;transform:none}
+@media (max-width:640px){.bar{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;justify-content:flex-start;width:calc(100vw - 20px);scrollbar-width:none}.bar button,.bar a{padding:9px 11px;white-space:nowrap;flex:none}.hero{padding:16px 16px 14px}.desc{font-size:.85rem}.how{display:none}.toast{top:auto;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.kick i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Hopf Fibers live simulation"></canvas>
+<div class="vignette"></div>
+<section class="hero" id="hero">
+  <div class="kick"><i></i>Automata · 34 · 4D topology</div>
+  <h1>Hopf Fibers</h1>
+  <p class="desc">The Hopf fibration fills the 3-sphere in 4D with circles, any two of which are linked. Rotated in 4D and projected to 3D, they form nested tori and woven rings.</p>
+  <div class="stats" id="stats"></div>
+  <p class="how">Hold the mouse to rotate through the fourth dimension.</p>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="bar" aria-label="Simulation controls">
+  <a href="../#automata" title="Back to all projects">← Projects</a>
+  <button id="bAuto" class="on" aria-pressed="true">◉ Autopilot</button>
+  <button id="bPause" aria-pressed="false">❚❚ Pause</button>
+  <button id="bSeed">↻ Reseed</button>
+  <button id="bSpeed">1× Speed</button>
+  <button id="bHide">Hide panel</button>
+</nav>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const RI=(a,b)=>Math.floor(R(a,b+1));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const TAU=Math.PI*2;
+const HUE=265;
+const statEl=document.getElementById('stats');
+function stats(o){statEl.innerHTML=Object.entries(o).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent='Autopilot → '+m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const mouse={x:-1,y:-1,down:false,moved:0};
+cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=performance.now()});
+cv.addEventListener('pointerdown',e=>{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;S.click&&S.click(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>mouse.down=false);
+/* ---------- simulation ---------- */
+const S=(()=>{let ang=[0,0,0],fib=[],pat=0,pats=['nested tori','great circles','spiral of fibers','two linked rings'],t=0;
+function base(){const P=[];if(pat===0)for(const th of[.5,1,1.5,2,2.5])for(let i=0;i<24;i++)P.push([th,i/24*TAU]);if(pat===1)for(let i=0;i<60;i++)P.push([Math.PI/2,i/60*TAU]);if(pat===2)for(let i=0;i<90;i++)P.push([.2+i/90*2.7,i*.5]);if(pat===3){for(let i=0;i<40;i++)P.push([.9,i/40*TAU]);for(let i=0;i<40;i++)P.push([2.2,i/40*TAU])}return P}
+function reset(){fib=base()}
+function fiber(th,ph,s){const a=Math.cos(th/2),b=Math.sin(th/2);return[a*Math.cos(s+ph),a*Math.sin(s+ph),b*Math.cos(s),b*Math.sin(s)]}
+function step(dt){t+=dt;ang[0]+=dt*.21;ang[1]+=dt*.13;ang[2]+=dt*.09;if(mouse.down){ang[0]+=(mouse.x-W/2)*.00003;ang[1]+=(mouse.y-H/2)*.00003}}
+function rot(p){let[x,y,z,w]=p;let c=Math.cos(ang[0]),s=Math.sin(ang[0]);[x,w]=[x*c-w*s,x*s+w*c];c=Math.cos(ang[1]);s=Math.sin(ang[1]);[y,w]=[y*c-w*s,y*s+w*c];c=Math.cos(ang[2]);s=Math.sin(ang[2]);[x,z]=[x*c-z*s,x*s+z*c];return[x,y,z,w]}
+function draw(){ctx.fillStyle='rgba(5,7,12,.35)';ctx.fillRect(0,0,W,H);const sc=Math.min(W,H)*.2;ctx.globalCompositeOperation='lighter';ctx.lineWidth=1.3;
+ fib.forEach(([th,ph],k)=>{ctx.strokeStyle=`hsla(${HUE+th*60+ph*10},90%,62%,.55)`;ctx.beginPath();let first=true,prevW=0;for(let i=0;i<=64;i++){const p=rot(fiber(th,ph,i/64*TAU));const den=1.001-p[3];if(den<.05){first=true;continue}const X=p[0]/den,Y=p[1]/den,Z=p[2]/den;const per=4/(4+Z*.6);const sx=W/2+X*sc*per,sy=H/2+Y*sc*per;if(Math.abs(X)>12||Math.abs(Y)>12){first=true;continue}first?ctx.moveTo(sx,sy):ctx.lineTo(sx,sy);first=false}ctx.stroke()});ctx.globalCompositeOperation='source-over'}
+function auto(){pat=(pat+1)%pats.length;reset();return 'Hopf fibration: '+pats[pat]}
+function stats(){return{Pattern:pats[pat],Fibers:fib.length,Space:'S³ → ℝ³'}}
+return{reset,step,draw,auto,stats}})();
+
+/* ---------- runtime ---------- */
+let paused=false,auto=true,speed=1,last=performance.now(),autoT=0,statT=0;
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);S.resize&&S.resize()}
+addEventListener('resize',resize);
+const AUTO_EVERY=14;
+function frame(now){
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused){
+    for(let i=0;i<speed;i++)S.step(dt);
+    if(auto){autoT+=dt*speed;if(autoT>AUTO_EVERY){autoT=0;const m=S.auto();if(m)toast(m)}}
+  }
+  S.draw();
+  statT+=dt;if(statT>.25){statT=0;stats(S.stats())}
+  requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id);
+$('bAuto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);e.currentTarget.setAttribute('aria-pressed',auto)};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ Play':'❚❚ Pause';e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSeed').onclick=()=>{S.reset();autoT=0};
+$('bSpeed').onclick=e=>{speed=speed===1?2:speed===2?4:1;e.currentTarget.textContent=speed+'× Speed'};
+$('bHide').onclick=e=>{const h=$('hero').classList.toggle('min');e.currentTarget.textContent=h?'Show panel':'Hide panel'};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();$('bPause').click()}if(e.key==='r')$('bSeed').click();if(e.key==='a')$('bAuto').click();if(e.key==='h')$('bHide').click()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){speed=1}
+resize();S.reset();stats(S.stats());requestAnimationFrame(frame);
+</script>
+</body>
+</html>

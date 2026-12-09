@@ -52,7 +52,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
 const regimes={
   balanced:()=>{const v=[];for(let i=0;i<40;i++){const x=(i-20)/8;v.push(Math.exp(-x*x)*120+Math.random()*15);}return v;},
   trend:()=>{const v=[];for(let i=0;i<40;i++){v.push(30+i*2.5+Math.random()*20+(i>25?40:0));}return v;},
-  double:()=>{const v=[];for(let i=0;i<40;i++){const a=Math.exp(-((i-10)/5)**2)*90;const b=Math.exp(-((i-28)/5)**2)*100;v.push(a+b+Math.random()*12);}return v;}
+  double:()=>{const v=[];for(let i=0;i<40;i++){const a=Math.exp(-(((i-10)/5)**2))*90;const b=Math.exp(-(((i-28)/5)**2))*100;v.push(a+b+Math.random()*12);}return v;}
 };
 let cur='balanced';
 function draw(){
