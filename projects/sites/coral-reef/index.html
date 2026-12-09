@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral Reef — A reef stays colourful only as long as the water stays cool enough.</title>
+<meta name="description" content="Dive onto a 3D coral reef full of branching, brain and table corals and schooling fish. Warm the water past the bleaching threshold and watch heat stress build in Degree Heating Weeks, the measure NOAA uses, until the corals turn white and the fish thin out.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coral Reef — A reef stays colourful only as long as the water stays cool enough.">
+<meta property="og:description" content="Dive onto a 3D coral reef full of branching, brain and table corals and schooling fish. Warm the water past the bleaching threshold and watch heat stress build in Degree Heating Weeks, the measure NOAA uses, until the corals turn white and the fish thin out.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6f91'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ff6f91;--accent2:#00bbf9;--line:rgba(160,210,255,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Coral Reef</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Heat stress under the sea</span>
+<h1>Coral Reef</h1>
+<p class="tagline">A reef stays colourful only as long as the water stays cool enough.</p>
+<p class="desc">Dive onto a 3D coral reef full of branching, brain and table corals and schooling fish. Warm the water past the bleaching threshold and watch heat stress build in Degree Heating Weeks, the measure NOAA uses, until the corals turn white and the fish thin out.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Reef alive</span><span class="chip">Ocean</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A colourful underwater reef with pink, orange and purple corals and schools of small fish in blue light" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A healthy reef at 28.4 °C</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Coral colour comes from algae living inside the coral. Heat stress makes the coral expel them and turn white.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 28.4, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;reset&quot;}'>
+<span class="kicker">Chapter 1</span><h2>A healthy reef</h2><p>At its normal temperature the reef is colourful and full of fish.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 30.0, &quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>A marine heatwave</h2><p>The sea warms past 29 °C, 1 °C above the warmest normal month. Heat stress starts to build.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Bleaching</h2><p>At 4 Degree Heating Weeks, significant bleaching is likely. Corals turn white but are still alive.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 4</span><h2>Mortality</h2><p>At 8 or more, severe bleaching and coral death become likely.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1.5}, &quot;action&quot;: &quot;cool&quot;}'>
+<span class="kicker">Chapter 5</span><h2>Cooling down</h2><p>If the water cools in time, corals can regain their algae and recover over months.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A colourful underwater reef with pink, orange and purple corals and schools of small fish in blue light"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Partners in colour</span><p class="big reveal" style="margin-top:18px">Corals are animals that <em>farm algae inside their bodies.</em></p></div><div class="text reveal"><p>Reef-building corals host microscopic algae called zooxanthellae. The algae photosynthesise and share sugars with the coral; in return they get shelter and nutrients. They also give corals most of their colour.</p><p>When water stays too warm, the partnership breaks down and the coral expels its algae, exposing its white skeleton. Bleached corals can recover if temperatures fall, but prolonged bleaching starves them.</p><p>Mass bleaching events have struck reefs worldwide, including the Great Barrier Reef in 2016, 2017, 2020, 2022 and 2024. NOAA declared a fourth global bleaching event in 2024.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1 °C</strong><span>above the warmest normal month starts bleaching stress</span></div><div class="stat"><strong>4 DHW</strong><span>significant bleaching likely</span></div><div class="stat"><strong>8 DHW</strong><span>severe bleaching and mortality likely</span></div><div class="stat"><strong>&lt; 1%</strong><span>of the ocean floor, home to about a quarter of marine species</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A reef stays colourful only as long as the water stays cool enough.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Three coral shapes</h3><p>Branching staghorn, rounded brain and flat table corals.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Real thresholds</h3><p>Bleaching begins 1 °C above the warmest normal month.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Degree Heating Weeks</h3><p>Heat stress adds up over 12 weeks.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Fish respond</h3><p>Fewer fish stay as the coral dies.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Warm the water</h2><p>Change the temperature, trigger a heatwave and see if the reef recovers.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Coral Reef</a>
+<p style="margin-top:16px;max-width:40ch">Dive onto a 3D coral reef full of branching, brain and table corals and schooling fish. Warm the water past the bleaching threshold and watch heat stress build in Degree Heating Weeks, the measure NOAA uses, until the corals turn white and the fish thin out.</p>
+<p class="note" style="margin-top:18px">Thresholds follow NOAA Coral Reef Watch: bleaching starts 1 °C above a reef&#x27;s usual warmest month, and stress is counted in Degree Heating Weeks over 12 weeks. Recovery and mortality rates here are simplified.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://coralreefwatch.noaa.gov/product/5km/methodology.php" rel="noopener">NOAA Coral Reef Watch — Methodology</a></li><li><a href="https://www.noaa.gov/news-release/noaa-confirms-4th-global-coral-bleaching-event" rel="noopener">NOAA — Fourth global coral bleaching event (2024)</a></li><li><a href="https://en.wikipedia.org/wiki/Coral_bleaching" rel="noopener">Wikipedia — Coral bleaching</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../knots/">← Knots</a><a class="chip" href="../bird-migration/">Arctic Tern →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "coral-reef", "controls": [{"id": "temp", "label": "Sea temperature", "min": 26, "max": 31.5, "step": 0.1, "value": 28.4, "unit": "\u00b0C"}, {"id": "speed", "label": "Weeks per half-second", "min": 0.2, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "A healthy reef.", "set": {"temp": 28.4}, "action": "reset"}, {"text": "A heatwave pushes heat stress up.", "set": {"speed": 2}, "action": "heatwave"}, {"text": "Severe bleaching.", "set": {"speed": 3}}, {"text": "Cooling: will the reef recover?", "set": {"speed": 2}, "action": "cool"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

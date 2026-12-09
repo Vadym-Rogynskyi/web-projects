@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonograph — Lab</title>
+<meta name="description" content="The interactive lab for Harmonograph: A 3D harmonograph swings a pen and a paper table at the same time. Each motion is a slowly dying pendulum swing; when their frequencies form simple ratios like 2:1 or 3:2 the ink draws delicate, spiralling Lissajous figures.">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harmonograph — Lab">
+<meta property="og:description" content="The interactive lab for Harmonograph: A 3D harmonograph swings a pen and a paper table at the same time. Each motion is a slowly dying pendulum swing; when their frequencies form simple ratios like 2:1 or 3:2 the ink draws delicate, spiralling Lissajous figures.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231f2a6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4efe4;--surface:#fffaf1;--ink:#24201a;--muted:#74695a;--accent:#1f2a6b;--accent2:#8a1c24;--line:rgba(36,32,26,.14);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#fff7ef;--grain:.06}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Harmonograph</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A wooden table with a sheet of paper covered in fine blue spiralling curves drawn by a brass-armed pen — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Pendulums swinging</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Harmonograph</h1><p class="intro">Choose a frequency ratio, the detuning, how quickly the swings die away and the starting phase. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-ratio">Ratio (0–6)<output for="c-ratio"></output></label><input type="range" id="c-ratio" min="0" max="6" step="1" value="2"></div><div class="ctl"><label for="c-detune">Detune<output for="c-detune"></output></label><input type="range" id="c-detune" min="0" max="0.03" step="0.0005" value="0.006"></div><div class="ctl"><label for="c-damping">Damping<output for="c-damping"></output></label><input type="range" id="c-damping" min="0.002" max="0.04" step="0.001" value="0.012"></div><div class="ctl"><label for="c-phase">Phase<output for="c-phase"></output></label><input type="range" id="c-phase" min="0" max="3.14" step="0.01" value="0.6"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="next">Next ratio</button><button class="btn btn-ghost" data-action="restart">New sheet</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set detuning to zero: the figure closes on itself instead of rotating.</p>
+<p class="note">Each pendulum is modelled as an exponentially damped sine wave, the standard mathematical description of a harmonograph. The machine itself is stylised.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "harmonograph", "controls": [{"id": "ratio", "label": "Ratio (0\u20136)", "min": 0, "max": 6, "step": 1, "value": 2}, {"id": "detune", "label": "Detune", "min": 0, "max": 0.03, "step": 0.0005, "value": 0.006}, {"id": "damping", "label": "Damping", "min": 0.002, "max": 0.04, "step": 0.001, "value": 0.012}, {"id": "phase", "label": "Phase", "min": 0, "max": 3.14, "step": 0.01, "value": 0.6}], "tour": [{"text": "A 3:2 figure, a perfect fifth.", "set": {"ratio": 2, "detune": 0.006}}, {"text": "An octave, 2:1.", "set": {"ratio": 1}, "action": "restart"}, {"text": "Perfect tuning: the curve closes.", "set": {"detune": 0}, "action": "restart"}, {"text": "Heavy damping: a quick spiral.", "set": {"damping": 0.03, "detune": 0.008}, "action": "restart"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

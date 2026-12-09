@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knots — Lab</title>
+<meta name="description" content="The interactive lab for Knots: Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Knots — Lab">
+<meta property="og:description" content="The interactive lab for Knots: Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5ea8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff5ea8;--accent2:#5ef0d0;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Knots</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A glossy iridescent purple tube tied in a three-lobed trefoil knot with glowing beads running along it — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Strands glowing</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Knots</h1><p class="intro">Set p (times around the hole) and q (times through it), the tube thickness and bead speed. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-p">p (around)<output for="c-p"></output></label><input type="range" id="c-p" min="1" max="7" step="1" value="2"></div><div class="ctl"><label for="c-q">q (through)<output for="c-q"></output></label><input type="range" id="c-q" min="1" max="9" step="1" value="3"></div><div class="ctl"><label for="c-thick">Thickness<output for="c-thick"></output></label><input type="range" id="c-thick" min="0.1" max="0.6" step="0.01" value="0.35"></div><div class="ctl"><label for="c-speed">Bead speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0" max="4" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="trefoil">Trefoil</button><button class="btn btn-ghost" data-action="cinquefoil">Cinquefoil</button><button class="btn btn-ghost" data-action="t34">(3,4) knot</button><button class="btn btn-ghost" data-action="link">Linked rings</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Try p = 2, q = 4: the curve splits into two linked loops.</p>
+<p class="note">Shapes are exact torus knots and links. Crossing numbers use the known formula for torus knots, min(p(q−1), q(p−1)).</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "knots", "controls": [{"id": "p", "label": "p (around)", "min": 1, "max": 7, "step": 1, "value": 2}, {"id": "q", "label": "q (through)", "min": 1, "max": 9, "step": 1, "value": 3}, {"id": "thick", "label": "Thickness", "min": 0.1, "max": 0.6, "step": 0.01, "value": 0.35}, {"id": "speed", "label": "Bead speed", "min": 0, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "The trefoil: the simplest true knot.", "action": "trefoil"}, {"text": "The cinquefoil: five lobes.", "action": "cinquefoil"}, {"text": "The (3,4) torus knot: eight crossings.", "action": "t34"}, {"text": "p and q share a factor: linked rings.", "action": "link"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

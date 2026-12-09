@@ -468,5 +468,85 @@
   "kicker": "Seeing radiation",
   "accent": "#9fd8ff",
   "accent2": "#ffe08a"
+ },
+ {
+  "slug": "galaxy",
+  "name": "Spiral Galaxy",
+  "tagline": "The arms of a galaxy are traffic jams of stars, not solid spokes.",
+  "description": "Forty thousand stars orbit a glowing bulge on slightly stretched ellipses, each turned a little more than the one inside it. Where the orbits crowd together, spiral arms appear and slowly rotate, with the Sun riding along, marked in yellow.",
+  "category": "Sky & Light",
+  "kicker": "How spiral arms form",
+  "accent": "#ffd36e",
+  "accent2": "#7aa8ff"
+ },
+ {
+  "slug": "comet",
+  "name": "Halley's Comet",
+  "tagline": "Once a lifetime it swings past the Sun, and its ice boils into two glowing tails.",
+  "description": "Follow Halley's Comet on its real elongated orbit in 3D. Far from the Sun it's a frozen lump; as it dives inside Jupiter's orbit, ice turns to gas and dust, and two tails stream out, always pointing away from the Sun.",
+  "category": "Sky & Light",
+  "kicker": "A dirty snowball on a 76-year loop",
+  "accent": "#9fd8ff",
+  "accent2": "#ffd166"
+ },
+ {
+  "slug": "exoplanet-transit",
+  "name": "Exoplanet Transit",
+  "tagline": "A planet crossing its star dims it by a sliver, and that sliver tells us how big the planet is.",
+  "description": "Watch planets cross their stars in 3D while a live light curve records the dip in brightness. Compare a hot Jupiter that blocks 1.5% of its star with an Earth that blocks 0.008%, the signal the Kepler and TESS telescopes hunt for.",
+  "category": "Sky & Light",
+  "kicker": "Finding worlds by their shadows",
+  "accent": "#7ef0c0",
+  "accent2": "#ffd166"
+ },
+ {
+  "slug": "star-trails",
+  "name": "Star Trails",
+  "tagline": "Leave a camera open all night and the sky draws circles around the pole.",
+  "description": "Stand under a 3D night sky and take a long-exposure photograph. As Earth turns 15\u00b0 an hour, every star draws an arc around the celestial pole, which sits exactly as high above the horizon as your latitude. Look north, south or east and change the hours.",
+  "category": "Sky & Light",
+  "kicker": "A night in one picture",
+  "accent": "#9fd8ff",
+  "accent2": "#ffd36e"
+ },
+ {
+  "slug": "harmonograph",
+  "name": "Harmonograph",
+  "tagline": "Two swinging pendulums, one pen, and drawings that look impossibly precise.",
+  "description": "A 3D harmonograph swings a pen and a paper table at the same time. Each motion is a slowly dying pendulum swing; when their frequencies form simple ratios like 2:1 or 3:2 the ink draws delicate, spiralling Lissajous figures.",
+  "category": "Math & Pattern",
+  "kicker": "A Victorian drawing machine",
+  "accent": "#1f2a6b",
+  "accent2": "#8a1c24"
+ },
+ {
+  "slug": "knots",
+  "name": "Knots",
+  "tagline": "Tie a string, glue the ends, and no amount of wiggling will untangle it.",
+  "description": "Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.",
+  "category": "Math & Pattern",
+  "kicker": "Loops that can't be undone",
+  "accent": "#ff5ea8",
+  "accent2": "#5ef0d0"
+ },
+ {
+  "slug": "coral-reef",
+  "name": "Coral Reef",
+  "tagline": "A reef stays colourful only as long as the water stays cool enough.",
+  "description": "Dive onto a 3D coral reef full of branching, brain and table corals and schooling fish. Warm the water past the bleaching threshold and watch heat stress build in Degree Heating Weeks, the measure NOAA uses, until the corals turn white and the fish thin out.",
+  "category": "Ocean",
+  "kicker": "Heat stress under the sea",
+  "accent": "#ff6f91",
+  "accent2": "#00bbf9"
+ },
+ {
+  "slug": "bird-migration",
+  "name": "Arctic Tern",
+  "tagline": "A bird that weighs about 100 grams flies from the Arctic to the Antarctic and back every year.",
+  "description": "Follow an Arctic tern around a 3D globe on the S-shaped Atlantic route revealed by tiny tracking tags: south from Greenland past West Africa to the edge of Antarctica, then north again up the middle of the ocean, chasing endless summer.",
+  "category": "Living Systems",
+  "kicker": "The longest migration on Earth",
+  "accent": "#ffd36e",
+  "accent2": "#ff8a5c"
  }
 ]

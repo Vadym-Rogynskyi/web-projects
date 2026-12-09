@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knots — Tie a string, glue the ends, and no amount of wiggling will untangle it.</title>
+<meta name="description" content="Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Knots — Tie a string, glue the ends, and no amount of wiggling will untangle it.">
+<meta property="og:description" content="Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5ea8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff5ea8;--accent2:#5ef0d0;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Knots</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Loops that can&#x27;t be undone</span>
+<h1>Knots</h1>
+<p class="tagline">Tie a string, glue the ends, and no amount of wiggling will untangle it.</p>
+<p class="desc">Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Strands glowing</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A glossy iridescent purple tube tied in a three-lobed trefoil knot with glowing beads running along it" fetchpriority="high"><figcaption class="chip">The trefoil, (2,3)</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A glossy iridescent purple tube tied in a three-lobed trefoil knot with glowing beads running along it — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>3</strong><span>crossings in the trefoil, the simplest knot</span></div><div class="tile t-stat reveal"><strong>1867</strong><span>Kelvin&#x27;s vortex-atom idea</span></div><div class="tile t-stat reveal"><strong>min(p(q−1), q(p−1))</strong><span>crossings of a (p,q) torus knot</span></div><div class="tile t-stat reveal"><strong>millions</strong><span>of distinct knots tabulated</span></div>
+<div class="tile t-story reveal"><span class="kicker">Knots in atoms</span><p class="big">Lord Kelvin <em>thought atoms were knotted vortices.</em></p><p>In 1867 William Thomson (Lord Kelvin) suggested that atoms might be knotted vortex rings in the ether, with different elements as different knots. Peter Guthrie Tait began tabulating knots by their number of crossings to build a periodic table.</p><p>The atom theory failed, but knot theory flourished. Mathematicians proved that the trefoil really can&#x27;t be untied, and found tools, like knot polynomials, to tell knots apart.</p><p>Knots now matter in biology: enzymes called topoisomerases cut and rejoin DNA to untangle it.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Wind</b><span>Go around the hole p times while passing through it q times.</span></li><li><b>Close</b><span>The path returns to its start, forming a loop.</span></li><li><b>Check</b><span>If p and q share a factor, the path closes early and forms several loops.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Torus knots</h3><p>Choose p and q and the knot is built for you.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Knots or links</h3><p>Shared factors split the curve into linked rings.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Crossing number</h3><p>The fewest crossings any drawing of the knot can have.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Famous knots</h3><p>Trefoil, cinquefoil and more.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Tie a knot</h3><p>Choose p, q and tube thickness, or pick a famous knot.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Knots</a>
+<p style="margin-top:16px;max-width:40ch">Glossy 3D torus knots and links that wind around and through a doughnut-shaped path, with light pulses racing along each strand. Choose how many times the loop goes around and through, and see when it makes a true knot and when it splits into linked rings.</p>
+<p class="note" style="margin-top:18px">Shapes are exact torus knots and links. Crossing numbers use the known formula for torus knots, min(p(q−1), q(p−1)).</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Torus_knot" rel="noopener">Wikipedia — Torus knot</a></li><li><a href="https://en.wikipedia.org/wiki/Knot_theory" rel="noopener">Wikipedia — Knot theory</a></li><li><a href="http://katlas.org/" rel="noopener">The Knot Atlas</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../harmonograph/">← Harmonograph</a><a class="chip" href="../coral-reef/">Coral Reef →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "knots", "controls": [{"id": "p", "label": "p (around)", "min": 1, "max": 7, "step": 1, "value": 2}, {"id": "q", "label": "q (through)", "min": 1, "max": 9, "step": 1, "value": 3}, {"id": "thick", "label": "Thickness", "min": 0.1, "max": 0.6, "step": 0.01, "value": 0.35}, {"id": "speed", "label": "Bead speed", "min": 0, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "The trefoil: the simplest true knot.", "action": "trefoil"}, {"text": "The cinquefoil: five lobes.", "action": "cinquefoil"}, {"text": "The (3,4) torus knot: eight crossings.", "action": "t34"}, {"text": "p and q share a factor: linked rings.", "action": "link"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
