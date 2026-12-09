@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rossby Waves — Giant waves in the jet stream steer our weather, and when they stall, weather gets stuck.</title>
+<meta name="description" content="A golden jet stream snakes around the North Pole above a globe, with air streaming along it. Change the number of waves and the wind speed: short waves drift east, long waves drift west, and at the balance point they stand still.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rossby Waves — Giant waves in the jet stream steer our weather, and when they stall, weather gets stuck.">
+<meta property="og:description" content="A golden jet stream snakes around the North Pole above a globe, with air streaming along it. Change the number of waves and the wind speed: short waves drift east, long waves drift west, and at the balance point they stand still.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffd27a;--accent2:#9fe8ff;--line:rgba(160,210,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rossby Waves</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">The meandering jet stream</span>
+<h1>Rossby Waves</h1>
+<p class="tagline">Giant waves in the jet stream steer our weather, and when they stall, weather gets stuck.</p>
+<p class="desc">A golden jet stream snakes around the North Pole above a globe, with air streaming along it. Change the number of waves and the wind speed: short waves drift east, long waves drift west, and at the balance point they stand still.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Jet stream waves</span><span class="chip">Sky &amp; Light</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A globe seen from above the North Pole with a wavy golden ring around it and blue particles flowing along it" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">The jet stream</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Watch whether the wave pattern drifts east, west, or stalls.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;k&quot;: 5, &quot;U&quot;: 25}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 1</span><h2>The jet stream</h2><p>Five waves circle the pole.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;long&quot;}'>
+<span class="kicker">Chapter 2</span><h2>Long waves</h2><p>Fewer, longer waves drift westward.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;short&quot;}'>
+<span class="kicker">Chapter 3</span><h2>Short waves</h2><p>More waves are carried east.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;block&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Blocking</h2><p>At the balance point the pattern stalls.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A globe seen from above the North Pole with a wavy golden ring around it and blue particles flowing along it"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Waves the size of continents</span><p class="big reveal" style="margin-top:18px">Carl-Gustaf Rossby <em>explained the meanders.</em></p></div><div class="text reveal"><p>In 1939 Carl-Gustaf Rossby showed that the variation of the Coriolis effect with latitude supports huge, slow waves in the atmosphere and ocean.</p><p>Long waves are pushed westward relative to the wind; short waves are carried east. When the two match, a wave stays in place, which can lock heat waves, cold snaps or rain over a region for days.</p><p>Rossby waves also cross the oceans, taking months to years.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1939</strong><span>Rossby&#x27;s theory</span></div><div class="stat"><strong>3–7</strong><span>typical waves around the globe</span></div><div class="stat"><strong>~25 m/s</strong><span>jet stream speed</span></div><div class="stat"><strong>days–weeks</strong><span>blocking events</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Giant waves in the jet stream steer our weather, and when they stall, weather gets stuck.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>β effect</h3><p>Spin effect changes with latitude.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Drift</h3><p>c = U − β/k².</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Blocking</h3><p>Stalled waves mean stuck weather.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Live numbers</h3><p>Phase speed and direction.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Bend the jet</h2><p>Change waves and wind speed.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Rossby Waves</a>
+<p style="margin-top:16px;max-width:40ch">A golden jet stream snakes around the North Pole above a globe, with air streaming along it. Change the number of waves and the wind speed: short waves drift east, long waves drift west, and at the balance point they stand still.</p>
+<p class="note" style="margin-top:18px">Phase speed uses the barotropic Rossby wave formula c = U − β/k² at 50°N. The jet is an idealised single wave train; real jets mix many wavelengths.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Rossby_wave" rel="noopener">Wikipedia — Rossby wave</a></li><li><a href="https://en.wikipedia.org/wiki/Jet_stream" rel="noopener">Wikipedia — Jet stream</a></li><li><a href="https://en.wikipedia.org/wiki/Block_(meteorology)" rel="noopener">Wikipedia — Block (meteorology)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../plate-boundaries/">← Plate Boundaries</a><a class="chip" href="../greenhouse-effect/">Greenhouse Effect →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "rossby-waves", "controls": [{"id": "k", "label": "Waves around the globe", "min": 2, "max": 10, "step": 0.1, "value": 5}, {"id": "amp", "label": "Amplitude (\u00b0 latitude)", "min": 2, "max": 20, "step": 0.5, "value": 12}, {"id": "U", "label": "Jet speed (m/s)", "min": 5, "max": 50, "step": 1, "value": 25}], "tour": [{"text": "Five waves around the pole.", "set": {"k": 5}, "action": "short"}, {"text": "Long waves drift west.", "action": "long"}, {"text": "Short waves drift east.", "action": "short"}, {"text": "Stalled: blocking.", "action": "block"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

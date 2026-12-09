@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seismic Waves — Lab</title>
+<meta name="description" content="The interactive lab for Seismic Waves: A cut-away Earth with an earthquake at the top. Blue P waves and red S waves race through mantle and core. S waves stop at the liquid outer core and P waves bend sharply, leaving a shadow zone on the far side.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seismic Waves — Lab">
+<meta property="og:description" content="The interactive lab for Seismic Waves: A cut-away Earth with an earthquake at the top. Blue P waves and red S waves race through mantle and core. S waves stop at the liquid outer core and P waves bend sharply, leaving a shadow zone on the far side.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235fd0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#5fd0ff;--accent2:#ff5c5c;--line:rgba(255,180,120,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}.glass{background:color-mix(in srgb,#140a06 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Seismic Waves</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A circular cross-section of Earth with orange core, yellow inner core, and blue and red lines radiating from a white star at the top — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Waves through Earth</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Seismic Waves</h1><p class="intro">Choose which waves to show and how many rays. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-show">Waves (0 P, 1 S, 2 both)<output for="c-show"></output></label><input type="range" id="c-show" min="0" max="2" step="1" value="2"></div><div class="ctl"><label for="c-rays">Rays<output for="c-rays"></output></label><input type="range" id="c-rays" min="10" max="90" step="2" value="40"></div><div class="ctl"><label for="c-speed">Speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="p">P waves</button><button class="btn btn-ghost" data-action="s">S waves</button><button class="btn btn-ghost" data-action="both">Both</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Show only S waves: they all stop at the core.</p>
+<p class="note">Layer speeds are simplified constants and mantle rays are straight, so shadow-zone angles differ from real ones (about 104°–140° for P). Refraction at each boundary uses Snell&#x27;s law.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "seismic-waves", "controls": [{"id": "show", "label": "Waves (0 P, 1 S, 2 both)", "min": 0, "max": 2, "step": 1, "value": 2}, {"id": "rays", "label": "Rays", "min": 10, "max": 90, "step": 2, "value": 40}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Both wave types.", "action": "both"}, {"text": "P waves and their shadow.", "set": {"rays": 70}, "action": "p"}, {"text": "S waves stop at the liquid core.", "action": "s"}, {"text": "Both again.", "set": {"rays": 40}, "action": "both"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

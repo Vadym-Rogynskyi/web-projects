@@ -1188,5 +1188,105 @@
   "kicker": "The fastest slide",
   "accent": "#7fffb0",
   "accent2": "#ff5c5c"
+ },
+ {
+  "slug": "seismic-waves",
+  "name": "Seismic Waves",
+  "tagline": "Earthquakes send waves through the planet, and the shadows they cast revealed its liquid core.",
+  "description": "A cut-away Earth with an earthquake at the top. Blue P waves and red S waves race through mantle and core. S waves stop at the liquid outer core and P waves bend sharply, leaving a shadow zone on the far side.",
+  "category": "Earth & Deep Time",
+  "kicker": "X-raying the Earth",
+  "accent": "#5fd0ff",
+  "accent2": "#ff5c5c"
+ },
+ {
+  "slug": "plate-boundaries",
+  "name": "Plate Boundaries",
+  "tagline": "Earth's crust is broken into plates that pull apart, collide and grind past each other.",
+  "description": "A cut-away block of the Earth shows three kinds of plate boundary in motion: a spreading ridge, a subduction zone with a volcano and earthquakes down the slab, and a transform fault offsetting a road.",
+  "category": "Earth & Deep Time",
+  "kicker": "Where plates meet",
+  "accent": "#ff7a2a",
+  "accent2": "#ffe08a"
+ },
+ {
+  "slug": "rossby-waves",
+  "name": "Rossby Waves",
+  "tagline": "Giant waves in the jet stream steer our weather, and when they stall, weather gets stuck.",
+  "description": "A golden jet stream snakes around the North Pole above a globe, with air streaming along it. Change the number of waves and the wind speed: short waves drift east, long waves drift west, and at the balance point they stand still.",
+  "category": "Sky & Light",
+  "kicker": "The meandering jet stream",
+  "accent": "#ffd27a",
+  "accent2": "#9fe8ff"
+ },
+ {
+  "slug": "greenhouse-effect",
+  "name": "Greenhouse Effect",
+  "tagline": "Without greenhouse gases Earth would average \u221218 \u00b0C. With them, 15 \u00b0C.",
+  "description": "Yellow sunlight streams down onto green land; red infrared rises from the warm ground. A layer of greenhouse gas catches some infrared and sends half back down. Change how much it absorbs and watch the surface temperature.",
+  "category": "Earth & Deep Time",
+  "kicker": "Earth's blanket",
+  "accent": "#ffd25a",
+  "accent2": "#ff5a3a"
+ },
+ {
+  "slug": "el-nino",
+  "name": "El Ni\u00f1o",
+  "tagline": "When the trade winds falter, warm water sloshes across the Pacific and weather changes worldwide.",
+  "description": "A slice of the tropical Pacific from Indonesia to Peru. Trade winds pile warm water and storm clouds in the west and lift cold water in the east. Switch to El Ni\u00f1o and the warm pool spreads east, or to La Ni\u00f1a and the contrast grows.",
+  "category": "Ocean",
+  "kicker": "The Pacific seesaw",
+  "accent": "#ff6a3a",
+  "accent2": "#2a5aaa"
+ },
+ {
+  "slug": "cumulus",
+  "name": "Cumulus Clouds",
+  "tagline": "Why fair-weather clouds have flat bottoms, and how they grow into thunderstorms.",
+  "description": "Warm air rises in thermals from a sunlit field. Where it cools to its dew point a flat cloud base forms; above, it keeps rising while warmer than the air around it. Change the temperature, humidity and the atmosphere's lapse rate to grow anything from puffs to towering storms.",
+  "category": "Sky & Light",
+  "kicker": "Rising air",
+  "accent": "#ffffff",
+  "accent2": "#ffc080"
+ },
+ {
+  "slug": "tree-rings",
+  "name": "Tree Rings",
+  "tagline": "A tree trunk is a diary: one ring per year, thin in drought, wide in good years.",
+  "description": "A freshly cut trunk shows a century of growth rings from a random climate record, with a chart of ring widths. Narrow orange years mark droughts. Grow a new tree, or make the climate drier or wetter.",
+  "category": "Living Systems",
+  "kicker": "Reading wood",
+  "accent": "#ecd09a",
+  "accent2": "#ff7a4a"
+ },
+ {
+  "slug": "atomic-orbitals",
+  "name": "Atomic Orbitals",
+  "tagline": "An electron is not a tiny planet: it is a cloud of probability with exact, beautiful shapes.",
+  "description": "Tens of thousands of glowing points are sampled from the exact wavefunctions of the hydrogen atom. Choose the quantum numbers n, l and m and the cloud reshapes into s, p, d and f orbitals, coloured by the sign of the wave.",
+  "category": "Physics & Matter",
+  "kicker": "Where electrons live",
+  "accent": "#5fb0ff",
+  "accent2": "#ff7a4c"
+ },
+ {
+  "slug": "photosynthesis",
+  "name": "Photosynthesis",
+  "tagline": "A pondweed in light makes oxygen bubbles, and the colour of the light changes everything.",
+  "description": "A classic school experiment in 3D: a sprig of pondweed in a beaker of water under a lamp. Turn up the light and bubbles of oxygen stream up, until the plant hits its limit. Switch to green light and the bubbles almost stop.",
+  "category": "Living Systems",
+  "kicker": "Why leaves are green",
+  "accent": "#3a9a3a",
+  "accent2": "#e8f8ff"
+ },
+ {
+  "slug": "carbon-cycle",
+  "name": "Carbon Cycle",
+  "tagline": "Every year 10 billion tonnes of fossil carbon enter the air; about half stays there.",
+  "description": "Glowing particles flow between the atmosphere, plants, soils, the surface and deep ocean, and fossil reserves. Natural flows almost balance; fossil emissions add a one-way stream. Set emissions and watch CO\u2082 in the air change.",
+  "category": "Earth & Deep Time",
+  "kicker": "Where carbon goes",
+  "accent": "#ff5a3a",
+  "accent2": "#7fbfff"
  }
 ]
