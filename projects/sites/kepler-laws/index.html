@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepler&#x27;s Laws — Ellipses, equal areas, and a period that follows the cube of the size.</title>
+<meta name="description" content="A planet orbits the Sun on an adjustable ellipse. Twelve coloured wedges, each swept in exactly one twelfth of an orbit, show the second law: fast near the Sun, slow far away.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kepler&#x27;s Laws — Ellipses, equal areas, and a period that follows the cube of the size.">
+<meta property="og:description" content="A planet orbits the Sun on an adjustable ellipse. Twelve coloured wedges, each swept in exactly one twelfth of an orbit, show the second law: fast near the Sun, slow far away.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235fd0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5fd0ff;--accent2:#ffd27a;--line:rgba(170,180,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kepler&#x27;s Laws</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Laws of the planets</span><span class="chip"><span class="dot"></span>Elliptical orbit</span><span class="chip">Sky &amp; Light</span></div>
+<h1 class="ed-title">Kepler&#x27;s Laws</h1>
+<div class="ed-deck"><p class="tagline">Ellipses, equal areas, and a period that follows the cube of the size.</p><p class="desc">A planet orbits the Sun on an adjustable ellipse. Twelve coloured wedges, each swept in exactly one twelfth of an orbit, show the second law: fast near the Sun, slow far away.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="An ellipse around a glowing Sun divided into twelve coloured wedges of different shapes but equal area, with a blue planet" fetchpriority="high"><figcaption class="wrap">Equal areas, equal times</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>First law</b>Ellipses with the Sun at a focus.</li><li><b>Second law</b>Equal areas in equal times.</li><li><b>Third law</b>T² = a³.</li><li><b>Live speed</b>Fast near the Sun, slow far out.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The new astronomy</span><h2>Kepler spent years on <em>eight minutes of arc.</em></h2>
+<div class="ed-cols"><p>Johannes Kepler inherited Tycho Brahe&#x27;s precise observations of Mars. Circles could not fit them: a discrepancy of 8 arcminutes remained.</p><p>In 1609 he published that planets move on ellipses and sweep equal areas in equal times. In 1619 he added that the square of the period is proportional to the cube of the orbit&#x27;s size.</p><p>Newton later showed all three laws follow from his law of gravity.</p></div>
+<blockquote class="pull reveal">The planet hurries near the Sun and lingers far away, but the areas never lie.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="An ellipse around a glowing Sun divided into twelve coloured wedges of different shapes but equal area, with a blue planet"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Every wedge has the same area and takes the same time to sweep.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1609</strong><span>first two laws</span></div><div class="stat"><strong>1619</strong><span>third law</span></div><div class="stat"><strong>0.0167</strong><span>Earth&#x27;s eccentricity</span></div><div class="stat"><strong>0.967</strong><span>Halley&#x27;s Comet eccentricity</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Ellipse</h3><p>The orbit&#x27;s shape.</p></div><div class="step reveal"><h3>Sweep</h3><p>Equal areas in equal times.</p></div><div class="step reveal"><h3>Scale</h3><p>Bigger orbits take much longer.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Stretch the orbit</h2><p>Change eccentricity and size.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Kepler&#x27;s Laws</a>
+<p style="margin-top:16px;max-width:40ch">A planet orbits the Sun on an adjustable ellipse. Twelve coloured wedges, each swept in exactly one twelfth of an orbit, show the second law: fast near the Sun, slow far away.</p>
+<p class="note" style="margin-top:18px">Positions come from solving Kepler&#x27;s equation exactly. Speeds and periods use Earth&#x27;s values scaled by the semi-major axis.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" rel="noopener">Wikipedia — Kepler&#x27;s laws of planetary motion</a></li><li><a href="https://en.wikipedia.org/wiki/Kepler%27s_equation" rel="noopener">Wikipedia — Kepler&#x27;s equation</a></li><li><a href="https://science.nasa.gov/resource/orbits-and-keplers-laws/" rel="noopener">NASA — Orbits and Kepler&#x27;s laws</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../three-body/">← Three-Body Problem</a><a class="chip" href="../pulsar/">Pulsar →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "kepler-laws", "controls": [{"id": "e", "label": "Eccentricity", "min": 0, "max": 0.95, "step": 0.01, "value": 0.5}, {"id": "a", "label": "Semi-major axis (AU)", "min": 0.4, "max": 1.6, "step": 0.05, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "A moderately eccentric orbit.", "set": {"e": 0.5}}, {"text": "A circle: equal wedges look equal.", "action": "circle"}, {"text": "A comet: wedges become slivers and fans.", "action": "comet"}, {"text": "Earth's nearly circular orbit.", "action": "earth"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

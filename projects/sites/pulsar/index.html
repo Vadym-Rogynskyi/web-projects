@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsar — A star the size of a city, spinning hundreds of times a second, flashing like a lighthouse.</title>
+<meta name="description" content="A neutron star spins with twin radio beams from its tilted magnetic poles. Each time a beam sweeps past Earth, a pulse appears on the live signal trace. Change the tilt and viewing angle to see when we would miss it entirely.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulsar — A star the size of a city, spinning hundreds of times a second, flashing like a lighthouse.">
+<meta property="og:description" content="A neutron star spins with twin radio beams from its tilted magnetic poles. Each time a beam sweeps past Earth, a pulse appears on the live signal trace. Change the tilt and viewing angle to see when we would miss it entirely.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%238fd8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#8fd8ff;--accent2:#7fffb0;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Pulsar</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Cosmic lighthouse</span>
+<h1>Pulsar</h1>
+<p class="tagline">A star the size of a city, spinning hundreds of times a second, flashing like a lighthouse.</p>
+<p class="desc">A neutron star spins with twin radio beams from its tilted magnetic poles. Each time a beam sweeps past Earth, a pulse appears on the live signal trace. Change the tilt and viewing angle to see when we would miss it entirely.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Spinning neutron star</span><span class="chip">Sky &amp; Light</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A glowing blue sphere with two faint cones of light from tilted poles, orange magnetic field loops and a green line of sight" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Beams sweeping</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A glowing blue sphere with two faint cones of light from tilted poles, orange magnetic field loops and a green line of sight"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">When a beam crosses the green line of sight, a pulse appears on the trace.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A star the size of a city, spinning hundreds of times a second, flashing like a lighthouse.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Lighthouse model</h3><p>Beams sweep the sky.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Tilted magnet</h3><p>Magnetic and spin axes differ.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Live signal</h3><p>Pulses as the beam passes.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Missed pulsars</h3><p>Most beams never point at us.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Little green men</span><p class="big reveal" style="margin-top:18px">In 1967 a graduate student found <em>a signal too regular for nature.</em></p></div>
+<div class="text reveal"><p>Jocelyn Bell Burnell noticed a pulse every 1.337 seconds in radio data. The team half-jokingly labelled it LGM-1, for &#x27;little green men&#x27;.</p><p>It was a neutron star: the collapsed core of a massive star, about 20 km across but heavier than the Sun, spinning rapidly with an intense magnetic field.</p><p>The fastest known pulsars spin over 700 times a second. Their precise ticks let astronomers detect planets and test general relativity.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1967</strong><span>first pulsar found</span></div><div class="stat"><strong>≈ 20 km</strong><span>neutron star diameter</span></div><div class="stat"><strong>716 per second</strong><span>fastest known spin</span></div><div class="stat"><strong>33 ms</strong><span>Crab pulsar period</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Collapse</h3><p>A massive star&#x27;s core implodes.</p></div><div class="step reveal"><h3>Spin</h3><p>It spins fast and keeps its field.</p></div><div class="step reveal"><h3>Sweep</h3><p>Beams flash past Earth.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Spin the star</h2><p>Change tilt and viewing angle.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Pulsar</a>
+<p style="margin-top:16px;max-width:40ch">A neutron star spins with twin radio beams from its tilted magnetic poles. Each time a beam sweeps past Earth, a pulse appears on the live signal trace. Change the tilt and viewing angle to see when we would miss it entirely.</p>
+<p class="note" style="margin-top:18px">Spin is slowed by thousands of times. Beam width and the dipole field are illustrative; real emission regions are complex.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Pulsar" rel="noopener">Wikipedia — Pulsar</a></li><li><a href="https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell" rel="noopener">Wikipedia — Jocelyn Bell Burnell</a></li><li><a href="https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" rel="noopener">NASA — Neutron stars</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../kepler-laws/">← Kepler&#x27;s Laws</a><a class="chip" href="../planetary-rings/">Planetary Rings →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "pulsar", "controls": [{"id": "tilt", "label": "Magnetic tilt (\u00b0)", "min": 0, "max": 90, "step": 1, "value": 45}, {"id": "view", "label": "Viewing angle (\u00b0)", "min": 0, "max": 90, "step": 1, "value": 50}, {"id": "period", "label": "Spin period shown (s)", "min": 0.3, "max": 5, "step": 0.1, "value": 2}], "tour": [{"text": "A pulsar sweeping past us.", "set": {"tilt": 45, "view": 50}}, {"text": "Looking along the spin axis: no pulses.", "action": "miss"}, {"text": "Aligned: strong pulses.", "action": "aligned"}, {"text": "Spin faster.", "action": "crab"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

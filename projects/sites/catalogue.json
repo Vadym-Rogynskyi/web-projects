@@ -988,5 +988,105 @@
   "kicker": "Lines of force",
   "accent": "#ff5a4a",
   "accent2": "#4a8aff"
+ },
+ {
+  "slug": "hohmann-transfer",
+  "name": "Hohmann Transfer",
+  "tagline": "The cheapest road between planets is half an ellipse, and you have to leave on time.",
+  "description": "A spacecraft waits on Earth until Mars is 44\u00b0 ahead, then fires once to enter a transfer ellipse, coasts for 259 days and fires again to match Mars. Try Venus and Jupiter too.",
+  "category": "Sky & Light",
+  "kicker": "Getting to Mars",
+  "accent": "#ffffff",
+  "accent2": "#d8603a"
+ },
+ {
+  "slug": "lagrange-points",
+  "name": "Lagrange Points",
+  "tagline": "Five places where a spacecraft can ride along with two orbiting bodies.",
+  "description": "A glowing landscape shows gravity plus the spin of a rotating frame around two bodies. Its saddle points and hills are the five Lagrange points. Particles near L4 trace slow tadpole orbits.",
+  "category": "Sky & Light",
+  "kicker": "Parking spots in space",
+  "accent": "#7fffb0",
+  "accent2": "#ff7a5c"
+ },
+ {
+  "slug": "three-body",
+  "name": "Three-Body Problem",
+  "tagline": "Three stars, one law of gravity and no formula to say what happens next.",
+  "description": "Three glowing stars dance a perfect figure eight, one of the rare stable solutions. Nudge one by a hundredth and the dance falls apart. Or drop three stars of mass 3, 4 and 5 and watch them fling one away.",
+  "category": "Sky & Light",
+  "kicker": "Chaos in the heavens",
+  "accent": "#ffb454",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "kepler-laws",
+  "name": "Kepler's Laws",
+  "tagline": "Ellipses, equal areas, and a period that follows the cube of the size.",
+  "description": "A planet orbits the Sun on an adjustable ellipse. Twelve coloured wedges, each swept in exactly one twelfth of an orbit, show the second law: fast near the Sun, slow far away.",
+  "category": "Sky & Light",
+  "kicker": "Laws of the planets",
+  "accent": "#5fd0ff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "pulsar",
+  "name": "Pulsar",
+  "tagline": "A star the size of a city, spinning hundreds of times a second, flashing like a lighthouse.",
+  "description": "A neutron star spins with twin radio beams from its tilted magnetic poles. Each time a beam sweeps past Earth, a pulse appears on the live signal trace. Change the tilt and viewing angle to see when we would miss it entirely.",
+  "category": "Sky & Light",
+  "kicker": "Cosmic lighthouse",
+  "accent": "#8fd8ff",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "planetary-rings",
+  "name": "Planetary Rings",
+  "tagline": "Forty thousand ice grains circle a ringed giant, and a moon that wanders too close is torn apart.",
+  "description": "A golden ringed planet with 40,000 orbiting particles. Inner grains race ahead of outer ones. Push the moon inside the dashed Roche limit and tides tear it into a new ring arc that spreads around the planet.",
+  "category": "Sky & Light",
+  "kicker": "Inside the Roche limit",
+  "accent": "#d8c080",
+  "accent2": "#ff7a5c"
+ },
+ {
+  "slug": "blue-sky",
+  "name": "Blue Sky",
+  "tagline": "Why the sky is blue at noon and red at sunset.",
+  "description": "Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.",
+  "category": "Sky & Light",
+  "kicker": "Rayleigh scattering",
+  "accent": "#5f9fff",
+  "accent2": "#ff7a3a"
+ },
+ {
+  "slug": "meteor-shower",
+  "name": "Meteor Shower",
+  "tagline": "Every streak is a grain of comet dust burning up 100 km above you.",
+  "description": "Lie back under a starry night sky and watch meteors streak outward from a single radiant. Raise the radiant, change the rate, or trigger a meteor storm.",
+  "category": "Sky & Light",
+  "kicker": "Shooting stars",
+  "accent": "#ffb454",
+  "accent2": "#bfe0ff"
+ },
+ {
+  "slug": "hubble-expansion",
+  "name": "Hubble Expansion",
+  "tagline": "Every galaxy sees all the others rushing away, and none of them is the centre.",
+  "description": "A three-dimensional lattice of galaxies stretches as the Universe expands. Arrows show their recession: twice as far means twice as fast. Pick a new home galaxy and the view looks exactly the same.",
+  "category": "Sky & Light",
+  "kicker": "The expanding Universe",
+  "accent": "#ff7a5c",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "gravitational-lensing",
+  "name": "Gravitational Lensing",
+  "tagline": "A galaxy so massive it bends the light of everything behind it into arcs and rings.",
+  "description": "Look at a field of background galaxies through a massive foreground galaxy. Their light is bent into stretched arcs and doubled images. When a bright source lines up exactly, it becomes an Einstein ring.",
+  "category": "Sky & Light",
+  "kicker": "Bent light",
+  "accent": "#8fc8ff",
+  "accent2": "#ffdca0"
  }
 ]

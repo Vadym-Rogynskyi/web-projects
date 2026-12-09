@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary Rings — Forty thousand ice grains circle a ringed giant, and a moon that wanders too close is torn apart.</title>
+<meta name="description" content="A golden ringed planet with 40,000 orbiting particles. Inner grains race ahead of outer ones. Push the moon inside the dashed Roche limit and tides tear it into a new ring arc that spreads around the planet.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planetary Rings — Forty thousand ice grains circle a ringed giant, and a moon that wanders too close is torn apart.">
+<meta property="og:description" content="A golden ringed planet with 40,000 orbiting particles. Inner grains race ahead of outer ones. Push the moon inside the dashed Roche limit and tides tear it into a new ring arc that spreads around the planet.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8c080'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#d8c080;--accent2:#ff7a5c;--line:rgba(43,33,22,.14);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Planetary Rings</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Inside the Roche limit</span>
+<h1>Planetary Rings</h1>
+<p class="tagline">Forty thousand ice grains circle a ringed giant, and a moon that wanders too close is torn apart.</p>
+<p class="desc">A golden ringed planet with 40,000 orbiting particles. Inner grains race ahead of outer ones. Push the moon inside the dashed Roche limit and tides tear it into a new ring arc that spreads around the planet.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Rings and Roche limit</span><span class="chip">Sky &amp; Light</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Inner particles move faster than outer ones. The red circle is the Roche limit.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A banded gold planet with a wide ring of tiny particles, a dashed red circle and a grey moon outside it" loading="lazy"><figcaption class="chip">Rings and a moon</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Shattered moons</span><p class="big">Rings may be <em>the remains of torn-apart moons.</em></p><div class="cols"><p>In 1848 Édouard Roche calculated how close a fluid moon can come to a planet before tides pull it apart. Inside that distance, loose material cannot gather into a moon.</p><p>Saturn&#x27;s main rings lie mostly inside its Roche limit. They are made of water ice, from dust to house-sized chunks, but are only tens of metres thick.</p><p>Mars&#x27;s moon Phobos is spiralling inward and may one day break up into a ring.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Forty thousand ice grains circle a ringed giant, and a moon that wanders too close is torn apart.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Keplerian rings</h3><p>Inner grains orbit faster.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Roche limit</h3><p>Tides beat self-gravity inside it.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Moon breakup</h3><p>Watch a moon become a ring.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Density</h3><p>Denser moons survive closer.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1848</strong><span>Roche&#x27;s calculation</span></div><div class="stat"><strong>~10–100 m</strong><span>typical ring thickness</span></div><div class="stat"><strong>~280,000 km</strong><span>Saturn&#x27;s main rings span</span></div><div class="stat"><strong>2.44</strong><span>fluid Roche limit factor</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Orbit</h3><p>Every grain obeys Kepler.</p></div><div class="step reveal"><h3>Stretch</h3><p>Tides pull harder on the near side.</p></div><div class="step reveal"><h3>Break</h3><p>Inside the limit, a moon falls apart.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Tear a moon apart</h2><p>Move it inside the limit.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Planetary Rings</a>
+<p style="margin-top:16px;max-width:40ch">A golden ringed planet with 40,000 orbiting particles. Inner grains race ahead of outer ones. Push the moon inside the dashed Roche limit and tides tear it into a new ring arc that spreads around the planet.</p>
+<p class="note" style="margin-top:18px">Particles follow Kepler&#x27;s laws without collisions. The Roche limit uses the fluid-body formula 2.44·R·(ρplanet/ρmoon)^⅓. The breakup is instant rather than gradual.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Roche_limit" rel="noopener">Wikipedia — Roche limit</a></li><li><a href="https://en.wikipedia.org/wiki/Rings_of_Saturn" rel="noopener">Wikipedia — Rings of Saturn</a></li><li><a href="https://science.nasa.gov/saturn/" rel="noopener">NASA — Saturn&#x27;s rings</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../pulsar/">← Pulsar</a><a class="chip" href="../blue-sky/">Blue Sky →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "planetary-rings", "controls": [{"id": "density", "label": "Moon density / planet density", "min": 0.3, "max": 3, "step": 0.05, "value": 0.6}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "A moon outside the Roche limit.", "action": "outside"}, {"text": "Push it inside.", "action": "inside"}, {"text": "A denser moon has a smaller limit.", "set": {"density": 2.5}}, {"text": "Start again.", "set": {"density": 0.6}, "action": "outside"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

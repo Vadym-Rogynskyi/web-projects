@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrange Points — Five places where a spacecraft can ride along with two orbiting bodies.</title>
+<meta name="description" content="A glowing landscape shows gravity plus the spin of a rotating frame around two bodies. Its saddle points and hills are the five Lagrange points. Particles near L4 trace slow tadpole orbits.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lagrange Points — Five places where a spacecraft can ride along with two orbiting bodies.">
+<meta property="og:description" content="A glowing landscape shows gravity plus the spin of a rotating frame around two bodies. Its saddle points and hills are the five Lagrange points. Particles near L4 trace slow tadpole orbits.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fffb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7fffb0;--accent2:#ff7a5c;--line:rgba(170,180,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Lagrange Points</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Parking spots in space</span>
+<h1>Lagrange Points</h1>
+<p class="tagline">Five places where a spacecraft can ride along with two orbiting bodies.</p>
+<p class="desc">A glowing landscape shows gravity plus the spin of a rotating frame around two bodies. Its saddle points and hills are the five Lagrange points. Particles near L4 trace slow tadpole orbits.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Effective potential</span><span class="chip">Sky &amp; Light</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A curved coloured surface with a yellow and a blue sphere, five glowing markers and green looping trails near one of them" fetchpriority="high"><figcaption class="chip">The five points</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A curved coloured surface with a yellow and a blue sphere, five glowing markers and green looping trails near one of them — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1772</strong><span>Lagrange&#x27;s triangular points</span></div><div class="tile t-stat reveal"><strong>1.5 million km</strong><span>Sun–Earth L2</span></div><div class="tile t-stat reveal"><strong>0.0385</strong><span>stability limit for L4/L5</span></div><div class="tile t-stat reveal"><strong>&gt; 10,000</strong><span>known Jupiter Trojans</span></div>
+<div class="tile t-story reveal"><span class="kicker">Points of balance</span><p class="big">Euler and Lagrange found <em>five safe harbours.</em></p><p>Leonhard Euler found the three collinear points in 1767; Joseph-Louis Lagrange added the two triangular ones in 1772.</p><p>At these points an object orbits in step with the two larger bodies. L1, L2 and L3 are like the tops of saddles: small drifts grow. L4 and L5 are stable if the small body is less than about 4% of the total mass.</p><p>Thousands of Trojan asteroids share Jupiter&#x27;s orbit at its L4 and L5. Telescopes like JWST orbit around Sun–Earth L2, 1.5 million km away.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Rotate</b><span>Use a frame turning with the orbit.</span></li><li><b>Balance</b><span>Gravity and rotation cancel.</span></li><li><b>Stay</b><span>Objects there keep pace.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Five points</h3><p>Three in line, two at triangles.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Rotating frame</h3><p>Gravity plus centrifugal and Coriolis.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Tadpoles</h3><p>Stable wandering around L4.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Real missions</h3><p>JWST at Sun–Earth L2.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Explore the landscape</h3><p>Change the mass ratio.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Lagrange Points</a>
+<p style="margin-top:16px;max-width:40ch">A glowing landscape shows gravity plus the spin of a rotating frame around two bodies. Its saddle points and hills are the five Lagrange points. Particles near L4 trace slow tadpole orbits.</p>
+<p class="note" style="margin-top:18px">The surface is the exact effective potential of the circular restricted three-body problem, clipped near the bodies. Test particles are integrated with Coriolis forces in the rotating frame.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Lagrange_point" rel="noopener">Wikipedia — Lagrange point</a></li><li><a href="https://science.nasa.gov/resource/what-is-a-lagrange-point/" rel="noopener">NASA — What is a Lagrange point?</a></li><li><a href="https://en.wikipedia.org/wiki/Jupiter_trojan" rel="noopener">Wikipedia — Jupiter trojan</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hohmann-transfer/">← Hohmann Transfer</a><a class="chip" href="../three-body/">Three-Body Problem →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "lagrange-points", "controls": [{"id": "mu", "label": "Mass ratio \u03bc", "min": 0.0005, "max": 0.1, "step": 0.0005, "value": 0.01}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Earth\u2013Moon proportions.", "action": "earthmoon"}, {"text": "Sun\u2013Jupiter: home of the Trojans.", "action": "sunjup"}, {"text": "Too massive: L4 is unstable.", "action": "unstable"}, {"text": "Back to stable.", "set": {"mu": 0.01}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

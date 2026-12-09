@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Sky — Why the sky is blue at noon and red at sunset.</title>
+<meta name="description" content="Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blue Sky — Why the sky is blue at noon and red at sunset.">
+<meta property="og:description" content="Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235f9fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#5f9fff;--accent2:#ff7a3a;--line:rgba(16,34,58,.13);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Blue Sky</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Rayleigh scattering</span>
+<h1>Blue Sky</h1>
+<p class="tagline">Why the sky is blue at noon and red at sunset.</p>
+<p class="desc">Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Computed sky</span><span class="chip">Sky &amp; Light</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A wide sky over a dark green field and trees, deep blue overhead and warm orange near a low red Sun" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Sunset</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Drag the Sun down and watch the colours change.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;elev&quot;: 70, &quot;air&quot;: 1}, &quot;action&quot;: &quot;noon&quot;}'>
+<span class="kicker">Chapter 1</span><h2>High noon</h2><p>The Sun is high and the sky is deep blue.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;elev&quot;: 25}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Afternoon</h2><p>As the Sun lowers, the sky near it brightens.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;golden&quot;}'>
+<span class="kicker">Chapter 3</span><h2>Golden hour</h2><p>Sunlight crosses ten times more air.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;sunset&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Sunset</h2><p>Almost all blue is scattered away.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A wide sky over a dark green field and trees, deep blue overhead and warm orange near a low red Sun"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Why is the sky blue?</span><p class="big reveal" style="margin-top:18px">A puzzle solved by <em>the size of molecules.</em></p></div><div class="text reveal"><p>John Tyndall studied light scattering by fine particles in the 1860s. In 1871 Lord Rayleigh showed that particles much smaller than the wavelength scatter in proportion to 1/λ⁴.</p><p>Air molecules scatter blue light about five to six times more than red, so blue light comes at us from all over the sky.</p><p>At sunset, sunlight crosses so much air that most blue is scattered away before it reaches you, leaving oranges and reds.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1871</strong><span>Rayleigh&#x27;s scattering law</span></div><div class="stat"><strong>5.7×</strong><span>blue vs red scattering</span></div><div class="stat"><strong>≈ 38</strong><span>air masses at the horizon</span></div><div class="stat"><strong>Violet?</strong><span>less sunlight and less eye sensitivity</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Why the sky is blue at noon and red at sunset.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>1/λ⁴</h3><p>Blue scatters 5.7× more than red.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Air mass</h3><p>Up to ~38× more air at the horizon.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Real sky model</h3><p>Computed for every direction.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Thin air</h3><p>Lower density, darker sky.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Set the Sun</h2><p>Move it through the day.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Blue Sky</a>
+<p style="margin-top:16px;max-width:40ch">Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.</p>
+<p class="note" style="margin-top:18px">The sky uses single Rayleigh scattering at three wavelengths with air mass from the Kasten–Young formula. Dust, haze, ozone and multiple scattering are ignored, so twilight is simplified.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Rayleigh_scattering" rel="noopener">Wikipedia — Rayleigh scattering</a></li><li><a href="https://en.wikipedia.org/wiki/Diffuse_sky_radiation" rel="noopener">Wikipedia — Diffuse sky radiation</a></li><li><a href="https://en.wikipedia.org/wiki/Air_mass_(astronomy)" rel="noopener">Wikipedia — Air mass (astronomy)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../planetary-rings/">← Planetary Rings</a><a class="chip" href="../meteor-shower/">Meteor Shower →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "blue-sky", "controls": [{"id": "elev", "label": "Sun elevation (\u00b0)", "min": -5, "max": 90, "step": 0.5, "value": 30}, {"id": "air", "label": "Air density", "min": 0.1, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Midday: blue sky.", "action": "noon"}, {"text": "Golden hour.", "action": "golden"}, {"text": "Sunset.", "action": "sunset"}, {"text": "A thicker atmosphere.", "set": {"air": 2.5, "elev": 15}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

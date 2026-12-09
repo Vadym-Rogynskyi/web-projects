@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Sky — Lab</title>
+<meta name="description" content="The interactive lab for Blue Sky: Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blue Sky — Lab">
+<meta property="og:description" content="The interactive lab for Blue Sky: Stand in a field under a computed sky. Move the Sun from high noon to the horizon and watch the sky deepen and the Sun turn gold, then red, as its light crosses more and more air.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235f9fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#5f9fff;--accent2:#ff7a3a;--line:rgba(16,34,58,.13);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Blue Sky</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A wide sky over a dark green field and trees, deep blue overhead and warm orange near a low red Sun — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Computed sky</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Blue Sky</h1><p class="intro">Change the Sun&#x27;s elevation and the air density. Drag to look around.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-elev">Sun elevation (°)<output for="c-elev"></output></label><input type="range" id="c-elev" min="-5" max="90" step="0.5" value="30"></div><div class="ctl"><label for="c-air">Air density<output for="c-air"></output></label><input type="range" id="c-air" min="0.1" max="3" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="noon">High noon</button><button class="btn btn-ghost" data-action="golden">Golden hour</button><button class="btn btn-ghost" data-action="sunset">Sunset</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set air density to 0.2 to see the sky of a thin atmosphere.</p>
+<p class="note">The sky uses single Rayleigh scattering at three wavelengths with air mass from the Kasten–Young formula. Dust, haze, ozone and multiple scattering are ignored, so twilight is simplified.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "blue-sky", "controls": [{"id": "elev", "label": "Sun elevation (\u00b0)", "min": -5, "max": 90, "step": 0.5, "value": 30}, {"id": "air", "label": "Air density", "min": 0.1, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Midday: blue sky.", "action": "noon"}, {"text": "Golden hour.", "action": "golden"}, {"text": "Sunset.", "action": "sunset"}, {"text": "A thicker atmosphere.", "set": {"air": 2.5, "elev": 15}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
