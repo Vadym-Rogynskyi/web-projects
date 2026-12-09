@@ -120,6 +120,18 @@ async function boot() {
   function stopTour() { if (!tourTimer) return; clearInterval(tourTimer); tourTimer = null; cap?.classList.remove('show'); if (tourBox) tourBox.checked = false; }
   tourBox?.addEventListener('change', () => tourBox.checked ? startTour() : stopTour());
   if (document.body.classList.contains('lab') && !poster && !reduced && !qs.has('notour')) setTimeout(startTour, 1800);
+  // scrollytelling: each chapter re-tunes the simulation as it reaches the middle of the screen
+  const steps = [...document.querySelectorAll('[data-step]')];
+  if (steps.length) {
+    const sio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      steps.forEach((s) => s.classList.toggle('active', s === e.target));
+      const d = JSON.parse(e.target.dataset.step);
+      if (d.set) for (const [k, v] of Object.entries(d.set)) setParam(k, v, true);
+      if (d.action) instances.forEach((i) => i.sim.action?.(d.action));
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => sio.observe(s));
+  }
   window.__kitReady = true; window.__kit = instances;
 }
 boot();

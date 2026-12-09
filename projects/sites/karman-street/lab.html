@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kármán Street — Lab</title>
+<meta name="description" content="The interactive lab for Kármán Street: A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.">
+<meta name="theme-color" content="#020812">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kármán Street — Lab">
+<meta property="og:description" content="The interactive lab for Kármán Street: A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fd3ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#020812;--surface:#08142a;--ink:#eef5ff;--muted:#9db0c9;--accent:#7fd3ff;--accent2:#ff8a6a;--line:rgba(170,210,255,.18);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.04em;--radius:18px;--on-accent:#02121f}.imm-hero h1{text-shadow:0 2px 40px rgba(0,0,0,.6)}.glass{background:rgba(4,12,26,.8)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kármán Street</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A satellite-style view of a white cloud deck over a dark ocean, with a rocky island poking through and a chain of alternating swirls trailing downwind — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Fluid solver running</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Kármán Street</h1><p class="intro">Set the Reynolds number and solver speed. Kick the wake to disturb it, reset the flow, or switch between cloud and spin views. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-re">Reynolds number<output for="c-re"></output></label><input type="range" id="c-re" min="30" max="160" step="1" value="110"></div><div class="ctl"><label for="c-speed">Solver steps per frame<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="10" step="1" value="4"></div><div class="ctl"><label for="c-view">View (0 clouds / 1 spin)<output for="c-view"></output></label><input type="range" id="c-view" min="0" max="1" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="kick">Kick the wake</button><button class="btn btn-ghost" data-action="view">Toggle view</button><button class="btn btn-ghost" data-action="reset">Reset flow</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Drop the Reynolds number below about 50 and press Reset: the wake settles into two calm, attached eddies.</p>
+<p class="note">The flow is computed live with a 2D lattice Boltzmann solver at a much lower Reynolds number than real air around an island, which is far more turbulent. The rhythm of shedding (the Strouhal number, about 0.2) carries over between scales. The cloud texture is a passive tracer, not a cloud-physics model.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "karman-street", "controls": [{"id": "re", "label": "Reynolds number", "min": 30, "max": 160, "step": 1, "value": 110}, {"id": "speed", "label": "Solver steps per frame", "min": 1, "max": 10, "step": 1, "value": 4}, {"id": "view", "label": "View (0 clouds / 1 spin)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Clouds stream past the island and roll up into a vortex street.", "set": {"view": 0, "re": 110, "speed": 4}}, {"text": "Spin view: red and blue eddies of opposite spin, alternating.", "set": {"view": 1}}, {"text": "Higher Reynolds number: stronger, tighter vortices.", "set": {"re": 150, "speed": 6}}, {"text": "Back to the clouds, the view a satellite would see.", "set": {"view": 0, "re": 120, "speed": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurricane — The ocean&#x27;s warmth, spun into a storm 600 km wide.</title>
+<meta name="description" content="Fly over a living 3D hurricane built from 26,000 cloud parcels. Warm, moist air spirals in near the sea, rockets up the eyewall and fans out at the top. Raise the winds through every Saffir–Simpson category and watch the eye tighten.">
+<meta name="theme-color" content="#02060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hurricane — The ocean&#x27;s warmth, spun into a storm 600 km wide.">
+<meta property="og:description" content="Fly over a living 3D hurricane built from 26,000 cloud parcels. Warm, moist air spirals in near the sea, rockets up the eyewall and fans out at the top. Raise the winds through every Saffir–Simpson category and watch the eye tighten.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#02060f;--surface:#0a1424;--ink:#eef4ff;--muted:#93a5c4;--accent:#ff5a3c;--accent2:#7cc4ff;--line:rgba(124,196,255,.16);--display:'Anton', Impact, sans-serif;--body:'Barlow', system-ui, sans-serif;--display-weight:400;--display-tracking:0;--radius:6px;--on-accent:#140300}.imm-intro h1{text-transform:uppercase;letter-spacing:.01em}.glass{background:rgba(4,12,26,.8)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hurricane</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Anatomy of a heat engine</span>
+<h1>Hurricane</h1>
+<p class="tagline">The ocean&#x27;s warmth, spun into a storm 600 km wide.</p>
+<p class="desc">Fly over a living 3D hurricane built from 26,000 cloud parcels. Warm, moist air spirals in near the sea, rockets up the eyewall and fans out at the top. Raise the winds through every Saffir–Simpson category and watch the eye tighten.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Storm spinning now</span><span class="chip">Sky &amp; Light</span></div></div>
+<div class="glass imm-live"><span class="kicker">From orbit</span><h3>You&#x27;re flying over the storm</h3><p class="muted">The hurricane behind this page is running live. Every white fleck is a parcel of cloudy air moving with the storm&#x27;s circulation, with lightning flickering in the eyewall.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A 3D hurricane seen from above, with white spiral rainbands curling around a clear eye over a deep blue ocean" loading="lazy"><figcaption class="chip">Category 4 · Northern Hemisphere</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Why they spin</span><p class="big">Hurricanes turn <em>counter-clockwise</em> in the north and clockwise in the south, because Earth turns beneath them.</p><div class="cols"><p>Air flowing toward a low-pressure centre is deflected by the Coriolis effect, to the right in the Northern Hemisphere and to the left in the Southern. Instead of rushing straight in, it curves into a vortex. That&#x27;s also why hurricanes almost never form within about 5° of the equator, where the Coriolis effect is too weak.</p><p>As the air spirals inward it speeds up, like a figure skater pulling in their arms, because angular momentum is conserved. Friction with the sea slows it near the surface and lets it converge toward the centre.</p><p>The fuel is water vapour. When it condenses in the eyewall, it releases latent heat that warms the core, lowers the surface pressure further and strengthens the winds. Cut off the warm water, by landfall or cold ocean, and the engine starves.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>How a hurricane is built</h2></div><p>A tropical cyclone is a heat engine. It takes energy from warm seawater and releases it as wind.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Inflow</h3><p>Near the sea surface, air spirals inward, picking up heat and moisture from water warmer than about 26.5 °C.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Eyewall</h3><p>At the ring of strongest winds, the air rises violently in towering thunderstorms, releasing latent heat.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Outflow</h3><p>At the top, around 12–15 km up, the air spreads outward and turns the other way, venting the storm&#x27;s exhaust.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>The eye</h3><p>In the centre, sinking air warms and dries, clearing the sky into a calm eye often 30–65 km across.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>74 mph</strong><span>minimum sustained wind for a hurricane (Category 1)</span></div><div class="stat"><strong>157+ mph</strong><span>Category 5 on the Saffir–Simpson scale</span></div><div class="stat"><strong>~26.5 °C</strong><span>sea temperature generally needed to form</span></div><div class="stat"><strong>882 hPa</strong><span>Wilma (2005), lowest pressure recorded in an Atlantic hurricane</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the simulation moves the air</h2></div><p>Each cloud parcel follows simple rules based on where it is in the storm.</p></div><div class="steps"><div class="step reveal"><h3>Swirl</h3><p>Angular speed follows a modified Rankine vortex: winds rise linearly to a peak at the eyewall, then fall off with distance.</p></div><div class="step reveal"><h3>Overturn</h3><p>Low parcels spiral inward, eyewall parcels rise, and high parcels spread outward and slowly reverse their spin.</p></div><div class="step reveal"><h3>Classify</h3><p>The maximum wind sets the Saffir–Simpson category, and an empirical wind–pressure relation estimates central pressure.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Raise it to Category 5</h2><p>Turn up the wind, shrink the eye, and flip the storm into the Southern Hemisphere.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hurricane</a>
+<p style="margin-top:16px;max-width:40ch">Fly over a living 3D hurricane built from 26,000 cloud parcels. Warm, moist air spirals in near the sea, rockets up the eyewall and fans out at the top. Raise the winds through every Saffir–Simpson category and watch the eye tighten.</p>
+<p class="note" style="margin-top:18px">The storm is an idealised model built on a modified Rankine vortex and a simplified overturning circulation. Categories follow the Saffir–Simpson scale, and the central pressure comes from an empirical wind–pressure relation. It is not a forecast of any real storm.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.nhc.noaa.gov/aboutsshws.php" rel="noopener">NOAA National Hurricane Center — Saffir-Simpson Hurricane Wind Scale</a></li><li><a href="https://scijinks.gov/hurricane/" rel="noopener">NOAA SciJinks — What is a hurricane?</a></li><li><a href="https://www.aoml.noaa.gov/hrd-faq/" rel="noopener">NOAA AOML — Hurricane research FAQ</a></li><li><a href="https://en.wikipedia.org/wiki/Tropical_cyclone" rel="noopener">Wikipedia — Tropical cyclone</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../old-faithful/">← Old Faithful</a><a class="chip" href="../barchan/">Barchan →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hurricane", "controls": [{"id": "vmax", "label": "Max sustained wind", "min": 15, "max": 85, "step": 1, "value": 62, "unit": "m/s"}, {"id": "eye", "label": "Eye radius", "min": 1, "max": 6, "step": 0.1, "value": 2.6, "unit": "\u00d710 km"}, {"id": "speed", "label": "Time speed", "min": 0.2, "max": 4, "step": 0.1, "value": 1}, {"id": "hemi", "label": "Hemisphere (1 N / \u22121 S)", "min": -1, "max": 1, "step": 2, "value": 1}], "tour": [{"text": "A tropical storm: organised, but without a clear eye.", "set": {"vmax": 25, "eye": 5}}, {"text": "Category 1: the eye begins to clear.", "set": {"vmax": 36, "eye": 3.6}}, {"text": "Category 4: a tight eye and a ferocious eyewall.", "set": {"vmax": 65, "eye": 2.2}}, {"text": "Category 5: winds above 157 mph.", "set": {"vmax": 78, "eye": 1.6}}, {"text": "The same storm in the Southern Hemisphere spins clockwise.", "set": {"hemi": -1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

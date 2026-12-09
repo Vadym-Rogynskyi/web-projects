@@ -148,5 +148,105 @@
   "kicker": "Seeing inside Earth with earthquakes",
   "accent": "#ff7a45",
   "accent2": "#6ebeff"
+ },
+ {
+  "slug": "orb-weaver",
+  "name": "Orb Weaver",
+  "tagline": "An engineering project finished before breakfast.",
+  "description": "Watch a garden orb weaver build its web in 3D, step by step, the way Araneus spiders really do it: bridge line, frame, radii, hub, a temporary scaffold spiral, then the sticky capture spiral. Then dew settles, a fly hits, and the whole web rings like a drum.",
+  "category": "Living Systems",
+  "kicker": "One spider, one morning, one web",
+  "accent": "#e8c26a",
+  "accent2": "#9fd3a8"
+ },
+ {
+  "slug": "bioluminescent-bay",
+  "name": "Bioluminescent Bay",
+  "tagline": "Touch the water and it answers in light.",
+  "description": "Paddle a night lagoon where single-celled dinoflagellates flash electric blue at every disturbance: kayak strokes, darting fish, falling rain. The Moon in the sky is tonight's real Moon, and the brighter it is, the more it washes out the glow.",
+  "category": "Ocean",
+  "kicker": "Mosquito Bay, Vieques \u00b7 after dark",
+  "accent": "#5ee7ff",
+  "accent2": "#2f7dff"
+ },
+ {
+  "slug": "ice-halo",
+  "name": "Ice Halo",
+  "tagline": "A rainbow-ringed Sun, built one ray at a time.",
+  "description": "Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell's law and the crystals' orientations. The 22\u00b0 halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.",
+  "category": "Sky & Light",
+  "kicker": "Optics of a winter sky",
+  "accent": "#2b6fd6",
+  "accent2": "#e8833a"
+ },
+ {
+  "slug": "cicada-primes",
+  "name": "Cicada Primes",
+  "tagline": "An insect that counts in prime numbers.",
+  "description": "Periodical cicadas live underground for exactly 13 or 17 years, then emerge by the million in a single spring. Cicada Primes runs those years forward in a 3D cutaway of soil and trees, and shows why a prime-numbered life cycle helps them dodge predators.",
+  "category": "Living Systems",
+  "kicker": "Seventeen years in the dark",
+  "accent": "#c8361f",
+  "accent2": "#4f7f34"
+ },
+ {
+  "slug": "old-faithful",
+  "name": "Old Faithful",
+  "tagline": "A pressure cooker the size of a building, on a timer.",
+  "description": "See inside Old Faithful's plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone's rangers use: longer eruptions mean longer waits.",
+  "category": "Earth & Deep Time",
+  "kicker": "Yellowstone's clockwork volcano",
+  "accent": "#d5622b",
+  "accent2": "#2f6f8f"
+ },
+ {
+  "slug": "hurricane",
+  "name": "Hurricane",
+  "tagline": "The ocean's warmth, spun into a storm 600 km wide.",
+  "description": "Fly over a living 3D hurricane built from 26,000 cloud parcels. Warm, moist air spirals in near the sea, rockets up the eyewall and fans out at the top. Raise the winds through every Saffir\u2013Simpson category and watch the eye tighten.",
+  "category": "Sky & Light",
+  "kicker": "Anatomy of a heat engine",
+  "accent": "#ff5a3c",
+  "accent2": "#7cc4ff"
+ },
+ {
+  "slug": "barchan",
+  "name": "Barchan",
+  "tagline": "Wind, sand, and the shape that crosses deserts.",
+  "description": "Grains of sand hop downwind, tumble down slip faces and hide in each other's wind shadows, and out of that chaos crescent-shaped barchan dunes appear and march across a 3D desert. A classic physics model, running live.",
+  "category": "Earth & Deep Time",
+  "kicker": "Dunes that walk",
+  "accent": "#b5531c",
+  "accent2": "#2a1a0c"
+ },
+ {
+  "slug": "hummingbird",
+  "name": "Hummingbird",
+  "tagline": "Fifty wingbeats a second, slowed down until you can count them.",
+  "description": "A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200\u00d7 and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.",
+  "category": "Living Systems",
+  "kicker": "Ruby-throated \u00b7 Archilochus colubris",
+  "accent": "#c4102c",
+  "accent2": "#2f8f4a"
+ },
+ {
+  "slug": "tide-engine",
+  "name": "Tide Engine",
+  "tagline": "Two bulges of water, dragged around the planet by the Moon and the Sun.",
+  "description": "A 3D Earth turns beneath an ocean shell stretched by the real Moon and Sun at this moment. Watch the two tidal bulges, see why spring and neap tides alternate every week, and read the tide at a site as it sweeps through high and low water.",
+  "category": "Ocean",
+  "kicker": "The Moon's pull on the oceans, live",
+  "accent": "#5fd4ff",
+  "accent2": "#ffd54a"
+ },
+ {
+  "slug": "karman-street",
+  "name": "K\u00e1rm\u00e1n Street",
+  "tagline": "Wind meets a mountain island and the clouds start spinning, left, right, left.",
+  "description": "A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von K\u00e1rm\u00e1n vortex street, like the ones photographed from space behind Guadalupe Island.",
+  "category": "Physics & Matter",
+  "kicker": "Vortices behind islands, seen from orbit",
+  "accent": "#7fd3ff",
+  "accent2": "#ff8a6a"
  }
 ]

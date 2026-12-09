@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kármán Street — Wind meets a mountain island and the clouds start spinning, left, right, left.</title>
+<meta name="description" content="A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.">
+<meta name="theme-color" content="#020812">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kármán Street — Wind meets a mountain island and the clouds start spinning, left, right, left.">
+<meta property="og:description" content="A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fd3ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#020812;--surface:#08142a;--ink:#eef5ff;--muted:#9db0c9;--accent:#7fd3ff;--accent2:#ff8a6a;--line:rgba(170,210,255,.18);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.04em;--radius:18px;--on-accent:#02121f}.imm-hero h1{text-shadow:0 2px 40px rgba(0,0,0,.6)}.glass{background:rgba(4,12,26,.8)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kármán Street</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Vortices behind islands, seen from orbit</span>
+<h1>Kármán Street</h1>
+<p class="tagline">Wind meets a mountain island and the clouds start spinning, left, right, left.</p>
+<p class="desc">A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Fluid solver running</span><span class="chip">Physics &amp; Matter</span></div></div>
+<div class="glass imm-live"><span class="kicker">Above the clouds</span><h3>The fluid is computed behind this page</h3><p class="muted">Every frame, the solver pushes wind past the island and carries the cloud deck with it. The street forms on its own. Open the lab to change the Reynolds number and switch to the spin view.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A satellite-style view of a white cloud deck over a dark ocean, with a rocky island poking through and a chain of alternating swirls trailing downwind" loading="lazy"><figcaption class="chip">Vortex street at Re ≈ 110</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Seen from space</span><p class="big">Satellites keep photographing <em>the same pattern</em> behind islands.</p><div class="cols"><p>When steady wind blows over a low, flat layer of marine cloud and meets a tall island such as Guadalupe off Baja California, the air has to go around the mountains. It separates from each side, and the two sides take turns rolling up into eddies.</p><p>Each eddy drifts downwind while a new one of opposite spin forms on the other side. The result is a double row of swirls, staggered like a zipper. The physicist Theodore von Kármán explained in 1911 why that staggered arrangement is the stable one.</p><p>The same physics makes telephone wires sing in the wind, sets chimneys swaying, and is why tall smokestacks often have spiral strakes wrapped around them to break up the rhythm.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>One of the most recognisable patterns in fluid physics, at planetary scale.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Live fluid</h3><p>A lattice Boltzmann solver updates about 40,000 cells many times a second in your browser.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Reynolds number</h3><p>Slow, syrupy flow stays smooth. Faster flow starts to shed vortices in a regular rhythm.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Spin view</h3><p>Switch from clouds to vorticity: red and blue eddies of opposite spin, alternating down the street.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Strouhal readout</h3><p>The solver measures the shedding rhythm and scales it up to a real island.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>≈ 0.2</strong><span>Strouhal number over a wide range of flows</span></div><div class="stat"><strong>~47</strong><span>Reynolds number where a cylinder&#x27;s wake starts shedding</span></div><div class="stat"><strong>1911</strong><span>von Kármán&#x27;s analysis of the vortex street</span></div><div class="stat"><strong>~1,300 m</strong><span>height of Guadalupe Island&#x27;s peaks, tall enough to poke through the cloud deck</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the solver works</h2></div><p>Instead of solving the fluid equations directly, it moves imaginary particle populations around a grid.</p></div><div class="steps"><div class="step reveal"><h3>Stream</h3><p>Each grid cell holds nine populations moving in nine directions. Every step they hop to the neighbouring cell.</p></div><div class="step reveal"><h3>Collide</h3><p>In each cell, the populations relax toward equilibrium. How fast they relax sets the viscosity and so the Reynolds number.</p></div><div class="step reveal"><h3>Bounce</h3><p>Populations that hit the island bounce straight back, which creates the no-slip coastline the wake peels off.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Change the flow</h2><p>Raise or lower the Reynolds number, speed up the solver, kick the wake and switch to the spin view.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Kármán Street</a>
+<p style="margin-top:16px;max-width:40ch">A live fluid simulation of wind flowing past a mountainous island, drawn as a satellite view of the cloud deck. Eddies peel off each side in turn and drift downwind in a zig-zag chain called a von Kármán vortex street, like the ones photographed from space behind Guadalupe Island.</p>
+<p class="note" style="margin-top:18px">The flow is computed live with a 2D lattice Boltzmann solver at a much lower Reynolds number than real air around an island, which is far more turbulent. The rhythm of shedding (the Strouhal number, about 0.2) carries over between scales. The cloud texture is a passive tracer, not a cloud-physics model.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://earthobservatory.nasa.gov/" rel="noopener">NASA Earth Observatory — search &#x27;von Karman vortices&#x27;</a></li><li><a href="https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street" rel="noopener">Wikipedia — Kármán vortex street</a></li><li><a href="https://en.wikipedia.org/wiki/Strouhal_number" rel="noopener">Wikipedia — Strouhal number</a></li><li><a href="https://en.wikipedia.org/wiki/Lattice_Boltzmann_methods" rel="noopener">Wikipedia — Lattice Boltzmann methods</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tide-engine/">← Tide Engine</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "karman-street", "controls": [{"id": "re", "label": "Reynolds number", "min": 30, "max": 160, "step": 1, "value": 110}, {"id": "speed", "label": "Solver steps per frame", "min": 1, "max": 10, "step": 1, "value": 4}, {"id": "view", "label": "View (0 clouds / 1 spin)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Clouds stream past the island and roll up into a vortex street.", "set": {"view": 0, "re": 110, "speed": 4}}, {"text": "Spin view: red and blue eddies of opposite spin, alternating.", "set": {"view": 1}}, {"text": "Higher Reynolds number: stronger, tighter vortices.", "set": {"re": 150, "speed": 6}}, {"text": "Back to the clouds, the view a satellite would see.", "set": {"view": 0, "re": 120, "speed": 4}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

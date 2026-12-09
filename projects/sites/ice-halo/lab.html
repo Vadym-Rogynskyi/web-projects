@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Halo — Lab</title>
+<meta name="description" content="The interactive lab for Ice Halo: Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.">
+<meta name="theme-color" content="#eef3f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ice Halo — Lab">
+<meta property="og:description" content="The interactive lab for Ice Halo: Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232b6fd6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef3f8;--surface:#ffffff;--ink:#0f2238;--muted:#5b6e84;--accent:#2b6fd6;--accent2:#e8833a;--line:rgba(15,34,56,.12);--display:'Fraunces', Georgia, serif;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.035em;--radius:22px;--on-accent:#ffffff;--grain:.03}.tile{box-shadow:0 20px 50px -30px rgba(15,34,56,.35)}</style>
+
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ice Halo</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A blue winter sky with the Sun ringed by a bright 22-degree halo and two colourful sun dogs above a snowy treeline — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Ray tracing live</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Ice Halo</h1><p class="intro">Set the Sun&#x27;s elevation and the mix of ice crystals. The picture resets and develops again with every change.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-sun">Sun elevation<output for="c-sun"></output></label><input type="range" id="c-sun" min="0" max="60" step="1" value="20"></div><div class="ctl"><label for="c-random">Tumbling columns<output for="c-random"></output></label><input type="range" id="c-random" min="0" max="1" step="0.05" value="0.6"></div><div class="ctl"><label for="c-plates">Horizontal plates<output for="c-plates"></output></label><input type="range" id="c-plates" min="0" max="1" step="0.05" value="0.45"></div><div class="ctl"><label for="c-columns">Horizontal columns<output for="c-columns"></output></label><input type="range" id="c-columns" min="0" max="1" step="0.05" value="0.15"></div><div class="ctl"><label for="c-wobble">Crystal wobble<output for="c-wobble"></output></label><input type="range" id="c-wobble" min="0" max="12" step="0.5" value="2"></div><div class="ctl"><label for="c-exposure">Exposure<output for="c-exposure"></output></label><input type="range" id="c-exposure" min="0.3" max="3" step="0.05" value="1.2"></div><div class="ctl"><label for="c-speed">Rays per frame<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="3" step="0.1" value="1"></div><div class="ctl"><label for="c-guides">22° guide ring (0/1)<output for="c-guides"></output></label><input type="range" id="c-guides" min="0" max="1" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="burst">+200,000 rays</button><button class="btn btn-ghost" data-action="reset">Clear sky</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Plates only, with the Sun at 15°: sun dogs plus a vivid circumzenithal arc near the top.</p>
+<p class="note">This is a physical ray tracer with simplifications: ideal hexagonal prisms, three wavelengths, Schlick&#x27;s approximation for reflection and no multiple scattering between crystals. Halo positions follow from real optics; relative brightness is approximate.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "ice-halo", "controls": [{"id": "sun", "label": "Sun elevation", "min": 0, "max": 60, "step": 1, "value": 20, "unit": "\u00b0"}, {"id": "random", "label": "Tumbling columns", "min": 0, "max": 1, "step": 0.05, "value": 0.6}, {"id": "plates", "label": "Horizontal plates", "min": 0, "max": 1, "step": 0.05, "value": 0.45}, {"id": "columns", "label": "Horizontal columns", "min": 0, "max": 1, "step": 0.05, "value": 0.15}, {"id": "wobble", "label": "Crystal wobble", "min": 0, "max": 12, "step": 0.5, "value": 2, "unit": "\u00b0"}, {"id": "exposure", "label": "Exposure", "min": 0.3, "max": 3, "step": 0.05, "value": 1.2}, {"id": "speed", "label": "Rays per frame", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "\u00d7"}, {"id": "guides", "label": "22\u00b0 guide ring (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Tumbling columns only: a clean 22\u00b0 halo with a dark sky inside it.", "set": {"random": 1, "plates": 0, "columns": 0, "sun": 20}}, {"text": "Add horizontal plates: two sun dogs appear beside the Sun.", "set": {"random": 0.5, "plates": 0.6}}, {"text": "Plates only, low Sun: sun dogs and an upside-down rainbow high above.", "set": {"random": 0, "plates": 1, "columns": 0, "sun": 12}}, {"text": "Horizontal columns draw tangent arcs that touch the halo.", "set": {"random": 0.3, "plates": 0, "columns": 1, "sun": 25}}, {"text": "A high Sun: sun dogs drift away from the halo and fade.", "set": {"random": 0.5, "plates": 0.6, "columns": 0.1, "sun": 50}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

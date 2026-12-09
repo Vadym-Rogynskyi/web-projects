@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Faithful — A pressure cooker the size of a building, on a timer.</title>
+<meta name="description" content="See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.">
+<meta name="theme-color" content="#f2ebe0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Old Faithful — A pressure cooker the size of a building, on a timer.">
+<meta property="og:description" content="See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d5622b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f2ebe0;--surface:#fffaf2;--ink:#2b2219;--muted:#7a6c5c;--accent:#d5622b;--accent2:#2f6f8f;--line:rgba(43,34,25,.14);--display:'Alfa Slab One', Georgia, serif;--body:'Rubik', system-ui, sans-serif;--display-weight:400;--display-tracking:-.01em;--radius:12px;--on-accent:#fff8f0;--grain:.06}.hero h1{color:#2f6f8f}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Old Faithful</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Yellowstone&#x27;s clockwork volcano</span>
+<h1>Old Faithful</h1>
+<p class="tagline">A pressure cooker the size of a building, on a timer.</p>
+<p class="desc">See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Geyser cycle running</span><span class="chip">Earth &amp; Deep Time</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Old Faithful erupting a white column of water and steam above a pale sinter mound, with a cutaway showing the hot water column underground" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Eruption in progress</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Inside the geyser</span><h2>Scroll through one eruption cycle</h2><p class="muted">The cutaway shows the water column underground, coloured from cool blue to boiling red. Each chapter moves the cycle forward.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 3}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 1</span><h2>Refilling</h2><p>After an eruption, groundwater and hot water seep back into the empty conduit and side chambers. The column rises over many minutes.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 4}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Heating under pressure</h2><p>Magma-heated rock warms the water far above 100 °C. It can&#x27;t boil yet: the weight of water above raises the boiling point the deeper you go.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 2}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>Preplay</h2><p>Near the surface the water is close to boiling. Steam bubbles push small splashes out of the vent: the geyser is getting ready.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 0.5}, &quot;action&quot;: &quot;erupt&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Flash to steam</h2><p>A splash lowers the pressure on the column below. Superheated water flashes to steam, expanding hundreds of times, and blasts the water above into the sky.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 3}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 5</span><h2>The forecast</h2><p>Once the eruption ends, its length sets the next prediction. Short eruptions (under 2.5 minutes) leave water behind and mean a shorter wait.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="Old Faithful erupting a white column of water and steam above a pale sinter mound, with a cutaway showing the hot water column underground"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Why so predictable</span><p class="big reveal" style="margin-top:18px">Old Faithful isn&#x27;t the biggest geyser in Yellowstone. It&#x27;s the one you can <em>set your watch by</em>.</p></div><div class="text reveal"><p>The 1870 Washburn expedition named it for its regularity. Today it erupts roughly every 60 to 110 minutes, reaching about 32 to 56 metres (106 to 185 feet) for 1.5 to 5 minutes.</p><p>Its secret is plumbing that empties fairly consistently. A short eruption leaves more hot water behind, so the system recharges quickly. A long one drains it more fully. Rangers use that relationship to post predictions with a window of about ten minutes either way.</p><p>Earthquakes can change it. Large regional quakes, such as the 1959 Hebgen Lake and 1983 Borah Peak earthquakes, lengthened its average interval, a reminder that geysers depend on fragile underground passages.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~60–110 min</strong><span>typical interval between eruptions</span></div><div class="stat"><strong>32–56 m</strong><span>plume height (106–185 ft)</span></div><div class="stat"><strong>1.5–5 min</strong><span>eruption duration</span></div><div class="stat"><strong>~93 °C</strong><span>boiling point at the surface at ~2,240 m elevation</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>A geyser, explained</h2></div><p>Three ingredients make a geyser: heat, water, and a constricted plumbing system that traps pressure.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Live cutaway</h3><p>See the water column&#x27;s temperature underground, relative to the local boiling point at each depth.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Rangers&#x27; rule</h3><p>The next eruption is forecast from the last one&#x27;s duration, the way Yellowstone posts its predictions.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Wind and plume</h3><p>Change the wind and watch the column bend and the steam cloud drift across the basin.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>History</h3><p>The readouts track every eruption: duration, wait and the running average interval.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Make it blow</h2><p>Speed up time, trigger an eruption and watch the forecast update.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Old Faithful</a>
+<p style="margin-top:16px;max-width:40ch">See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.</p>
+<p class="note" style="margin-top:18px">Eruption statistics and the prediction rule follow National Park Service descriptions. The plumbing shape is simplified, time is compressed (1 second ≈ 1 minute at normal speed), and the temperatures are a model built on real boiling-point physics.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm" rel="noopener">National Park Service — Old Faithful (Yellowstone)</a></li><li><a href="https://www.nps.gov/yell/learn/nature/geysers.htm" rel="noopener">NPS — Hydrothermal Features: Geysers</a></li><li><a href="https://www.usgs.gov/observatories/yvo" rel="noopener">USGS Yellowstone Volcano Observatory</a></li><li><a href="https://en.wikipedia.org/wiki/Old_Faithful" rel="noopener">Wikipedia — Old Faithful</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cicada-primes/">← Cicada Primes</a><a class="chip" href="../hurricane/">Hurricane →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "old-faithful", "controls": [{"id": "speed", "label": "Simulated minutes per second", "min": 0.2, "max": 8, "step": 0.1, "value": 2}, {"id": "wind", "label": "Wind", "min": -3, "max": 3, "step": 0.1, "value": 0.8}], "tour": [{"text": "Refill and heating: the column climbs and warms toward boiling.", "set": {"speed": 5, "wind": 0.5}}, {"text": "Eruption! Superheated water flashes to steam.", "action": "erupt", "set": {"speed": 0.6}}, {"text": "A stronger wind bends the plume and carries the steam away.", "set": {"wind": 2.5}}, {"text": "The forecast updates from the eruption's length.", "set": {"speed": 4, "wind": 0.5}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

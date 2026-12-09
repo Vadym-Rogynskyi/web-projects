@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Halo — A rainbow-ringed Sun, built one ray at a time.</title>
+<meta name="description" content="Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.">
+<meta name="theme-color" content="#eef3f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ice Halo — A rainbow-ringed Sun, built one ray at a time.">
+<meta property="og:description" content="Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232b6fd6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef3f8;--surface:#ffffff;--ink:#0f2238;--muted:#5b6e84;--accent:#2b6fd6;--accent2:#e8833a;--line:rgba(15,34,56,.12);--display:'Fraunces', Georgia, serif;--body:'Inter', system-ui, sans-serif;--display-weight:800;--display-tracking:-.035em;--radius:22px;--on-accent:#ffffff;--grain:.03}.tile{box-shadow:0 20px 50px -30px rgba(15,34,56,.35)}</style>
+
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ice Halo</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Optics of a winter sky</span>
+<h1>Ice Halo</h1>
+<p class="tagline">A rainbow-ringed Sun, built one ray at a time.</p>
+<p class="desc">Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Ray tracing live</span><span class="chip">Sky &amp; Light</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A blue winter sky with the Sun ringed by a bright 22-degree halo and two colourful sun dogs above a snowy treeline" fetchpriority="high"><figcaption class="chip">Sun at 20° · plates + random columns</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A blue winter sky with the Sun ringed by a bright 22-degree halo and two colourful sun dogs above a snowy treeline — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Developing now</span><h3>The sky, computed</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1.31</strong><span>refractive index of ice (visible light)</span></div><div class="tile t-stat reveal"><strong>21.8°</strong><span>minimum deviation through a 60° ice prism</span></div><div class="tile t-stat reveal"><strong>46°</strong><span>the rarer halo from 90° prism paths</span></div><div class="tile t-stat reveal"><strong>~32°</strong><span>highest Sun elevation for a circumzenithal arc</span></div>
+<div class="tile t-story reveal"><span class="kicker">Why 22°</span><p class="big">Ice is a <em>60° prism</em>. Light can&#x27;t bend through it by less than 21.8°, so it piles up there.</p><p>A hexagonal ice crystal&#x27;s alternate side faces meet at 60°, exactly like a glass prism. Light entering one face and leaving the next is bent by an amount that depends on how the crystal is tilted, but it can never be bent less than a minimum deviation of about 21.8° for ice&#x27;s refractive index of 1.31.</p><p>Near that minimum, many different tilts give almost the same deviation, so light collects there. That&#x27;s the bright inner edge of the 22° halo. Inside the ring the sky is noticeably darker, because no light can reach those angles.</p><p>Red light bends slightly less than blue, so the inner edge is reddish. Sun dogs show the colours even more clearly, because plate crystals are aligned and don&#x27;t blur them together.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>One sunbeam&#x27;s journey</h3><ol><li><b>Pick a crystal</b><span>A random crystal is chosen: a tumbling column, a horizontal plate or a horizontal column, with a random spin.</span></li><li><b>Enter and bend</b><span>A sunbeam hits a random point on it and refracts into the ice according to Snell&#x27;s law, at red, green or blue&#x27;s index.</span></li><li><b>Bounce and escape</b><span>Inside, it either exits through the next face it reaches or reflects, with the odds given by Fresnel&#x27;s equations.</span></li><li><b>Land in the sky</b><span>The exit direction becomes a point in the sky picture. Bright patterns appear where many rays land.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>22° halo</h3><p>Randomly tumbling column crystals bend light by at least 21.8°, so light piles up in a ring at that angle, red on the inside.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Sun dogs</h3><p>Flat plate crystals float horizontally like falling leaves. They concentrate light into two bright spots beside the Sun.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Tangent arcs</h3><p>Columns that fall with their long axis horizontal make wings that touch the top and bottom of the halo.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Circumzenithal arc</h3><p>Light entering a plate&#x27;s top face and leaving a side makes an upside-down rainbow high overhead, but only when the Sun is below about 32°.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Grow a different sky</h3><p>Raise the Sun until the sun dogs drift away, or fill the sky with plates and watch the circumzenithal arc appear.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Ice Halo</a>
+<p style="margin-top:16px;max-width:40ch">Ice Halo traces hundreds of thousands of sunbeams per second through hexagonal ice crystals, using nothing but Snell&#x27;s law and the crystals&#x27; orientations. The 22° halo, sun dogs and arcs develop on screen like a photograph, never drawn by hand.</p>
+<p class="note" style="margin-top:18px">This is a physical ray tracer with simplifications: ideal hexagonal prisms, three wavelengths, Schlick&#x27;s approximation for reflection and no multiple scattering between crystals. Halo positions follow from real optics; relative brightness is approximate.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://atoptics.co.uk/" rel="noopener">Atmospheric Optics (Les Cowley) — halos and HaloSim</a></li><li><a href="https://en.wikipedia.org/wiki/22%C2%B0_halo" rel="noopener">Wikipedia — 22° halo</a></li><li><a href="https://en.wikipedia.org/wiki/Sun_dog" rel="noopener">Wikipedia — Sun dog</a></li><li><a href="https://en.wikipedia.org/wiki/Circumzenithal_arc" rel="noopener">Wikipedia — Circumzenithal arc</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../bioluminescent-bay/">← Bioluminescent Bay</a><a class="chip" href="../cicada-primes/">Cicada Primes →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "ice-halo", "controls": [{"id": "sun", "label": "Sun elevation", "min": 0, "max": 60, "step": 1, "value": 20, "unit": "\u00b0"}, {"id": "random", "label": "Tumbling columns", "min": 0, "max": 1, "step": 0.05, "value": 0.6}, {"id": "plates", "label": "Horizontal plates", "min": 0, "max": 1, "step": 0.05, "value": 0.45}, {"id": "columns", "label": "Horizontal columns", "min": 0, "max": 1, "step": 0.05, "value": 0.15}, {"id": "wobble", "label": "Crystal wobble", "min": 0, "max": 12, "step": 0.5, "value": 2, "unit": "\u00b0"}, {"id": "exposure", "label": "Exposure", "min": 0.3, "max": 3, "step": 0.05, "value": 1.2}, {"id": "speed", "label": "Rays per frame", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "\u00d7"}, {"id": "guides", "label": "22\u00b0 guide ring (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Tumbling columns only: a clean 22\u00b0 halo with a dark sky inside it.", "set": {"random": 1, "plates": 0, "columns": 0, "sun": 20}}, {"text": "Add horizontal plates: two sun dogs appear beside the Sun.", "set": {"random": 0.5, "plates": 0.6}}, {"text": "Plates only, low Sun: sun dogs and an upside-down rainbow high above.", "set": {"random": 0, "plates": 1, "columns": 0, "sun": 12}}, {"text": "Horizontal columns draw tangent arcs that touch the halo.", "set": {"random": 0.3, "plates": 0, "columns": 1, "sun": 25}}, {"text": "A high Sun: sun dogs drift away from the halo and fade.", "set": {"random": 0.5, "plates": 0.6, "columns": 0.1, "sun": 50}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

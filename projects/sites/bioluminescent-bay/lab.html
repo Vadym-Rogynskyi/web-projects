@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioluminescent Bay — Lab</title>
+<meta name="description" content="The interactive lab for Bioluminescent Bay: Paddle a night lagoon where single-celled dinoflagellates flash electric blue at every disturbance: kayak strokes, darting fish, falling rain. The Moon in the sky is tonight&#x27;s real Moon, and the brighter it is, the more it washes out the glow.">
+<meta name="theme-color" content="#01030a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bioluminescent Bay — Lab">
+<meta property="og:description" content="The interactive lab for Bioluminescent Bay: Paddle a night lagoon where single-celled dinoflagellates flash electric blue at every disturbance: kayak strokes, darting fish, falling rain. The Moon in the sky is tonight&#x27;s real Moon, and the brighter it is, the more it washes out the glow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ee7ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#01030a;--surface:#061220;--ink:#e8f7ff;--muted:#8fb0c8;--accent:#5ee7ff;--accent2:#2f7dff;--line:rgba(94,231,255,.16);--display:'Gowun Batang', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:700;--display-tracking:-.02em;--radius:20px;--on-accent:#01111a}.imm-intro h1{text-shadow:0 0 30px rgba(94,231,255,.45)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bioluminescent Bay</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A kayak gliding across a black lagoon, its paddle strokes and a school of fish leaving trails of glowing blue light under a starry sky — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Glowing now · real Moon phase</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Bioluminescent Bay</h1><p class="intro">Click the water to make it glow. Change how many dinoflagellates live in the bay, how fast the kayak paddles, the rain, and how much moonlight there is. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-density">Dinoflagellate density<output for="c-density"></output></label><input type="range" id="c-density" min="0.1" max="2" step="0.05" value="1"></div><div class="ctl"><label for="c-paddle">Kayak speed<output for="c-paddle"></output></label><input type="range" id="c-paddle" min="0" max="3" step="0.05" value="1"></div><div class="ctl"><label for="c-rain">Rain<output for="c-rain"></output></label><input type="range" id="c-rain" min="0" max="6" step="0.1" value="0"></div><div class="ctl"><label for="c-moon">Moonlight (0 = Moon set)<output for="c-moon"></output></label><input type="range" id="c-moon" min="0" max="1" step="0.05" value="0.6"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="splash">Splash</button><button class="btn btn-ghost" data-action="school">Startle the fish</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set Moonlight to 0 to imagine the Moon has set. That&#x27;s when guides take kayak tours.</p>
+<p class="note">The lagoon, its creatures and its glow are simulated. Tonight&#x27;s Moon illumination is computed from your clock. Cell densities are illustrative: real numbers vary a lot with season, rain and the bay&#x27;s health.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "bioluminescent-bay", "controls": [{"id": "density", "label": "Dinoflagellate density", "min": 0.1, "max": 2, "step": 0.05, "value": 1}, {"id": "paddle", "label": "Kayak speed", "min": 0, "max": 3, "step": 0.05, "value": 1}, {"id": "rain", "label": "Rain", "min": 0, "max": 6, "step": 0.1, "value": 0}, {"id": "moon", "label": "Moonlight (0 = Moon set)", "min": 0, "max": 1, "step": 0.05, "value": 0.6}], "tour": [{"text": "A calm night: the kayak leaves glowing swirls with every stroke.", "set": {"density": 1, "rain": 0, "moon": 0.6, "paddle": 1}}, {"text": "The Moon sets: the glow becomes far more vivid.", "set": {"moon": 0}}, {"text": "A school of fish bolts, drawing comets through the water.", "action": "school"}, {"text": "A tropical shower: every raindrop lights a tiny star.", "set": {"rain": 4}}, {"text": "After a heavy storm, cells are flushed out and the bay dims.", "set": {"rain": 0, "density": 0.2}}, {"text": "Recovery: the bay slowly brightens again.", "set": {"density": 1.2, "moon": 0.2}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Engine — Two bulges of water, dragged around the planet by the Moon and the Sun.</title>
+<meta name="description" content="A 3D Earth turns beneath an ocean shell stretched by the real Moon and Sun at this moment. Watch the two tidal bulges, see why spring and neap tides alternate every week, and read the tide at a site as it sweeps through high and low water.">
+<meta name="theme-color" content="#04101e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tide Engine — Two bulges of water, dragged around the planet by the Moon and the Sun.">
+<meta property="og:description" content="A 3D Earth turns beneath an ocean shell stretched by the real Moon and Sun at this moment. Watch the two tidal bulges, see why spring and neap tides alternate every week, and read the tide at a site as it sweeps through high and low water.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235fd4ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#04101e;--surface:#0a1a2e;--ink:#e8f2ff;--muted:#8fa6c2;--accent:#5fd4ff;--accent2:#ffd54a;--line:rgba(160,200,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:14px;--on-accent:#02131f}.hero h1 em,.chapter h3{color:#5fd4ff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tide Engine</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">The Moon&#x27;s pull on the oceans, live</span>
+<h1>Tide Engine</h1>
+<p class="tagline">Two bulges of water, dragged around the planet by the Moon and the Sun.</p>
+<p class="desc">A 3D Earth turns beneath an ocean shell stretched by the real Moon and Sun at this moment. Watch the two tidal bulges, see why spring and neap tides alternate every week, and read the tide at a site as it sweeps through high and low water.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Moon and Sun positioned for now</span><span class="chip">Ocean</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="The Earth seen from space with a translucent ocean shell stretched into two bright bulges, one toward the Moon at left and one on the far side" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Spring tide at full Moon · bulges exaggerated</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Earth, Moon and Sun</span><h2>Scroll through a month of tides</h2><p class="muted">The bright ocean shell shows where the equilibrium tide is high. The yellow pin is the site whose tide you&#x27;re reading. Each chapter changes the clock or the forces.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 2, &quot;sun&quot;: 1}, &quot;action&quot;: &quot;now&quot;}'>
+<span class="kicker">Chapter 1</span><h2>Right now</h2><p>The Moon and Sun are where they really are at this moment. The ocean shell bulges toward the Moon and, less obviously, directly away from it.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;sun&quot;: 0, &quot;speed&quot;: 1}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Why two bulges?</h2><p>The Moon pulls the near side of Earth harder than the centre, and the centre harder than the far side. Stretched by that difference, the ocean bulges on both sides, so most coasts get two high tides a day.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 4, &quot;sun&quot;: 0}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>The Earth turns underneath</h2><p>The bulges stay lined up with the Moon while the planet rotates through them. Because the Moon moves on in its orbit, the cycle repeats about every 24 hours 50 minutes, not 24.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;sun&quot;: 1, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;spring&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Spring tides</h2><p>At new and full Moon, the Sun&#x27;s smaller bulges line up with the Moon&#x27;s. High tides are higher and lows are lower. The name has nothing to do with the season.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;sun&quot;: 1, &quot;speed&quot;: 1}, &quot;action&quot;: &quot;neap&quot;}'>
+<span class="kicker">Chapter 5</span><h2>Neap tides</h2><p>A week later, at the quarter Moons, the Sun pulls at right angles and partly cancels the Moon. The tidal range shrinks.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;site&quot;: 0, &quot;speed&quot;: 3}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 6</span><h2>Fundy&#x27;s monster tides</h2><p>The Bay of Fundy&#x27;s basin sloshes back and forth about every 13 hours, close to the 12.4-hour lunar tide. That near-resonance amplifies a modest ocean tide into ranges of up to about 16 metres.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="The Earth seen from space with a translucent ocean shell stretched into two bright bulges, one toward the Moon at left and one on the far side"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">The stretch, not the pull</span><p class="big reveal" style="margin-top:18px">Tides come from the <em>difference</em> in gravity across the planet.</p></div><div class="text reveal"><p>If the Moon pulled every part of Earth equally, there would be no tides: the whole planet would simply fall toward it together. But gravity weakens with distance, so the side facing the Moon is pulled about 7% harder than the far side. That difference stretches the oceans along the Earth–Moon line.</p><p>The Sun is 27 million times more massive than the Moon but about 390 times farther away. Tidal forces fall off with the cube of distance, so the Sun&#x27;s tide is only about 46% as strong as the Moon&#x27;s.</p><p>Real tides are shaped by ocean basins. Water can&#x27;t race around the planet fast enough to keep up with the bulges, so tides swirl around points with no tide at all. Coasts like the Bay of Fundy resonate and get enormous ranges, while others, such as parts of the Mediterranean, get very little.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>12 h 25 min</strong><span>between successive high tides, on average</span></div><div class="stat"><strong>~54 cm</strong><span>range of the Moon&#x27;s equilibrium tide in the open ocean</span></div><div class="stat"><strong>46%</strong><span>strength of the solar tide relative to the lunar tide</span></div><div class="stat"><strong>up to ~16 m</strong><span>tidal range in the Bay of Fundy</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A planet-sized machine, with the Moon and Sun as its drivers.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Live sky</h3><p>Moon and Sun positions come from astronomical formulas for the current date and time.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Two bulges</h3><p>The ocean shell is shaped by the real tidal potential of both bodies, exaggerated to be visible.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Spring and neap</h3><p>Jump to the next spring or neap tide and see how the Sun helps or fights the Moon.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Read a coast</h3><p>Pick a site and watch its equilibrium tide rise and fall, with the time to the next high water.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run a month in minutes</h2><p>Speed up time, switch the Sun on and off, jump to spring and neap tides, and change the site.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Tide Engine</a>
+<p style="margin-top:16px;max-width:40ch">A 3D Earth turns beneath an ocean shell stretched by the real Moon and Sun at this moment. Watch the two tidal bulges, see why spring and neap tides alternate every week, and read the tide at a site as it sweeps through high and low water.</p>
+<p class="note" style="margin-top:18px">This is the equilibrium tide: the shape the ocean would take if water could respond instantly to the Moon and Sun. Real coastal tides are shaped by basins, coastlines and resonance (the Bay of Fundy&#x27;s 16 m range is resonance), so the site readout is not a local tide prediction. Bulges are exaggerated so they can be seen.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://oceanservice.noaa.gov/education/tutorial_tides/" rel="noopener">NOAA Ocean Service — Tides and Water Levels (tutorial)</a></li><li><a href="https://tidesandcurrents.noaa.gov/" rel="noopener">NOAA Tides &amp; Currents — official US tide predictions</a></li><li><a href="https://en.wikipedia.org/wiki/Tide" rel="noopener">Wikipedia — Tide</a></li><li><a href="https://en.wikipedia.org/wiki/Theory_of_tides" rel="noopener">Wikipedia — Theory of tides</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hummingbird/">← Hummingbird</a><a class="chip" href="../karman-street/">Kármán Street →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tide-engine", "controls": [{"id": "speed", "label": "Simulated hours per second", "min": 0, "max": 24, "step": 0.25, "value": 2}, {"id": "exag", "label": "Bulge exaggeration", "min": 0.2, "max": 3, "step": 0.05, "value": 1}, {"id": "sun", "label": "Include the Sun (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Now: Moon and Sun where they actually are.", "action": "now", "set": {"speed": 2, "sun": 1}}, {"text": "Spring tide: Sun and Moon line up, the bulges add.", "action": "spring", "set": {"speed": 1}}, {"text": "Neap tide: the Sun pulls at right angles and weakens the Moon's tide.", "action": "neap", "set": {"speed": 1}}, {"text": "A day passes in a few seconds: watch the site ride through two highs.", "set": {"speed": 6}}, {"text": "Switch site and compare.", "action": "site", "set": {"speed": 3}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orb Weaver — An engineering project finished before breakfast.</title>
+<meta name="description" content="Watch a garden orb weaver build its web in 3D, step by step, the way Araneus spiders really do it: bridge line, frame, radii, hub, a temporary scaffold spiral, then the sticky capture spiral. Then dew settles, a fly hits, and the whole web rings like a drum.">
+<meta name="theme-color" content="#0d1410">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orb Weaver — An engineering project finished before breakfast.">
+<meta property="og:description" content="Watch a garden orb weaver build its web in 3D, step by step, the way Araneus spiders really do it: bridge line, frame, radii, hub, a temporary scaffold spiral, then the sticky capture spiral. Then dew settles, a fly hits, and the whole web rings like a drum.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e8c26a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,500&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d1410;--surface:#141f19;--ink:#f1f3e6;--muted:#a5b0a0;--accent:#e8c26a;--accent2:#9fd3a8;--line:rgba(232,194,106,.16);--display:'Cormorant', Georgia, serif;--body:'Public Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.015em;--radius:14px;--on-accent:#141006;--tagline-font:'Cormorant', Georgia, serif}.hero h1{font-style:italic}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Orb Weaver</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">One spider, one morning, one web</span>
+<h1>Orb Weaver</h1>
+<p class="tagline">An engineering project finished before breakfast.</p>
+<p class="desc">Watch a garden orb weaver build its web in 3D, step by step, the way Araneus spiders really do it: bridge line, frame, radii, hub, a temporary scaffold spiral, then the sticky capture spiral. Then dew settles, a fly hits, and the whole web rings like a drum.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Web under construction</span><span class="chip">Living Systems</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A finished orb web glistening with glue droplets in morning light, with a brown garden spider at the hub" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Capture spiral complete · dew forming</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Follow the build</span><h2>Scroll, and the spider works</h2><p class="muted">Each chapter below jumps the simulation to a stage of construction. Keep scrolling and you&#x27;ll watch the whole engineering sequence, then see what the web is for.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: &quot;rebuild&quot;}'>
+<span class="kicker">Chapter 1</span><h2>A thread on the wind</h2><p>It starts with a single line. The spider lets silk stream out on the breeze until it snags on a twig across the gap. That bridge line is tightened and reinforced: everything else hangs from it.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 2.2}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Frame and spokes</h2><p>From the bridge, the spider drops a Y-shaped line, then walks around to build an outer frame. Next come the radii, laid one at a time and spaced so neighbouring angles stay roughly even.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 3}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 3</span><h2>A scaffold, not a trap</h2><p>Before any sticky silk, the spider lays a temporary spiral outward from the hub, wide and dry. It&#x27;s scaffolding: a walkway that holds the radii in place while the real trap goes in.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 0.7}, &quot;action&quot;: &quot;finish&quot;}'>
+<span class="kicker">Chapter 4</span><h2>The capture spiral</h2><p>Now the spider works inward from the edge, laying sticky capture silk in tight turns and cutting away the scaffold as it goes. The glue coating breaks up into evenly spaced droplets, like beads on a string.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;speed&quot;: 1}, &quot;action&quot;: &quot;prey&quot;}'>
+<span class="kicker">Chapter 5</span><h2>Waiting, listening</h2><p>Finished, the spider sits head-down at the hub. It barely sees; it reads the web through its legs. When an insect hits, vibrations race along the radii and tell it exactly where to run.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A finished orb web glistening with glue droplets in morning light, with a brown garden spider at the hub"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Why it matters</span><p class="big reveal" style="margin-top:18px">Spider silk is, weight for weight, <em>tougher than steel</em>, and spiders spin it at room temperature from water-based proteins.</p></div><div class="text reveal"><p>An orb web is a compromise between being invisible, catching fast insects and surviving them. The radii and frame use major ampullate silk, which is very strong and absorbs huge amounts of energy before breaking. The capture spiral uses flagelliform silk, which can stretch to two or three times its length.</p><p>Engineers study orb webs because they fail gracefully. Simulations and experiments suggest that a damaged web keeps working: the silk stiffens under high load, so a single broken thread doesn&#x27;t unravel the rest.</p><p>Many orb weavers eat their web every day and rebuild it, recycling the silk proteins. In a garden, look for them in early morning, when dew makes every thread visible.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~2–3×</strong><span>how far capture silk can stretch before breaking</span></div><div class="stat"><strong>30–60 min</strong><span>typical time to build a complete orb web</span></div><div class="stat"><strong>7</strong><span>silk glands some orb weavers use for different jobs</span></div><div class="stat"><strong>Daily</strong><span>many species eat and rebuild their web</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What the 3D web shows</h2></div><p>Every stage of a real orb web, compressed from about half an hour into a minute.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Seven stages</h3><p>Bridge, frame, radii, hub, temporary spiral, capture spiral and waiting, each drawn in the order spiders use.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Two kinds of silk</h3><p>Strong, dry dragline silk for structure, and stretchy silk coated with glue for the capture spiral.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Glue droplets</h3><p>Thousands of tiny droplets bead along the capture spiral and catch the light, just like the real thing.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Prey alert</h3><p>Drop a fly onto the web and watch the ripple spread through the threads as the spider runs to it.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Build your own web</h2><p>Change the number of radii and spiral spacing, add dew and breeze, and throw insects at it.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Orb Weaver</a>
+<p style="margin-top:16px;max-width:40ch">Watch a garden orb weaver build its web in 3D, step by step, the way Araneus spiders really do it: bridge line, frame, radii, hub, a temporary scaffold spiral, then the sticky capture spiral. Then dew settles, a fly hits, and the whole web rings like a drum.</p>
+<p class="note" style="margin-top:18px">The construction order follows published studies of orb-weaving spiders. The geometry is generated, and the timing is compressed: a real spider takes roughly 30–60 minutes. Silk lengths are scaled to the model.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Spider_web" rel="noopener">Wikipedia — Spider web (orb webs and construction)</a></li><li><a href="https://en.wikipedia.org/wiki/Spider_silk" rel="noopener">Wikipedia — Spider silk</a></li><li><a href="https://doi.org/10.1038/nature10739" rel="noopener">Cranford, S. W. et al. (2012), Nonlinear material behaviour of spider silk yields robust webs, Nature</a></li><li><a href="https://en.wikipedia.org/wiki/Araneus_diadematus" rel="noopener">Wikipedia — Araneus diadematus (European garden spider)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../shadow-zone/">← Shadow Zone</a><a class="chip" href="../bioluminescent-bay/">Bioluminescent Bay →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "orb-weaver", "controls": [{"id": "radii", "label": "Radii", "min": 12, "max": 48, "step": 1, "value": 30}, {"id": "spacing", "label": "Capture-spiral spacing", "min": 0.12, "max": 0.5, "step": 0.01, "value": 0.22}, {"id": "speed", "label": "Build speed", "min": 0.2, "max": 5, "step": 0.1, "value": 1.4, "unit": "\u00d7"}, {"id": "dew", "label": "Morning dew", "min": 0, "max": 1, "step": 0.05, "value": 0.8}, {"id": "breeze", "label": "Breeze", "min": 0, "max": 2, "step": 0.05, "value": 0.6}], "tour": [{"text": "A new web begins with the bridge line and frame.", "action": "rebuild", "set": {"speed": 2.5, "radii": 30}}, {"text": "Radii go in one by one, like the spokes of a wheel.", "set": {"speed": 2.5}}, {"text": "The capture spiral: sticky silk laid inward while the scaffold is removed.", "action": "finish", "set": {"speed": 1.2}}, {"text": "A fly hits the web. The ripple tells the spider where.", "action": "prey"}, {"text": "Fewer radii and a wider spiral: a web for bigger prey.", "set": {"radii": 18, "spacing": 0.4, "speed": 3}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

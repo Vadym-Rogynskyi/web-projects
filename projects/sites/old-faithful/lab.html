@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Faithful — Lab</title>
+<meta name="description" content="The interactive lab for Old Faithful: See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.">
+<meta name="theme-color" content="#f2ebe0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Old Faithful — Lab">
+<meta property="og:description" content="The interactive lab for Old Faithful: See inside Old Faithful&#x27;s plumbing in 3D as superheated water creeps toward its boiling point, splashes in preplay, then erupts up to 56 metres high. The simulation forecasts each next eruption with the same rule Yellowstone&#x27;s rangers use: longer eruptions mean longer waits.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d5622b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f2ebe0;--surface:#fffaf2;--ink:#2b2219;--muted:#7a6c5c;--accent:#d5622b;--accent2:#2f6f8f;--line:rgba(43,34,25,.14);--display:'Alfa Slab One', Georgia, serif;--body:'Rubik', system-ui, sans-serif;--display-weight:400;--display-tracking:-.01em;--radius:12px;--on-accent:#fff8f0;--grain:.06}.hero h1{color:#2f6f8f}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Old Faithful</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Old Faithful erupting a white column of water and steam above a pale sinter mound, with a cutaway showing the hot water column underground — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Geyser cycle running</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Old Faithful</h1><p class="intro">Control how fast simulated time passes and the wind across the basin. Trigger an eruption whenever you like. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-speed">Simulated minutes per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="8" step="0.1" value="2"></div><div class="ctl"><label for="c-wind">Wind<output for="c-wind"></output></label><input type="range" id="c-wind" min="-3" max="3" step="0.1" value="0.8"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="erupt">Erupt now</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Watch &#x27;Last duration&#x27;: short eruptions predict a ~65-minute wait, long ones ~92 minutes.</p>
+<p class="note">Eruption statistics and the prediction rule follow National Park Service descriptions. The plumbing shape is simplified, time is compressed (1 second ≈ 1 minute at normal speed), and the temperatures are a model built on real boiling-point physics.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "old-faithful", "controls": [{"id": "speed", "label": "Simulated minutes per second", "min": 0.2, "max": 8, "step": 0.1, "value": 2}, {"id": "wind", "label": "Wind", "min": -3, "max": 3, "step": 0.1, "value": 0.8}], "tour": [{"text": "Refill and heating: the column climbs and warms toward boiling.", "set": {"speed": 5, "wind": 0.5}}, {"text": "Eruption! Superheated water flashes to steam.", "action": "erupt", "set": {"speed": 0.6}}, {"text": "A stronger wind bends the plume and carries the steam away.", "set": {"wind": 2.5}}, {"text": "The forecast updates from the eruption's length.", "set": {"speed": 4, "wind": 0.5}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

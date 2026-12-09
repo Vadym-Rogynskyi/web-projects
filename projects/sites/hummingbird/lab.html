@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hummingbird — Lab</title>
+<meta name="description" content="The interactive lab for Hummingbird: A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hummingbird — Lab">
+<meta property="og:description" content="The interactive lab for Hummingbird: A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c4102c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4f1e8;--surface:#ffffff;--ink:#16241b;--muted:#5f6d61;--accent:#c4102c;--accent2:#2f8f4a;--line:rgba(22,36,27,.14);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.035em;--radius:4px;--on-accent:#fff6f6;--grain:.05;--tagline-font:'Young Serif', Georgia, serif}.ed-title{color:#2f8f4a}.ed-title::after{content:'.';color:#c4102c}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hummingbird</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A ruby-throated hummingbird with an iridescent green back and red throat hovering at a red trumpet flower, golden traces showing the figure-eight wingtip path — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Hovering now</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Hummingbird</h1><p class="intro">Control slow motion, wingbeat frequency and feeding activity. Turn wingtip traces on or off. Drag to orbit around the bird.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-slow">Playback speed (1 = real time)<output for="c-slow"></output></label><input type="range" id="c-slow" min="0.005" max="1" step="0.005" value="0.01"></div><div class="ctl"><label for="c-freq">Wingbeat frequency<output for="c-freq"></output></label><input type="range" id="c-freq" min="20" max="80" step="1" value="53"></div><div class="ctl"><label for="c-activity">Feeding activity<output for="c-activity"></output></label><input type="range" id="c-activity" min="0.2" max="2" step="0.05" value="1"></div><div class="ctl"><label for="c-trails">Wingtip traces (0/1)<output for="c-trails"></output></label><input type="range" id="c-trails" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="next">Next flower</button><button class="btn btn-ghost" data-action="clear">Clear traces</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">At 1/200 speed, one wingbeat takes almost four seconds.</p>
+<p class="note">The bird and its wing motion are a simplified 3D model based on published hummingbird flight studies. The lift split (about 75% downstroke, 25% upstroke) was measured in rufous hummingbirds and is shown here as typical of hovering hummingbirds.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "hummingbird", "controls": [{"id": "slow", "label": "Playback speed (1 = real time)", "min": 0.005, "max": 1, "step": 0.005, "value": 0.01}, {"id": "freq", "label": "Wingbeat frequency", "min": 20, "max": 80, "step": 1, "value": 53, "unit": "Hz"}, {"id": "activity", "label": "Feeding activity", "min": 0.2, "max": 2, "step": 0.05, "value": 1}, {"id": "trails", "label": "Wingtip traces (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Hovering at 1/100 speed: each wingtip draws a figure-eight.", "set": {"slow": 0.01, "trails": 1}}, {"text": "At 1/200 speed you can see the wing flip over at each reversal.", "set": {"slow": 0.005}}, {"text": "Real time: just a blur, about 53 beats every second.", "set": {"slow": 1, "trails": 0}}, {"text": "Off to the next flower.", "action": "next", "set": {"slow": 0.02, "trails": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

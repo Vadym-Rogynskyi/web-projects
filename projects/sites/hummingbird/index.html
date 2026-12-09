@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hummingbird — Fifty wingbeats a second, slowed down until you can count them.</title>
+<meta name="description" content="A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hummingbird — Fifty wingbeats a second, slowed down until you can count them.">
+<meta property="og:description" content="A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c4102c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4f1e8;--surface:#ffffff;--ink:#16241b;--muted:#5f6d61;--accent:#c4102c;--accent2:#2f8f4a;--line:rgba(22,36,27,.14);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.035em;--radius:4px;--on-accent:#fff6f6;--grain:.05;--tagline-font:'Young Serif', Georgia, serif}.ed-title{color:#2f8f4a}.ed-title::after{content:'.';color:#c4102c}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hummingbird</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Ruby-throated · Archilochus colubris</span><span class="chip"><span class="dot"></span>Hovering now</span><span class="chip">Living Systems</span></div>
+<h1 class="ed-title">Hummingbird</h1>
+<div class="ed-deck"><p class="tagline">Fifty wingbeats a second, slowed down until you can count them.</p><p class="desc">A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A ruby-throated hummingbird with an iridescent green back and red throat hovering at a red trumpet flower, golden traces showing the figure-eight wingtip path" fetchpriority="high"><figcaption class="wrap">1/100 speed · wingtip traces</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Slow motion</b>From real time down to 1/200 speed, so a 53 Hz wingbeat stretches across several seconds.</li><li><b>Wingtip traces</b>Golden trails reveal the figure-eight path each wingtip sweeps while hovering.</li><li><b>Two-way lift</b>The readout shows which stroke the wing is in and how much lift each one contributes.</li><li><b>Feeding rounds</b>The bird hovers at each flower, then darts to the next, automatically.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Built for hovering</span><h2>Insects hover. Birds mostly don&#x27;t. Hummingbirds took the <em>insect&#x27;s trick</em> and made it work at bird scale.</h2>
+<div class="ed-cols"><p>Most birds fly by flapping their wings down and forward to generate lift, then fold them on the way up. Hummingbirds keep their wings almost straight and swivel them at the shoulder, sweeping forward and back in a near-horizontal plane, like a helicopter rotor that reverses direction every half-beat.</p><p>On each backstroke the wing turns upside down so its leading edge still leads. That lets it generate lift on the upstroke too. A 2005 study of rufous hummingbirds found the downstroke gives about 75% of the weight support and the upstroke about 25%. Insects split it nearly 50:50.</p><p>Ruby-throated hummingbirds weigh about 3 grams, less than a US penny. Yet each autumn many fly non-stop across the Gulf of Mexico, roughly 800 km, after nearly doubling their body weight with fat.</p></div>
+<blockquote class="pull reveal">A hummingbird&#x27;s wing doesn&#x27;t flap up and down. It sweeps forward and back, and turns upside down on the way back.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A ruby-throated hummingbird with an iridescent green back and red throat hovering at a red trumpet flower, golden traces showing the figure-eight wingtip path"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">In slow motion</span><h3>Watch the figure-eight</h3><p class="muted" style="margin:0">The golden lines trace each wingtip. Slow it down further in the lab to see the wing twist over between strokes.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~53 Hz</strong><span>wingbeat of a ruby-throated hummingbird hovering</span></div><div class="stat"><strong>~1,200</strong><span>heartbeats per minute at peak activity</span></div><div class="stat"><strong>~3 g</strong><span>typical body mass</span></div><div class="stat"><strong>~800 km</strong><span>non-stop crossing of the Gulf of Mexico</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model flies</h2></div><p>The wing motion is built from three oscillations at the wingbeat frequency.</p></div><div class="steps"><div class="step reveal"><h3>Sweep</h3><p>Each wing rotates forward and back at the shoulder. That&#x27;s the main stroke.</p></div><div class="step reveal"><h3>Heave</h3><p>A small up-and-down motion at twice the stroke frequency turns the path into a figure-eight.</p></div><div class="step reveal"><h3>Flip</h3><p>The wing pitches over at each reversal, so its upper surface faces down on the upstroke.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Slow it to 1/200 speed</h2><p>Change wingbeat frequency, playback speed and how busily the bird feeds.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hummingbird</a>
+<p style="margin-top:16px;max-width:40ch">A ruby-throated hummingbird hovers, feeds and darts between flowers in 3D. Slow time by up to 200× and trace its wingtips: they draw a figure-eight, because the wing flips over on every upstroke so the bird makes lift in both directions.</p>
+<p class="note" style="margin-top:18px">The bird and its wing motion are a simplified 3D model based on published hummingbird flight studies. The lift split (about 75% downstroke, 25% upstroke) was measured in rufous hummingbirds and is shown here as typical of hovering hummingbirds.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1038/nature03647" rel="noopener">Warrick, D. R., Tobalske, B. W. &amp; Powers, D. R. (2005), Aerodynamics of the hovering hummingbird, Nature</a></li><li><a href="https://www.allaboutbirds.org/guide/Ruby-throated_Hummingbird" rel="noopener">Cornell Lab of Ornithology — Ruby-throated Hummingbird (All About Birds)</a></li><li><a href="https://en.wikipedia.org/wiki/Hummingbird" rel="noopener">Wikipedia — Hummingbird</a></li><li><a href="https://en.wikipedia.org/wiki/Ruby-throated_hummingbird" rel="noopener">Wikipedia — Ruby-throated hummingbird</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../barchan/">← Barchan</a><a class="chip" href="../tide-engine/">Tide Engine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hummingbird", "controls": [{"id": "slow", "label": "Playback speed (1 = real time)", "min": 0.005, "max": 1, "step": 0.005, "value": 0.01}, {"id": "freq", "label": "Wingbeat frequency", "min": 20, "max": 80, "step": 1, "value": 53, "unit": "Hz"}, {"id": "activity", "label": "Feeding activity", "min": 0.2, "max": 2, "step": 0.05, "value": 1}, {"id": "trails", "label": "Wingtip traces (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Hovering at 1/100 speed: each wingtip draws a figure-eight.", "set": {"slow": 0.01, "trails": 1}}, {"text": "At 1/200 speed you can see the wing flip over at each reversal.", "set": {"slow": 0.005}}, {"text": "Real time: just a blur, about 53 beats every second.", "set": {"slow": 1, "trails": 0}}, {"text": "Off to the next flower.", "action": "next", "set": {"slow": 0.02, "trails": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barchan — Wind, sand, and the shape that crosses deserts.</title>
+<meta name="description" content="Grains of sand hop downwind, tumble down slip faces and hide in each other&#x27;s wind shadows, and out of that chaos crescent-shaped barchan dunes appear and march across a 3D desert. A classic physics model, running live.">
+<meta name="theme-color" content="#f6ecdc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barchan — Wind, sand, and the shape that crosses deserts.">
+<meta property="og:description" content="Grains of sand hop downwind, tumble down slip faces and hide in each other&#x27;s wind shadows, and out of that chaos crescent-shaped barchan dunes appear and march across a 3D desert. A classic physics model, running live.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b5531c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;0,900;1,700&family=Source+Sans+3:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f6ecdc;--surface:#fff8ec;--ink:#2a1a0c;--muted:#7d6448;--accent:#b5531c;--accent2:#2a1a0c;--line:rgba(42,26,12,.16);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:900;--display-tracking:-.045em;--radius:2px;--on-accent:#fff6ea;--grain:.09;--tagline-font:'Playfair Display', Georgia, serif}.ed-title{text-transform:uppercase}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Barchan</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Dunes that walk</span><span class="chip"><span class="dot"></span>Sand moving now</span><span class="chip">Earth &amp; Deep Time</span></div>
+<h1 class="ed-title">Barchan</h1>
+<div class="ed-deck"><p class="tagline">Wind, sand, and the shape that crosses deserts.</p><p class="desc">Grains of sand hop downwind, tumble down slip faces and hide in each other&#x27;s wind shadows, and out of that chaos crescent-shaped barchan dunes appear and march across a 3D desert. A classic physics model, running live.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A sunlit 3D desert of tan sand with crescent dunes and sharp slip faces casting shadows, wind streaks blowing across it" fetchpriority="high"><figcaption class="wrap">Sparse sand · steady wind</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Saltation</b>Sand moves in hops. A slab is lifted and carried a few cells downwind before landing.</li><li><b>Sticky sand</b>Grains landing on sand are more likely to stay than grains hitting bare ground, so sand gathers sand.</li><li><b>Wind shadows</b>Behind a dune crest the wind can&#x27;t lift grains, so everything there stays put.</li><li><b>Avalanches</b>Slopes steeper than about 34° collapse, forming the steep slip face on the downwind side.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Ralph Bagnold&#x27;s deserts</span><h2>A barchan&#x27;s horns point the way the wind blows, and <em>small dunes outrun big ones</em>.</h2>
+<div class="ed-cols"><p>In the 1930s, British army officer Ralph Bagnold drove Model A Fords deep into the Libyan desert and came home with questions about how sand moves. His 1941 book, The Physics of Blown Sand and Desert Dunes, is still cited by physicists today.</p><p>Barchans form where wind blows mostly from one direction across hard ground with a limited supply of sand. Sand is blown up the gentle windward slope and spills over the crest into the steep slip face, so the whole dune creeps forward. The horns move faster than the centre because they&#x27;re lower, which bends the dune into a crescent.</p><p>Because a smaller dune has less sand to move, it travels faster. Small barchans catch up with big ones, collide, and sometimes pass straight through them as a new small dune emerges on the far side, behaving almost like solitary waves.</p></div>
+<blockquote class="pull reveal">A barchan is not a pile of sand. It&#x27;s a wave of sand: the grains move on, the shape stays.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A sunlit 3D desert of tan sand with crescent dunes and sharp slip faces casting shadows, wind streaks blowing across it"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live desert</span><h3>Grain by grain, the dunes appear</h3><p class="muted" style="margin:0">Tens of thousands of sand slabs hop downwind every second. Watch random heaps organise into crescents with their horns pointing downwind.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>~34°</strong><span>angle of repose of dry sand: the slip face</span></div><div class="stat"><strong>up to tens of m/yr</strong><span>migration speed of small barchans</span></div><div class="stat"><strong>1941</strong><span>Bagnold publishes The Physics of Blown Sand</span></div><div class="stat"><strong>Mars</strong><span>barchans also march across the Red Planet</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>Werner&#x27;s slab model</h2></div><p>Bas Werner&#x27;s 1995 model turns sand transport into a handful of rules on a grid.</p></div><div class="steps"><div class="step reveal"><h3>Pick up</h3><p>A random cell with sand, not in a wind shadow, loses one slab.</p></div><div class="step reveal"><h3>Hop</h3><p>The slab jumps downwind by a fixed length, then lands with a probability that&#x27;s higher on sand than on bare rock.</p></div><div class="step reveal"><h3>Settle</h3><p>If any slope gets too steep, slabs tumble downhill until it&#x27;s stable again.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Change the desert</h2><p>Add more sand and watch barchans merge into long transverse ridges. Strengthen the wind and the dunes spread out.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Barchan</a>
+<p style="margin-top:16px;max-width:40ch">Grains of sand hop downwind, tumble down slip faces and hide in each other&#x27;s wind shadows, and out of that chaos crescent-shaped barchan dunes appear and march across a 3D desert. A classic physics model, running live.</p>
+<p class="note" style="margin-top:18px">The desert runs on Werner&#x27;s 1995 cellular slab model, which reproduces real dune shapes but not real timescales or exact sizes. Heights are scaled for the view, and real dunes take years to form and migrate.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Barchan" rel="noopener">Wikipedia — Barchan</a></li><li><a href="https://en.wikipedia.org/wiki/Dune" rel="noopener">Wikipedia — Dune</a></li><li><a href="https://www.uahirise.org/" rel="noopener">HiRISE (University of Arizona) — Mars Reconnaissance Orbiter images</a></li><li><a href="https://en.wikipedia.org/wiki/Ralph_Bagnold" rel="noopener">Wikipedia — Ralph Bagnold</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hurricane/">← Hurricane</a><a class="chip" href="../hummingbird/">Hummingbird →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "barchan", "controls": [{"id": "sand", "label": "Sand supply (slabs per cell)", "min": 0.2, "max": 3, "step": 0.05, "value": 0.9}, {"id": "wind", "label": "Wind (hop length)", "min": 1, "max": 6, "step": 1, "value": 3, "unit": "cells"}, {"id": "bare", "label": "Deposition on bare ground", "min": 0.1, "max": 1.2, "step": 0.05, "value": 0.4}, {"id": "speed", "label": "Simulation speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "\u00d7"}], "tour": [{"text": "Patchy sand on bare rock: the wind starts sorting it.", "action": "reset", "set": {"sand": 0.6, "wind": 3, "bare": 0.4}}, {"text": "A sandstorm speeds things up: crescents emerge.", "action": "storm"}, {"text": "More sand: dunes link up into barchanoid ridges.", "set": {"sand": 2.2}}, {"text": "Back to sparse sand for classic barchans.", "action": "reset", "set": {"sand": 0.5}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
