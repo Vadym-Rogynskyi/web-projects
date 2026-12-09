@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance — Shake a spring at just the right rhythm and tiny pushes build into huge motion.</title>
+<meta name="description" content="A mass hangs on a spring from a shaking platform. Drive it slowly and it follows; at its natural frequency it swings wildly; faster still it barely moves. A live resonance curve shows where you are.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resonance — Shake a spring at just the right rhythm and tiny pushes build into huge motion.">
+<meta property="og:description" content="A mass hangs on a spring from a shaking platform. Drive it slowly and it follows; at its natural frequency it swings wildly; faster still it barely moves. A live resonance curve shows where you are.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#ff7a4a;--accent2:#ffb454;--line:rgba(255,180,120,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Resonance</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Small pushes, big swings</span>
+<h1>Resonance</h1>
+<p class="tagline">Shake a spring at just the right rhythm and tiny pushes build into huge motion.</p>
+<p class="desc">A mass hangs on a spring from a shaking platform. Drive it slowly and it follows; at its natural frequency it swings wildly; faster still it barely moves. A live resonance curve shows where you are.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Driven oscillator</span><span class="chip">Physics &amp; Matter</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A metal shaker at top, a coiled spring and an orange block below, with a glowing graph showing a sharp peak and a pink dot near it" fetchpriority="high"><figcaption class="chip">Near resonance</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A metal shaker at top, a coiled spring and an orange block below, with a glowing graph showing a sharp peak and a pink dot near it — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>ω₀ = √(k/m)</strong><span>natural frequency</span></div><div class="tile t-stat reveal"><strong>Q</strong><span>quality factor: sharpness</span></div><div class="tile t-stat reveal"><strong>90°</strong><span>phase lag at resonance</span></div><div class="tile t-stat reveal"><strong>2000</strong><span>Millennium Bridge wobble</span></div>
+<div class="tile t-story reveal"><span class="kicker">Bridges, glasses and swings</span><p class="big">Resonance can <em>build or break.</em></p><p>Push a child on a swing at the right moment and each push adds up. The same physics lets a singer shatter a wine glass and a radio pick one station out of many.</p><p>In 1850 the Angers Bridge in France collapsed as soldiers marched across in a storm. In 2000 London&#x27;s Millennium Bridge swayed as walkers fell into step with it and had to be fitted with dampers.</p><p>Engineers design structures to avoid driving at natural frequencies or to damp them.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Shake</b><span>The top moves back and forth.</span></li><li><b>Store</b><span>Energy builds in the spring.</span></li><li><b>Peak</b><span>Matched timing gives the biggest swing.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Natural frequency</h3><p>Every spring-mass system has one.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Resonance peak</h3><p>Response explodes when matched.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Damping</h3><p>Controls the height and width.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Phase lag</h3><p>The mass falls behind by 90° at resonance.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Find the rhythm</h3><p>Tune the drive frequency.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Resonance</a>
+<p style="margin-top:16px;max-width:40ch">A mass hangs on a spring from a shaking platform. Drive it slowly and it follows; at its natural frequency it swings wildly; faster still it barely moves. A live resonance curve shows where you are.</p>
+<p class="note" style="margin-top:18px">The equation of motion is solved exactly for a linear spring with damping proportional to speed. Displacements are scaled for display.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Resonance" rel="noopener">Wikipedia — Resonance</a></li><li><a href="https://en.wikipedia.org/wiki/Harmonic_oscillator#Driven_harmonic_oscillators" rel="noopener">Wikipedia — Harmonic oscillator (driven)</a></li><li><a href="https://en.wikipedia.org/wiki/Millennium_Bridge,_London" rel="noopener">Wikipedia — Millennium Bridge</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../foucault-pendulum/">← Foucault Pendulum</a><a class="chip" href="../ideal-gas/">Ideal Gas →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "resonance", "controls": [{"id": "drive", "label": "Drive frequency \u03c9/\u03c9\u2080", "min": 0.1, "max": 2.5, "step": 0.01, "value": 0.9}, {"id": "damp", "label": "Damping", "min": 0.02, "max": 1, "step": 0.01, "value": 0.1}, {"id": "force", "label": "Drive strength", "min": 0.2, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "Close to resonance.", "set": {"drive": 0.9, "damp": 0.1}}, {"text": "Exactly on resonance.", "action": "tune"}, {"text": "Slow: it just follows.", "action": "low"}, {"text": "Heavy damping flattens the peak.", "set": {"damp": 0.8, "drive": 1}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

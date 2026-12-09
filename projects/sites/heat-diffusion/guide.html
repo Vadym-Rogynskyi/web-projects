@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Diffusion — Guide</title>
+<meta name="description" content="How temperature evens out.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heat Diffusion — Guide">
+<meta property="og:description" content="How temperature evens out.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#ffb454;--accent2:#5f9fff;--line:rgba(255,180,120,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}.glass{background:color-mix(in srgb,#140a06 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Heat Diffusion</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>The heat equation</h1><p>How temperature evens out.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A square plate shown as a 3D surface with glowing orange peaks and a blue dip, spreading out" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">The equation</a><a href="#s1">Diffusivity</a><a href="#s2">Time scale</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">The equation</h2><p>∂T/∂t = α∇²T. The Laplacian ∇²T measures how a point differs from its surroundings.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Diffusivity</h2><p>α = k/(ρc): conductivity divided by heat capacity per volume. Metals have high α; insulators low.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Time scale</h2><p>Heat spreads a distance L in a time of about L²/α. Double the distance takes four times as long.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Diffusivity</dt><dd>How fast temperature spreads.</dd></div><div class="surface"><dt>Conductivity</dt><dd>How well a material conducts heat.</dd></div><div class="surface"><dt>Laplacian</dt><dd>Sum of second derivatives.</dd></div><div class="surface"><dt>Boundary condition</dt><dd>What happens at the edges.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do sharp spots fade fastest?</summary><p>Large curvature means large flow.</p></details><details><summary>Is it the same as convection?</summary><p>No: there is no bulk motion here.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Heat_equation" rel="noopener">Wikipedia — Heat equation</a></li><li><a href="https://en.wikipedia.org/wiki/Thermal_diffusivity" rel="noopener">Wikipedia — Thermal diffusivity</a></li><li><a href="https://en.wikipedia.org/wiki/Joseph_Fourier" rel="noopener">Wikipedia — Joseph Fourier</a></li></ul><p class="note">The two-dimensional heat equation is solved with an explicit finite-difference method. Time runs faster for slow materials so you can see them change; the elapsed real time is reported.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Heat Diffusion</a>
+<p style="margin-top:16px;max-width:40ch">A metal plate with hot and cold spots, shown as a glowing landscape where height is temperature. Choose copper, aluminium, steel or glass and see how fast each spreads heat.</p>
+<p class="note" style="margin-top:18px">The two-dimensional heat equation is solved with an explicit finite-difference method. Time runs faster for slow materials so you can see them change; the elapsed real time is reported.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Heat_equation" rel="noopener">Wikipedia — Heat equation</a></li><li><a href="https://en.wikipedia.org/wiki/Thermal_diffusivity" rel="noopener">Wikipedia — Thermal diffusivity</a></li><li><a href="https://en.wikipedia.org/wiki/Joseph_Fourier" rel="noopener">Wikipedia — Joseph Fourier</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../ideal-gas/">← Ideal Gas</a><a class="chip" href="../electric-field/">Electric Field →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "heat-diffusion", "controls": [{"id": "mat", "label": "Material (0 Cu, 1 Al, 2 steel, 3 glass)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "edges", "label": "Cold edges (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Copper spreads heat fast.", "set": {"mat": 0}, "action": "reset"}, {"text": "Add a hot spot.", "action": "hot"}, {"text": "Glass: the same pattern takes far longer.", "set": {"mat": 3}, "action": "reset"}, {"text": "Cold edges drain the heat.", "set": {"edges": 1, "mat": 0}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doppler Effect — Lab</title>
+<meta name="description" content="The interactive lab for Doppler Effect: A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doppler Effect — Lab">
+<meta property="og:description" content="The interactive lab for Doppler Effect: A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffb454;--accent2:#5fd0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Doppler Effect</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Rings of light spreading from a moving orange ball, bunched together ahead of it and spread apart behind, with a blue figure ahead and a pink figure behind — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Moving source</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Doppler Effect</h1><p class="intro">Set the source speed and how often it emits waves. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-mach">Speed (fraction of wave speed)<output for="c-mach"></output></label><input type="range" id="c-mach" min="0" max="0.95" step="0.01" value="0.5"></div><div class="ctl"><label for="c-freq">Waves per second<output for="c-freq"></output></label><input type="range" id="c-freq" min="0.3" max="3" step="0.05" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="still">Stand still</button><button class="btn btn-ghost" data-action="car">Car speed</button><button class="btn btn-ghost" data-action="fast">Near the speed of sound</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">At 90% of the wave speed the rings almost pile up into a shock wave.</p>
+<p class="note">Waves spread in a flat plane at a fixed speed; the medium is still and the source moves in a straight line. Frequencies use the classic formula for a moving source and a still listener.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "doppler-effect", "controls": [{"id": "mach", "label": "Speed (fraction of wave speed)", "min": 0, "max": 0.95, "step": 0.01, "value": 0.5}, {"id": "freq", "label": "Waves per second", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Halfway to the wave speed.", "set": {"mach": 0.5}}, {"text": "Standing still: perfect circles.", "action": "still"}, {"text": "A car: a gentle shift.", "action": "car"}, {"text": "Almost Mach 1.", "action": "fast"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

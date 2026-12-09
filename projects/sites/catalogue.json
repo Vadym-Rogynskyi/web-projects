@@ -888,5 +888,105 @@
   "kicker": "Radioactive decay",
   "accent": "#7dff8a",
   "accent2": "#fff2a8"
+ },
+ {
+  "slug": "doppler-effect",
+  "name": "Doppler Effect",
+  "tagline": "Why a passing siren drops in pitch the moment it goes by.",
+  "description": "A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.",
+  "category": "Physics & Matter",
+  "kicker": "Moving sound",
+  "accent": "#ffb454",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "standing-waves",
+  "name": "Standing Waves",
+  "tagline": "A guitar string can only sing in whole numbers of half-waves.",
+  "description": "A golden string vibrates between two bridges. Pick a harmonic and watch nodes stay perfectly still while two travelling waves pass through each other. Or pluck it and see thirty harmonics combine into one moving kink.",
+  "category": "Physics & Matter",
+  "kicker": "Music of a string",
+  "accent": "#ffd27a",
+  "accent2": "#ff5c8a"
+ },
+ {
+  "slug": "lens-optics",
+  "name": "Lens Optics",
+  "tagline": "Three rays and one equation explain cameras, projectors and magnifying glasses.",
+  "description": "A glass lens sits on an optical bench with a green arrow as the object. Three principal rays show where the image forms: real and upside down far from the lens, virtual and magnified close to it.",
+  "category": "Sky & Light",
+  "kicker": "Bending light",
+  "accent": "#7fff9a",
+  "accent2": "#ff7a9a"
+ },
+ {
+  "slug": "fiber-optics",
+  "name": "Fiber Optics",
+  "tagline": "The internet runs on light bouncing billions of times down threads of glass.",
+  "description": "Laser light enters a glass fiber and zig-zags along its core, trapped by total internal reflection. Widen the launch angle and some rays escape through the walls. Replace the cladding with air and see more light stay inside.",
+  "category": "Sky & Light",
+  "kicker": "Light in a pipe",
+  "accent": "#ff5a7a",
+  "accent2": "#ffb454"
+ },
+ {
+  "slug": "coriolis",
+  "name": "Coriolis Effect",
+  "tagline": "A ball rolled straight across a merry-go-round seems to curve.",
+  "description": "Roll a ball from the centre of a spinning disc. From above it travels in a straight line; to a child riding the disc it curves away. Switch views to see both at once.",
+  "category": "Earth & Deep Time",
+  "kicker": "Spinning frames",
+  "accent": "#ff5c8a",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "foucault-pendulum",
+  "name": "Foucault Pendulum",
+  "tagline": "A pendulum keeps its swing while the floor turns beneath it.",
+  "description": "A brass bob swings over a ring of pins. Hour by hour the swing plane seems to rotate, knocking pins over: proof of Earth's rotation. Change the latitude from pole to equator and watch the rate change.",
+  "category": "Earth & Deep Time",
+  "kicker": "Proof that Earth turns",
+  "accent": "#d4a44a",
+  "accent2": "#ff7a4a"
+ },
+ {
+  "slug": "resonance",
+  "name": "Resonance",
+  "tagline": "Shake a spring at just the right rhythm and tiny pushes build into huge motion.",
+  "description": "A mass hangs on a spring from a shaking platform. Drive it slowly and it follows; at its natural frequency it swings wildly; faster still it barely moves. A live resonance curve shows where you are.",
+  "category": "Physics & Matter",
+  "kicker": "Small pushes, big swings",
+  "accent": "#ff7a4a",
+  "accent2": "#ffb454"
+ },
+ {
+  "slug": "ideal-gas",
+  "name": "Ideal Gas",
+  "tagline": "Pressure is nothing but molecules hitting a wall, again and again.",
+  "description": "Hundreds of molecules bounce inside a glass cylinder under a heavy piston. Heat them and they speed up; squeeze them and they hit more often. The measured pressure tracks the ideal gas law.",
+  "category": "Physics & Matter",
+  "kicker": "PV = nRT",
+  "accent": "#ff7a4a",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "heat-diffusion",
+  "name": "Heat Diffusion",
+  "tagline": "Hot spots spread, soften and fade: the most universal equation in physics.",
+  "description": "A metal plate with hot and cold spots, shown as a glowing landscape where height is temperature. Choose copper, aluminium, steel or glass and see how fast each spreads heat.",
+  "category": "Physics & Matter",
+  "kicker": "The heat equation",
+  "accent": "#ffb454",
+  "accent2": "#5f9fff"
+ },
+ {
+  "slug": "electric-field",
+  "name": "Electric Field",
+  "tagline": "Invisible lines run from every positive charge to every negative one.",
+  "description": "Glowing field lines leap between charged spheres in 3D. Choose a dipole, two like charges or a quadrupole, change the charge ratio and see the field reshape itself.",
+  "category": "Physics & Matter",
+  "kicker": "Lines of force",
+  "accent": "#ff5a4a",
+  "accent2": "#4a8aff"
  }
 ]

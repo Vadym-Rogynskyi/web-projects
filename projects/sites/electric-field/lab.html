@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Field — Lab</title>
+<meta name="description" content="The interactive lab for Electric Field: Glowing field lines leap between charged spheres in 3D. Choose a dipole, two like charges or a quadrupole, change the charge ratio and see the field reshape itself.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electric Field — Lab">
+<meta property="og:description" content="The interactive lab for Electric Field: Glowing field lines leap between charged spheres in 3D. Choose a dipole, two like charges or a quadrupole, change the charge ratio and see the field reshape itself.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff5a4a;--accent2:#4a8aff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Electric Field</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A red and a blue sphere connected by glowing orange and blue curved lines arching between them in 3D — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>3D field lines</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Electric Field</h1><p class="intro">Choose an arrangement and change the charge ratio. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-preset">Arrangement (0–3)<output for="c-preset"></output></label><input type="range" id="c-preset" min="0" max="3" step="1" value="0"></div><div class="ctl"><label for="c-ratio">Charge ratio<output for="c-ratio"></output></label><input type="range" id="c-ratio" min="0.25" max="2" step="0.05" value="1"></div><div class="ctl"><label for="c-lines">Lines per unit charge<output for="c-lines"></output></label><input type="range" id="c-lines" min="8" max="48" step="2" value="24"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="dipole">Dipole</button><button class="btn btn-ghost" data-action="like">Like charges</button><button class="btn btn-ghost" data-action="quad">Quadrupole</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Make the negative charge weaker and some lines escape to infinity.</p>
+<p class="note">Lines are traced numerically from Coulomb&#x27;s law. The number of lines leaving each charge is proportional to its charge; lines that do not end on a charge go off toward infinity.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "electric-field", "controls": [{"id": "preset", "label": "Arrangement (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "ratio", "label": "Charge ratio", "min": 0.25, "max": 2, "step": 0.05, "value": 1}, {"id": "lines", "label": "Lines per unit charge", "min": 8, "max": 48, "step": 2, "value": 24}], "tour": [{"text": "A dipole.", "set": {"ratio": 1}, "action": "dipole"}, {"text": "Two like charges repel.", "action": "like"}, {"text": "A quadrupole.", "action": "quad"}, {"text": "An unbalanced dipole.", "set": {"ratio": 0.4}, "action": "dipole"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

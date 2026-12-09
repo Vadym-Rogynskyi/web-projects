@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doppler Effect — Why a passing siren drops in pitch the moment it goes by.</title>
+<meta name="description" content="A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doppler Effect — Why a passing siren drops in pitch the moment it goes by.">
+<meta property="og:description" content="A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffb454;--accent2:#5fd0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Doppler Effect</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Moving sound</span>
+<h1>Doppler Effect</h1>
+<p class="tagline">Why a passing siren drops in pitch the moment it goes by.</p>
+<p class="desc">A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Moving source</span><span class="chip">Physics &amp; Matter</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Blue listener ahead hears a higher pitch; pink listener behind hears a lower one.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="Rings of light spreading from a moving orange ball, bunched together ahead of it and spread apart behind, with a blue figure ahead and a pink figure behind" loading="lazy"><figcaption class="chip">Rings bunching ahead</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">A trumpet on a train</span><p class="big">In 1845 musicians on a train <em>proved the pitch shift.</em></p><div class="cols"><p>Christian Doppler predicted in 1842 that motion changes the frequency of waves. In 1845 Buys Ballot tested it in the Netherlands by putting trumpeters on a moving train while musicians with perfect pitch listened beside the track.</p><p>The effect works for any wave: sound, water, light. Police radar, weather radar and medical ultrasound use it to measure speed.</p><p>For light it reveals the motion of stars and the expansion of the Universe: distant galaxies are redshifted.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Why a passing siren drops in pitch the moment it goes by.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Crowded wavefronts</h3><p>Each ring starts where the source was.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Two listeners</h3><p>Ahead and behind, side by side.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Exact formula</h3><p>f′ = f / (1 ∓ v/c).</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Everyday</h3><p>Sirens, radar guns, bats and galaxies.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1842</strong><span>Doppler&#x27;s prediction</span></div><div class="stat"><strong>343 m/s</strong><span>speed of sound in air</span></div><div class="stat"><strong>≈ 10%</strong><span>pitch change for a 30 m/s car</span></div><div class="stat"><strong>1845</strong><span>first test with trumpets on a train</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Emit</h3><p>The source sends out a wave each cycle.</p></div><div class="step reveal"><h3>Move</h3><p>Between waves it moves forward.</p></div><div class="step reveal"><h3>Crowd</h3><p>Waves ahead are closer together: higher pitch.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Make some noise</h2><p>Change the speed and pitch.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Doppler Effect</a>
+<p style="margin-top:16px;max-width:40ch">A glowing source races across a dark plain, sending out rings of sound. Ahead of it the rings crowd together and the pitch rises; behind, they spread out and the pitch falls. Two listeners show exactly what each one hears.</p>
+<p class="note" style="margin-top:18px">Waves spread in a flat plane at a fixed speed; the medium is still and the source moves in a straight line. Frequencies use the classic formula for a moving source and a still listener.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Doppler_effect" rel="noopener">Wikipedia — Doppler effect</a></li><li><a href="https://en.wikipedia.org/wiki/Christian_Doppler" rel="noopener">Wikipedia — Christian Doppler</a></li><li><a href="https://en.wikipedia.org/wiki/Redshift" rel="noopener">Wikipedia — Redshift</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../half-life/">← Half-Life</a><a class="chip" href="../standing-waves/">Standing Waves →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "doppler-effect", "controls": [{"id": "mach", "label": "Speed (fraction of wave speed)", "min": 0, "max": 0.95, "step": 0.01, "value": 0.5}, {"id": "freq", "label": "Waves per second", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Halfway to the wave speed.", "set": {"mach": 0.5}}, {"text": "Standing still: perfect circles.", "action": "still"}, {"text": "A car: a gentle shift.", "action": "car"}, {"text": "Almost Mach 1.", "action": "fast"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
