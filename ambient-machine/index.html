@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient Machine · Sound Lab · Vadym Rogynskyi</title><meta name="description" content="A generative composer that never repeats, with four moods.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/ambient-machine.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--a:#8B7CFF;--bg:#111113;--panel:#1B1B1F;--line:#2C2C33;--ink:#EDEDF2;--mut:#8C8C99}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden}
+.dev{position:fixed;inset:12px;display:grid;grid-template-rows:auto 1fr auto;border-radius:22px;background:linear-gradient(180deg,#1C1C21,#141417);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:.8rem}.top h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.led{width:10px;height:10px;border-radius:50%;background:#333;box-shadow:inset 0 0 2px #000}.led.on{background:var(--a);box-shadow:0 0 12px var(--a)}
+.top .meta{margin-left:auto;font-size:.72rem;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.stage{position:relative;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#16161A}
+.ctl button,.ctl select{font:500 .8rem "DM Mono",monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+.ctl button.on{background:var(--a);color:#111;border-color:transparent}
+.ctl label{font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:8px}.ctl input[type=range]{accent-color:var(--a);width:120px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 45%,rgba(0,0,0,.2),rgba(17,17,19,.92));z-index:3}
+.start .k{font-size:.72rem;letter-spacing:.24em;color:var(--a)}.start h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.9;margin:12px 0;text-transform:uppercase}
+.start p{max-width:46ch;color:#C4C4CF;line-height:1.6;font-size:.9rem;margin:0 0 22px}
+.start button{font:700 1rem Unbounded,sans-serif;color:#111;background:var(--a);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
+.start small{margin-top:14px;color:var(--mut);font-size:.72rem}
+.start.off{display:none}
+</style></head><body>
+<div class="dev"><div class="top"><a href="../#sound">← Sound Lab</a><span class="led" id="led"></span><h1>Ambient Machine</h1><span class="meta">Sound Lab · 04</span></div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="start" id="st"><div class="k">SOUND LAB · 04</div><h2>Ambient Machine</h2><p>An endless ambient piece composed in real time: soft notes picked at random from a scale over a slow drone. Choose a mood and a density and let it play.</p><button id="go">▶ Start sound</button><small>Pick a mood · turn your volume to a comfortable level</small></div></div>
+<div class="ctl" id="ctl"></div></div>
+<script>
+"use strict";const TAU=Math.PI*2,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,A='#8B7CFF';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');let W,H;
+function rs(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let AC=null,OUT=null,VERB=null,running=false;
+function makeVerb(ac,sec=2.6){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cn=ac.createConvolver();cn.buffer=b;return cn}
+function midi(n){return 440*Math.pow(2,(n-69)/12)}
+function ui(html){document.getElementById('ctl').insertAdjacentHTML('beforeend',html)}
+const S={moods:{Dawn:[[0,2,4,7,9],62,.9],Ocean:[[0,3,5,7,10],57,1.4],Night:[[0,2,3,7,8],52,1.8],Space:[[0,2,6,7,11],60,2.2]},mood:'Dawn',notes:[],nt:0,density:.5,drone:null,
+ui(){ui(`${Object.keys(this.moods).map(k=>`<button data-m="${k}" class="${k==='Dawn'?'on':''}">${k}</button>`).join('')}<label>Density <input type="range" id="dn" min="0.1" max="1" step="0.05" value="0.5"></label><label>It composes itself: every note is chosen at random from the mood's scale</label>`);document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{this.mood=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));this.setDrone()});document.getElementById('dn').oninput=e=>this.density=+e.target.value},
+start(){this.setDrone()},
+setDrone(){if(!running)return;if(this.drone)this.drone.forEach(o=>{o.g.gain.setTargetAtTime(0,AC.currentTime,1);o.o.stop(AC.currentTime+4)});const[sc,root]=this.moods[this.mood];this.drone=[0,7,12].map((s,k)=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='triangle';o.frequency.value=midi(root-24+s)*(1+k*.002);f.type='lowpass';f.frequency.value=500;g.gain.value=0;g.gain.setTargetAtTime(.05,AC.currentTime,2);o.connect(f);f.connect(g);g.connect(OUT);o.start();return{o,g}})},
+play(){const[sc,root,sp]=this.moods[this.mood];const n=root+sc[Math.floor(R(sc.length))]+12*Math.floor(R(-1,2));this.notes.push({x:R(W*.1,W*.9),y:H*(1-(n-root+14)/40),r:0,h:(n*29)%360,t:0,life:R(3,6)});if(this.notes.length>80)this.notes.shift();if(!running)return;const now=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=midi(n);const o2=AC.createOscillator();o2.type='sine';o2.frequency.value=midi(n)*2.01;const g2=AC.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(g);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.12,now+.6);g.gain.exponentialRampToValueAtTime(.001,now+sp*3);o.connect(g);g.connect(OUT);o.start(now);o2.start(now);o.stop(now+sp*3+.1);o2.stop(now+sp*3+.1)},
+tick(dt,t){this.nt-=dt;if(this.nt<=0){this.play();this.nt=R(.3,2.2)/(this.density*1.6+.2)*this.moods[this.mood][2]*.6}this.notes.forEach(n=>{n.t+=dt;n.r+=dt*40})},
+draw(c,W,H,t){const g=c.createRadialGradient(W/2,H*1.1,0,W/2,H*1.1,H*1.2);const hue={Dawn:25,Ocean:200,Night:250,Space:290}[this.mood];g.addColorStop(0,`hsl(${hue} 70% 22%)`);g.addColorStop(1,'#0E0E12');c.fillStyle=g;c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';
+ this.notes.forEach(n=>{const a=Math.max(0,1-n.t/n.life);c.strokeStyle=`hsla(${hue+n.h*.15},90%,65%,${a*.6})`;c.lineWidth=2;c.beginPath();c.arc(n.x,n.y,n.r,0,TAU);c.stroke();c.fillStyle=`hsla(${hue+n.h*.15},100%,75%,${a})`;c.beginPath();c.arc(n.x,n.y,4,0,TAU);c.fill()});c.globalCompositeOperation='source-over';
+ c.strokeStyle=`hsla(${hue},60%,60%,.35)`;c.beginPath();for(let x=0;x<=W;x+=6){const y=H*.82+Math.sin(x*.01+t*.6)*10+Math.sin(x*.023-t)*6;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}};
+
+document.getElementById('go').onclick=async()=>{AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();const master=AC.createGain();master.gain.value=.8;OUT=AC.createGain();VERB=makeVerb(AC);const wet=AC.createGain();wet.gain.value=.28;OUT.connect(master);OUT.connect(VERB);VERB.connect(wet);wet.connect(master);master.connect(comp);comp.connect(AC.destination);await AC.resume();running=true;document.getElementById('st').classList.add('off');document.getElementById('led').classList.add('on');S.start&&S.start()};
+S.ui&&S.ui();let last=performance.now(),t=0;function loop(n){const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;t+=dt;S.tick&&S.tick(dt,t);ctx.clearRect(0,0,W,H);S.draw(ctx,W,H,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);S.down&&S.down(...P(e))});cv.addEventListener('pointermove',e=>S.move&&S.move(...P(e),e.buttons));cv.addEventListener('pointerup',e=>S.up&&S.up(...P(e)));
+</script></body></html>

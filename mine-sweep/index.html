@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Mine Sweep · Arcade · Vadym Rogynskyi</title><meta name="description" content="Classic minesweeper on a 12×12 field of 22 hidden mines.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/mine-sweep.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--n:160;--neon:hsl(var(--n) 100% 62%);--neon2:hsl(calc(var(--n) + 150) 100% 62%)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07040F;color:#F3EEFF;font-family:"Space Mono",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,hsl(var(--n) 90% 30% / .35),transparent 70%),linear-gradient(180deg,#07040F,#0D0620);z-index:-2}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:55%;background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px);transform:perspective(400px) rotateX(62deg);transform-origin:50% 100%;z-index:-1;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
+@keyframes grid{to{background-position:0 80px,0 80px}}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:5}
+header a{color:#BFB3D9;text-decoration:none;font-size:.8rem;letter-spacing:.1em}
+.hud{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#BFB3D9}.hud b{color:#fff;font-size:1.05rem;margin-left:6px}
+.cab{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);padding:10px;border-radius:22px;background:linear-gradient(160deg,hsl(var(--n) 80% 50% / .5),hsl(calc(var(--n) + 150) 80% 50% / .5));box-shadow:0 0 60px hsl(var(--n) 100% 55% / .35),0 30px 80px rgba(0,0,0,.6)}
+canvas{display:block;border-radius:14px;background:#05030B}
+.crt{position:absolute;inset:10px;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45))}
+.ov{position:absolute;inset:10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,3,11,.72);backdrop-filter:blur(3px);transition:opacity .3s}
+.ov.off{opacity:0;pointer-events:none}
+.ov small{font-size:.72rem;letter-spacing:.3em;color:var(--neon2)}
+.ov h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,7vw,3.4rem);line-height:.95;margin:10px 0 12px;color:#fff;text-shadow:0 0 18px var(--neon),0 0 40px var(--neon)}
+.ov p{max-width:40ch;color:#D8CFF0;font-size:.85rem;line-height:1.55;margin:0 0 16px}
+.ov .keys{font-size:.72rem;color:#A99BC8;margin:0 0 18px}
+.ov button{font-family:Bungee,sans-serif;font-size:1.05rem;color:#07040F;background:var(--neon);border:0;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 0 24px var(--neon);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 6px var(--neon)}}
+.pad{position:fixed;bottom:14px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:6}
+.pad button{width:62px;height:62px;border-radius:50%;border:2px solid hsl(var(--n) 100% 62% / .7);background:rgba(20,10,40,.6);color:#fff;font-size:1.3rem}
+.pad button:active{background:var(--neon);color:#07040F}
+@media (hover:none){.pad.on{display:flex}}
+</style></head><body>
+<div class="floor"></div>
+<header><a href="../#arcade">← ALL PROJECTS</a><div class="hud"><span>Score<b id="sc">0</b></span><span>Best<b id="bs">0</b></span></div></header>
+<div class="cab" id="cab"><canvas id="c"></canvas><div class="crt"></div>
+<div class="ov" id="ov"><small>ARCADE · 05</small><h1>Mine Sweep</h1><p>Open a cell to see how many mines touch it, then reason out the rest. Your first click is always safe; flag mode makes it work on phones.</p><div class="keys">click to open · right-click or ⚑ flag mode to mark</div><button id="go">PLAY</button></div></div>
+<div class="pad" id="pad"></div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W=520,H=580;const DPR=Math.min(2,devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,HUE=160;
+const NEON=`hsl(${HUE} 100% 62%)`,NEON2=`hsl(${HUE+150} 100% 62%)`;
+function fit(){const s=Math.min((innerWidth-40)/W,(innerHeight-(matchMedia('(hover:none)').matches?190:120))/H,1.6);cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W*s+'px';cv.style.height=H*s+'px';ctx.setTransform(DPR,0,0,DPR,0,0);cv._s=s}
+addEventListener('resize',fit);fit();
+const keys={};let state='title',score=0,best=0;try{best=+localStorage.getItem('arcade-mine-sweep')||0}catch(e){}
+document.getElementById('bs').textContent=best;
+function setScore(v){score=v;document.getElementById('sc').textContent=v;if(v>best){best=v;document.getElementById('bs').textContent=v;try{localStorage.setItem('arcade-mine-sweep',v)}catch(e){}}}
+function over(msg){state='over';const o=document.getElementById('ov');o.querySelector('small').textContent=msg||'GAME OVER';o.querySelector('h1').textContent=score+' PTS';o.querySelector('p').textContent=best>0&&score>=best?'New best score!':'Best so far: '+best;o.querySelector('button').textContent='AGAIN';o.classList.remove('off')}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/cv._s,(e.clientY-r.top)/cv._s]}
+/* ---- game ---- */
+const G={init(){this.n=12;this.m=22;this.cs=Math.floor(Math.min(W,H-50)/this.n);this.ox=(W-this.cs*this.n)/2;this.oy=44;this.c=[...Array(this.n*this.n)].map(()=>({m:0,o:0,f:0,a:0}));this.first=true;this.flagMode=false;this.t=0;this.done=false;this.dT=0;this.boom=null},
+lay(skip){let k=0;while(k<this.m){const i=RI(0,this.n*this.n-1);const [x,y]=[i%this.n,i/this.n|0],[sx,sy]=[skip%this.n,skip/this.n|0];if(this.c[i].m||(Math.abs(x-sx)<=1&&Math.abs(y-sy)<=1))continue;this.c[i].m=1;k++}this.c.forEach((c,i)=>c.a=this.nb(i).filter(j=>this.c[j].m).length)},
+nb(i){const x=i%this.n,y=i/this.n|0,o=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<this.n&&Y<this.n)o.push(Y*this.n+X)}return o},
+open(i){if(this.first){this.lay(i);this.first=false}const c=this.c[i];if(c.o||c.f)return;c.o=1;if(c.m){this.boom=i;this.c.forEach(c=>{if(c.m)c.o=1});this.done=true;setTimeout(()=>{if(this.demo)this.init();else over('BOOM')},this.demo?1200:900);return}if(!this.demo)setScore(score+1);if(!c.a)this.nb(i).forEach(j=>this.open(j));if(this.c.every(c=>c.m||c.o)){this.done=true;if(!this.demo){setScore(score+500);setTimeout(()=>over('FIELD CLEARED'),600)}else setTimeout(()=>this.init(),1500)}},
+hitTest(x,y){if(y<this.oy-30&&x>W-120)return 'mode';const i=Math.floor((x-this.ox)/this.cs),j=Math.floor((y-this.oy)/this.cs);return i>=0&&j>=0&&i<this.n&&j<this.n?j*this.n+i:-1},
+pointer(t,x,y,e){if(t!=='down'||this.done)return;const h=this.hitTest(x,y);if(h==='mode'){this.flagMode=!this.flagMode;return}if(h<0)return;if(e.button===2||this.flagMode){const c=this.c[h];if(!c.o)c.f^=1}else this.open(h)},
+update(dt){this.t+=dt;if(this.demo&&!this.done){this.dT+=dt;if(this.dT>.25){this.dT=0;if(this.first)return this.open(RI(0,143));for(let i=0;i<this.c.length;i++){const c=this.c[i];if(!c.o||!c.a)continue;const nb=this.nb(i),hid=nb.filter(j=>!this.c[j].o),fl=nb.filter(j=>this.c[j].f);if(hid.length===c.a){hid.forEach(j=>this.c[j].f=1)}if(fl.length===c.a){const go=hid.find(j=>!this.c[j].f);if(go!==undefined)return this.open(go)}}const cand=this.c.map((c,i)=>i).filter(i=>!this.c[i].o&&!this.c[i].f);this.open(cand[RI(0,cand.length-1)])}}},
+draw(){ctx.fillStyle='#05030B';ctx.fillRect(0,0,W,H);ctx.font='12px "Space Mono"';ctx.fillStyle='#A99BC8';ctx.fillText('MINES '+(this.m-this.c.filter(c=>c.f).length),this.ox,26);
+ ctx.fillStyle=this.flagMode?NEON2:'rgba(255,255,255,.1)';ctx.beginPath();ctx.roundRect(W-118,8,108,26,13);ctx.fill();ctx.fillStyle=this.flagMode?'#07040F':'#fff';ctx.fillText(this.flagMode?'⚑ FLAG MODE':'⚑ FLAG: OFF',W-108,26);
+ const NC=['','#5AB0FF','#3DDC84','#FF5C7A','#C38BFF','#FFB020','#4DE1E1','#fff','#aaa'];this.c.forEach((c,i)=>{const x=this.ox+(i%this.n)*this.cs,y=this.oy+(i/this.n|0)*this.cs,s=this.cs-3;
+  if(!c.o){ctx.fillStyle=`hsl(${HUE} 50% ${18+((i*7)%5)}%)`;ctx.beginPath();ctx.roundRect(x+1.5,y+1.5,s,s,5);ctx.fill();ctx.strokeStyle=`hsl(${HUE} 90% 60% / .35)`;ctx.stroke();if(c.f){ctx.fillStyle=NEON2;ctx.font=`${this.cs*.5}px sans-serif`;ctx.textAlign='center';ctx.fillText('⚑',x+this.cs/2,y+this.cs*.68);ctx.textAlign='left'}}
+  else{ctx.fillStyle=i===this.boom?'#FF3D6E':'rgba(255,255,255,.06)';ctx.fillRect(x+1.5,y+1.5,s,s);if(c.m){ctx.fillStyle='#fff';ctx.shadowColor='#FF3D6E';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x+this.cs/2,y+this.cs/2,this.cs*.22,0,TAU);ctx.fill();ctx.shadowBlur=0}else if(c.a){ctx.fillStyle=NC[c.a];ctx.font=`${this.cs*.5}px Bungee`;ctx.textAlign='center';ctx.fillText(c.a,x+this.cs/2,y+this.cs*.68);ctx.textAlign='left'}}})}};
+
+/* ---- runtime ---- */
+const PAD=[];const pad=document.getElementById('pad');if(PAD.length){pad.classList.add('on');PAD.forEach(([lab,k])=>{const b=document.createElement('button');b.textContent=lab;b.setAttribute('aria-label',k);const dn=e=>{e.preventDefault();keys[k]=true;G.key&&G.key(k,true)},up=e=>{e.preventDefault();keys[k]=false;G.key&&G.key(k,false)};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);pad.appendChild(b)})}
+function start(){document.getElementById('ov').classList.add('off');setScore(0);G.init();state='play'}
+document.getElementById('go').onclick=start;
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(state!=='play'){if(e.key==='Enter'||e.key===' ')start();return}keys[e.key]=true;G.key&&G.key(e.key,true)});
+addEventListener('keyup',e=>{keys[e.key]=false;G.key&&G.key(e.key,false)});
+cv.addEventListener('pointerdown',e=>{if(state==='play'&&G.pointer)G.pointer('down',...pos(e),e)});cv.addEventListener('pointermove',e=>{if(state==='play'&&G.pointer)G.pointer('move',...pos(e),e)});cv.addEventListener('pointerup',e=>{if(state==='play'&&G.pointer)G.pointer('up',...pos(e),e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+let last=performance.now();G.init();G.demo=true;
+function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(state==='play'||state==='title'){G.demo=state==='title';G.update(dt)}G.draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Topspin Dives · Explainers · Vadym Rogynskyi</title><meta name="description" content="The Magnus effect: why topspin dips into the court and slice floats.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/spin-explained.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--acc:#2E7D32;--ink:#16181D;--mut:#5C6170;--paper:#FAF8F3;--line:#E4DFD4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font-size:.85rem}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}.top span{color:var(--mut);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:20}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(2.8rem,6.5vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:14px 0 18px}
+.dek{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;color:#2D3039;margin:0 0 18px}
+.by{font-size:.82rem;color:var(--mut)}
+.heroart{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
+.heroart canvas{width:100%;height:100%;display:block}
+.story{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.steps{padding:12vh 0 30vh}
+.step{min-height:70vh;display:flex;align-items:center}
+.step .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);padding:22px 24px;border-radius:4px;transition:border-color .3s,opacity .3s,transform .3s;opacity:.4}
+.step.on .card{border-left-color:var(--acc);opacity:1;transform:translateX(4px);box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
+.step h2{font-family:Newsreader,Georgia,serif;font-size:1.6rem;line-height:1.1;margin:0 0 10px}
+.step p{margin:0;color:#30343D}.step .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--acc);letter-spacing:.14em}
+.figure{position:sticky;top:8vh;height:84vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.fig canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.ctl label{font-size:.82rem;font-weight:600;white-space:nowrap}
+.ctl input{flex:1;accent-color:var(--acc)}
+.ctl output{font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:80px;text-align:right;color:var(--acc);font-weight:500}
+.cap{font-size:.82rem;color:var(--mut);margin:0}
+.take{max-width:760px;margin:0 auto 80px;padding:0 clamp(18px,4vw,48px)}
+.take div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);padding:24px 28px;border-radius:4px}
+.take h3{font-family:Newsreader,serif;font-size:1.6rem;margin:0 0 10px}.take ul{margin:0;padding-left:20px}.take li{margin:6px 0}
+.more{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}.more a{color:var(--acc);font-weight:600}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.story{grid-template-columns:1fr}.figure{top:0;height:auto;padding-top:10px;background:var(--paper);z-index:5;position:sticky}.fig{aspect-ratio:16/10}.steps{padding:4vh 0 20vh}.step{min-height:60vh}.cap{display:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="top"><a href="../#explainers">← Explainers</a><span>Interactive explainer · 11</span></div>
+<header class="hero"><div><div class="kick">Tennis physics</div><h1>Why Topspin Dives</h1><p class="dek">The Magnus effect, simulated: why topspin dips into the court, why slice floats, and how much spin top players use.</p><p class="by">By Vadym Rogynskyi · 4 min read · Scroll to explore ↓</p></div><div class="heroart"><canvas id="hc" aria-hidden="true"></canvas></div></header>
+<section class="story"><div class="steps" id="steps"></div>
+<div class="figure"><div class="fig"><canvas id="fc" role="img" aria-label="Interactive figure for Why Topspin Dives"></canvas></div>
+<div class="ctl"><label for="sl" id="sll"></label><input type="range" id="sl"><output id="so"></output></div><p class="cap" id="cap"></p></div></section>
+<section class="take"><div><h3>Key takeaways</h3><ul id="tk"></ul></div><div class="more"><a href="../#explainers">← All explainers</a><a href="../time-value/">Next: A Dollar Today →</a></div></section>
+<script>
+"use strict";const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,ACC='#2E7D32';
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function txt(c,s,x,y,o={}){c.font=`${o.w||500} ${o.s||15}px ${o.f||'"IBM Plex Sans",sans-serif'}`;c.fillStyle=o.c||'#16181D';c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
+function axes(c,x0,y0,x1,y1){c.strokeStyle='#C9C3B6';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y1);c.lineTo(x1,y1);c.stroke()}
+const EX={ctl:{label:'Spin (− slice / + topspin)',min:-3000,max:3500,step:50,v:2800,fmt:v=>(v>0?'+':'')+v+' rpm'},heroStep:3,
+steps:[["A flat shot","Hit a ball at 110 km/h with no spin and gravity pulls it into a smooth arc. Hit it too hard and it lands long."],["Air pushes back","Drag slows the ball every moment it flies, so the arc is steeper on the way down than on the way up."],["Topspin dives","A ball spinning forward drags air over its top and pushes it down behind: the Magnus effect. The force points down, so the ball dips sharply into the court."],["Slice floats","Backspin flips the force upward. The ball hangs in the air and skids low after the bounce."],["Pick your spin","Drag the slider. Top players' forehands often spin at 2,000 to 3,500 rpm, letting them swing hard and still land the ball inside the baseline."]],
+take:["Spinning balls feel a sideways Magnus force, toward the side spinning into the air flow.","Topspin pulls the ball down so you can hit harder and still land it in.","Backspin lifts the ball, so slices float and stay low."],
+fly(rpm,on){const dt=.004,g=9.81,m=.057,A=.00335,rho=1.2;let x=0,y=1,vx=30.5*Math.cos(.12),vy=30.5*Math.sin(.12);const p=[[x,y]];for(let i=0;i<2000;i++){const v=Math.hypot(vx,vy),ux=vx/v,uy=vy/v;const Fd=on.drag?.5*rho*A*.55*v*v:0;const S=Math.abs(rpm)*2*Math.PI/60*.033/v;const Cl=on.mag&&rpm?Math.min(.35,1/(2+1/S)):0;const Fl=.5*rho*A*Cl*v*v*Math.sign(rpm);
+ vx+=(-Fd*ux+Fl*uy)/m*dt;vy+=(-Fd*uy-Fl*ux)/m*dt-g*dt;x+=vx*dt;y+=vy*dt;p.push([x,y]);if(y<=0)break}return p},
+draw(c,w,h,s,v,t){const X=x=>40+x/26*(w-60),Y=y=>h-60-y*110;c.fillStyle='#EAF2E3';c.fillRect(0,Y(0),w,60);c.strokeStyle='#16181D';c.lineWidth=2;c.beginPath();c.moveTo(0,Y(0));c.lineTo(w,Y(0));c.stroke();
+ c.fillStyle='#5C6170';c.fillRect(X(11.885)-2,Y(.914),4,Y(0)-Y(.914));txt(c,'net',X(11.885),Y(.914)-8,{a:'center',s:12,c:'#5C6170'});c.fillStyle='#D1495B';c.fillRect(X(23.77)-2,Y(0)-6,4,12);txt(c,'baseline',X(23.77),Y(0)+24,{a:'center',s:12,c:'#D1495B'});
+ const runs=s===0?[[0,{drag:0,mag:0},'#9A9384','no air']]:s===1?[[0,{drag:1,mag:0},'#16181D','flat + drag']]:s===2?[[0,{drag:1,mag:0},'#C9C3B6','flat'],[2800,{drag:1,mag:1},ACC,'topspin 2,800 rpm']]:s===3?[[0,{drag:1,mag:0},'#C9C3B6','flat'],[2800,{drag:1,mag:1},'#C9C3B6','topspin'],[-2200,{drag:1,mag:1},'#2A6FDB','slice 2,200 rpm']]:[[0,{drag:1,mag:0},'#C9C3B6','flat'],[v,{drag:1,mag:1},ACC,'your shot']];
+ runs.forEach(([rpm,on,col,lab])=>{const p=this.fly(rpm,on);c.strokeStyle=col;c.lineWidth=3;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.stroke();const L=p[p.length-1];const k=Math.min(p.length-1,Math.floor((t*500)%(p.length+200)));const b=p[Math.min(k,p.length-1)];c.fillStyle='#D6E92B';c.strokeStyle='#5C6170';c.lineWidth=1;c.beginPath();c.arc(X(b[0]),Y(b[1]),7,0,TAU);c.fill();c.stroke();txt(c,lab+(L[0]>23.77?' · OUT':' · in'),X(Math.min(L[0],25))-4,Y(0)-14,{a:'right',s:12,w:600,c:L[0]>23.77?'#D1495B':col})})}};
+
+const steps=document.getElementById('steps');EX.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.dataset.i=i;d.innerHTML=`<div class="card"><div class="n">STEP ${i+1} / ${EX.steps.length}</div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;steps.appendChild(d)});
+document.getElementById('tk').innerHTML=EX.take.map(t=>`<li>${t}</li>`).join('');
+const sl=document.getElementById('sl'),so=document.getElementById('so');const K=EX.ctl;sl.min=K.min;sl.max=K.max;sl.step=K.step;sl.value=K.v;document.getElementById('sll').textContent=K.label;
+let step=0,val=+K.v,t=0;sl.oninput=()=>{val=+sl.value;so.textContent=K.fmt(val)};so.textContent=K.fmt(val);
+function cap(){document.getElementById('cap').textContent=(EX.caps&&EX.caps[step])||''}cap();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=+e.target.dataset.i;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===step));cap()}}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));document.querySelector('.step').classList.add('on');
+function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+const HX=Object.create(EX);const fc=setup(document.getElementById('fc'),800,600),hc=setup(document.getElementById('hc'),800,600);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!red)t+=dt;fc.clearRect(0,0,800,600);EX.draw(fc,800,600,step,val,t);hc.clearRect(0,0,800,600);HX.draw(hc,800,600,EX.heroStep??EX.steps.length-1,K.v,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script></body></html>

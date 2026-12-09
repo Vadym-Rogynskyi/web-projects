@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deco Fans · Print Gallery · Vadym Rogynskyi</title><meta name="description" content="Overlapping scallop fans in the style of 1920s art deco.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/deco-fans.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#EDE8DF;color:#1E1B17;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 40% 30%,rgba(255,255,255,.7),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px);position:relative;z-index:1}
+header a{color:#1E1B17;text-decoration:none;font-size:.85rem;font-weight:500}
+header .mark{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:.02em}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:clamp(28px,5vw,70px);align-items:center;padding:10px clamp(18px,4vw,48px) 50px;max-width:1380px;margin:0 auto;width:100%;position:relative;z-index:1}
+.wallspot{position:relative;display:flex;justify-content:center}
+.wallspot::before{content:"";position:absolute;inset:-12% -6% -4%;background:radial-gradient(50% 50% at 50% 40%,rgba(255,250,235,.95),transparent 70%);z-index:-1}
+.frame{background:#2A241E;padding:clamp(10px,1.4vw,18px);box-shadow:0 2px 0 #4A3F35 inset,0 40px 60px -20px rgba(40,30,20,.45),0 12px 20px rgba(40,30,20,.25);border-radius:2px}
+.mat{background:#FBF8F2;padding:clamp(18px,3vw,42px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 3px 8px rgba(0,0,0,.12)}
+canvas{display:block;width:min(56vw,62vh,640px);height:auto;aspect-ratio:1200/1500;background:#fff}
+.label{max-width:380px}
+.label .no{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8A7F70}
+.label h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:.95;margin:10px 0 6px;letter-spacing:-.02em}
+.label .ed{font-family:Fraunces,serif;font-style:italic;color:#6B6155;margin:0 0 18px}
+.label p{line-height:1.6;color:#3A342D;margin:0 0 18px;font-size:.96rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.82rem;margin:0 0 24px;padding:14px 0;border-block:1px solid rgba(0,0,0,.12)}
+dt{color:#8A7F70}dd{margin:0;font-weight:500}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 .88rem Inter,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;border:1px solid #1E1B17;background:#1E1B17;color:#FBF8F2}
+.btn.alt{background:transparent;color:#1E1B17}
+.btn:hover{transform:translateY(-1px)}
+.sw{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw button.on{border-color:#1E1B17;outline:2px solid #EDE8DF;outline-offset:-4px}
+.sw span{display:block}
+:focus-visible{outline:2px solid #B4532A;outline-offset:3px}
+footer{text-align:center;font-size:.78rem;color:#8A7F70;padding:0 0 24px;position:relative;z-index:1}
+@media (max-width:860px){main{grid-template-columns:1fr}canvas{width:min(86vw,520px)}.label{max-width:none}}
+</style></head><body>
+<header><a class="mark" href="../#gallery">← Print Gallery</a><a href="../">All projects</a></header>
+<main>
+ <div class="wallspot"><div class="frame"><div class="mat"><canvas id="c" role="img" aria-label="Deco Fans, a generated print"></canvas></div></div></div>
+ <section class="label">
+  <div class="no">Print Gallery · No. 08</div>
+  <h1>Deco Fans</h1>
+  <p class="ed" id="ed">Edition #0000</p>
+  <p>Rows of half-circle fans overlap like roof tiles. Each fan has concentric bands and gold ribs, the classic art deco motif.</p>
+  <dl><dt>Medium</dt><dd>Art deco pattern</dd><dt>Palette</dt><dd id="pn"></dd><dt>Seed</dt><dd id="sd"></dd></dl>
+  <div class="sw" id="sw" role="group" aria-label="Palette"></div>
+  <div class="ctrl"><button class="btn" id="new">↻ New print</button><button class="btn alt" id="dl">↓ Download PNG</button></div>
+ </section>
+</main>
+<footer>Every print is generated in your browser from its seed number. Share the link to share the exact print.</footer>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');const RW=1200,RH=1500;cv.width=RW;cv.height=RH;const TAU=Math.PI*2;
+const PALS=[{"n": "Gatsby", "c": ["#0B0B0B", "#1C3D35", "#0F2A24", "#C9A227", "#E6C76A"]}, {"n": "Peach", "c": ["#FFF1E6", "#F28482", "#F5CAC3", "#84A59D", "#2F3E46"]}, {"n": "Navy", "c": ["#0A1931", "#185ADB", "#0A1931", "#FFC947", "#EFEFEF"]}];let seed,pi=0;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkNoise(r){const p=[...Array(256)].map(()=>r());const h=(i,j)=>p[(i*73+j*151+((i*j)&255))&255];const sm=t=>t*t*(3-2*t);return(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),fx=sm(x-X),fy=sm(y-Y);const a=h(X,Y),b=h(X+1,Y),c=h(X,Y+1),d=h(X+1,Y+1);return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}}
+function fbm(n,x,y){return n(x,y)*.6+n(x*2.1+7,y*2.1+3)*.28+n(x*4.3+1,y*4.3+9)*.12}
+function ART(c,w,h,r,P){const s=w/(4+Math.floor(r()*4)),rows=Math.ceil(h/(s*.5))+2,rings=5+Math.floor(r()*4);
+ for(let j=rows;j>=-1;j--)for(let i=-1;i<=w/s+1;i++){const x=i*s+(j%2?s/2:0),y=j*s*.5;for(let k=0;k<rings;k++){const rr=s/2*(1-k/rings);c.fillStyle=P[1+(k+(j%2))%(P.length-1)];c.beginPath();c.moveTo(x,y);c.arc(x,y,rr,Math.PI,0);c.fill()}c.strokeStyle=P[P.length-1];c.lineWidth=1.5;for(let a=0;a<=8;a++){const an=Math.PI+a/8*Math.PI;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(an)*s/2,y+Math.sin(an)*s/2);c.stroke()}}}
+
+function render(){const r=mulberry(seed),P=PALS[pi];ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=P.c[0];ctx.fillRect(0,0,RW,RH);ART(ctx,RW,RH,r,P.c);ctx.restore();
+ document.getElementById('ed').textContent='Edition #'+String(seed).padStart(5,'0');document.getElementById('sd').textContent=seed;document.getElementById('pn').textContent=P.n;history.replaceState(null,'','#'+seed+'-'+pi)}
+const sw=document.getElementById('sw');PALS.forEach((p,i)=>{const b=document.createElement('button');b.title=p.n;b.setAttribute('aria-label','Palette '+p.n);b.innerHTML=p.c.slice(0,4).map(c=>`<span style="background:${c}"></span>`).join('');b.onclick=()=>{pi=i;mark();render()};sw.appendChild(b)});
+function mark(){[...sw.children].forEach((b,i)=>b.classList.toggle('on',i===pi))}
+const h=location.hash.slice(1).split('-');seed=+h[0]||Math.floor(Math.random()*99999);pi=Math.min(PALS.length-1,+h[1]||0);mark();render();
+document.getElementById('new').onclick=()=>{seed=Math.floor(Math.random()*99999);render()};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='deco-fans-'+seed+'.png';a.href=cv.toDataURL('image/png');a.click()};
+</script></body></html>

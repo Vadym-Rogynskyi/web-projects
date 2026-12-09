@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>String Garden · Sound Lab · Vadym Rogynskyi</title><meta name="description" content="Strum thirteen glowing strings tuned to a pentatonic scale.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/string-garden.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--a:#C79A5B;--bg:#111113;--panel:#1B1B1F;--line:#2C2C33;--ink:#EDEDF2;--mut:#8C8C99}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden}
+.dev{position:fixed;inset:12px;display:grid;grid-template-rows:auto 1fr auto;border-radius:22px;background:linear-gradient(180deg,#1C1C21,#141417);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:.8rem}.top h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.led{width:10px;height:10px;border-radius:50%;background:#333;box-shadow:inset 0 0 2px #000}.led.on{background:var(--a);box-shadow:0 0 12px var(--a)}
+.top .meta{margin-left:auto;font-size:.72rem;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.stage{position:relative;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#16161A}
+.ctl button,.ctl select{font:500 .8rem "DM Mono",monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+.ctl button.on{background:var(--a);color:#111;border-color:transparent}
+.ctl label{font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:8px}.ctl input[type=range]{accent-color:var(--a);width:120px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 45%,rgba(0,0,0,.2),rgba(17,17,19,.92));z-index:3}
+.start .k{font-size:.72rem;letter-spacing:.24em;color:var(--a)}.start h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.9;margin:12px 0;text-transform:uppercase}
+.start p{max-width:46ch;color:#C4C4CF;line-height:1.6;font-size:.9rem;margin:0 0 22px}
+.start button{font:700 1rem Unbounded,sans-serif;color:#111;background:var(--a);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
+.start small{margin-top:14px;color:var(--mut);font-size:.72rem}
+.start.off{display:none}
+</style></head><body>
+<div class="dev"><div class="top"><a href="../#sound">← Sound Lab</a><span class="led" id="led"></span><h1>String Garden</h1><span class="meta">Sound Lab · 05</span></div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="start" id="st"><div class="k">SOUND LAB · 05</div><h2>String Garden</h2><p>Thirteen strings synthesized with the Karplus–Strong algorithm, the 1983 trick of looping filtered noise until it sounds like a plucked string. Drag across them to strum.</p><button id="go">▶ Start sound</button><small>Drag to strum · turn your volume to a comfortable level</small></div></div>
+<div class="ctl" id="ctl"></div></div>
+<script>
+"use strict";const TAU=Math.PI*2,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,A='#C79A5B';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');let W,H;
+function rs(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let AC=null,OUT=null,VERB=null,running=false;
+function makeVerb(ac,sec=2.6){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cn=ac.createConvolver();cn.buffer=b;return cn}
+function midi(n){return 440*Math.pow(2,(n-69)/12)}
+function ui(html){document.getElementById('ctl').insertAdjacentHTML('beforeend',html)}
+const S={str:[],last:null,scale:[0,2,4,7,9],root:48,
+ui(){ui(`<button id="rs">↻ New tuning</button><label>Drag across the strings to strum them, or tap one to pluck it</label>`);document.getElementById('rs').onclick=()=>{this.root=[45,48,50,52,55][Math.floor(R(5))];this.scale=[[0,2,4,7,9],[0,3,5,7,10],[0,2,4,6,9],[0,2,5,7,9]][Math.floor(R(4))];this.layout()}},
+layout(){const n=13;this.str=[...Array(n)].map((_,i)=>{const deg=i%this.scale.length,oc=Math.floor(i/this.scale.length);const note=this.root+this.scale[deg]+12*oc;const y=H*.14+i/(n-1)*H*.72;return{y,note,amp:0,ph:0,h:(note*24)%360}})},
+pluck(i,v=1){const s=this.str[i];s.amp=Math.min(26,s.amp+16*v);if(!running)return;const f=midi(s.note),sr=AC.sampleRate,N=Math.round(sr/f),len=sr*2.5,b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),buf=new Float32Array(N);for(let k=0;k<N;k++)buf[k]=Math.random()*2-1;for(let k=0;k<len;k++){const j=k%N,nx=(j+1)%N;d[k]=buf[j];buf[j]=(buf[j]+buf[nx])*.4985}const src=AC.createBufferSource();src.buffer=b;const g=AC.createGain();g.gain.value=.35*v;src.connect(g);g.connect(OUT);src.start()},
+down(x,y){this.last=[x,y];this.str.forEach((s,i)=>{if(Math.abs(s.y-y)<12)this.pluck(i)})},
+move(x,y,b){if(!b||!this.last)return;const[px,py]=this.last;this.str.forEach((s,i)=>{if((py-s.y)*(y-s.y)<0)this.pluck(i,.8)});this.last=[x,y]},up(){this.last=null},
+tick(dt,t){if(!this.str.length)this.layout();this.str.forEach(s=>{s.amp*=Math.pow(.25,dt);s.ph+=dt*30});if(!running&&Math.random()<dt*2.2)this.pluck(Math.floor(R(this.str.length)),.7)},
+draw(c,W,H,t){if(!this.str.length)this.layout();c.fillStyle='#120F0C';c.fillRect(0,0,W,H);const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#2A1E14');g.addColorStop(.5,'#3A2A1C');g.addColorStop(1,'#2A1E14');c.fillStyle=g;c.fillRect(W*.06,H*.08,W*.88,H*.84);
+ c.fillStyle='#16110C';c.beginPath();c.arc(W/2,H/2,Math.min(W,H)*.18,0,TAU);c.fill();
+ this.str.forEach((s,i)=>{c.strokeStyle=`hsl(${s.h} 70% ${55+s.amp}%)`;c.lineWidth=1+(this.str.length-i)*.12;if(s.amp>1){c.shadowColor=`hsl(${s.h} 100% 60%)`;c.shadowBlur=s.amp}c.beginPath();for(let x=W*.1;x<=W*.9;x+=6){const u=(x-W*.1)/(W*.8);const y=s.y+Math.sin(u*Math.PI)*Math.sin(s.ph+i)*s.amp;x===W*.1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();c.shadowBlur=0;c.fillStyle='#B8B8C4';c.beginPath();c.arc(W*.1,s.y,3,0,TAU);c.arc(W*.9,s.y,3,0,TAU);c.fill();c.fillStyle='#8C8C99';c.font='11px "DM Mono"';const names=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];c.fillText(names[s.note%12]+(Math.floor(s.note/12)-1),W*.92,s.y+4)})}};
+
+document.getElementById('go').onclick=async()=>{AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();const master=AC.createGain();master.gain.value=.8;OUT=AC.createGain();VERB=makeVerb(AC);const wet=AC.createGain();wet.gain.value=.28;OUT.connect(master);OUT.connect(VERB);VERB.connect(wet);wet.connect(master);master.connect(comp);comp.connect(AC.destination);await AC.resume();running=true;document.getElementById('st').classList.add('off');document.getElementById('led').classList.add('on');S.start&&S.start()};
+S.ui&&S.ui();let last=performance.now(),t=0;function loop(n){const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;t+=dt;S.tick&&S.tick(dt,t);ctx.clearRect(0,0,W,H);S.draw(ctx,W,H,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);S.down&&S.down(...P(e))});cv.addEventListener('pointermove',e=>S.move&&S.move(...P(e),e.buttons));cv.addEventListener('pointerup',e=>S.up&&S.up(...P(e)));
+</script></body></html>

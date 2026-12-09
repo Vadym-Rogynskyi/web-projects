@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Flap Gate · Arcade · Vadym Rogynskyi</title><meta name="description" content="One button: flap through neon gates for as long as you can.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/flap-gate.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--n:320;--neon:hsl(var(--n) 100% 62%);--neon2:hsl(calc(var(--n) + 150) 100% 62%)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07040F;color:#F3EEFF;font-family:"Space Mono",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,hsl(var(--n) 90% 30% / .35),transparent 70%),linear-gradient(180deg,#07040F,#0D0620);z-index:-2}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:55%;background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px);transform:perspective(400px) rotateX(62deg);transform-origin:50% 100%;z-index:-1;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
+@keyframes grid{to{background-position:0 80px,0 80px}}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:5}
+header a{color:#BFB3D9;text-decoration:none;font-size:.8rem;letter-spacing:.1em}
+.hud{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#BFB3D9}.hud b{color:#fff;font-size:1.05rem;margin-left:6px}
+.cab{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);padding:10px;border-radius:22px;background:linear-gradient(160deg,hsl(var(--n) 80% 50% / .5),hsl(calc(var(--n) + 150) 80% 50% / .5));box-shadow:0 0 60px hsl(var(--n) 100% 55% / .35),0 30px 80px rgba(0,0,0,.6)}
+canvas{display:block;border-radius:14px;background:#05030B}
+.crt{position:absolute;inset:10px;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45))}
+.ov{position:absolute;inset:10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,3,11,.72);backdrop-filter:blur(3px);transition:opacity .3s}
+.ov.off{opacity:0;pointer-events:none}
+.ov small{font-size:.72rem;letter-spacing:.3em;color:var(--neon2)}
+.ov h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,7vw,3.4rem);line-height:.95;margin:10px 0 12px;color:#fff;text-shadow:0 0 18px var(--neon),0 0 40px var(--neon)}
+.ov p{max-width:40ch;color:#D8CFF0;font-size:.85rem;line-height:1.55;margin:0 0 16px}
+.ov .keys{font-size:.72rem;color:#A99BC8;margin:0 0 18px}
+.ov button{font-family:Bungee,sans-serif;font-size:1.05rem;color:#07040F;background:var(--neon);border:0;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 0 24px var(--neon);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 6px var(--neon)}}
+.pad{position:fixed;bottom:14px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:6}
+.pad button{width:62px;height:62px;border-radius:50%;border:2px solid hsl(var(--n) 100% 62% / .7);background:rgba(20,10,40,.6);color:#fff;font-size:1.3rem}
+.pad button:active{background:var(--neon);color:#07040F}
+@media (hover:none){.pad.on{display:flex}}
+</style></head><body>
+<div class="floor"></div>
+<header><a href="../#arcade">← ALL PROJECTS</a><div class="hud"><span>Score<b id="sc">0</b></span><span>Best<b id="bs">0</b></span></div></header>
+<div class="cab" id="cab"><canvas id="c"></canvas><div class="crt"></div>
+<div class="ov" id="ov"><small>ARCADE · 04</small><h1>Flap Gate</h1><p>Tap to flap, fall with gravity and thread the gap in each gate. Simple controls, hard to master, with your best score saved.</p><div class="keys">space, ↑ or tap to flap</div><button id="go">PLAY</button></div></div>
+<div class="pad" id="pad"></div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W=420,H=560;const DPR=Math.min(2,devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,HUE=320;
+const NEON=`hsl(${HUE} 100% 62%)`,NEON2=`hsl(${HUE+150} 100% 62%)`;
+function fit(){const s=Math.min((innerWidth-40)/W,(innerHeight-(matchMedia('(hover:none)').matches?190:120))/H,1.6);cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W*s+'px';cv.style.height=H*s+'px';ctx.setTransform(DPR,0,0,DPR,0,0);cv._s=s}
+addEventListener('resize',fit);fit();
+const keys={};let state='title',score=0,best=0;try{best=+localStorage.getItem('arcade-flap-gate')||0}catch(e){}
+document.getElementById('bs').textContent=best;
+function setScore(v){score=v;document.getElementById('sc').textContent=v;if(v>best){best=v;document.getElementById('bs').textContent=v;try{localStorage.setItem('arcade-flap-gate',v)}catch(e){}}}
+function over(msg){state='over';const o=document.getElementById('ov');o.querySelector('small').textContent=msg||'GAME OVER';o.querySelector('h1').textContent=score+' PTS';o.querySelector('p').textContent=best>0&&score>=best?'New best score!':'Best so far: '+best;o.querySelector('button').textContent='AGAIN';o.classList.remove('off')}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/cv._s,(e.clientY-r.top)/cv._s]}
+/* ---- game ---- */
+const G={init(){this.b={y:H/2,v:0};this.pipes=[];this.t=0;this.dist=0;this.dead=false;this.stars=[...Array(60)].map(()=>[R(W),R(H*.7),R(.5,2)])},
+flap(){this.b.v=-330},key(k,d){if(d&&(k===' '||k==='ArrowUp'||k==='w'))this.flap()},pointer(t){if(t==='down')this.flap()},
+update(dt){const b=this.b,sp=170;this.t+=dt;this.dist+=sp*dt;if(this.t>1.45){this.t=0;this.pipes.push({x:W+40,gap:R(110,H-170),pass:false})}
+ if(this.demo){const p=this.pipes.find(p=>p.x>40);const target=p?p.gap+70:H/2;if(b.y>target&&b.v>-50)this.flap()}
+ b.v+=900*dt;b.y+=b.v*dt;for(const p of this.pipes){p.x-=sp*dt;if(!p.pass&&p.x<60){p.pass=true;if(!this.demo)setScore(score+1)}if(p.x<84&&p.x>16&&(b.y-14<p.gap||b.y+14>p.gap+140)){this.end();return}}this.pipes=this.pipes.filter(p=>p.x>-80);if(b.y>H-30||b.y<0)this.end()},
+end(){if(this.demo)this.init();else over('CRASHED')},
+draw(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#120830');g.addColorStop(1,`hsl(${HUE} 70% 22%)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';for(const s of this.stars){ctx.globalAlpha=.5;ctx.fillRect((s[0]-this.dist*.1*s[2]%W+W)%W,s[1],s[2],s[2])}ctx.globalAlpha=1;
+ ctx.fillStyle=`hsl(${HUE+150} 80% 30%)`;for(let i=0;i<8;i++){const x=((i*90-this.dist*.4)%(W+90)+W+90)%(W+90)-45;ctx.beginPath();ctx.moveTo(x-60,H-30);ctx.lineTo(x,H-90-(i%3)*30);ctx.lineTo(x+60,H-30);ctx.fill()}
+ for(const p of this.pipes){ctx.fillStyle=NEON2;ctx.shadowColor=NEON2;ctx.shadowBlur=16;ctx.fillRect(p.x-26,0,52,p.gap);ctx.fillRect(p.x-26,p.gap+140,52,H);ctx.shadowBlur=0;ctx.fillStyle='rgba(5,3,11,.55)';ctx.fillRect(p.x-20,0,40,p.gap-8);ctx.fillRect(p.x-20,p.gap+148,40,H)}
+ ctx.fillStyle='#1B0F3A';ctx.fillRect(0,H-30,W,30);ctx.fillStyle=NEON;ctx.fillRect(0,H-30,W,2);
+ const b=this.b;ctx.save();ctx.translate(60,b.y);ctx.rotate(clamp(b.v/600,-.5,.9));ctx.fillStyle=NEON;ctx.shadowColor=NEON;ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(0,0,16,12,0,0,TAU);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(6,-4,4,0,TAU);ctx.fill();ctx.fillStyle='#07040F';ctx.beginPath();ctx.arc(7,-4,2,0,TAU);ctx.fill();ctx.fillStyle='#FFB020';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(22,3);ctx.lineTo(14,6);ctx.fill();ctx.restore();
+ ctx.font='54px Bungee';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(this.demo?'':score,W/2,80);ctx.textAlign='left'}};
+
+/* ---- runtime ---- */
+const PAD=[];const pad=document.getElementById('pad');if(PAD.length){pad.classList.add('on');PAD.forEach(([lab,k])=>{const b=document.createElement('button');b.textContent=lab;b.setAttribute('aria-label',k);const dn=e=>{e.preventDefault();keys[k]=true;G.key&&G.key(k,true)},up=e=>{e.preventDefault();keys[k]=false;G.key&&G.key(k,false)};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);pad.appendChild(b)})}
+function start(){document.getElementById('ov').classList.add('off');setScore(0);G.init();state='play'}
+document.getElementById('go').onclick=start;
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(state!=='play'){if(e.key==='Enter'||e.key===' ')start();return}keys[e.key]=true;G.key&&G.key(e.key,true)});
+addEventListener('keyup',e=>{keys[e.key]=false;G.key&&G.key(e.key,false)});
+cv.addEventListener('pointerdown',e=>{if(state==='play'&&G.pointer)G.pointer('down',...pos(e),e)});cv.addEventListener('pointermove',e=>{if(state==='play'&&G.pointer)G.pointer('move',...pos(e),e)});cv.addEventListener('pointerup',e=>{if(state==='play'&&G.pointer)G.pointer('up',...pos(e),e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+let last=performance.now();G.init();G.demo=true;
+function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(state==='play'||state==='title'){G.demo=state==='title';G.update(dt)}G.draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tetra Stack · Arcade · Vadym Rogynskyi</title><meta name="description" content="Falling-block puzzle with a ghost piece and an AI that plays the demo.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/tetra-stack.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--n:280;--neon:hsl(var(--n) 100% 62%);--neon2:hsl(calc(var(--n) + 150) 100% 62%)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07040F;color:#F3EEFF;font-family:"Space Mono",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,hsl(var(--n) 90% 30% / .35),transparent 70%),linear-gradient(180deg,#07040F,#0D0620);z-index:-2}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:55%;background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px);transform:perspective(400px) rotateX(62deg);transform-origin:50% 100%;z-index:-1;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
+@keyframes grid{to{background-position:0 80px,0 80px}}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:5}
+header a{color:#BFB3D9;text-decoration:none;font-size:.8rem;letter-spacing:.1em}
+.hud{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#BFB3D9}.hud b{color:#fff;font-size:1.05rem;margin-left:6px}
+.cab{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);padding:10px;border-radius:22px;background:linear-gradient(160deg,hsl(var(--n) 80% 50% / .5),hsl(calc(var(--n) + 150) 80% 50% / .5));box-shadow:0 0 60px hsl(var(--n) 100% 55% / .35),0 30px 80px rgba(0,0,0,.6)}
+canvas{display:block;border-radius:14px;background:#05030B}
+.crt{position:absolute;inset:10px;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45))}
+.ov{position:absolute;inset:10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,3,11,.72);backdrop-filter:blur(3px);transition:opacity .3s}
+.ov.off{opacity:0;pointer-events:none}
+.ov small{font-size:.72rem;letter-spacing:.3em;color:var(--neon2)}
+.ov h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,7vw,3.4rem);line-height:.95;margin:10px 0 12px;color:#fff;text-shadow:0 0 18px var(--neon),0 0 40px var(--neon)}
+.ov p{max-width:40ch;color:#D8CFF0;font-size:.85rem;line-height:1.55;margin:0 0 16px}
+.ov .keys{font-size:.72rem;color:#A99BC8;margin:0 0 18px}
+.ov button{font-family:Bungee,sans-serif;font-size:1.05rem;color:#07040F;background:var(--neon);border:0;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 0 24px var(--neon);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 6px var(--neon)}}
+.pad{position:fixed;bottom:14px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:6}
+.pad button{width:62px;height:62px;border-radius:50%;border:2px solid hsl(var(--n) 100% 62% / .7);background:rgba(20,10,40,.6);color:#fff;font-size:1.3rem}
+.pad button:active{background:var(--neon);color:#07040F}
+@media (hover:none){.pad.on{display:flex}}
+</style></head><body>
+<div class="floor"></div>
+<header><a href="../#arcade">← ALL PROJECTS</a><div class="hud"><span>Score<b id="sc">0</b></span><span>Best<b id="bs">0</b></span></div></header>
+<div class="cab" id="cab"><canvas id="c"></canvas><div class="crt"></div>
+<div class="ov" id="ov"><small>ARCADE · 03</small><h1>Tetra Stack</h1><p>Rotate and drop seven kinds of falling blocks to clear lines. The title screen is played by an AI that scores every possible placement.</p><div class="keys">← → move · ↑ rotate · ↓ soft drop · space hard drop</div><button id="go">PLAY</button></div></div>
+<div class="pad" id="pad"></div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W=440,H=560;const DPR=Math.min(2,devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,HUE=280;
+const NEON=`hsl(${HUE} 100% 62%)`,NEON2=`hsl(${HUE+150} 100% 62%)`;
+function fit(){const s=Math.min((innerWidth-40)/W,(innerHeight-(matchMedia('(hover:none)').matches?190:120))/H,1.6);cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W*s+'px';cv.style.height=H*s+'px';ctx.setTransform(DPR,0,0,DPR,0,0);cv._s=s}
+addEventListener('resize',fit);fit();
+const keys={};let state='title',score=0,best=0;try{best=+localStorage.getItem('arcade-tetra-stack')||0}catch(e){}
+document.getElementById('bs').textContent=best;
+function setScore(v){score=v;document.getElementById('sc').textContent=v;if(v>best){best=v;document.getElementById('bs').textContent=v;try{localStorage.setItem('arcade-tetra-stack',v)}catch(e){}}}
+function over(msg){state='over';const o=document.getElementById('ov');o.querySelector('small').textContent=msg||'GAME OVER';o.querySelector('h1').textContent=score+' PTS';o.querySelector('p').textContent=best>0&&score>=best?'New best score!':'Best so far: '+best;o.querySelector('button').textContent='AGAIN';o.classList.remove('off')}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/cv._s,(e.clientY-r.top)/cv._s]}
+/* ---- game ---- */
+const G={init(){this.cols=10;this.rows=20;this.g=[...Array(20)].map(()=>Array(10).fill(0));this.bag=[];this.next=this.draw7();this.spawn();this.t=0;this.lines=0;this.lvl=1;this.flash=[];this.aiT=null},
+P:[[[0,1],[1,1],[2,1],[3,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[1,1],[2,1]]],
+draw7(){if(!this.bag.length)this.bag=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);return this.bag.pop()},
+spawn(){this.k=this.next;this.next=this.draw7();this.cells=this.P[this.k].map(c=>c.slice());this.x=3;this.y=0;this.aiT=null;if(!this.ok(this.cells,this.x,this.y)){if(this.demo)this.init();else over('STACKED OUT')}},
+ok(c,x,y){return c.every(([a,b])=>{const X=a+x,Y=b+y;return X>=0&&X<10&&Y<20&&(Y<0||!this.g[Y][X])})},
+rot(c){if(this.k===3)return c;return c.map(([a,b])=>[2-b,a])},
+key(k,d){if(!d)return;if(k==='ArrowLeft'&&this.ok(this.cells,this.x-1,this.y))this.x--;if(k==='ArrowRight'&&this.ok(this.cells,this.x+1,this.y))this.x++;if(k==='ArrowDown')this.drop1();if(k==='ArrowUp'){const r=this.rot(this.cells);for(const kick of[0,-1,1,-2,2])if(this.ok(r,this.x+kick,this.y)){this.cells=r;this.x+=kick;break}}if(k===' '){while(this.ok(this.cells,this.x,this.y+1))this.y++;this.lock()}},
+drop1(){if(this.ok(this.cells,this.x,this.y+1))this.y++;else this.lock()},
+lock(){for(const[a,b]of this.cells){if(b+this.y<0){if(this.demo)return this.init();return over('STACKED OUT')}this.g[b+this.y][a+this.x]=this.k+1}const full=[];this.g.forEach((r,i)=>{if(r.every(v=>v))full.push(i)});if(full.length){this.flash=full.map(i=>[i,.3]);full.forEach(i=>{this.g.splice(i,1);this.g.unshift(Array(10).fill(0))});this.lines+=full.length;this.lvl=1+Math.floor(this.lines/8);if(!this.demo)setScore(score+[0,100,300,500,800][full.length]*this.lvl)}this.spawn()},
+plan(){let best=null;let c=this.P[this.k].map(v=>v.slice());for(let r=0;r<4;r++){for(let x=-2;x<10;x++){if(!this.ok(c,x,0))continue;let y=0;while(this.ok(c,x,y+1))y++;const g=this.g.map(r=>r.slice());c.forEach(([a,b])=>{if(b+y>=0)g[b+y][a+x]=1});let lines=g.filter(r=>r.every(v=>v)).length,h=0,holes=0,bump=0,hs=[];for(let i=0;i<10;i++){let top=20;for(let j=0;j<20;j++)if(g[j][i]){top=j;break}hs.push(20-top);for(let j=top;j<20;j++)if(!g[j][i])holes++}h=hs.reduce((a,b)=>a+b,0);for(let i=0;i<9;i++)bump+=Math.abs(hs[i]-hs[i+1]);const sc=-.51*h+.76*lines-.36*holes-.18*bump;if(!best||sc>best.s)best={s:sc,x,r}}c=this.rot(c)}return best},
+update(dt){this.t+=dt;this.flash=this.flash.filter(f=>(f[1]-=dt)>0);if(this.demo){if(!this.aiT)this.aiT=this.plan()||{x:this.x,r:0};if(this.aiT.r>0){this.key('ArrowUp',true);this.aiT.r--}else if(this.x<this.aiT.x)this.key('ArrowRight',true);else if(this.x>this.aiT.x)this.key('ArrowLeft',true);else if(this.t>.05){this.t=0;this.drop1()}return}
+ if(this.t>Math.max(.08,.7-this.lvl*.06)){this.t=0;this.drop1()}},
+COL:[0,190,230,30,55,120,290,350],
+draw(){ctx.fillStyle='#05030B';ctx.fillRect(0,0,W,H);const cs=Math.floor(H/21),ox=20,oy=(H-cs*20)/2;ctx.strokeStyle='rgba(255,255,255,.05)';for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(ox+i*cs,oy);ctx.lineTo(ox+i*cs,oy+20*cs);ctx.stroke()}for(let j=0;j<=20;j++){ctx.beginPath();ctx.moveTo(ox,oy+j*cs);ctx.lineTo(ox+10*cs,oy+j*cs);ctx.stroke()}
+ const blk=(x,y,k,a=1)=>{const h=this.COL[k];ctx.globalAlpha=a;ctx.fillStyle=`hsl(${h} 95% 58%)`;ctx.shadowColor=`hsl(${h} 100% 60%)`;ctx.shadowBlur=10;ctx.fillRect(x+1,y+1,cs-2,cs-2);ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(x+2,y+2,cs-4,4);ctx.globalAlpha=1};
+ this.g.forEach((r,j)=>r.forEach((v,i)=>{if(v)blk(ox+i*cs,oy+j*cs,v)}));let gy=this.y;while(this.ok(this.cells,this.x,gy+1))gy++;this.cells.forEach(([a,b])=>{ctx.strokeStyle='rgba(255,255,255,.3)';ctx.strokeRect(ox+(a+this.x)*cs+2,oy+(b+gy)*cs+2,cs-4,cs-4)});this.cells.forEach(([a,b])=>{if(b+this.y>=0)blk(ox+(a+this.x)*cs,oy+(b+this.y)*cs,this.k+1)});
+ this.flash.forEach(([i,t])=>{ctx.fillStyle=`rgba(255,255,255,${t*2})`;ctx.fillRect(ox,oy+i*cs,10*cs,cs)});
+ const px=ox+10*cs+30;ctx.fillStyle='#A99BC8';ctx.font='12px "Space Mono"';ctx.fillText('NEXT',px,oy+20);this.P[this.next].forEach(([a,b])=>blk(px+a*cs*.8,oy+34+b*cs*.8,this.next+1));ctx.fillText('LINES',px,oy+140);ctx.fillText('LEVEL',px,oy+200);ctx.fillStyle='#fff';ctx.font='26px Bungee';ctx.fillText(this.lines,px,oy+172);ctx.fillText(this.lvl,px,oy+232);if(this.demo){ctx.fillStyle=NEON2;ctx.font='11px "Space Mono"';ctx.fillText('AI DEMO',px,oy+280)}}};
+
+/* ---- runtime ---- */
+const PAD=[["\u25c0", "ArrowLeft"], ["\u27f3", "ArrowUp"], ["\u25bc", "ArrowDown"], ["\u2913", " "], ["\u25b6", "ArrowRight"]];const pad=document.getElementById('pad');if(PAD.length){pad.classList.add('on');PAD.forEach(([lab,k])=>{const b=document.createElement('button');b.textContent=lab;b.setAttribute('aria-label',k);const dn=e=>{e.preventDefault();keys[k]=true;G.key&&G.key(k,true)},up=e=>{e.preventDefault();keys[k]=false;G.key&&G.key(k,false)};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);pad.appendChild(b)})}
+function start(){document.getElementById('ov').classList.add('off');setScore(0);G.init();state='play'}
+document.getElementById('go').onclick=start;
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(state!=='play'){if(e.key==='Enter'||e.key===' ')start();return}keys[e.key]=true;G.key&&G.key(e.key,true)});
+addEventListener('keyup',e=>{keys[e.key]=false;G.key&&G.key(e.key,false)});
+cv.addEventListener('pointerdown',e=>{if(state==='play'&&G.pointer)G.pointer('down',...pos(e),e)});cv.addEventListener('pointermove',e=>{if(state==='play'&&G.pointer)G.pointer('move',...pos(e),e)});cv.addEventListener('pointerup',e=>{if(state==='play'&&G.pointer)G.pointer('up',...pos(e),e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+let last=performance.now();G.init();G.demo=true;
+function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(state==='play'||state==='title'){G.demo=state==='title';G.update(dt)}G.draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Random Surfer · Explainers · Vadym Rogynskyi</title><meta name="description" content="PageRank: why links are votes and a bored surfer ranks the web.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/pagerank.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--acc:#1565C0;--ink:#16181D;--mut:#5C6170;--paper:#FAF8F3;--line:#E4DFD4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font-size:.85rem}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}.top span{color:var(--mut);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:20}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(2.8rem,6.5vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:14px 0 18px}
+.dek{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;color:#2D3039;margin:0 0 18px}
+.by{font-size:.82rem;color:var(--mut)}
+.heroart{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
+.heroart canvas{width:100%;height:100%;display:block}
+.story{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.steps{padding:12vh 0 30vh}
+.step{min-height:70vh;display:flex;align-items:center}
+.step .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);padding:22px 24px;border-radius:4px;transition:border-color .3s,opacity .3s,transform .3s;opacity:.4}
+.step.on .card{border-left-color:var(--acc);opacity:1;transform:translateX(4px);box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
+.step h2{font-family:Newsreader,Georgia,serif;font-size:1.6rem;line-height:1.1;margin:0 0 10px}
+.step p{margin:0;color:#30343D}.step .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--acc);letter-spacing:.14em}
+.figure{position:sticky;top:8vh;height:84vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.fig canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.ctl label{font-size:.82rem;font-weight:600;white-space:nowrap}
+.ctl input{flex:1;accent-color:var(--acc)}
+.ctl output{font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:80px;text-align:right;color:var(--acc);font-weight:500}
+.cap{font-size:.82rem;color:var(--mut);margin:0}
+.take{max-width:760px;margin:0 auto 80px;padding:0 clamp(18px,4vw,48px)}
+.take div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);padding:24px 28px;border-radius:4px}
+.take h3{font-family:Newsreader,serif;font-size:1.6rem;margin:0 0 10px}.take ul{margin:0;padding-left:20px}.take li{margin:6px 0}
+.more{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}.more a{color:var(--acc);font-weight:600}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.story{grid-template-columns:1fr}.figure{top:0;height:auto;padding-top:10px;background:var(--paper);z-index:5;position:sticky}.fig{aspect-ratio:16/10}.steps{padding:4vh 0 20vh}.step{min-height:60vh}.cap{display:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="top"><a href="../#explainers">← Explainers</a><span>Interactive explainer · 07</span></div>
+<header class="hero"><div><div class="kick">Search engines</div><h1>The Random Surfer</h1><p class="dek">The idea behind Google&#x27;s PageRank: links are votes, and a bored, random web surfer decides which pages matter most.</p><p class="by">By Vadym Rogynskyi · 4 min read · Scroll to explore ↓</p></div><div class="heroart"><canvas id="hc" aria-hidden="true"></canvas></div></header>
+<section class="story"><div class="steps" id="steps"></div>
+<div class="figure"><div class="fig"><canvas id="fc" role="img" aria-label="Interactive figure for The Random Surfer"></canvas></div>
+<div class="ctl"><label for="sl" id="sll"></label><input type="range" id="sl"><output id="so"></output></div><p class="cap" id="cap"></p></div></section>
+<section class="take"><div><h3>Key takeaways</h3><ul id="tk"></ul></div><div class="more"><a href="../#explainers">← All explainers</a><a href="../huffman-code/">Next: Squeezing Text →</a></div></section>
+<script>
+"use strict";const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,ACC='#1565C0';
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function txt(c,s,x,y,o={}){c.font=`${o.w||500} ${o.s||15}px ${o.f||'"IBM Plex Sans",sans-serif'}`;c.fillStyle=o.c||'#16181D';c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
+function axes(c,x0,y0,x1,y1){c.strokeStyle='#C9C3B6';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y1);c.lineTo(x1,y1);c.stroke()}
+const EX={ctl:{label:'Damping factor',min:.5,max:.95,step:.01,v:.85,fmt:v=>v.toFixed(2)},
+steps:[["Links are votes","Six web pages link to each other. Early search engines asked: which page matters most? Google's 1998 answer was to treat each link as a vote."],["Not all votes are equal","A link from an important page counts for more. Importance flows along links, split evenly among each page's outgoing links."],["The random surfer","Picture someone clicking links at random. The share of time they spend on each page is its PageRank. Watch the dot wander."],["Sometimes they jump","With probability 1 − d the surfer gets bored and jumps to a random page. Drag the damping factor d: the original paper used 0.85."]],
+take:["PageRank scores a page by the importance of the pages linking to it.","It equals the long-run share of time a random surfer spends on each page.","The damping factor keeps the surfer from getting stuck and smooths the scores."],
+_p:null,_cur:0,_tt:0,_visits:null,
+draw(c,w,h,s,v,t){const N=[[.2,.25,'Home'],[.5,.15,'News'],[.8,.28,'Shop'],[.25,.7,'Blog'],[.55,.55,'Docs'],[.82,.75,'Help']],L=[[0,1],[0,3],[1,2],[1,4],[2,4],[3,0],[3,4],[4,1],[4,5],[5,4],[5,2],[2,1],[1,0]];const out=N.map((_,i)=>L.filter(l=>l[0]===i).map(l=>l[1]));
+ let pr=N.map(()=>1/N.length);const d=s>=3?v:1;for(let k=0;k<60;k++){const np=N.map(()=>(1-d)/N.length);out.forEach((o,i)=>o.forEach(j=>np[j]+=d*pr[i]/o.length));pr=np}
+ const P=N.map(([x,y])=>[x*w,y*(h-60)+40]);c.lineWidth=1.5;L.forEach(([a,b])=>{const[x1,y1]=P[a],[x2,y2]=P[b],an=Math.atan2(y2-y1,x2-x1),r=44;const sx=x1+Math.cos(an)*r,sy=y1+Math.sin(an)*r,ex=x2-Math.cos(an)*r,ey=y2-Math.sin(an)*r;c.strokeStyle=s>=1?`rgba(42,111,219,${.2+pr[a]*2})`:'#C9C3B6';c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.stroke();c.fillStyle=c.strokeStyle;c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-Math.cos(an-.4)*10,ey-Math.sin(an-.4)*10);c.lineTo(ex-Math.cos(an+.4)*10,ey-Math.sin(an+.4)*10);c.fill()});
+ N.forEach(([,,n],i)=>{const r=s>=1?18+pr[i]*120:30;c.fillStyle=s>=1?ACC:'#fff';c.globalAlpha=s>=1?.18+pr[i]*1.6:1;c.beginPath();c.arc(P[i][0],P[i][1],r,0,TAU);c.fill();c.globalAlpha=1;c.strokeStyle=ACC;c.lineWidth=2;c.stroke();txt(c,n,P[i][0],P[i][1]-2,{a:'center',s:14,w:700});if(s>=1)txt(c,(pr[i]*100).toFixed(1)+'%',P[i][0],P[i][1]+16,{a:'center',s:12,c:'#5C6170'})});
+ if(s>=2){if(t-this._tt>.6){this._tt=t;const o=out[this._cur];this._cur=(s>=3&&Math.random()>v)||!o.length?Math.floor(Math.random()*N.length):o[Math.floor(Math.random()*o.length)]}const[x,y]=P[this._cur];c.fillStyle='#E8B04B';c.beginPath();c.arc(x+Math.cos(t*4)*20,y+Math.sin(t*4)*20,8,0,TAU);c.fill()}}};
+
+const steps=document.getElementById('steps');EX.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.dataset.i=i;d.innerHTML=`<div class="card"><div class="n">STEP ${i+1} / ${EX.steps.length}</div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;steps.appendChild(d)});
+document.getElementById('tk').innerHTML=EX.take.map(t=>`<li>${t}</li>`).join('');
+const sl=document.getElementById('sl'),so=document.getElementById('so');const K=EX.ctl;sl.min=K.min;sl.max=K.max;sl.step=K.step;sl.value=K.v;document.getElementById('sll').textContent=K.label;
+let step=0,val=+K.v,t=0;sl.oninput=()=>{val=+sl.value;so.textContent=K.fmt(val)};so.textContent=K.fmt(val);
+function cap(){document.getElementById('cap').textContent=(EX.caps&&EX.caps[step])||''}cap();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=+e.target.dataset.i;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===step));cap()}}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));document.querySelector('.step').classList.add('on');
+function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+const HX=Object.create(EX);const fc=setup(document.getElementById('fc'),800,600),hc=setup(document.getElementById('hc'),800,600);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!red)t+=dt;fc.clearRect(0,0,800,600);EX.draw(fc,800,600,step,val,t);hc.clearRect(0,0,800,600);HX.draw(hc,800,600,EX.heroStep??EX.steps.length-1,K.v,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script></body></html>

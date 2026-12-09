@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Doors and a Goat · Explainers · Vadym Rogynskyi</title><meta name="description" content="The Monty Hall puzzle, simulated a thousand times: always switch.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/monty-hall.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--acc:#8E24AA;--ink:#16181D;--mut:#5C6170;--paper:#FAF8F3;--line:#E4DFD4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font-size:.85rem}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}.top span{color:var(--mut);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:20}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(2.8rem,6.5vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:14px 0 18px}
+.dek{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;color:#2D3039;margin:0 0 18px}
+.by{font-size:.82rem;color:var(--mut)}
+.heroart{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
+.heroart canvas{width:100%;height:100%;display:block}
+.story{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.steps{padding:12vh 0 30vh}
+.step{min-height:70vh;display:flex;align-items:center}
+.step .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);padding:22px 24px;border-radius:4px;transition:border-color .3s,opacity .3s,transform .3s;opacity:.4}
+.step.on .card{border-left-color:var(--acc);opacity:1;transform:translateX(4px);box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
+.step h2{font-family:Newsreader,Georgia,serif;font-size:1.6rem;line-height:1.1;margin:0 0 10px}
+.step p{margin:0;color:#30343D}.step .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--acc);letter-spacing:.14em}
+.figure{position:sticky;top:8vh;height:84vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.fig canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.ctl label{font-size:.82rem;font-weight:600;white-space:nowrap}
+.ctl input{flex:1;accent-color:var(--acc)}
+.ctl output{font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:80px;text-align:right;color:var(--acc);font-weight:500}
+.cap{font-size:.82rem;color:var(--mut);margin:0}
+.take{max-width:760px;margin:0 auto 80px;padding:0 clamp(18px,4vw,48px)}
+.take div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);padding:24px 28px;border-radius:4px}
+.take h3{font-family:Newsreader,serif;font-size:1.6rem;margin:0 0 10px}.take ul{margin:0;padding-left:20px}.take li{margin:6px 0}
+.more{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}.more a{color:var(--acc);font-weight:600}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.story{grid-template-columns:1fr}.figure{top:0;height:auto;padding-top:10px;background:var(--paper);z-index:5;position:sticky}.fig{aspect-ratio:16/10}.steps{padding:4vh 0 20vh}.step{min-height:60vh}.cap{display:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="top"><a href="../#explainers">← Explainers</a><span>Interactive explainer · 10</span></div>
+<header class="hero"><div><div class="kick">Probability</div><h1>Three Doors and a Goat</h1><p class="dek">The puzzle that fooled thousands of math PhDs, played out a thousand times on screen until the answer is obvious.</p><p class="by">By Vadym Rogynskyi · 3 min read · Scroll to explore ↓</p></div><div class="heroart"><canvas id="hc" aria-hidden="true"></canvas></div></header>
+<section class="story"><div class="steps" id="steps"></div>
+<div class="figure"><div class="fig"><canvas id="fc" role="img" aria-label="Interactive figure for Three Doors and a Goat"></canvas></div>
+<div class="ctl"><label for="sl" id="sll"></label><input type="range" id="sl"><output id="so"></output></div><p class="cap" id="cap"></p></div></section>
+<section class="take"><div><h3>Key takeaways</h3><ul id="tk"></ul></div><div class="more"><a href="../#explainers">← All explainers</a><a href="../spin-explained/">Next: Why Topspin Dives →</a></div></section>
+<script>
+"use strict";const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,ACC='#8E24AA';
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function txt(c,s,x,y,o={}){c.font=`${o.w||500} ${o.s||15}px ${o.f||'"IBM Plex Sans",sans-serif'}`;c.fillStyle=o.c||'#16181D';c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
+function axes(c,x0,y0,x1,y1){c.strokeStyle='#C9C3B6';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y1);c.lineTo(x1,y1);c.stroke()}
+const EX={ctl:{label:'Number of doors',min:3,max:10,step:1,v:3,fmt:v=>v+' doors'},heroStep:3,
+steps:[["Pick a door","Behind one of three doors is a car; behind the others, goats. You pick a door, say door 1."],["The host opens a goat door","The host, who knows where the car is, opens another door and always shows a goat. Then you may switch."],["Stay or switch?","Most people say it is 50/50. It is not: your first pick wins 1 time in 3, so switching wins the other 2 in 3."],["Run it a thousand times","The simulation plays game after game. Staying settles near 33%, switching near 67%. Add more doors and switching gets even better."]],
+take:["Switching wins 2/3 of the time with three doors.","The host's choice is not random: he must avoid the car, and that gives you information.","With n doors and the host opening all but one other, switching wins (n − 1)/n of the time."],
+_st:{stay:0,sw:0,n:0,v:0},_tt:0,_game:null,
+draw(c,w,h,s,v,t){const n=s>=3?v:3;if(this._st.v!==n){this._st={stay:0,sw:0,n:0,v:n}}
+ if(t-this._tt>(s>=3?.03:1.6)||!this._game){this._tt=t;const car=Math.floor(Math.random()*n),pick=Math.floor(Math.random()*n);let keep=pick===car?(pick+1+Math.floor(Math.random()*(n-1)))%n:car;this._game={car,pick,keep};if(s>=3){this._st.n++;if(pick===car)this._st.stay++;else this._st.sw++}}
+ const g=this._game,dw=Math.min(110,(w-60)/n-12),ox=(w-(dw+12)*n)/2,y=60,dh=dw*1.5;
+ for(let i=0;i<n;i++){const x=ox+i*(dw+12);const open=s>=1&&i!==g.pick&&i!==g.keep;const show=s>=2&&!open;c.fillStyle=open?'#F2EEE5':i===g.pick&&s>=0?'#FFE8B0':'#8C5E3C';c.strokeStyle='#16181D';c.lineWidth=2;c.fillRect(x,y,dw,dh);c.strokeRect(x,y,dw,dh);
+  if(open||(s>=2&&(i===g.pick||i===g.keep)&&t%1.6>.9)){txt(c,i===g.car?'🚗':'🐐',x+dw/2,y+dh/2+12,{a:'center',s:dw*.4})}else{txt(c,String(i+1),x+dw/2,y+dh/2+10,{a:'center',s:dw*.3,w:800,f:'Newsreader,serif',c:i===g.pick?'#16181D':'#FAF8F3'})}if(i===g.pick)txt(c,'your pick',x+dw/2,y+dh+20,{a:'center',s:12,w:600})}
+ const by=y+dh+60;if(s>=2){const sp=s>=3&&this._st.n?this._st.stay/this._st.n:1/n,wp=s>=3&&this._st.n?this._st.sw/this._st.n:(n-1)/n,bw=w-260;[['Stay',sp,'#9A9384'],['Switch',wp,ACC]].forEach(([l,p,col],k)=>{const yy=by+k*50;txt(c,l,40,yy+22,{s:15,w:700});c.fillStyle='#EDE8DE';c.fillRect(120,yy,bw,30);c.fillStyle=col;c.fillRect(120,yy,bw*p,30);txt(c,(p*100).toFixed(1)+'%',130+bw,yy+22,{s:15,w:700})});if(s>=3)txt(c,this._st.n.toLocaleString()+' games played',40,by+130,{s:13,c:'#5C6170'})}}};
+
+const steps=document.getElementById('steps');EX.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.dataset.i=i;d.innerHTML=`<div class="card"><div class="n">STEP ${i+1} / ${EX.steps.length}</div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;steps.appendChild(d)});
+document.getElementById('tk').innerHTML=EX.take.map(t=>`<li>${t}</li>`).join('');
+const sl=document.getElementById('sl'),so=document.getElementById('so');const K=EX.ctl;sl.min=K.min;sl.max=K.max;sl.step=K.step;sl.value=K.v;document.getElementById('sll').textContent=K.label;
+let step=0,val=+K.v,t=0;sl.oninput=()=>{val=+sl.value;so.textContent=K.fmt(val)};so.textContent=K.fmt(val);
+function cap(){document.getElementById('cap').textContent=(EX.caps&&EX.caps[step])||''}cap();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=+e.target.dataset.i;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===step));cap()}}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));document.querySelector('.step').classList.add('on');
+function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+const HX=Object.create(EX);const fc=setup(document.getElementById('fc'),800,600),hc=setup(document.getElementById('hc'),800,600);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!red)t+=dt;fc.clearRect(0,0,800,600);EX.draw(fc,800,600,step,val,t);hc.clearRect(0,0,800,600);HX.draw(hc,800,600,EX.heroStep??EX.steps.length-1,K.v,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script></body></html>

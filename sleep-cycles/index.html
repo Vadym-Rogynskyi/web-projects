@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep Cycle Planner · Tools · Vadym Rogynskyi</title><meta name="description" content="Bedtimes that line up with 90-minute sleep cycles for your wake-up time.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/sleep-cycles.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--acc:#6366F1;--bg:#F3F4F7;--card:#fff;--ink:#121620;--mut:#6A7183;--line:#E3E6ED}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,32px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar a{color:var(--mut);text-decoration:none;font-weight:600;font-size:.88rem}.bar .ic{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:800}
+.bar h1{font-size:1.05rem;margin:0;font-weight:800}.bar span{margin-left:auto;font:500 .72rem "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.08em}
+.intro{max-width:1260px;margin:0 auto;padding:26px clamp(16px,3vw,32px) 0;display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+.intro h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 6px;letter-spacing:-.02em;font-weight:800}.intro p{margin:0;color:var(--mut);max-width:62ch}
+.pill{font:500 .72rem "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,#fff);color:var(--acc);letter-spacing:.06em}
+.wrap{max-width:1260px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 50px;display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.inputs{position:sticky;top:78px}.inputs h3,.card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:0 0 14px}
+.f{margin-bottom:16px}.f .l{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:6px}.f .l b{font:500 .86rem "JetBrains Mono",monospace;color:var(--acc)}
+.f input[type=range]{width:100%;accent-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.kpi .v{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}.kpi .s{font-size:.8rem;color:var(--mut)}.kpi .k{font-size:.78rem;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi.main{background:var(--acc);color:#fff;border-color:transparent}.kpi.main .k,.kpi.main .s{color:rgba(255,255,255,.8)}
+.chart{position:relative;height:340px}.chart canvas{width:100%;height:100%;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-bottom:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#121620;color:#fff;font-size:.78rem;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+.note{font-size:.8rem;color:var(--mut);margin:14px 0 0;line-height:1.5}
+.res>*+*{margin-top:20px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.inputs{position:static}.chart{height:260px}}
+</style></head><body>
+<div class="bar"><a href="../#tools">←</a><div class="ic">☾</div><h1>Sleep Cycle Planner</h1><span>TOOLS · 07</span></div>
+<div class="intro"><div><h2>When should you go to bed?</h2><p>Pick a wake-up time and get bedtimes that line up with roughly 90-minute sleep cycles.</p></div><span class="pill">Runs in your browser · nothing is saved</span></div>
+<div class="wrap"><aside class="card inputs"><h3>Your numbers</h3><div id="in"></div><button id="rs" style="font:600 .82rem Manrope;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer">Reset to example</button></aside>
+<section class="res"><div class="kpis" id="kp"></div><div class="card"><h3 id="ct"></h3><div class="legend" id="lg"></div><div class="chart"><canvas id="ch"></canvas><div class="tip" id="tp"></div></div></div><div class="card" id="tb"></div></section></div>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);const money=(v,d=0)=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});const pct=(v,d=1)=>v.toFixed(d)+'%';
+const K=v=>(v<0?'−':'')+'$'+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(Math.abs(v)/1e3).toFixed(0)+'k':Math.abs(v).toFixed(0));
+const pmt=(P,r,n)=>r===0?P/n:P*r/(1-Math.pow(1+r,-n));
+const TOOL={inputs:[{id:'wake',label:'Wake-up time',min:300,max:660,step:15,v:420,fmt:v=>tm(v)},{id:'fall',label:'Minutes to fall asleep',min:0,max:45,step:5,v:15,fmt:v=>v+' min'},{id:'cyc',label:'Cycle length',min:80,max:110,step:5,v:90,fmt:v=>v+' min'}],
+compute(v){const opts=[6,5,4,3].map(c=>{const bed=((v.wake-c*v.cyc-v.fall)%1440+1440)%1440;return[c,bed,c*v.cyc/60]});
+ return{kpis:[['Best bedtime',tm(opts[1][1]),'5 cycles · '+opts[1][2].toFixed(1)+' h of sleep'],['For a long night',tm(opts[0][1]),'6 cycles · '+opts[0][2].toFixed(1)+' h'],['Wake at',tm(v.wake),'falling asleep takes '+v.fall+' min']],
+ chart:{title:'Hours of sleep by bedtime',type:'bar',labels:opts.map(o=>tm(o[1])),series:[{name:'Hours of sleep',data:opts.map(o=>o[2]),color:'#6366F1'}],yfmt:x=>x.toFixed(0)+'h',tfmt:x=>x.toFixed(1)+' h'},
+ table:{title:'Bedtime options',head:['Cycles','Go to bed','Sleep'],rows:opts.map(o=>[o[0],tm(o[1]),o[2].toFixed(1)+' h'])},note:'Sleep runs in cycles of roughly 90 minutes, and waking between cycles tends to feel easier. Most adults need 7–9 hours. Cycle length varies from person to person.'}}};
+function tm(m){m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')}
+
+const V={};const box=$('in');
+function buildInputs(){box.innerHTML='';TOOL.inputs.forEach(f=>{V[f.id]=f.v;const d=document.createElement('div');d.className='f';d.innerHTML=`<div class="l"><label for="i_${f.id}">${f.label}</label><b id="o_${f.id}"></b></div><input type="range" id="i_${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.v}">`;box.appendChild(d);const inp=d.querySelector('input');inp.oninput=()=>{V[f.id]=+inp.value;upd()}})}
+$('rs').onclick=()=>{buildInputs();upd()};
+const cv=$('ch'),cx=cv.getContext('2d');let R=null;
+function upd(){TOOL.inputs.forEach(f=>$('o_'+f.id).textContent=f.fmt(V[f.id]));R=TOOL.compute(V);
+ $('kp').innerHTML=R.kpis.map((k,i)=>`<div class="card kpi${i===0?' main':''}"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]||''}</div></div>`).join('');
+ $('ct').textContent=R.chart.title;$('lg').innerHTML=R.chart.series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+ $('tb').innerHTML=(R.table?`<h3>${R.table.title}</h3><table><thead><tr>${R.table.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'')+(R.note?`<p class="note">${R.note}</p>`:'');draw()}
+let hov=-1;
+function draw(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height,C=R.chart,L=C.labels,n=L.length;const pl=64,pr=12,pt=10,pb=30;
+ let mn=Math.min(0,...C.series.flatMap(s=>s.data)),mx=Math.max(...C.series.flatMap(s=>C.stack?[]:s.data),...(C.stack?L.map((_,i)=>C.series.reduce((a,s)=>a+s.data[i],0)):[]));if(mx===mn)mx=mn+1;const span=mx-mn,step=Math.pow(10,Math.floor(Math.log10(span/4)));const nice=[1,2,2.5,5,10].map(k=>k*step).find(k=>span/k<=5);mx=Math.ceil(mx/nice)*nice;mn=Math.floor(mn/nice)*nice;
+ const X=i=>pl+(C.type==='bar'?(i+.5)*(W-pl-pr)/n:i*(W-pl-pr)/Math.max(1,n-1)),Y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
+ cx.font='500 11px "JetBrains Mono",monospace';cx.textAlign='right';for(let v=mn;v<=mx+1e-9;v+=nice){cx.strokeStyle=v===0?'#B9BFCC':'#EEF0F4';cx.beginPath();cx.moveTo(pl,Y(v));cx.lineTo(W-pr,Y(v));cx.stroke();cx.fillStyle='#8A90A0';cx.fillText(C.yfmt(v),pl-8,Y(v)+4)}
+ cx.textAlign='center';const ev=Math.ceil(n/10);L.forEach((l,i)=>{if(i%ev===0)cx.fillText(l,X(i),H-10)});
+ if(C.type==='bar'){const bw=(W-pl-pr)/n*.7,k=C.stack?1:C.series.length;L.forEach((_,i)=>{let base=0;C.series.forEach((s,j)=>{const v=s.data[i];cx.fillStyle=s.color;cx.globalAlpha=hov===-1||hov===i?1:.45;if(C.stack){cx.fillRect(X(i)-bw/2,Y(base+v),bw,Y(base)-Y(base+v));base+=v}else{const w=bw/k;cx.fillRect(X(i)-bw/2+j*w,Math.min(Y(v),Y(0)),w-2,Math.abs(Y(0)-Y(v)))}});cx.globalAlpha=1})}
+ else{const base=L.map(()=>0);C.series.forEach(s=>{const top=s.data.map((v,i)=>C.stack?base[i]+v:v);if(C.type==='area'||C.stack){cx.fillStyle=s.color+'33';cx.beginPath();top.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));for(let i=n-1;i>=0;i--)cx.lineTo(X(i),Y(C.stack?base[i]:Math.max(mn,0)));cx.fill()}cx.strokeStyle=s.color;cx.lineWidth=2.5;cx.beginPath();top.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));cx.stroke();if(C.stack)top.forEach((v,i)=>base[i]=v)})}
+ (C.marks||[]).forEach(m=>{cx.strokeStyle='#121620';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(m.i),pt);cx.lineTo(X(m.i),H-pb);cx.stroke();cx.setLineDash([]);cx.fillStyle='#121620';cx.textAlign='left';cx.font='600 12px Manrope';cx.fillText(m.label,X(m.i)+6,pt+14)});
+ if(hov>=0&&C.type!=='bar'){cx.strokeStyle='rgba(18,22,32,.3)';cx.beginPath();cx.moveTo(X(hov),pt);cx.lineTo(X(hov),H-pb);cx.stroke()}
+ cv._X=X;cv._n=n}
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;let b=0,bd=1e9;for(let i=0;i<cv._n;i++){const d=Math.abs(cv._X(i)-x);if(d<bd){bd=d;b=i}}hov=b;draw();const C=R.chart,tp=$('tp');tp.innerHTML=`<b>${C.labels[b]}</b><br>`+C.series.map(s=>`${s.name}: ${C.tfmt?C.tfmt(s.data[b]):C.yfmt(s.data[b])}`).join('<br>');tp.style.opacity=1;tp.style.left=Math.min(r.width-180,Math.max(0,cv._X(b)+12))+'px';tp.style.top='8px'});
+cv.addEventListener('pointerleave',()=>{hov=-1;$('tp').style.opacity=0;draw()});addEventListener('resize',draw);
+buildInputs();upd();
+</script></body></html>

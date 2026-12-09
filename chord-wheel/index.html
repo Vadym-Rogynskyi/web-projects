@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chord Wheel · Sound Lab · Vadym Rogynskyi</title><meta name="description" content="The circle of fifths as an instrument: tap keys to hear their chords.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/chord-wheel.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--a:#FFB020;--bg:#111113;--panel:#1B1B1F;--line:#2C2C33;--ink:#EDEDF2;--mut:#8C8C99}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden}
+.dev{position:fixed;inset:12px;display:grid;grid-template-rows:auto 1fr auto;border-radius:22px;background:linear-gradient(180deg,#1C1C21,#141417);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:.8rem}.top h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.led{width:10px;height:10px;border-radius:50%;background:#333;box-shadow:inset 0 0 2px #000}.led.on{background:var(--a);box-shadow:0 0 12px var(--a)}
+.top .meta{margin-left:auto;font-size:.72rem;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.stage{position:relative;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#16161A}
+.ctl button,.ctl select{font:500 .8rem "DM Mono",monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+.ctl button.on{background:var(--a);color:#111;border-color:transparent}
+.ctl label{font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:8px}.ctl input[type=range]{accent-color:var(--a);width:120px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 45%,rgba(0,0,0,.2),rgba(17,17,19,.92));z-index:3}
+.start .k{font-size:.72rem;letter-spacing:.24em;color:var(--a)}.start h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.9;margin:12px 0;text-transform:uppercase}
+.start p{max-width:46ch;color:#C4C4CF;line-height:1.6;font-size:.9rem;margin:0 0 22px}
+.start button{font:700 1rem Unbounded,sans-serif;color:#111;background:var(--a);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
+.start small{margin-top:14px;color:var(--mut);font-size:.72rem}
+.start.off{display:none}
+</style></head><body>
+<div class="dev"><div class="top"><a href="../#sound">← Sound Lab</a><span class="led" id="led"></span><h1>Chord Wheel</h1><span class="meta">Sound Lab · 03</span></div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="start" id="st"><div class="k">SOUND LAB · 03</div><h2>Chord Wheel</h2><p>The circle of fifths arranges the 12 keys so neighbors sound good together. Tap the wheel to play major and minor chords, or let it play famous progressions.</p><button id="go">▶ Start sound</button><small>Tap the wheel · turn your volume to a comfortable level</small></div></div>
+<div class="ctl" id="ctl"></div></div>
+<script>
+"use strict";const TAU=Math.PI*2,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,A='#FFB020';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');let W,H;
+function rs(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let AC=null,OUT=null,VERB=null,running=false;
+function makeVerb(ac,sec=2.6){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cn=ac.createConvolver();cn.buffer=b;return cn}
+function midi(n){return 440*Math.pow(2,(n-69)/12)}
+function ui(html){document.getElementById('ctl').insertAdjacentHTML('beforeend',html)}
+const S={keys:['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'],root:[0,7,2,9,4,11,6,1,8,3,10,5],sel:0,hit:[],prog:null,pi:0,nt:0,progs:{'I–V–vi–IV':[[0,0],[1,0],[3,1],[-1,0]],'ii–V–I':[[2,1],[1,0],[0,0],[0,0]],'I–vi–IV–V':[[0,0],[3,1],[-1,0],[1,0]],'vi–IV–I–V':[[3,1],[-1,0],[0,0],[1,0]]},
+ui(){ui(`<select id="pg"><option value="">Play a progression…</option>${Object.keys(this.progs).map(k=>`<option>${k}</option>`).join('')}</select><button id="stop">■ Stop</button><label>Tap a key on the wheel: outer ring = major chord, inner ring = its relative minor</label>`);document.getElementById('pg').onchange=e=>{this.prog=e.target.value?this.progs[e.target.value]:null;this.pi=0;this.nt=0};document.getElementById('stop').onclick=()=>{this.prog=null;document.getElementById('pg').value=''}},
+chord(i,minor){const root=minor?(this.root[(i+3)%12]):this.root[i],base=48+root,iv=minor?[0,3,7]:[0,4,7];this.hit.push({i:(i+12)%12,minor,t:performance.now()});if(!running)return;const now=AC.currentTime;[...iv,12].forEach((s,k)=>{const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=midi(base+s);o2.frequency.value=midi(base+s)*1.004;f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.09,now+.03);g.gain.exponentialRampToValueAtTime(.001,now+1.8);o.connect(f);o2.connect(f);f.connect(g);g.connect(OUT);o.start(now+k*.02);o2.start(now+k*.02);o.stop(now+2);o2.stop(now+2)})},
+tick(dt,t){if(this.prog){this.nt-=dt;if(this.nt<=0){const[d,m]=this.prog[this.pi%this.prog.length];this.chord((this.sel+d+12)%12,!!m);this.pi++;this.nt=1.1}}else if(!running){this.nt-=dt;if(this.nt<=0){this.nt=1;this.hit.push({i:Math.floor(t)%12,minor:Math.floor(t)%2===1,t:performance.now()})}}},
+geom(){const r=Math.min(W,H)*.42;return{cx:W/2,cy:H/2,r}},
+down(x,y){const{cx,cy,r}=this.geom();const d=Math.hypot(x-cx,y-cy);if(d>r||d<r*.25)return;let a=Math.atan2(y-cy,x-cx)+Math.PI/2+Math.PI/12;a=((a%TAU)+TAU)%TAU;const i=Math.floor(a/(TAU/12));this.sel=i;this.chord(i,d<r*.62)},
+draw(c,W,H,t){const{cx,cy,r}=this.geom(),now=performance.now();this.hit=this.hit.filter(h=>now-h.t<1600);
+ for(let i=0;i<12;i++){const a0=i/12*TAU-Math.PI/2-Math.PI/12,a1=a0+TAU/12;[[r,r*.62,false],[r*.62,r*.36,true]].forEach(([ro,ri,minor])=>{const h=this.hit.find(x=>x.i===i&&x.minor===minor);const glow=h?1-(now-h.t)/1600:0;const near=Math.min((i-this.sel+12)%12,(this.sel-i+12)%12)<=1;c.fillStyle=`hsl(${i*30} ${minor?55:75}% ${(minor?18:24)+glow*40+(near?6:0)}%)`;c.beginPath();c.arc(cx,cy,ro-2,a0+.01,a1-.01);c.arc(cx,cy,ri+2,a1-.01,a0+.01,true);c.closePath();c.fill();if(glow){c.shadowColor=`hsl(${i*30} 100% 60%)`;c.shadowBlur=30*glow;c.fill();c.shadowBlur=0}
+  const am=(a0+a1)/2,rm=(ro+ri)/2;c.fillStyle='#fff';c.font=`${minor?500:700} ${minor?13:18}px Unbounded,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(minor?this.keys[(i+3)%12].toLowerCase()+'m':this.keys[i],cx+Math.cos(am)*rm,cy+Math.sin(am)*rm)})}
+ c.fillStyle='#151518';c.beginPath();c.arc(cx,cy,r*.34,0,TAU);c.fill();c.fillStyle=A;c.font='900 '+r*.16+'px Unbounded';c.fillText(this.keys[this.sel],cx,cy-6);c.fillStyle='#8C8C99';c.font='500 12px "DM Mono"';c.fillText('KEY OF '+this.keys[this.sel]+' MAJOR',cx,cy+r*.14);c.textAlign='left';c.textBaseline='alphabetic'}};
+
+document.getElementById('go').onclick=async()=>{AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();const master=AC.createGain();master.gain.value=.8;OUT=AC.createGain();VERB=makeVerb(AC);const wet=AC.createGain();wet.gain.value=.28;OUT.connect(master);OUT.connect(VERB);VERB.connect(wet);wet.connect(master);master.connect(comp);comp.connect(AC.destination);await AC.resume();running=true;document.getElementById('st').classList.add('off');document.getElementById('led').classList.add('on');S.start&&S.start()};
+S.ui&&S.ui();let last=performance.now(),t=0;function loop(n){const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;t+=dt;S.tick&&S.tick(dt,t);ctx.clearRect(0,0,W,H);S.draw(ctx,W,H,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);S.down&&S.down(...P(e))});cv.addEventListener('pointermove',e=>S.move&&S.move(...P(e),e.buttons));cv.addEventListener('pointerup',e=>S.up&&S.up(...P(e)));
+</script></body></html>

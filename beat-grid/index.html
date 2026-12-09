@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat Grid · Sound Lab · Vadym Rogynskyi</title><meta name="description" content="A 16-step drum machine with synthesized kicks, snares, hats and bass.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/beat-grid.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--a:#FF4F7B;--bg:#111113;--panel:#1B1B1F;--line:#2C2C33;--ink:#EDEDF2;--mut:#8C8C99}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden}
+.dev{position:fixed;inset:12px;display:grid;grid-template-rows:auto 1fr auto;border-radius:22px;background:linear-gradient(180deg,#1C1C21,#141417);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:.8rem}.top h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.led{width:10px;height:10px;border-radius:50%;background:#333;box-shadow:inset 0 0 2px #000}.led.on{background:var(--a);box-shadow:0 0 12px var(--a)}
+.top .meta{margin-left:auto;font-size:.72rem;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.stage{position:relative;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#16161A}
+.ctl button,.ctl select{font:500 .8rem "DM Mono",monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+.ctl button.on{background:var(--a);color:#111;border-color:transparent}
+.ctl label{font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:8px}.ctl input[type=range]{accent-color:var(--a);width:120px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 45%,rgba(0,0,0,.2),rgba(17,17,19,.92));z-index:3}
+.start .k{font-size:.72rem;letter-spacing:.24em;color:var(--a)}.start h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.9;margin:12px 0;text-transform:uppercase}
+.start p{max-width:46ch;color:#C4C4CF;line-height:1.6;font-size:.9rem;margin:0 0 22px}
+.start button{font:700 1rem Unbounded,sans-serif;color:#111;background:var(--a);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
+.start small{margin-top:14px;color:var(--mut);font-size:.72rem}
+.start.off{display:none}
+</style></head><body>
+<div class="dev"><div class="top"><a href="../#sound">← Sound Lab</a><span class="led" id="led"></span><h1>Beat Grid</h1><span class="meta">Sound Lab · 01</span></div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="start" id="st"><div class="k">SOUND LAB · 01</div><h2>Beat Grid</h2><p>Program a 16-step drum machine. Every sound, from the kick to the bass, is synthesized live in your browser, with presets for boom bap, house and trap.</p><button id="go">▶ Start sound</button><small>Tap pads to toggle steps · turn your volume to a comfortable level</small></div></div>
+<div class="ctl" id="ctl"></div></div>
+<script>
+"use strict";const TAU=Math.PI*2,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,A='#FF4F7B';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');let W,H;
+function rs(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
+let AC=null,OUT=null,VERB=null,running=false;
+function makeVerb(ac,sec=2.6){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cn=ac.createConvolver();cn.buffer=b;return cn}
+function midi(n){return 440*Math.pow(2,(n-69)/12)}
+function ui(html){document.getElementById('ctl').insertAdjacentHTML('beforeend',html)}
+const S={rows:['Kick','Snare','Clap','Hat','Open hat','Bass'],g:null,step:-1,bpm:112,next:0,
+presets:{'Boom bap':['x...x.....x.x...','....x.......x...','............x...','x.x.x.x.x.x.x.x.','......x.......x.','x.......x..x....'],'House':['x...x...x...x...','....x.......x...','....x.......x...','..x...x...x...x.','..x...x...x...x.','x..x..x.x..x..x.'],'Trap':['x......x..x.....','........x.......','....x.......x...','xxxxx.xxx.xxxxxx','...........x....','x......x..x....x'],'Empty':['................','................','................','................','................','................']},
+load(n){this.g=this.presets[n].map(r=>[...r].map(c=>c==='x'))},
+ui(){this.load('Boom bap');ui(`<select id="pr">${Object.keys(this.presets).map(k=>`<option>${k}</option>`).join('')}</select><label>Tempo <input type="range" id="bp" min="70" max="160" value="112"><span id="bpv">112</span></label><button id="rnd">⚄ Randomize</button>`);
+ document.getElementById('pr').onchange=e=>this.load(e.target.value);document.getElementById('bp').oninput=e=>{this.bpm=+e.target.value;document.getElementById('bpv').textContent=this.bpm};document.getElementById('rnd').onclick=()=>{this.g=this.g.map((r,i)=>r.map((_,k)=>Math.random()<[.25,.12,.1,.55,.12,.22][i]))}},
+start(){this.next=AC.currentTime+.05;this.step=-1},
+voice(row,time){const a=AC,o=OUT;const env=(g,peak,dec)=>{g.gain.setValueAtTime(peak,time);g.gain.exponentialRampToValueAtTime(.001,time+dec)};
+ if(row===0){const os=a.createOscillator(),g=a.createGain();os.frequency.setValueAtTime(150,time);os.frequency.exponentialRampToValueAtTime(42,time+.3);env(g,1,.4);os.connect(g);g.connect(o);os.start(time);os.stop(time+.45)}
+ else if(row===5){const os=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();os.type='sawtooth';os.frequency.value=midi([36,36,39,43][Math.floor(this.step/4)%4]);f.type='lowpass';f.frequency.setValueAtTime(900,time);f.frequency.exponentialRampToValueAtTime(150,time+.25);env(g,.5,.3);os.connect(f);f.connect(g);g.connect(o);os.start(time);os.stop(time+.32)}
+ else{const len=a.sampleRate*.5,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter(),g=a.createGain();f.type=row>=3?'highpass':'bandpass';f.frequency.value=row===1?1800:row===2?1200:7000;env(g,row===3?.35:row===4?.3:.7,row===3?.05:row===4?.3:row===2?.15:.2);n.connect(f);f.connect(g);g.connect(o);n.start(time);n.stop(time+.4);if(row===1){const os=a.createOscillator(),g2=a.createGain();os.frequency.value=190;env(g2,.4,.1);os.connect(g2);g2.connect(o);os.start(time);os.stop(time+.12)}}},
+tick(dt,t){if(!running){this.step=Math.floor(t*this.bpm/15)%16;return}while(this.next<AC.currentTime+.1){this.step=(this.step+1)%16;this.g.forEach((r,i)=>{if(r[this.step])this.voice(i,this.next)});this.next+=60/this.bpm/4}},
+geom(W,H){const lw=Math.min(120,W*.16),cs=Math.min((W-lw-40)/16,(H-40)/6),ox=lw+(W-lw-cs*16)/2,oy=(H-cs*6)/2;return{cs,ox,oy}},
+down(x,y){const{cs,ox,oy}=this.geom(W,H);const i=Math.floor((x-ox)/cs),j=Math.floor((y-oy)/cs);if(i>=0&&i<16&&j>=0&&j<6){this.g[j][i]=!this.g[j][i];if(running&&this.g[j][i])this.voice(j,AC.currentTime)}},
+draw(c,W,H,t){const{cs,ox,oy}=this.geom(W,H);c.font='500 12px "DM Mono",monospace';c.textAlign='right';this.rows.forEach((n,j)=>{c.fillStyle='#8C8C99';c.fillText(n.toUpperCase(),ox-14,oy+j*cs+cs/2+4);for(let i=0;i<16;i++){const on=this.g[j][i],cur=i===this.step,x=ox+i*cs,y=oy+j*cs;const hue=[340,30,190,60,120,270][j];c.fillStyle=on?`hsl(${hue} 90% ${cur?72:58}%)`:i%4===0?'#26262C':'#1F1F24';if(on){c.shadowColor=`hsl(${hue} 100% 60%)`;c.shadowBlur=cur?30:12}c.beginPath();c.roundRect(x+3,y+3,cs-6,cs-6,8);c.fill();c.shadowBlur=0;if(cur){c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;c.stroke()}}});c.textAlign='left'}};
+
+document.getElementById('go').onclick=async()=>{AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();const master=AC.createGain();master.gain.value=.8;OUT=AC.createGain();VERB=makeVerb(AC);const wet=AC.createGain();wet.gain.value=.28;OUT.connect(master);OUT.connect(VERB);VERB.connect(wet);wet.connect(master);master.connect(comp);comp.connect(AC.destination);await AC.resume();running=true;document.getElementById('st').classList.add('off');document.getElementById('led').classList.add('on');S.start&&S.start()};
+S.ui&&S.ui();let last=performance.now(),t=0;function loop(n){const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;t+=dt;S.tick&&S.tick(dt,t);ctx.clearRect(0,0,W,H);S.draw(ctx,W,H,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);S.down&&S.down(...P(e))});cv.addEventListener('pointermove',e=>S.move&&S.move(...P(e),e.buttons));cv.addEventListener('pointerup',e=>S.up&&S.up(...P(e)));
+</script></body></html>

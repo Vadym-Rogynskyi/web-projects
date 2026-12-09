@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Herd Immunity Line · Explainers · Vadym Rogynskyi</title><meta name="description" content="Why outbreaks fizzle once enough people are immune, on a live grid.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/herd-immunity.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--acc:#2A6FDB;--ink:#16181D;--mut:#5C6170;--paper:#FAF8F3;--line:#E4DFD4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);font-size:.85rem}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}.top span{color:var(--mut);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:20}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(2.8rem,6.5vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:14px 0 18px}
+.dek{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;color:#2D3039;margin:0 0 18px}
+.by{font-size:.82rem;color:var(--mut)}
+.heroart{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
+.heroart canvas{width:100%;height:100%;display:block}
+.story{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.steps{padding:12vh 0 30vh}
+.step{min-height:70vh;display:flex;align-items:center}
+.step .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);padding:22px 24px;border-radius:4px;transition:border-color .3s,opacity .3s,transform .3s;opacity:.4}
+.step.on .card{border-left-color:var(--acc);opacity:1;transform:translateX(4px);box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
+.step h2{font-family:Newsreader,Georgia,serif;font-size:1.6rem;line-height:1.1;margin:0 0 10px}
+.step p{margin:0;color:#30343D}.step .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--acc);letter-spacing:.14em}
+.figure{position:sticky;top:8vh;height:84vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.fig canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.ctl label{font-size:.82rem;font-weight:600;white-space:nowrap}
+.ctl input{flex:1;accent-color:var(--acc)}
+.ctl output{font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:80px;text-align:right;color:var(--acc);font-weight:500}
+.cap{font-size:.82rem;color:var(--mut);margin:0}
+.take{max-width:760px;margin:0 auto 80px;padding:0 clamp(18px,4vw,48px)}
+.take div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);padding:24px 28px;border-radius:4px}
+.take h3{font-family:Newsreader,serif;font-size:1.6rem;margin:0 0 10px}.take ul{margin:0;padding-left:20px}.take li{margin:6px 0}
+.more{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}.more a{color:var(--acc);font-weight:600}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.story{grid-template-columns:1fr}.figure{top:0;height:auto;padding-top:10px;background:var(--paper);z-index:5;position:sticky}.fig{aspect-ratio:16/10}.steps{padding:4vh 0 20vh}.step{min-height:60vh}.cap{display:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="top"><a href="../#explainers">← Explainers</a><span>Interactive explainer · 04</span></div>
+<header class="hero"><div><div class="kick">Public health</div><h1>The Herd Immunity Line</h1><p class="dek">Why outbreaks stop growing once enough people are immune, with a live outbreak you can control on a grid of 1,120 people.</p><p class="by">By Vadym Rogynskyi · 4 min read · Scroll to explore ↓</p></div><div class="heroart"><canvas id="hc" aria-hidden="true"></canvas></div></header>
+<section class="story"><div class="steps" id="steps"></div>
+<div class="figure"><div class="fig"><canvas id="fc" role="img" aria-label="Interactive figure for The Herd Immunity Line"></canvas></div>
+<div class="ctl"><label for="sl" id="sll"></label><input type="range" id="sl"><output id="so"></output></div><p class="cap" id="cap"></p></div></section>
+<section class="take"><div><h3>Key takeaways</h3><ul id="tk"></ul></div><div class="more"><a href="../#explainers">← All explainers</a><a href="../gps-trilateration/">Next: How Your Phone Finds You →</a></div></section>
+<script>
+"use strict";const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,ACC='#2A6FDB';
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function txt(c,s,x,y,o={}){c.font=`${o.w||500} ${o.s||15}px ${o.f||'"IBM Plex Sans",sans-serif'}`;c.fillStyle=o.c||'#16181D';c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
+function axes(c,x0,y0,x1,y1){c.strokeStyle='#C9C3B6';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y1);c.lineTo(x1,y1);c.stroke()}
+const EX={ctl:{label:'Share vaccinated',min:0,max:95,step:1,v:80,fmt:v=>v+'%'},heroStep:3,
+steps:[["One case, many contacts","R₀ is the average number of people one infected person infects in a population with no immunity. In this town R₀ = 4."],["No one immune","With nobody vaccinated, each case passes the disease to about four more, and the outbreak sweeps through the grid."],["The threshold","Spread stops growing when each case infects fewer than one other person on average. With R₀ = 4, that needs about 1 − 1/4 = 75% of people immune."],["Above the line","Drag the slider past 75%. Outbreaks now fizzle out, which also protects people who cannot be vaccinated."]],
+caps:["Each square is a person.","Red = infected, gray = recovered.","Threshold = 1 − 1/R₀","Blue = vaccinated."],
+take:["R₀ measures how contagious a disease is in a population with no immunity.","Herd immunity threshold ≈ 1 − 1/R₀: 75% for R₀ = 4, about 95% for measles-like R₀ of 12–18.","This grid is a simplified model; real contact networks are messier, so the line is blurry in practice."],
+_g:null,_v:-1,_s:-1,_tick:0,_gen:0,
+reset(vv){const cols=40,rows=28,r=mulberry(7+this._gen);this._g={cols,rows,a:new Uint8Array(cols*rows)};const a=this._g.a;for(let i=0;i<a.length;i++)a[i]=r()<vv/100?3:0;const mid=(rows/2|0)*cols+(cols/2|0);for(const i of[mid,mid+1,mid-cols])a[i]=1;this._tick=0;this._gen++},
+draw(c,w,h,s,v,t){const vv=s<=1?0:v;if(!this._g||this._v!==vv||this._s!==s){this._v=vv;this._s=s;this.reset(vv)}const{cols,rows,a}=this._g;
+ if(t-this._tick>.22){this._tick=t;const n=a.slice(),r=mulberry(Math.floor(t*100));let inf=0;for(let i=0;i<a.length;i++){if(a[i]!==1)continue;inf++;const x=i%cols,y=i/cols|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=cols||Y>=rows)continue;const j=Y*cols+X;if(a[j]===0&&n[j]===0&&r()<.5)n[j]=1}n[i]=2}a.set(n);if(!inf)this._done=(this._done||0)+1;if(this._done>8){this._done=0;this.reset(vv)}}
+ const cs=Math.min((w-60)/cols,(h-110)/rows),ox=(w-cs*cols)/2,oy=60;const col=['#E9E4DA','#D1495B','#9A9384','#2A6FDB'];for(let i=0;i<a.length;i++){c.fillStyle=col[a[i]];c.fillRect(ox+(i%cols)*cs+1,oy+(i/cols|0)*cs+1,cs-2,cs-2)}
+ const cnt=[0,0,0,0];a.forEach(x=>cnt[x]++);const ever=cnt[1]+cnt[2];txt(c,`R₀ = 4  ·  vaccinated ${vv}%  ·  ever infected ${(ever/a.length*100).toFixed(0)}%`,w/2,36,{a:'center',s:15,w:600});
+ if(s>=2){const th=75;txt(c,vv>=th?'Above the 75% threshold: outbreaks fizzle':'Below the 75% threshold: outbreaks spread',w/2,h-22,{a:'center',s:14,w:600,c:vv>=th?'#2A6FDB':'#D1495B'})}}};
+
+const steps=document.getElementById('steps');EX.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.dataset.i=i;d.innerHTML=`<div class="card"><div class="n">STEP ${i+1} / ${EX.steps.length}</div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;steps.appendChild(d)});
+document.getElementById('tk').innerHTML=EX.take.map(t=>`<li>${t}</li>`).join('');
+const sl=document.getElementById('sl'),so=document.getElementById('so');const K=EX.ctl;sl.min=K.min;sl.max=K.max;sl.step=K.step;sl.value=K.v;document.getElementById('sll').textContent=K.label;
+let step=0,val=+K.v,t=0;sl.oninput=()=>{val=+sl.value;so.textContent=K.fmt(val)};so.textContent=K.fmt(val);
+function cap(){document.getElementById('cap').textContent=(EX.caps&&EX.caps[step])||''}cap();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=+e.target.dataset.i;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===step));cap()}}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));document.querySelector('.step').classList.add('on');
+function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+const HX=Object.create(EX);const fc=setup(document.getElementById('fc'),800,600),hc=setup(document.getElementById('hc'),800,600);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!red)t+=dt;fc.clearRect(0,0,800,600);EX.draw(fc,800,600,step,val,t);hc.clearRect(0,0,800,600);HX.draw(hc,800,600,EX.heroStep??EX.steps.length-1,K.v,t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script></body></html>

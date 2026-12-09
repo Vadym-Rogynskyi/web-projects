@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Asteroid Drift · Arcade · Vadym Rogynskyi</title><meta name="description" content="Pilot a vector ship through waves of splitting asteroids.">
+<meta property="og:image" content="https://vadym-rogynskyi.github.io/web-projects/screenshots/asteroid-drift.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--n:190;--neon:hsl(var(--n) 100% 62%);--neon2:hsl(calc(var(--n) + 150) 100% 62%)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07040F;color:#F3EEFF;font-family:"Space Mono",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 0%,hsl(var(--n) 90% 30% / .35),transparent 70%),linear-gradient(180deg,#07040F,#0D0620);z-index:-2}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:55%;background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,hsl(var(--n) 100% 60% / .22) 0 2px,transparent 2px 80px);transform:perspective(400px) rotateX(62deg);transform-origin:50% 100%;z-index:-1;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
+@keyframes grid{to{background-position:0 80px,0 80px}}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:5}
+header a{color:#BFB3D9;text-decoration:none;font-size:.8rem;letter-spacing:.1em}
+.hud{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#BFB3D9}.hud b{color:#fff;font-size:1.05rem;margin-left:6px}
+.cab{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);padding:10px;border-radius:22px;background:linear-gradient(160deg,hsl(var(--n) 80% 50% / .5),hsl(calc(var(--n) + 150) 80% 50% / .5));box-shadow:0 0 60px hsl(var(--n) 100% 55% / .35),0 30px 80px rgba(0,0,0,.6)}
+canvas{display:block;border-radius:14px;background:#05030B}
+.crt{position:absolute;inset:10px;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45))}
+.ov{position:absolute;inset:10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,3,11,.72);backdrop-filter:blur(3px);transition:opacity .3s}
+.ov.off{opacity:0;pointer-events:none}
+.ov small{font-size:.72rem;letter-spacing:.3em;color:var(--neon2)}
+.ov h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,7vw,3.4rem);line-height:.95;margin:10px 0 12px;color:#fff;text-shadow:0 0 18px var(--neon),0 0 40px var(--neon)}
+.ov p{max-width:40ch;color:#D8CFF0;font-size:.85rem;line-height:1.55;margin:0 0 16px}
+.ov .keys{font-size:.72rem;color:#A99BC8;margin:0 0 18px}
+.ov button{font-family:Bungee,sans-serif;font-size:1.05rem;color:#07040F;background:var(--neon);border:0;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 0 24px var(--neon);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 6px var(--neon)}}
+.pad{position:fixed;bottom:14px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:6}
+.pad button{width:62px;height:62px;border-radius:50%;border:2px solid hsl(var(--n) 100% 62% / .7);background:rgba(20,10,40,.6);color:#fff;font-size:1.3rem}
+.pad button:active{background:var(--neon);color:#07040F}
+@media (hover:none){.pad.on{display:flex}}
+</style></head><body>
+<div class="floor"></div>
+<header><a href="../#arcade">← ALL PROJECTS</a><div class="hud"><span>Score<b id="sc">0</b></span><span>Best<b id="bs">0</b></span></div></header>
+<div class="cab" id="cab"><canvas id="c"></canvas><div class="crt"></div>
+<div class="ov" id="ov"><small>ARCADE · 01</small><h1>Asteroid Drift</h1><p>A neon take on the 1979 classic: rotate, thrust and blast rocks that split into smaller, faster pieces. Clear a wave and the next one is bigger.</p><div class="keys">← → rotate · ↑ thrust · space fire</div><button id="go">PLAY</button></div></div>
+<div class="pad" id="pad"></div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W=760,H=500;const DPR=Math.min(2,devicePixelRatio||1);
+const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,HUE=190;
+const NEON=`hsl(${HUE} 100% 62%)`,NEON2=`hsl(${HUE+150} 100% 62%)`;
+function fit(){const s=Math.min((innerWidth-40)/W,(innerHeight-(matchMedia('(hover:none)').matches?190:120))/H,1.6);cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W*s+'px';cv.style.height=H*s+'px';ctx.setTransform(DPR,0,0,DPR,0,0);cv._s=s}
+addEventListener('resize',fit);fit();
+const keys={};let state='title',score=0,best=0;try{best=+localStorage.getItem('arcade-asteroid-drift')||0}catch(e){}
+document.getElementById('bs').textContent=best;
+function setScore(v){score=v;document.getElementById('sc').textContent=v;if(v>best){best=v;document.getElementById('bs').textContent=v;try{localStorage.setItem('arcade-asteroid-drift',v)}catch(e){}}}
+function over(msg){state='over';const o=document.getElementById('ov');o.querySelector('small').textContent=msg||'GAME OVER';o.querySelector('h1').textContent=score+' PTS';o.querySelector('p').textContent=best>0&&score>=best?'New best score!':'Best so far: '+best;o.querySelector('button').textContent='AGAIN';o.classList.remove('off')}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/cv._s,(e.clientY-r.top)/cv._s]}
+/* ---- game ---- */
+const G={init(){this.s={x:W/2,y:H/2,a:-Math.PI/2,vx:0,vy:0,inv:2};this.b=[];this.r=[];this.p=[];this.lv=0;this.lives=3;this.cd=0;this.wave()},
+wave(){this.lv++;for(let i=0;i<3+this.lv;i++){let x,y;do{x=R(W);y=R(H)}while(Math.hypot(x-this.s.x,y-this.s.y)<140);this.r.push(this.rock(x,y,3))}},
+rock(x,y,sz){const n=RI(8,12),sh=[...Array(n)].map((_,i)=>[i/n*TAU,R(.7,1.15)]);const a=R(TAU),v=R(.4,1.4)*(4-sz)*.6+.3;return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,sz,rad:sz*14,sh,rot:R(-.02,.02),ang:0}},
+update(dt){const s=this.s;let L=keys.ArrowLeft||keys.a,Rt=keys.ArrowRight||keys.d,T=keys.ArrowUp||keys.w,F=keys[' '];
+ if(this.demo){const t=this.r[0];if(t){const da=Math.atan2(t.y-s.y,t.x-s.x)-s.a;const d=Math.atan2(Math.sin(da),Math.cos(da));L=d<-.1;Rt=d>.1;F=Math.abs(d)<.3;T=Math.hypot(t.x-s.x,t.y-s.y)>220}}
+ if(L)s.a-=dt*4.2;if(Rt)s.a+=dt*4.2;if(T){s.vx+=Math.cos(s.a)*dt*260;s.vy+=Math.sin(s.a)*dt*260;if(Math.random()<.6)this.p.push({x:s.x-Math.cos(s.a)*12,y:s.y-Math.sin(s.a)*12,vx:-Math.cos(s.a+R(-.3,.3))*120,vy:-Math.sin(s.a+R(-.3,.3))*120,l:.4,c:'#FFB020'})}
+ s.vx*=.99;s.vy*=.99;s.x=(s.x+s.vx*dt+W)%W;s.y=(s.y+s.vy*dt+H)%H;s.inv-=dt;this.cd-=dt;
+ if(F&&this.cd<=0){this.cd=.22;this.b.push({x:s.x+Math.cos(s.a)*14,y:s.y+Math.sin(s.a)*14,vx:Math.cos(s.a)*480+s.vx,vy:Math.sin(s.a)*480+s.vy,l:1})}
+ for(const b of this.b){b.x=(b.x+b.vx*dt+W)%W;b.y=(b.y+b.vy*dt+H)%H;b.l-=dt}
+ for(const r of this.r){r.x=(r.x+r.vx*60*dt+W)%W;r.y=(r.y+r.vy*60*dt+H)%H;r.ang+=r.rot}
+ for(const p of this.p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}this.p=this.p.filter(p=>p.l>0);
+ const nr=[];for(const r of this.r){let hit=false;for(const b of this.b){if(b.l>0&&Math.hypot(b.x-r.x,b.y-r.y)<r.rad){b.l=0;hit=true;break}}if(hit){if(!this.demo)setScore(score+[0,100,50,20][r.sz]);for(let i=0;i<14;i++){const a=R(TAU);this.p.push({x:r.x,y:r.y,vx:Math.cos(a)*R(40,160),vy:Math.sin(a)*R(40,160),l:R(.3,.8),c:NEON})}if(r.sz>1){nr.push(this.rock(r.x,r.y,r.sz-1),this.rock(r.x,r.y,r.sz-1))}}else nr.push(r);
+  if(!hit&&s.inv<=0&&Math.hypot(s.x-r.x,s.y-r.y)<r.rad+8){this.lives--;s.inv=2.5;s.x=W/2;s.y=H/2;s.vx=s.vy=0;if(this.lives<=0){if(this.demo)this.init();else over('SHIP LOST')}}}
+ this.r=nr;this.b=this.b.filter(b=>b.l>0);if(!this.r.length)this.wave()},
+draw(){ctx.fillStyle='rgba(5,3,11,.45)';ctx.fillRect(0,0,W,H);ctx.lineWidth=2;ctx.shadowBlur=12;
+ ctx.shadowColor=NEON2;ctx.strokeStyle=NEON2;for(const r of this.r){ctx.beginPath();r.sh.forEach(([a,m],i)=>{const x=r.x+Math.cos(a+r.ang)*r.rad*m,y=r.y+Math.sin(a+r.ang)*r.rad*m;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.stroke()}
+ for(const p of this.p){ctx.fillStyle=p.c;ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillRect(p.x,p.y,2.5,2.5)}ctx.globalAlpha=1;
+ ctx.fillStyle='#fff';ctx.shadowColor='#fff';for(const b of this.b){ctx.beginPath();ctx.arc(b.x,b.y,2.2,0,TAU);ctx.fill()}
+ const s=this.s;if(s.inv<=0||Math.floor(s.inv*10)%2){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.strokeStyle=NEON;ctx.shadowColor=NEON;ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-10,-9);ctx.lineTo(-6,0);ctx.lineTo(-10,9);ctx.closePath();ctx.stroke();ctx.restore()}
+ ctx.shadowBlur=0;ctx.fillStyle=NEON;for(let i=0;i<this.lives;i++){ctx.save();ctx.translate(20+i*20,H-18);ctx.rotate(-Math.PI/2);ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.fill();ctx.restore()}
+ ctx.font='12px "Space Mono"';ctx.fillStyle='#A99BC8';ctx.fillText('WAVE '+this.lv,W-80,H-14)}};
+
+/* ---- runtime ---- */
+const PAD=[["\u25c0", "ArrowLeft"], ["\u25b2", "ArrowUp"], ["\u25cf", " "], ["\u25b6", "ArrowRight"]];const pad=document.getElementById('pad');if(PAD.length){pad.classList.add('on');PAD.forEach(([lab,k])=>{const b=document.createElement('button');b.textContent=lab;b.setAttribute('aria-label',k);const dn=e=>{e.preventDefault();keys[k]=true;G.key&&G.key(k,true)},up=e=>{e.preventDefault();keys[k]=false;G.key&&G.key(k,false)};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);pad.appendChild(b)})}
+function start(){document.getElementById('ov').classList.add('off');setScore(0);G.init();state='play'}
+document.getElementById('go').onclick=start;
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(state!=='play'){if(e.key==='Enter'||e.key===' ')start();return}keys[e.key]=true;G.key&&G.key(e.key,true)});
+addEventListener('keyup',e=>{keys[e.key]=false;G.key&&G.key(e.key,false)});
+cv.addEventListener('pointerdown',e=>{if(state==='play'&&G.pointer)G.pointer('down',...pos(e),e)});cv.addEventListener('pointermove',e=>{if(state==='play'&&G.pointer)G.pointer('move',...pos(e),e)});cv.addEventListener('pointerup',e=>{if(state==='play'&&G.pointer)G.pointer('up',...pos(e),e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+let last=performance.now();G.init();G.demo=true;
+function loop(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(state==='play'||state==='title'){G.demo=state==='title';G.update(dt)}G.draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
