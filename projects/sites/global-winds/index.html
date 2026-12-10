@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Winds — Trade winds, westerlies and polar easterlies, and the three giant cells that drive them.</title>
+<meta name="description" content="Three thousand tracers ride Earth&#x27;s prevailing surface winds while coloured loops show the Hadley, Ferrel and polar cells. Shift the seasons to move the rising air near the equator north or south.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Global Winds — Trade winds, westerlies and polar easterlies, and the three giant cells that drive them.">
+<meta property="og:description" content="Three thousand tracers ride Earth&#x27;s prevailing surface winds while coloured loops show the Hadley, Ferrel and polar cells. Shift the seasons to move the rising air near the equator north or south.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff9a5a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff9a5a;--accent2:#5ab0ff;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Global Winds</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">The planet&#x27;s air conveyor</span>
+<h1>Global Winds</h1>
+<p class="tagline">Trade winds, westerlies and polar easterlies, and the three giant cells that drive them.</p>
+<p class="desc">Three thousand tracers ride Earth&#x27;s prevailing surface winds while coloured loops show the Hadley, Ferrel and polar cells. Shift the seasons to move the rising air near the equator north or south.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Three-cell model</span><span class="chip">Geography</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Orange: easterly winds. Blue: westerly winds. Loops: circulation cells.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A globe streaked with orange and blue particle trails flowing east and west in bands, with coloured loops above" loading="lazy"><figcaption class="chip">Wind bands</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Sailors&#x27; winds</span><p class="big">Edmond Halley mapped <em>the trade winds in 1686.</em></p><div class="cols"><p>Halley explained the trade winds as air flowing toward the hot equator. George Hadley added in 1735 that Earth&#x27;s spin turns them westward.</p><p>Air rises near the equator, flows poleward aloft and sinks near 30°, creating deserts like the Sahara.</p><p>Between 30° and 60° the westerlies carry weather from west to east; near the poles cold air flows outward as polar easterlies.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Trade winds, westerlies and polar easterlies, and the three giant cells that drive them.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>3 cells</h3><p>Hadley, Ferrel, polar.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Coriolis</h3><p>Winds turn sideways.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Seasons</h3><p>ITCZ moves.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>3,000 tracers</h3><p>Live flow.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1686</strong><span>Halley&#x27;s trade-wind map</span></div><div class="stat"><strong>1735</strong><span>Hadley&#x27;s cell</span></div><div class="stat"><strong>30°</strong><span>subtropical highs</span></div><div class="stat"><strong>60°</strong><span>polar front</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Heat</h3><p>The tropics warm most.</p></div><div class="step reveal"><h3>Rise</h3><p>Air lifts at the equator.</p></div><div class="step reveal"><h3>Turn</h3><p>Coriolis deflects it.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Watch the winds</h2><p>Change the season.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Global Winds</a>
+<p style="margin-top:16px;max-width:40ch">Three thousand tracers ride Earth&#x27;s prevailing surface winds while coloured loops show the Hadley, Ferrel and polar cells. Shift the seasons to move the rising air near the equator north or south.</p>
+<p class="note" style="margin-top:18px">An idealized wind field based on the classic three-cell model; real winds vary with continents, seasons and weather.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.noaa.gov/jetstream/global/global-atmospheric-circulations" rel="noopener">NOAA — Global atmospheric circulations</a></li><li><a href="https://en.wikipedia.org/wiki/Atmospheric_circulation" rel="noopener">Wikipedia — Atmospheric circulation</a></li><li><a href="https://en.wikipedia.org/wiki/Hadley_cell" rel="noopener">Wikipedia — Hadley cell</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../population-pyramid/">← Population Pyramid</a><a class="chip" href="../coastline-paradox/">Coastline Paradox →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "global-winds", "controls": [{"id": "season", "label": "Season (\u22121 Jan, 0 equinox, 1 Jul)", "min": -1, "max": 1, "step": 0.05, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}, {"id": "cells", "label": "Show cells (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Equinox circulation.", "action": "equinox"}, {"text": "July.", "action": "july"}, {"text": "January.", "action": "january"}, {"text": "Hide the cells.", "action": "toggle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

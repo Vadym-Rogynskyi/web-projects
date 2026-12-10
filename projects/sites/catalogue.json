@@ -1688,5 +1688,105 @@
   "kicker": "Left-handed molecules",
   "accent": "#ff4a5a",
   "accent2": "#ffe14a"
+ },
+ {
+  "slug": "time-zones",
+  "name": "Time Zones",
+  "tagline": "A live globe split into 24 hours, with day and night where they really are at this moment.",
+  "description": "The day\u2013night line on this globe is computed from today's date and the current time, so it matches the real Earth. Twenty-four bands mark the hours, and city clocks tick in standard time. Speed up a day or jump to a solstice to see the midnight sun.",
+  "category": "Geography",
+  "kicker": "The planet right now",
+  "accent": "#ffd27a",
+  "accent2": "#4a9aff"
+ },
+ {
+  "slug": "map-projections",
+  "name": "Map Projections",
+  "tagline": "Why Greenland looks as big as Africa, and what every flat map has to give up.",
+  "description": "A 3D globe unrolls into Mercator, equirectangular, Lambert, sinusoidal or Mollweide maps. Red circles that are identical on the globe (Tissot's indicatrix) stretch, squash and swell, showing exactly what each projection distorts.",
+  "category": "Geography",
+  "kicker": "Peeling the globe",
+  "accent": "#ff3b4a",
+  "accent2": "#123a5e"
+ },
+ {
+  "slug": "great-circle",
+  "name": "Great Circles",
+  "tagline": "Why flights from New York to Tokyo fly over Alaska.",
+  "description": "Pick a route and a plane flies the great-circle arc on a 3D globe, while a Mercator inset shows why it looks curved on flat maps. Compare its distance with the rhumb line you'd follow on a constant compass heading.",
+  "category": "Geography",
+  "kicker": "The shortest way around",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "megacities",
+  "name": "Megacities",
+  "tagline": "The world's largest urban areas as towers of light on a globe.",
+  "description": "Thirty-nine urban agglomerations with about 9 million people or more rise from a night-blue globe, sized by UN population estimates. Filter by size and see how the giants have moved to Asia.",
+  "category": "Geography",
+  "kicker": "A planet of giant cities",
+  "accent": "#ff9a3a",
+  "accent2": "#4adfff"
+ },
+ {
+  "slug": "mountain-heights",
+  "name": "Mountain Heights",
+  "tagline": "Everest wins, unless you measure from the sea floor or from Earth's centre.",
+  "description": "Twelve famous peaks rise to true scale side by side. Switch how you measure: above sea level (Everest), from the base (Mauna Kea, over 10 km), or from Earth's centre (Chimborazo, thanks to the equatorial bulge).",
+  "category": "Geography",
+  "kicker": "Which is really tallest?",
+  "accent": "#e8a070",
+  "accent2": "#24406a"
+ },
+ {
+  "slug": "ocean-depths",
+  "name": "Ocean Depths",
+  "tagline": "Dive from the sunlit surface to the bottom of the Mariana Trench.",
+  "description": "A submersible descends through the five ocean zones to the Challenger Deep at about 10,935 m. Depth, pressure, light and temperature update as you go, with markers for the Titanic, a sperm whale's dive and Everest upside down.",
+  "category": "Geography",
+  "kicker": "Eleven kilometres down",
+  "accent": "#ffd23a",
+  "accent2": "#3aa8e0"
+ },
+ {
+  "slug": "day-length",
+  "name": "Day Length",
+  "tagline": "Every latitude, every day of the year: a landscape of daylight.",
+  "description": "A 3D surface shows hours of daylight for all latitudes through the year. Pick a place and a date to read the exact day length, sunrise and the Sun's noon height. Hickory, Kyiv, the equator, Troms\u00f8 and Sydney are one click away.",
+  "category": "Geography",
+  "kicker": "Daylight across the globe",
+  "accent": "#ffd27a",
+  "accent2": "#4a9aff"
+ },
+ {
+  "slug": "population-pyramid",
+  "name": "Population Pyramid",
+  "tagline": "Watch a young pyramid turn into an ageing vase as families get smaller.",
+  "description": "A cohort model ages a population year by year: births from the fertility rate, deaths from life expectancy. Ghost layers behind show past decades. Push it through the demographic transition and watch the shape change.",
+  "category": "Geography",
+  "kicker": "How countries age",
+  "accent": "#4a9aff",
+  "accent2": "#ff6a9a"
+ },
+ {
+  "slug": "global-winds",
+  "name": "Global Winds",
+  "tagline": "Trade winds, westerlies and polar easterlies, and the three giant cells that drive them.",
+  "description": "Three thousand tracers ride Earth's prevailing surface winds while coloured loops show the Hadley, Ferrel and polar cells. Shift the seasons to move the rising air near the equator north or south.",
+  "category": "Geography",
+  "kicker": "The planet's air conveyor",
+  "accent": "#ff9a5a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "coastline-paradox",
+  "name": "Coastline Paradox",
+  "tagline": "The shorter your ruler, the longer the coastline. Forever.",
+  "description": "Walk a ruler along a fractal coastline and count the steps. Shorter rulers catch more inlets and the length keeps growing. Each measurement lands on a log\u2013log plot whose slope gives the coast's fractal dimension.",
+  "category": "Geography",
+  "kicker": "How long is a coast?",
+  "accent": "#ffd23a",
+  "accent2": "#5a8a4a"
  }
 ]

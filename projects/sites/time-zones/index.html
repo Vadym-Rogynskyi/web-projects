@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Zones — A live globe split into 24 hours, with day and night where they really are at this moment.</title>
+<meta name="description" content="The day–night line on this globe is computed from today&#x27;s date and the current time, so it matches the real Earth. Twenty-four bands mark the hours, and city clocks tick in standard time. Speed up a day or jump to a solstice to see the midnight sun.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Zones — A live globe split into 24 hours, with day and night where they really are at this moment.">
+<meta property="og:description" content="The day–night line on this globe is computed from today&#x27;s date and the current time, so it matches the real Earth. Twenty-four bands mark the hours, and city clocks tick in standard time. Speed up a day or jump to a solstice to see the midnight sun.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd27a;--accent2:#4a9aff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Time Zones</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">The planet right now</span>
+<h1>Time Zones</h1>
+<p class="tagline">A live globe split into 24 hours, with day and night where they really are at this moment.</p>
+<p class="desc">The day–night line on this globe is computed from today&#x27;s date and the current time, so it matches the real Earth. Twenty-four bands mark the hours, and city clocks tick in standard time. Speed up a day or jump to a solstice to see the midnight sun.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Live terminator</span><span class="chip">Geography</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Yellow lines divide the 24 hour zones. The yellow dot is where the Sun is overhead.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A globe with the Americas in daylight and Asia in night, golden meridian lines and city labels with clock times" loading="lazy"><figcaption class="chip">The Earth right now</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Railway time</span><p class="big">Trains <em>forced the world onto shared clocks.</em></p><div class="cols"><p>Before the 1880s, towns kept their own solar time. Railways needed shared schedules, and in 1884 the International Meridian Conference set Greenwich as longitude zero.</p><p>The Earth turns 15° an hour, so in principle each zone is 15° wide. In practice borders bend zones, and some places use half-hour offsets, like India at UTC+5:30.</p><p>Because Earth&#x27;s axis is tilted 23.4°, the day–night line tilts too: around the June solstice the Arctic has sun all night.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A live globe split into 24 hours, with day and night where they really are at this moment.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Live</h3><p>Matches the real sky now.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>24 bands</h3><p>Fifteen degrees each.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Cities</h3><p>Clocks in standard time.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Solstices</h3><p>Polar day and night.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>24</strong><span>hour zones</span></div><div class="stat"><strong>15°</strong><span>per hour</span></div><div class="stat"><strong>1884</strong><span>Prime Meridian agreed</span></div><div class="stat"><strong>23.4°</strong><span>axial tilt</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Turn</h3><p>Earth spins 15° per hour.</p></div><div class="step reveal"><h3>Tilt</h3><p>The Sun&#x27;s latitude changes with season.</p></div><div class="step reveal"><h3>Divide</h3><p>Clocks follow bands of longitude.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Spin the globe</h2><p>Jump through the seasons.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Time Zones</a>
+<p style="margin-top:16px;max-width:40ch">The day–night line on this globe is computed from today&#x27;s date and the current time, so it matches the real Earth. Twenty-four bands mark the hours, and city clocks tick in standard time. Speed up a day or jump to a solstice to see the midnight sun.</p>
+<p class="note" style="margin-top:18px">The Sun&#x27;s position uses a standard declination formula and UTC time (accurate to about a degree; no equation-of-time correction). City times are standard time without daylight saving.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Time_zone" rel="noopener">Wikipedia — Time zone</a></li><li><a href="https://en.wikipedia.org/wiki/Terminator_(solar)" rel="noopener">Wikipedia — Terminator (solar)</a></li><li><a href="https://en.wikipedia.org/wiki/International_Meridian_Conference" rel="noopener">Wikipedia — International Meridian Conference</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../chirality/">← Chirality</a><a class="chip" href="../map-projections/">Map Projections →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "time-zones", "controls": [{"id": "offset", "label": "Hours from now", "min": -12, "max": 12, "step": 0.25, "value": 0}, {"id": "speed", "label": "Speed (1 real, 3600 fast)", "min": 1, "max": 3600, "step": 1, "value": 1}], "tour": [{"text": "The Earth now.", "action": "now"}, {"text": "Speed up.", "action": "fast"}, {"text": "June solstice.", "set": {"speed": 1}, "action": "june"}, {"text": "December solstice.", "action": "december"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

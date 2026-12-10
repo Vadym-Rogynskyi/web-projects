@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Projections — Why Greenland looks as big as Africa, and what every flat map has to give up.</title>
+<meta name="description" content="A 3D globe unrolls into Mercator, equirectangular, Lambert, sinusoidal or Mollweide maps. Red circles that are identical on the globe (Tissot&#x27;s indicatrix) stretch, squash and swell, showing exactly what each projection distorts.">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Map Projections — Why Greenland looks as big as Africa, and what every flat map has to give up.">
+<meta property="og:description" content="A 3D globe unrolls into Mercator, equirectangular, Lambert, sinusoidal or Mollweide maps. Red circles that are identical on the globe (Tissot&#x27;s indicatrix) stretch, squash and swell, showing exactly what each projection distorts.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff3b4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4efe4;--surface:#fffaf1;--ink:#24201a;--muted:#74695a;--accent:#ff3b4a;--accent2:#123a5e;--line:rgba(36,32,26,.14);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff7ef}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Map Projections</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Peeling the globe</span>
+<h1>Map Projections</h1>
+<p class="tagline">Why Greenland looks as big as Africa, and what every flat map has to give up.</p>
+<p class="desc">A 3D globe unrolls into Mercator, equirectangular, Lambert, sinusoidal or Mollweide maps. Red circles that are identical on the globe (Tissot&#x27;s indicatrix) stretch, squash and swell, showing exactly what each projection distorts.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Globe to flat</span><span class="chip">Geography</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A world map on a curved surface with red circles that grow larger toward the poles" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Mercator&#x27;s swollen poles</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A world map on a curved surface with red circles that grow larger toward the poles"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Red circles are equal on the globe. On a map they show the distortion.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Why Greenland looks as big as Africa, and what every flat map has to give up.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>5 projections</h3><p>Conformal and equal-area.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Morph</h3><p>Globe ↔ map.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Tissot circles</h3><p>See distortion.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Real coasts</h3><p>Natural Earth data.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">You can&#x27;t flatten an orange</span><p class="big reveal" style="margin-top:18px">Gauss proved <em>no map can be perfect.</em></p></div>
+<div class="text reveal"><p>Carl Friedrich Gauss&#x27;s Theorema Egregium (1827) shows a sphere cannot be flattened without stretching. Every map chooses what to preserve.</p><p>Gerardus Mercator&#x27;s 1569 map keeps angles, so a straight line is a constant compass course, ideal for sailors. The price is enormous enlargement near the poles.</p><p>Equal-area maps such as Mollweide keep sizes honest but bend shapes. Africa is about 14 times larger than Greenland.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1569</strong><span>Mercator&#x27;s map</span></div><div class="stat"><strong>14×</strong><span>Africa vs Greenland</span></div><div class="stat"><strong>1827</strong><span>Gauss&#x27;s theorem</span></div><div class="stat"><strong>0</strong><span>perfect flat maps</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Choose</h3><p>Pick a projection.</p></div><div class="step reveal"><h3>Unroll</h3><p>Watch the globe flatten.</p></div><div class="step reveal"><h3>Compare</h3><p>Look at the red circles.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Flatten the world</h2><p>Switch projections.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Map Projections</a>
+<p style="margin-top:16px;max-width:40ch">A 3D globe unrolls into Mercator, equirectangular, Lambert, sinusoidal or Mollweide maps. Red circles that are identical on the globe (Tissot&#x27;s indicatrix) stretch, squash and swell, showing exactly what each projection distorts.</p>
+<p class="note" style="margin-top:18px">Projections use their standard formulas on Natural Earth coastlines; Mercator is cut at ±83° latitude.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Map_projection" rel="noopener">Wikipedia — Map projection</a></li><li><a href="https://en.wikipedia.org/wiki/Tissot%27s_indicatrix" rel="noopener">Wikipedia — Tissot&#x27;s indicatrix</a></li><li><a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../time-zones/">← Time Zones</a><a class="chip" href="../great-circle/">Great Circles →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "map-projections", "controls": [{"id": "proj", "label": "Projection (0\u20134)", "min": 0, "max": 4, "step": 1, "value": 1}, {"id": "unroll", "label": "Globe (0) \u2192 map (1)", "min": 0, "max": 1, "step": 0.01, "value": 1}], "tour": [{"text": "Mercator.", "action": "mercator"}, {"text": "Roll it back up.", "action": "globe"}, {"text": "Equal-area cylinder.", "action": "equal"}, {"text": "Mollweide.", "action": "mollweide"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

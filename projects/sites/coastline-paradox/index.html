@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coastline Paradox — The shorter your ruler, the longer the coastline. Forever.</title>
+<meta name="description" content="Walk a ruler along a fractal coastline and count the steps. Shorter rulers catch more inlets and the length keeps growing. Each measurement lands on a log–log plot whose slope gives the coast&#x27;s fractal dimension.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coastline Paradox — The shorter your ruler, the longer the coastline. Forever.">
+<meta property="og:description" content="Walk a ruler along a fractal coastline and count the steps. Shorter rulers catch more inlets and the length keeps growing. Each measurement lands on a log–log plot whose slope gives the coast&#x27;s fractal dimension.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffd23a;--accent2:#5a8a4a;--line:rgba(160,210,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Coastline Paradox</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">How long is a coast?</span>
+<h1>Coastline Paradox</h1>
+<p class="tagline">The shorter your ruler, the longer the coastline. Forever.</p>
+<p class="desc">Walk a ruler along a fractal coastline and count the steps. Shorter rulers catch more inlets and the length keeps growing. Each measurement lands on a log–log plot whose slope gives the coast&#x27;s fractal dimension.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Ruler walk</span><span class="chip">Geography</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A green fractal coastline on blue water with a yellow zigzag ruler path and red dots" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Measuring a fractal coast</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A green fractal coastline on blue water with a yellow zigzag ruler path and red dots"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Yellow: the ruler path. Red dots: where each ruler step lands.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>The shorter your ruler, the longer the coastline. Forever.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Divider method</h3><p>Richardson&#x27;s technique.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Fractal</h3><p>Detail at every scale.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Log–log fit</h3><p>Estimate D.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Roughness</h3><p>Smooth to rugged.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Richardson&#x27;s puzzle</span><p class="big reveal" style="margin-top:18px">Spain and Portugal <em>disagreed about their border.</em></p></div>
+<div class="text reveal"><p>Lewis Fry Richardson noticed that published lengths of the same border differed by 20%. Smaller countries measured with finer rulers.</p><p>He found length grows as a power of the ruler. Benoit Mandelbrot&#x27;s 1967 paper &#x27;How Long Is the Coast of Britain?&#x27; interpreted the exponent as a fractal dimension.</p><p>Britain&#x27;s west coast has D ≈ 1.25; a smooth curve has D = 1.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1967</strong><span>Mandelbrot&#x27;s paper</span></div><div class="stat"><strong>≈ 1.25</strong><span>Britain&#x27;s west coast</span></div><div class="stat"><strong>1.0</strong><span>a smooth line</span></div><div class="stat"><strong>∞</strong><span>length as ruler → 0</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Pick</h3><p>A ruler length.</p></div><div class="step reveal"><h3>Walk</h3><p>Step along the coast.</p></div><div class="step reveal"><h3>Plot</h3><p>Length vs ruler.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Measure the coast</h2><p>Sweep the rulers.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Coastline Paradox</a>
+<p style="margin-top:16px;max-width:40ch">Walk a ruler along a fractal coastline and count the steps. Shorter rulers catch more inlets and the length keeps growing. Each measurement lands on a log–log plot whose slope gives the coast&#x27;s fractal dimension.</p>
+<p class="note" style="margin-top:18px">The coast is generated by midpoint displacement with the roughness you choose; the dimension is a least-squares fit to your own measurements.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1126/science.156.3775.636" rel="noopener">Mandelbrot (1967), How Long Is the Coast of Britain?</a></li><li><a href="https://en.wikipedia.org/wiki/Coastline_paradox" rel="noopener">Wikipedia — Coastline paradox</a></li><li><a href="https://en.wikipedia.org/wiki/Lewis_Fry_Richardson" rel="noopener">Wikipedia — Lewis Fry Richardson</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../global-winds/">← Global Winds</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "coastline-paradox", "controls": [{"id": "rough", "label": "Roughness", "min": 0.1, "max": 0.55, "step": 0.01, "value": 0.42}, {"id": "ruler", "label": "Ruler length", "min": 0.2, "max": 10, "step": 0.05, "value": 3}, {"id": "seed", "label": "Coast seed", "min": 1, "max": 40, "step": 1, "value": 3}], "tour": [{"text": "A 3-unit ruler.", "set": {"ruler": 3}}, {"text": "Sweep the rulers.", "action": "sweep"}, {"text": "A rugged coast.", "action": "rugged"}, {"text": "Sweep again.", "action": "sweep"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

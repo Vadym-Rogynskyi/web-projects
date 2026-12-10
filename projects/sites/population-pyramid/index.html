@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Pyramid — Watch a young pyramid turn into an ageing vase as families get smaller.</title>
+<meta name="description" content="A cohort model ages a population year by year: births from the fertility rate, deaths from life expectancy. Ghost layers behind show past decades. Push it through the demographic transition and watch the shape change.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Population Pyramid — Watch a young pyramid turn into an ageing vase as families get smaller.">
+<meta property="og:description" content="A cohort model ages a population year by year: births from the fertility rate, deaths from life expectancy. Ghost layers behind show past decades. Push it through the demographic transition and watch the shape change.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234a9aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#4a9aff;--accent2:#ff6a9a;--line:rgba(29,36,48,.12);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Population Pyramid</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">How countries age</span><span class="chip"><span class="dot"></span>Cohort model</span><span class="chip">Geography</span></div>
+<h1 class="ed-title">Population Pyramid</h1>
+<div class="ed-deck"><p class="tagline">Watch a young pyramid turn into an ageing vase as families get smaller.</p><p class="desc">A cohort model ages a population year by year: births from the fertility rate, deaths from life expectancy. Ghost layers behind show past decades. Push it through the demographic transition and watch the shape change.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A 3D pyramid of blue and pink horizontal bars with fainter older pyramids behind it" fetchpriority="high"><figcaption class="wrap">Ageing population</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Cohorts</b>Each age moves up a year.</li><li><b>Fertility</b>Children per woman.</li><li><b>Life expectancy</b>Shapes the top.</li><li><b>History</b>Past decades behind.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The demographic transition</span><h2>Countries move <em>from high to low birth and death rates.</em></h2>
+<div class="ed-cols"><p>Pre-industrial societies had high births and high deaths: a wide, steep pyramid. Medicine cut deaths first, so populations boomed.</p><p>Later, as incomes and education grow, families shrink. The pyramid becomes a column, then narrows at the base.</p><p>Japan, Italy and South Korea now have fertility well below the replacement rate of about 2.1.</p></div>
+<blockquote class="pull reveal">A population pyramid is a photograph of a country&#x27;s past, and a forecast of its future.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A 3D pyramid of blue and pink horizontal bars with fainter older pyramids behind it"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Blue: men. Pink: women. Faded layers: earlier decades.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>2.1</strong><span>replacement fertility</span></div><div class="stat"><strong>1950</strong><span>model start</span></div><div class="stat"><strong>5</strong><span>year age groups</span></div><div class="stat"><strong>~0.7</strong><span>South Korea&#x27;s fertility (2023)</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Age</h3><p>Everyone moves up a year.</p></div><div class="step reveal"><h3>Births</h3><p>Set by fertility.</p></div><div class="step reveal"><h3>Deaths</h3><p>Set by life expectancy.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run the model</h2><p>Change fertility.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Population Pyramid</a>
+<p style="margin-top:16px;max-width:40ch">A cohort model ages a population year by year: births from the fertility rate, deaths from life expectancy. Ghost layers behind show past decades. Push it through the demographic transition and watch the shape change.</p>
+<p class="note" style="margin-top:18px">A teaching model with simplified birth and mortality schedules, not real country data; shapes and trends are realistic.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://population.un.org/wpp/" rel="noopener">UN — World Population Prospects</a></li><li><a href="https://en.wikipedia.org/wiki/Population_pyramid" rel="noopener">Wikipedia — Population pyramid</a></li><li><a href="https://en.wikipedia.org/wiki/Demographic_transition" rel="noopener">Wikipedia — Demographic transition</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../day-length/">← Day Length</a><a class="chip" href="../global-winds/">Global Winds →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "population-pyramid", "controls": [{"id": "tfr", "label": "Children per woman", "min": 0.8, "max": 7, "step": 0.1, "value": 5.5}, {"id": "life", "label": "Life expectancy", "min": 35, "max": 88, "step": 1, "value": 55}, {"id": "speed", "label": "Years per second", "min": 1, "max": 12, "step": 1, "value": 4}], "tour": [{"text": "High fertility.", "set": {"tfr": 5.5, "life": 55}, "action": "reset"}, {"text": "The transition.", "action": "transition"}, {"text": "Very low fertility.", "action": "low"}, {"text": "A baby boom.", "action": "boom"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

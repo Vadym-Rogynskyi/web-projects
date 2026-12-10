@@ -46,7 +46,7 @@ export function sim({ st, P, step, action, readouts, set, render }) {
     action: (a) => action && action(a),
     pointer: (x, y, d, k) => st.ctl.pointer(x, y, d, k),
     wheel: (dy) => st.ctl.wheel(dy),
-    frame(t, dt) { step && step(Math.min(dt, 0.05), t); if (render) render(dt); else st.render(dt); },
+    frame(t, dt) { step && step(Math.min(Math.max(dt || 0, 0), 0.05), t); if (render) render(dt); else st.render(dt); },
     readouts: () => readouts(),
   };
 }
