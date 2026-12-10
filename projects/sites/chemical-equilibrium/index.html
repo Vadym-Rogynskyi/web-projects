@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Equilibrium — Two reactions running both ways at once, and how a system pushes back.</title>
+<meta name="description" content="Brown NO₂ molecules pair up into colourless N₂O₄ while N₂O₄ splits apart. Heat the box and it turns browner; squeeze it and it fades. A live count shows the balance shift.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chemical Equilibrium — Two reactions running both ways at once, and how a system pushes back.">
+<meta property="og:description" content="Brown NO₂ molecules pair up into colourless N₂O₄ while N₂O₄ splits apart. Heat the box and it turns browner; squeeze it and it fades. A live count shows the balance shift.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c8641e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#c8641e;--accent2:#e8eef8;--line:rgba(43,33,22,.14);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Chemical Equilibrium</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Le Chatelier in a box</span>
+<h1>Chemical Equilibrium</h1>
+<p class="tagline">Two reactions running both ways at once, and how a system pushes back.</p>
+<p class="desc">Brown NO₂ molecules pair up into colourless N₂O₄ while N₂O₄ splits apart. Heat the box and it turns browner; squeeze it and it fades. A live count shows the balance shift.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>NO₂ ⇌ N₂O₄</span><span class="chip">Chemistry</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A wireframe box filled with orange-brown spheres and white sphere pairs" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Brown and colourless</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Brown: NO₂. White pairs: N₂O₄. The tint shows the brown gas.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 320, &quot;size&quot;: 7}, &quot;action&quot;: &quot;reset&quot;}'>
+<span class="kicker">Chapter 1</span><h2>Balance</h2><p>Brown NO₂ and colourless N₂O₄ coexist.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;hot&quot;}'>
+<span class="kicker">Chapter 2</span><h2>Heat it</h2><p>Warming favours splitting: browner.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;cold&quot;}'>
+<span class="kicker">Chapter 3</span><h2>Cool it</h2><p>Cooling favours pairing.</p></article><article class="chapter" data-step='{&quot;set&quot;: {&quot;temp&quot;: 320}, &quot;action&quot;: &quot;squeeze&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Squeeze</h2><p>Less room favours fewer molecules.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A wireframe box filled with orange-brown spheres and white sphere pairs"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">A balance in motion</span><p class="big reveal" style="margin-top:18px">Henry Le Chatelier <em>predicted how equilibria shift.</em></p></div><div class="text reveal"><p>In 1884 Henry Le Chatelier stated that a system at equilibrium shifts to counteract a change. Add heat and the heat-absorbing direction wins.</p><p>Splitting N₂O₄ absorbs heat, so warming makes more brown NO₂. Squeezing favours fewer molecules, so N₂O₄ grows.</p><p>The same logic sets conditions in the Haber process that makes fertiliser for half the world&#x27;s food.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1884</strong><span>Le Chatelier&#x27;s principle</span></div><div class="stat"><strong>+57 kJ/mol</strong><span>to split N₂O₄</span></div><div class="stat"><strong>2 → 1</strong><span>molecules when pairing</span></div><div class="stat"><strong>Kc</strong><span>equilibrium constant</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Two reactions running both ways at once, and how a system pushes back.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Reversible</h3><p>Both directions at once.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Dynamic</h3><p>Changes never stop.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Le Chatelier</h3><p>The system resists change.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Real chemistry</h3><p>NO₂ is truly brown.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Push the balance</h2><p>Heat or squeeze.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Chemical Equilibrium</a>
+<p style="margin-top:16px;max-width:40ch">Brown NO₂ molecules pair up into colourless N₂O₄ while N₂O₄ splits apart. Heat the box and it turns browner; squeeze it and it fades. A live count shows the balance shift.</p>
+<p class="note" style="margin-top:18px">Molecules diffuse randomly; dissociation follows an Arrhenius rate with the real reaction enthalpy (≈ +57 kJ/mol), so the temperature trend is genuine. Counts are model units.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Le_Chatelier%27s_principle" rel="noopener">Wikipedia — Le Chatelier&#x27;s principle</a></li><li><a href="https://en.wikipedia.org/wiki/Dinitrogen_tetroxide" rel="noopener">Wikipedia — Dinitrogen tetroxide</a></li><li><a href="https://en.wikipedia.org/wiki/Chemical_equilibrium" rel="noopener">Wikipedia — Chemical equilibrium</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../reaction-rate/">← Reaction Rate</a><a class="chip" href="../crystal-lattices/">Crystal Lattices →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "chemical-equilibrium", "controls": [{"id": "temp", "label": "Temperature (K)", "min": 260, "max": 400, "step": 2, "value": 320}, {"id": "size", "label": "Box half-width", "min": 4, "max": 10, "step": 0.1, "value": 7}], "tour": []}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

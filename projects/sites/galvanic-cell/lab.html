@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galvanic Cell — Lab</title>
+<meta name="description" content="The interactive lab for Galvanic Cell: A 3D Daniell cell: zinc dissolves, copper plates out, electrons stream through the wire and ions drift through the salt bridge. Change ion concentrations and metals, and the voltmeter follows the Nernst equation.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galvanic Cell — Lab">
+<meta property="og:description" content="The interactive lab for Galvanic Cell: A 3D Daniell cell: zinc dissolves, copper plates out, electrons stream through the wire and ions drift through the salt bridge. Change ion concentrations and metals, and the voltmeter follows the Nernst equation.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffe14a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffe14a;--accent2:#3a8aff;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Galvanic Cell</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Two beakers, blue and pale, with metal strips joined by a copper wire carrying glowing yellow dots and a voltmeter reading 1.10 V — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Daniell cell</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Galvanic Cell</h1><p class="intro">Choose the metals and ion concentrations, and the current load. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-pair">Cell (0 Zn–Cu, 1 Mg–Cu, 2 Zn–Ag)<output for="c-pair"></output></label><input type="range" id="c-pair" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-anode">Anode ion conc. (M)<output for="c-anode"></output></label><input type="range" id="c-anode" min="0.01" max="2" step="0.01" value="1"></div><div class="ctl"><label for="c-cathode">Cathode ion conc. (M)<output for="c-cathode"></output></label><input type="range" id="c-cathode" min="0.01" max="2" step="0.01" value="1"></div><div class="ctl"><label for="c-load">Current load<output for="c-load"></output></label><input type="range" id="c-load" min="0" max="5" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">Restart</button><button class="btn btn-ghost" data-action="dilute">Dilute cathode</button><button class="btn btn-ghost" data-action="rich">Boost voltage</button><button class="btn btn-ghost" data-action="mg">Magnesium–copper</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Dilute the copper solution and the voltage drops.</p>
+<p class="note">Voltages use standard electrode potentials and the Nernst equation at 25 °C; the ion and electron motion is illustrative.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "galvanic-cell", "controls": [{"id": "pair", "label": "Cell (0 Zn\u2013Cu, 1 Mg\u2013Cu, 2 Zn\u2013Ag)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "anode", "label": "Anode ion conc. (M)", "min": 0.01, "max": 2, "step": 0.01, "value": 1}, {"id": "cathode", "label": "Cathode ion conc. (M)", "min": 0.01, "max": 2, "step": 0.01, "value": 1}, {"id": "load", "label": "Current load", "min": 0, "max": 5, "step": 0.1, "value": 1}], "tour": [{"text": "Standard Daniell cell.", "set": {"pair": 0}, "action": "reset"}, {"text": "Dilute copper ions.", "action": "dilute"}, {"text": "Concentrated copper, dilute zinc.", "action": "rich"}, {"text": "Magnesium\u2013copper.", "action": "mg"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

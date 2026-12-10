@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titration — Drop by drop to a sudden pink: the classic chemistry-lab curve.</title>
+<meta name="description" content="Sodium hydroxide drips into acid while the pH curve draws itself. Compare strong hydrochloric acid with weak acetic acid: the steep jump, the buffer plateau and the pink flash of phenolphthalein.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Titration — Drop by drop to a sudden pink: the classic chemistry-lab curve.">
+<meta property="og:description" content="Sodium hydroxide drips into acid while the pH curve draws itself. Compare strong hydrochloric acid with weak acetic acid: the steep jump, the buffer plateau and the pink flash of phenolphthalein.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#5ad0ff;--accent2:#ff7ac0;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Titration</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Finding the endpoint</span>
+<h1>Titration</h1>
+<p class="tagline">Drop by drop to a sudden pink: the classic chemistry-lab curve.</p>
+<p class="desc">Sodium hydroxide drips into acid while the pH curve draws itself. Compare strong hydrochloric acid with weak acetic acid: the steep jump, the buffer plateau and the pink flash of phenolphthalein.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>pH curve</span><span class="chip">Chemistry</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A beaker of pink liquid under a burette beside an S-shaped blue curve on a chart" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">The equivalence jump</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A beaker of pink liquid under a burette beside an S-shaped blue curve on a chart"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold line: equivalence point. Pink above pH 8.2.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Drop by drop to a sudden pink: the classic chemistry-lab curve.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Exact pH</h3><p>Charge balance solved.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Strong vs weak</h3><p>Two acids.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Indicator</h3><p>Phenolphthalein.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Live curve</h3><p>Draws drop by drop.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Measuring by drops</span><p class="big reveal" style="margin-top:18px">Titration dates <em>to the 18th century.</em></p></div>
+<div class="text reveal"><p>Chemists used titration to test vinegar and bleach strength in the 1700s; Gay-Lussac and Mohr refined the burette in the 1800s.</p><p>At the equivalence point, moles of base equal moles of acid. For a strong acid pH is 7 there; for a weak acid the salt makes it basic, around 8.7.</p><p>Titration still checks medicines, foods and water every day.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>7.0</strong><span>pH at equivalence, strong acid</span></div><div class="stat"><strong>≈ 8.7</strong><span>with acetic acid</span></div><div class="stat"><strong>4.76</strong><span>acetic acid pKa</span></div><div class="stat"><strong>8.2</strong><span>phenolphthalein turns pink</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Measure</h3><p>25 mL of acid.</p></div><div class="step reveal"><h3>Add</h3><p>Drip in NaOH.</p></div><div class="step reveal"><h3>Stop</h3><p>At the colour change.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run the titration</h2><p>Pick an acid.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Titration</a>
+<p style="margin-top:16px;max-width:40ch">Sodium hydroxide drips into acid while the pH curve draws itself. Compare strong hydrochloric acid with weak acetic acid: the steep jump, the buffer plateau and the pink flash of phenolphthalein.</p>
+<p class="note" style="margin-top:18px">pH is computed at each drop by solving the full charge balance for a 25 mL acid sample and 0.10 M NaOH; acetic acid uses pKa 4.76.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Acid%E2%80%93base_titration" rel="noopener">Wikipedia — Acid–base titration</a></li><li><a href="https://en.wikipedia.org/wiki/Henderson%E2%80%93Hasselbalch_equation" rel="noopener">Wikipedia — Henderson–Hasselbalch equation</a></li><li><a href="https://en.wikipedia.org/wiki/Phenolphthalein" rel="noopener">Wikipedia — Phenolphthalein</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../crystal-lattices/">← Crystal Lattices</a><a class="chip" href="../galvanic-cell/">Galvanic Cell →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "titration", "controls": [{"id": "acid", "label": "Weak acetic (1) or strong HCl (0)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "conc", "label": "Acid concentration (M)", "min": 0.02, "max": 0.18, "step": 0.01, "value": 0.1}, {"id": "rate", "label": "Drip rate", "min": 0.2, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "Weak acid titration.", "set": {"rate": 2}, "action": "weak"}, {"text": "Add all the base.", "action": "finish"}, {"text": "Strong acid.", "action": "strong"}, {"text": "Add all.", "action": "finish"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

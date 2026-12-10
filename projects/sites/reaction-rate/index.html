@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Rate — Why heat speeds up reactions and catalysts make them easy.</title>
+<meta name="description" content="Blue and red molecules fly around a box; collisions with enough energy react and flash into green products. Raise the temperature or add a catalyst and watch the curve of remaining reactant drop faster.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reaction Rate — Why heat speeds up reactions and catalysts make them easy.">
+<meta property="og:description" content="Blue and red molecules fly around a box; collisions with enough energy react and flash into green products. Raise the temperature or add a catalyst and watch the curve of remaining reactant drop faster.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234ab0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#4ab0ff;--accent2:#b0ff6a;--line:rgba(255,180,120,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Reaction Rate</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Collisions and barriers</span>
+<h1>Reaction Rate</h1>
+<p class="tagline">Why heat speeds up reactions and catalysts make them easy.</p>
+<p class="desc">Blue and red molecules fly around a box; collisions with enough energy react and flash into green products. Raise the temperature or add a catalyst and watch the curve of remaining reactant drop faster.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Collision theory</span><span class="chip">Chemistry</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A wireframe box filled with blue, red and green spheres and a curve on a panel sloping down" fetchpriority="high"><figcaption class="chip">Molecules reacting</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A wireframe box filled with blue, red and green spheres and a curve on a panel sloping down — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1889</strong><span>Arrhenius equation</span></div><div class="tile t-stat reveal"><strong>~2×</strong><span>rate per 10 °C (rule of thumb)</span></div><div class="tile t-stat reveal"><strong>Ea</strong><span>activation energy</span></div><div class="tile t-stat reveal"><strong>0</strong><span>catalyst used up</span></div>
+<div class="tile t-story reveal"><span class="kicker">Arrhenius&#x27;s insight</span><p class="big">A small rise in temperature <em>can double a rate.</em></p><p>Svante Arrhenius proposed in 1889 that only molecules with enough energy react, and that rate grows exponentially with temperature: k = A·e^(−Ea/RT).</p><p>Collision theory adds that molecules must meet, with enough energy and the right orientation.</p><p>Catalysts, from car exhausts to enzymes, offer a lower-energy path without being used up.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Collide</b><span>Molecules meet.</span></li><li><b>Clear</b><span>Energy above Ea.</span></li><li><b>React</b><span>Product forms.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Collisions</h3><p>Must happen first.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Activation energy</h3><p>A barrier to clear.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Temperature</h3><p>Faster molecules.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Catalyst</h3><p>Lower barrier.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Heat it up</h3><p>Compare rates.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Reaction Rate</a>
+<p style="margin-top:16px;max-width:40ch">Blue and red molecules fly around a box; collisions with enough energy react and flash into green products. Raise the temperature or add a catalyst and watch the curve of remaining reactant drop faster.</p>
+<p class="note" style="margin-top:18px">A particle simulation: products form when the relative kinetic energy of a collision exceeds the activation energy. Units are arbitrary.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Arrhenius_equation" rel="noopener">Wikipedia — Arrhenius equation</a></li><li><a href="https://en.wikipedia.org/wiki/Collision_theory" rel="noopener">Wikipedia — Collision theory</a></li><li><a href="https://en.wikipedia.org/wiki/Catalysis" rel="noopener">Wikipedia — Catalysis</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../molecule-shapes/">← Molecule Shapes</a><a class="chip" href="../chemical-equilibrium/">Chemical Equilibrium →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "reaction-rate", "controls": [{"id": "temp", "label": "Temperature (K)", "min": 150, "max": 900, "step": 10, "value": 400}, {"id": "conc", "label": "Molecules of each reactant", "min": 40, "max": 280, "step": 10, "value": 160}, {"id": "cat", "label": "Catalyst (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "400 K, no catalyst.", "set": {"temp": 400, "cat": 0}, "action": "reset"}, {"text": "Heat to 700 K.", "action": "hot"}, {"text": "Cold and slow.", "action": "cold"}, {"text": "Add a catalyst.", "set": {"cat": 1}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

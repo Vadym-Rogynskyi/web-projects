@@ -1588,5 +1588,105 @@
   "kicker": "Why lines explode",
   "accent": "#3a6aff",
   "accent2": "#ff9a4a"
+ },
+ {
+  "slug": "periodic-table",
+  "name": "Periodic Table 3D",
+  "tagline": "The elements as a city of towers: pick a property and watch the trends rise and fall.",
+  "description": "The first 54 elements, hydrogen to xenon, stand as 3D columns in their periodic-table places. Switch the height between atomic mass, electronegativity, ionization energy and valence electrons and the famous periodic trends become hills and valleys.",
+  "category": "Chemistry",
+  "kicker": "Chemistry as a landscape",
+  "accent": "#4ad0ff",
+  "accent2": "#ff6a5a"
+ },
+ {
+  "slug": "molecule-shapes",
+  "name": "Molecule Shapes",
+  "tagline": "Electron pairs push each other apart, and that is why water is bent and methane is a pyramid.",
+  "description": "Electron domains around a central atom really repel here and settle into shape on their own. Lone pairs (purple clouds) push harder, squeezing bond angles. Try nine molecules from linear CO\u2082 to square-planar XeF\u2084, shake them and watch them snap back.",
+  "category": "Chemistry",
+  "kicker": "VSEPR in 3D",
+  "accent": "#b07aff",
+  "accent2": "#ff3b3b"
+ },
+ {
+  "slug": "reaction-rate",
+  "name": "Reaction Rate",
+  "tagline": "Why heat speeds up reactions and catalysts make them easy.",
+  "description": "Blue and red molecules fly around a box; collisions with enough energy react and flash into green products. Raise the temperature or add a catalyst and watch the curve of remaining reactant drop faster.",
+  "category": "Chemistry",
+  "kicker": "Collisions and barriers",
+  "accent": "#4ab0ff",
+  "accent2": "#b0ff6a"
+ },
+ {
+  "slug": "chemical-equilibrium",
+  "name": "Chemical Equilibrium",
+  "tagline": "Two reactions running both ways at once, and how a system pushes back.",
+  "description": "Brown NO\u2082 molecules pair up into colourless N\u2082O\u2084 while N\u2082O\u2084 splits apart. Heat the box and it turns browner; squeeze it and it fades. A live count shows the balance shift.",
+  "category": "Chemistry",
+  "kicker": "Le Chatelier in a box",
+  "accent": "#c8641e",
+  "accent2": "#e8eef8"
+ },
+ {
+  "slug": "crystal-lattices",
+  "name": "Crystal Lattices",
+  "tagline": "Why copper bends, diamond is hard and table salt breaks into cubes.",
+  "description": "Build six classic crystal structures in 3D, from simple cubic to diamond, and stack up to four unit cells each way. Switch between space-filling spheres and ball-and-stick to see neighbours, coordination and packing.",
+  "category": "Chemistry",
+  "kicker": "How atoms stack",
+  "accent": "#ffc05a",
+  "accent2": "#5aff9a"
+ },
+ {
+  "slug": "titration",
+  "name": "Titration",
+  "tagline": "Drop by drop to a sudden pink: the classic chemistry-lab curve.",
+  "description": "Sodium hydroxide drips into acid while the pH curve draws itself. Compare strong hydrochloric acid with weak acetic acid: the steep jump, the buffer plateau and the pink flash of phenolphthalein.",
+  "category": "Chemistry",
+  "kicker": "Finding the endpoint",
+  "accent": "#5ad0ff",
+  "accent2": "#ff7ac0"
+ },
+ {
+  "slug": "galvanic-cell",
+  "name": "Galvanic Cell",
+  "tagline": "The battery inside every battery: electrons flowing from zinc to copper.",
+  "description": "A 3D Daniell cell: zinc dissolves, copper plates out, electrons stream through the wire and ions drift through the salt bridge. Change ion concentrations and metals, and the voltmeter follows the Nernst equation.",
+  "category": "Chemistry",
+  "kicker": "Chemistry makes electricity",
+  "accent": "#ffe14a",
+  "accent2": "#3a8aff"
+ },
+ {
+  "slug": "polymer-chain",
+  "name": "Polymer Chain",
+  "tagline": "Why a long molecule curls into a ball, and why rubber snaps back.",
+  "description": "A chain of up to 300 beads wriggles under thermal kicks and curls into a random coil. Stretch the ends and it straightens; release and it curls again. Compare its size with the random-walk prediction \u221aN.",
+  "category": "Chemistry",
+  "kicker": "Life as a random coil",
+  "accent": "#ff5a7a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "phase-diagram",
+  "name": "Phase Diagram",
+  "tagline": "Set temperature and pressure and see what water or CO\u2082 becomes.",
+  "description": "Move a crosshair across real phase diagrams for water and carbon dioxide and watch a box of molecules lock into a lattice, slosh as a liquid, fly as a gas or become a supercritical fluid. Find out why dry ice never melts at room pressure.",
+  "category": "Chemistry",
+  "kicker": "Solid, liquid, gas and beyond",
+  "accent": "#3ad0d0",
+  "accent2": "#ffaa5a"
+ },
+ {
+  "slug": "chirality",
+  "name": "Chirality",
+  "tagline": "Mirror-image molecules that cannot be superimposed, and why your nose can tell them apart.",
+  "description": "Two mirror-image molecules spin side by side; try to overlay them and two groups always end up swapped. Below, a beam of polarised light twists one way or the other depending on which twin is in the tube.",
+  "category": "Chemistry",
+  "kicker": "Left-handed molecules",
+  "accent": "#ff4a5a",
+  "accent2": "#ffe14a"
  }
 ]
