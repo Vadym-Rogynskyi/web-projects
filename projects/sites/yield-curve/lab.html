@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield Curve — Lab</title>
+<meta name="description" content="The interactive lab for Yield Curve: A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yield Curve — Lab">
+<meta property="og:description" content="The interactive lab for Yield Curve: A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd27a;--accent2:#ff5c5c;--line:rgba(170,190,215,.15);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Yield Curve</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A coloured 3D surface of yield curves over time with a glowing gold curve at the front — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Rates surface</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Yield Curve</h1><p class="intro">Watch the stylised cycle or jump to a shape. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-speed">Cycle speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="4" step="0.1" value="1"></div><div class="ctl"><label for="c-scene">Shape (−1 cycle, 0–3 presets)<output for="c-scene"></output></label><input type="range" id="c-scene" min="-1" max="3" step="1" value="-1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="cycle">Run cycle</button><button class="btn btn-ghost" data-action="normal">Normal</button><button class="btn btn-ghost" data-action="flat">Flat</button><button class="btn btn-ghost" data-action="inverted">Inverted</button><button class="btn btn-ghost" data-action="steep">Steep</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Pick &#x27;Inverted&#x27; and look at the 10y − 2y spread.</p>
+<p class="note">Curves use the Nelson–Siegel shape family with made-up levels to illustrate typical patterns; they are not historical data. Educational model with illustrative numbers. Not financial advice.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "yield-curve", "controls": [{"id": "speed", "label": "Cycle speed", "min": 0.2, "max": 4, "step": 0.1, "value": 1}, {"id": "scene", "label": "Shape (\u22121 cycle, 0\u20133 presets)", "min": -1, "max": 3, "step": 1, "value": -1}], "tour": [{"text": "A rate cycle.", "action": "cycle"}, {"text": "A normal curve.", "action": "normal"}, {"text": "Inverted.", "action": "inverted"}, {"text": "Steep after rate cuts.", "action": "steep"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

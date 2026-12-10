@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candlesticks — How traders read a day&#x27;s story in one candle, and trends in two lines.</title>
+<meta name="description" content="A live 3D candlestick chart streams simulated trading days: green and red candles, volume bars behind, 20- and 50-day moving averages and Bollinger bands. Trigger a rally or a selloff and watch the averages cross.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candlesticks — How traders read a day&#x27;s story in one candle, and trends in two lines.">
+<meta property="og:description" content="A live 3D candlestick chart streams simulated trading days: green and red candles, volume bars behind, 20- and 50-day moving averages and Bollinger bands. Trigger a rally or a selloff and watch the averages cross.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2326c281'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#26c281;--accent2:#ff4d5e;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Candlesticks</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Reading a price chart</span>
+<h1>Candlesticks</h1>
+<p class="tagline">How traders read a day&#x27;s story in one candle, and trends in two lines.</p>
+<p class="desc">A live 3D candlestick chart streams simulated trading days: green and red candles, volume bars behind, 20- and 50-day moving averages and Bollinger bands. Trigger a rally or a selloff and watch the averages cross.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Live price chart</span><span class="chip">Money &amp; Markets</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Green: closed higher. Red: closed lower. Yellow: 20-day average; purple: 50-day.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A row of green and red candlesticks with yellow and purple lines through them and faint blue bands above and below" loading="lazy"><figcaption class="chip">A streaming chart</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">From rice markets to Wall Street</span><p class="big">Candlestick charts came from <em>18th-century Japan.</em></p><div class="cols"><p>Candlestick charts are traced to Munehisa Homma, a rice trader in Sakata, Japan, in the 1700s. Steve Nison popularised them in the West in 1991.</p><p>Each candle&#x27;s body spans open to close and its wicks reach the day&#x27;s high and low.</p><p>Moving-average crossovers are popular signals, but research finds most simple technical rules do not reliably beat the market after costs.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How traders read a day&#x27;s story in one candle, and trends in two lines.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>OHLC</h3><p>Open, high, low, close.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Moving averages</h3><p>Smooth the noise.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Bollinger bands</h3><p>±2 standard deviations.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Volume</h3><p>How much traded.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1700s</strong><span>Homma&#x27;s rice trading</span></div><div class="stat"><strong>20 / 50</strong><span>common average lengths</span></div><div class="stat"><strong>±2σ</strong><span>Bollinger bands</span></div><div class="stat"><strong>1991</strong><span>Nison&#x27;s book</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Open</h3><p>First price of the day.</p></div><div class="step reveal"><h3>Range</h3><p>High and low wicks.</p></div><div class="step reveal"><h3>Close</h3><p>Green if up, red if down.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Watch the market</h2><p>Make it rally or crash.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Candlesticks</a>
+<p style="margin-top:16px;max-width:40ch">A live 3D candlestick chart streams simulated trading days: green and red candles, volume bars behind, 20- and 50-day moving averages and Bollinger bands. Trigger a rally or a selloff and watch the averages cross.</p>
+<p class="note" style="margin-top:18px">Prices are simulated, not real market data. Moving averages and bands use standard definitions. Educational model with illustrative numbers. Not financial advice.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Candlestick_chart" rel="noopener">Wikipedia — Candlestick chart</a></li><li><a href="https://en.wikipedia.org/wiki/Moving_average" rel="noopener">Wikipedia — Moving average</a></li><li><a href="https://en.wikipedia.org/wiki/Bollinger_Bands" rel="noopener">Wikipedia — Bollinger Bands</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../loan-amortization/">← Loan Amortization</a><a class="chip" href="../yield-curve/">Yield Curve →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "candlesticks", "controls": [{"id": "vol", "label": "Daily volatility", "min": 0.5, "max": 5, "step": 0.1, "value": 2}, {"id": "speed", "label": "Days per second", "min": 0.5, "max": 15, "step": 0.5, "value": 4}, {"id": "bands", "label": "Bollinger bands (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "A normal market.", "action": "calm"}, {"text": "A rally builds.", "set": {"speed": 8}, "action": "rally"}, {"text": "A selloff.", "action": "selloff"}, {"text": "Calmer markets.", "set": {"vol": 1}, "action": "calm"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

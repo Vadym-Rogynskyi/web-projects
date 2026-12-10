@@ -1388,5 +1388,105 @@
   "kicker": "How we hear pitch",
   "accent": "#c792ff",
   "accent2": "#ffd27a"
+ },
+ {
+  "slug": "compound-interest",
+  "name": "Compound Interest",
+  "tagline": "Interest that earns interest: the slow curve that becomes a cliff.",
+  "description": "A 3D bar chart of savings growing year by year, split into what you paid in and what interest added, against a simple-interest line. Change the rate, years and monthly deposit and watch the gold growth take over.",
+  "category": "Money & Markets",
+  "kicker": "Money that grows itself",
+  "accent": "#ffc04a",
+  "accent2": "#3a7aff"
+ },
+ {
+  "slug": "monte-carlo-stocks",
+  "name": "Monte Carlo Stocks",
+  "tagline": "Run 300 possible futures for an investment and see the whole range of outcomes.",
+  "description": "Hundreds of simulated portfolio paths fan out over the years, coloured from worst to best, with a histogram of final values beside them. Change expected return and volatility to see how risk widens the fan.",
+  "category": "Money & Markets",
+  "kicker": "Simulating risk",
+  "accent": "#7fd8ff",
+  "accent2": "#ff5c8a"
+ },
+ {
+  "slug": "efficient-frontier",
+  "name": "Efficient Frontier",
+  "tagline": "Mixing investments that don't move together can lower risk for free.",
+  "description": "Four thousand random portfolios of stocks, bonds and gold form a glowing cloud of risk and return. Its upper-left edge is the efficient frontier; the gold star is the best return per unit of risk. Change correlations to see diversification at work.",
+  "category": "Money & Markets",
+  "kicker": "Diversification",
+  "accent": "#ffd27a",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "option-pricing",
+  "name": "Option Pricing",
+  "tagline": "The formula that priced Wall Street's options, as a landscape you can fly over.",
+  "description": "A glowing surface shows an option's value for every strike price and time to expiry, computed with the Black\u2013Scholes formula. Change the stock price, volatility and rate, flip between calls and puts, and read the Greeks.",
+  "category": "Money & Markets",
+  "kicker": "Black\u2013Scholes",
+  "accent": "#ffd27a",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "loan-amortization",
+  "name": "Loan Amortization",
+  "tagline": "Your payment stays the same, but what it pays for changes completely.",
+  "description": "Bars show each year of a 30-year loan split into interest (red) and principal (green), with the remaining balance above. Add an extra monthly payment or switch to 15 years and watch the interest shrink.",
+  "category": "Money & Markets",
+  "kicker": "Inside a mortgage",
+  "accent": "#5fdc8a",
+  "accent2": "#ff5c5c"
+ },
+ {
+  "slug": "candlesticks",
+  "name": "Candlesticks",
+  "tagline": "How traders read a day's story in one candle, and trends in two lines.",
+  "description": "A live 3D candlestick chart streams simulated trading days: green and red candles, volume bars behind, 20- and 50-day moving averages and Bollinger bands. Trigger a rally or a selloff and watch the averages cross.",
+  "category": "Money & Markets",
+  "kicker": "Reading a price chart",
+  "accent": "#26c281",
+  "accent2": "#ff4d5e"
+ },
+ {
+  "slug": "yield-curve",
+  "name": "Yield Curve",
+  "tagline": "When short-term rates rise above long-term ones, recessions have often followed.",
+  "description": "A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today's curve. Jump to normal, flat, inverted and steep shapes.",
+  "category": "Money & Markets",
+  "kicker": "The bond market's mood",
+  "accent": "#ffd27a",
+  "accent2": "#ff5c5c"
+ },
+ {
+  "slug": "supply-demand",
+  "name": "Supply and Demand",
+  "tagline": "Two lines, one crossing point, and the logic behind every market price.",
+  "description": "Demand and supply curves cross at the market price. Shift demand up, cut supply, or add a tax, and watch the price, quantity, consumer and producer surplus, tax revenue and deadweight loss change.",
+  "category": "Money & Markets",
+  "kicker": "How prices are set",
+  "accent": "#5fa8ff",
+  "accent2": "#5fdc8a"
+ },
+ {
+  "slug": "inflation",
+  "name": "Inflation",
+  "tagline": "At 3% inflation, prices double in about 23 years.",
+  "description": "A stack of 100 gold coins melts away as inflation eats their buying power, beside curves comparing cash with savings that earn interest. Try 2%, 1970s-style 9%, and hyperinflation.",
+  "category": "Money & Markets",
+  "kicker": "What $100 is worth",
+  "accent": "#d8b04a",
+  "accent2": "#ff7a5c"
+ },
+ {
+  "slug": "lorenz-curve",
+  "name": "Lorenz Curve",
+  "tagline": "One curve and one number, the Gini coefficient, summarise how a society shares its income.",
+  "description": "Two hundred people stand in a row from poorest to richest as glowing columns, while the Lorenz curve bows away from the line of perfect equality. Slide inequality up and down and read the Gini coefficient and top-10% share.",
+  "category": "Money & Markets",
+  "kicker": "Measuring inequality",
+  "accent": "#ffc04a",
+  "accent2": "#ff7a5c"
  }
 ]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenz Curve — One curve and one number, the Gini coefficient, summarise how a society shares its income.</title>
+<meta name="description" content="Two hundred people stand in a row from poorest to richest as glowing columns, while the Lorenz curve bows away from the line of perfect equality. Slide inequality up and down and read the Gini coefficient and top-10% share.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lorenz Curve — One curve and one number, the Gini coefficient, summarise how a society shares its income.">
+<meta property="og:description" content="Two hundred people stand in a row from poorest to richest as glowing columns, while the Lorenz curve bows away from the line of perfect equality. Slide inequality up and down and read the Gini coefficient and top-10% share.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc04a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffc04a;--accent2:#ff7a5c;--line:rgba(170,180,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Lorenz Curve</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Measuring inequality</span><span class="chip"><span class="dot"></span>Inequality chart</span><span class="chip">Money &amp; Markets</span></div>
+<h1 class="ed-title">Lorenz Curve</h1>
+<div class="ed-deck"><p class="tagline">One curve and one number, the Gini coefficient, summarise how a society shares its income.</p><p class="desc">Two hundred people stand in a row from poorest to richest as glowing columns, while the Lorenz curve bows away from the line of perfect equality. Slide inequality up and down and read the Gini coefficient and top-10% share.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A row of columns rising steeply on the right next to a gold curve bowing below a diagonal line with orange shading between" fetchpriority="high"><figcaption class="wrap">Lorenz curve</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Lorenz curve</b>Cumulative income share.</li><li><b>Gini</b>0 equal, 1 maximally unequal.</li><li><b>Top 10%</b>Share of the richest tenth.</li><li><b>Distribution</b>See every person&#x27;s income.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Drawing inequality</span><h2>Max Lorenz drew <em>the curve as a student.</em></h2>
+<div class="ed-cols"><p>Max O. Lorenz proposed his curve in 1905 while a graduate student. Corrado Gini defined his coefficient in 1912.</p><p>The Gini is twice the area between the Lorenz curve and the diagonal. Nordic countries have income Ginis near 0.25–0.3; the US is around 0.4; some southern African countries exceed 0.6.</p><p>No single number captures everything: different distributions can share the same Gini.</p></div>
+<blockquote class="pull reveal">Two hundred people in a row tell you more about a country than its average income ever could.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A row of columns rising steeply on the right next to a gold curve bowing below a diagonal line with orange shading between"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The orange area between the curve and the diagonal measures inequality.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1905</strong><span>Lorenz curve</span></div><div class="stat"><strong>1912</strong><span>Gini coefficient</span></div><div class="stat"><strong>0–1</strong><span>Gini range</span></div><div class="stat"><strong>200</strong><span>people in the model</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Sort</h3><p>Order people by income.</p></div><div class="step reveal"><h3>Accumulate</h3><p>Add up income shares.</p></div><div class="step reveal"><h3>Compare</h3><p>Measure distance from equality.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Change inequality</h2><p>Slide the spread of incomes.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Lorenz Curve</a>
+<p style="margin-top:16px;max-width:40ch">Two hundred people stand in a row from poorest to richest as glowing columns, while the Lorenz curve bows away from the line of perfect equality. Slide inequality up and down and read the Gini coefficient and top-10% share.</p>
+<p class="note" style="margin-top:18px">Incomes are drawn from a log-normal distribution, a common simplified model; real distributions have heavier top tails. National Gini figures are approximate.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Lorenz_curve" rel="noopener">Wikipedia — Lorenz curve</a></li><li><a href="https://en.wikipedia.org/wiki/Gini_coefficient" rel="noopener">Wikipedia — Gini coefficient</a></li><li><a href="https://data.worldbank.org/indicator/SI.POV.GINI" rel="noopener">World Bank — Gini index</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../inflation/">← Inflation</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "lorenz-curve", "controls": [{"id": "sigma", "label": "Income spread (\u03c3)", "min": 0.1, "max": 1.8, "step": 0.05, "value": 0.75}], "tour": [{"text": "Moderate inequality.", "action": "mid"}, {"text": "More equal.", "action": "equal"}, {"text": "Very unequal.", "action": "unequal"}, {"text": "Moderate again.", "action": "mid"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

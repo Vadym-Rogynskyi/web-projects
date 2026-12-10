@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option Pricing — Guide</title>
+<meta name="description" content="Rights, not obligations.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Option Pricing — Guide">
+<meta property="og:description" content="Rights, not obligations.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffd27a;--accent2:#7fffb0;--line:rgba(160,210,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}.glass{background:color-mix(in srgb,#071a2c 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Option Pricing</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Options</h1><p>Rights, not obligations.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A curved coloured surface rising toward low strikes and long expiries, with a gold curve across it" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Calls and puts</a><a href="#s1">The formula</a><a href="#s2">Greeks</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Calls and puts</h2><p>A call gives the right to buy at the strike; a put the right to sell.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">The formula</h2><p>C = S·N(d₁) − K·e^(−rT)·N(d₂). Puts follow from put–call parity.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Greeks</h2><p>Delta: price sensitivity. Gamma: how delta changes. Vega: volatility sensitivity. Theta: time decay.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Strike</dt><dd>Price at which the option can be exercised.</dd></div><div class="surface"><dt>Expiry</dt><dd>When the option ends.</dd></div><div class="surface"><dt>Implied volatility</dt><dd>Volatility that matches market prices.</dd></div><div class="surface"><dt>European option</dt><dd>Exercisable only at expiry.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is Black–Scholes exact?</summary><p>Under its assumptions; real markets deviate.</p></details><details><summary>Why do options lose value over time?</summary><p>Less time for favourable moves: theta.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" rel="noopener">Wikipedia — Black–Scholes model</a></li><li><a href="https://en.wikipedia.org/wiki/Greeks_(finance)" rel="noopener">Wikipedia — Greeks (finance)</a></li><li><a href="https://www.nobelprize.org/prizes/economic-sciences/1997/summary/" rel="noopener">Nobel Prize — Economic Sciences 1997</a></li></ul><p class="note">Exact Black–Scholes–Merton prices for European options without dividends. Real options also reflect dividends, early exercise and volatility smiles. Educational model with illustrative numbers. Not financial advice.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Option Pricing</a>
+<p style="margin-top:16px;max-width:40ch">A glowing surface shows an option&#x27;s value for every strike price and time to expiry, computed with the Black–Scholes formula. Change the stock price, volatility and rate, flip between calls and puts, and read the Greeks.</p>
+<p class="note" style="margin-top:18px">Exact Black–Scholes–Merton prices for European options without dividends. Real options also reflect dividends, early exercise and volatility smiles. Educational model with illustrative numbers. Not financial advice.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" rel="noopener">Wikipedia — Black–Scholes model</a></li><li><a href="https://en.wikipedia.org/wiki/Greeks_(finance)" rel="noopener">Wikipedia — Greeks (finance)</a></li><li><a href="https://www.nobelprize.org/prizes/economic-sciences/1997/summary/" rel="noopener">Nobel Prize — Economic Sciences 1997</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../efficient-frontier/">← Efficient Frontier</a><a class="chip" href="../loan-amortization/">Loan Amortization →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "option-pricing", "controls": [{"id": "S", "label": "Stock price ($)", "min": 50, "max": 150, "step": 1, "value": 100}, {"id": "vol", "label": "Volatility (%)", "min": 5, "max": 100, "step": 1, "value": 25}, {"id": "r", "label": "Interest rate (%)", "min": 0, "max": 10, "step": 0.25, "value": 4}, {"id": "T", "label": "Highlighted expiry (years)", "min": 0.02, "max": 2, "step": 0.02, "value": 0.5}, {"id": "put", "label": "Put instead of call (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "A call surface.", "set": {"put": 0}}, {"text": "Calm markets: cheaper options.", "action": "calm"}, {"text": "Panic: expensive options.", "action": "panic"}, {"text": "Puts.", "set": {"vol": 25}, "action": "flip"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

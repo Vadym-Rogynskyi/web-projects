@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield Curve — When short-term rates rise above long-term ones, recessions have often followed.</title>
+<meta name="description" content="A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yield Curve — When short-term rates rise above long-term ones, recessions have often followed.">
+<meta property="og:description" content="A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd27a;--accent2:#ff5c5c;--line:rgba(170,190,215,.15);--display:'Young Serif', Georgia, serif;--body:'Albert Sans', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Yield Curve</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The bond market&#x27;s mood</span><span class="chip"><span class="dot"></span>Rates surface</span><span class="chip">Money &amp; Markets</span></div>
+<h1 class="ed-title">Yield Curve</h1>
+<div class="ed-deck"><p class="tagline">When short-term rates rise above long-term ones, recessions have often followed.</p><p class="desc">A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A coloured 3D surface of yield curves over time with a glowing gold curve at the front" fetchpriority="high"><figcaption class="wrap">A yield-curve surface</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Maturities</b>3 months to 30 years.</li><li><b>Shapes</b>Normal, flat, inverted, steep.</li><li><b>Spread</b>10-year minus 2-year.</li><li><b>History</b>Inversions preceded most US recessions.</li></ol></aside>
+<article class="ed-article"><span class="kicker">A famous warning light</span><h2>An economist found <em>the curve predicts recessions.</em></h2>
+<div class="ed-cols"><p>Lenders usually demand more to lend for longer, so long-term yields sit above short-term ones.</p><p>When a central bank raises short rates to fight inflation, and markets expect future cuts, the curve can invert. Campbell Harvey showed in the 1980s that inversions preceded US recessions.</p><p>It is a warning, not a law: timing varies and false alarms happen.</p></div>
+<blockquote class="pull reveal">The bond market has a habit of pricing the next recession before anyone names it.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A coloured 3D surface of yield curves over time with a glowing gold curve at the front"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Red patches mark periods when the curve was inverted.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>10y − 2y</strong><span>most-watched spread</span></div><div class="stat"><strong>&lt; 0</strong><span>inverted</span></div><div class="stat"><strong>1986</strong><span>Harvey&#x27;s dissertation</span></div><div class="stat"><strong>3m–30y</strong><span>maturities shown</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Short rates</h3><p>Set largely by the central bank.</p></div><div class="step reveal"><h3>Long rates</h3><p>Reflect expected future rates and risk.</p></div><div class="step reveal"><h3>Shape</h3><p>Tells you what markets expect.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Bend the curve</h2><p>Choose a shape.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Yield Curve</a>
+<p style="margin-top:16px;max-width:40ch">A 3D surface of bond yields from 3 months to 30 years, scrolling through ten years of a stylised rate cycle. The glowing front edge is today&#x27;s curve. Jump to normal, flat, inverted and steep shapes.</p>
+<p class="note" style="margin-top:18px">Curves use the Nelson–Siegel shape family with made-up levels to illustrate typical patterns; they are not historical data. Educational model with illustrative numbers. Not financial advice.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Yield_curve" rel="noopener">Wikipedia — Yield curve</a></li><li><a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" rel="noopener">US Treasury — Interest rate statistics</a></li><li><a href="https://www.newyorkfed.org/research/capital_markets/ycfaq" rel="noopener">Federal Reserve Bank of New York — Yield curve as a leading indicator</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../candlesticks/">← Candlesticks</a><a class="chip" href="../supply-demand/">Supply and Demand →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "yield-curve", "controls": [{"id": "speed", "label": "Cycle speed", "min": 0.2, "max": 4, "step": 0.1, "value": 1}, {"id": "scene", "label": "Shape (\u22121 cycle, 0\u20133 presets)", "min": -1, "max": 3, "step": 1, "value": -1}], "tour": [{"text": "A rate cycle.", "action": "cycle"}, {"text": "A normal curve.", "action": "normal"}, {"text": "Inverted.", "action": "inverted"}, {"text": "Steep after rate cuts.", "action": "steep"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

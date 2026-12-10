@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option Pricing — Lab</title>
+<meta name="description" content="The interactive lab for Option Pricing: A glowing surface shows an option&#x27;s value for every strike price and time to expiry, computed with the Black–Scholes formula. Change the stock price, volatility and rate, flip between calls and puts, and read the Greeks.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Option Pricing — Lab">
+<meta property="og:description" content="The interactive lab for Option Pricing: A glowing surface shows an option&#x27;s value for every strike price and time to expiry, computed with the Black–Scholes formula. Change the stock price, volatility and rate, flip between calls and puts, and read the Greeks.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffd27a;--accent2:#7fffb0;--line:rgba(160,210,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}.glass{background:color-mix(in srgb,#071a2c 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Option Pricing</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A curved coloured surface rising toward low strikes and long expiries, with a gold curve across it — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Price surface</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Option Pricing</h1><p class="intro">Change stock price, volatility, interest rate and the highlighted expiry; switch call/put. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-S">Stock price ($)<output for="c-S"></output></label><input type="range" id="c-S" min="50" max="150" step="1" value="100"></div><div class="ctl"><label for="c-vol">Volatility (%)<output for="c-vol"></output></label><input type="range" id="c-vol" min="5" max="100" step="1" value="25"></div><div class="ctl"><label for="c-r">Interest rate (%)<output for="c-r"></output></label><input type="range" id="c-r" min="0" max="10" step="0.25" value="4"></div><div class="ctl"><label for="c-T">Highlighted expiry (years)<output for="c-T"></output></label><input type="range" id="c-T" min="0.02" max="2" step="0.02" value="0.5"></div><div class="ctl"><label for="c-put">Put instead of call (0/1)<output for="c-put"></output></label><input type="range" id="c-put" min="0" max="1" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="calm">Calm market</button><button class="btn btn-ghost" data-action="panic">Panic</button><button class="btn btn-ghost" data-action="flip">Call ↔ put</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Raise volatility: every option on the surface gets more expensive.</p>
+<p class="note">Exact Black–Scholes–Merton prices for European options without dividends. Real options also reflect dividends, early exercise and volatility smiles. Educational model with illustrative numbers. Not financial advice.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "option-pricing", "controls": [{"id": "S", "label": "Stock price ($)", "min": 50, "max": 150, "step": 1, "value": 100}, {"id": "vol", "label": "Volatility (%)", "min": 5, "max": 100, "step": 1, "value": 25}, {"id": "r", "label": "Interest rate (%)", "min": 0, "max": 10, "step": 0.25, "value": 4}, {"id": "T", "label": "Highlighted expiry (years)", "min": 0.02, "max": 2, "step": 0.02, "value": 0.5}, {"id": "put", "label": "Put instead of call (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "A call surface.", "set": {"put": 0}}, {"text": "Calm markets: cheaper options.", "action": "calm"}, {"text": "Panic: expensive options.", "action": "panic"}, {"text": "Puts.", "set": {"vol": 25}, "action": "flip"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

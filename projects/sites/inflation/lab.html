@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflation — Lab</title>
+<meta name="description" content="The interactive lab for Inflation: A stack of 100 gold coins melts away as inflation eats their buying power, beside curves comparing cash with savings that earn interest. Try 2%, 1970s-style 9%, and hyperinflation.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inflation — Lab">
+<meta property="og:description" content="The interactive lab for Inflation: A stack of 100 gold coins melts away as inflation eats their buying power, beside curves comparing cash with savings that earn interest. Try 2%, 1970s-style 9%, and hyperinflation.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8b04a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#d8b04a;--accent2:#ff7a5c;--line:rgba(43,33,22,.14);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Inflation</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A shrinking stack of gold coins next to an orange line falling and a green line rising over 30 years — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Purchasing power</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Inflation</h1><p class="intro">Change inflation, savings interest and years. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-infl">Inflation (%)<output for="c-infl"></output></label><input type="range" id="c-infl" min="0" max="60" step="0.5" value="3"></div><div class="ctl"><label for="c-save">Savings interest (%)<output for="c-save"></output></label><input type="range" id="c-save" min="0" max="15" step="0.25" value="4"></div><div class="ctl"><label for="c-years">Years<output for="c-years"></output></label><input type="range" id="c-years" min="1" max="50" step="1" value="30"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="target">2% target</button><button class="btn btn-ghost" data-action="seventies">1970s-style</button><button class="btn btn-ghost" data-action="hyper">Hyperinflation</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Set savings below inflation: even savers lose buying power.</p>
+<p class="note">Constant inflation and interest rates for clarity; real rates change every year. Educational model with illustrative numbers. Not financial advice.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "inflation", "controls": [{"id": "infl", "label": "Inflation (%)", "min": 0, "max": 60, "step": 0.5, "value": 3}, {"id": "save", "label": "Savings interest (%)", "min": 0, "max": 15, "step": 0.25, "value": 4}, {"id": "years", "label": "Years", "min": 1, "max": 50, "step": 1, "value": 30}], "tour": [{"text": "Three per cent inflation.", "set": {"infl": 3}}, {"text": "The 2% target.", "action": "target"}, {"text": "1970s-style inflation.", "action": "seventies"}, {"text": "Hyperinflation.", "set": {"years": 10}, "action": "hyper"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

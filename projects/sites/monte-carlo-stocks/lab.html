@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo Stocks — Lab</title>
+<meta name="description" content="The interactive lab for Monte Carlo Stocks: Hundreds of simulated portfolio paths fan out over the years, coloured from worst to best, with a histogram of final values beside them. Change expected return and volatility to see how risk widens the fan.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monte Carlo Stocks — Lab">
+<meta property="og:description" content="The interactive lab for Monte Carlo Stocks: Hundreds of simulated portfolio paths fan out over the years, coloured from worst to best, with a histogram of final values beside them. Change expected return and volatility to see how risk widens the fan.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fd8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7fd8ff;--accent2:#ff5c8a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Monte Carlo Stocks</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Hundreds of thin coloured lines fanning out from a single starting point, with a blue histogram on the right — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Fan of futures</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Monte Carlo Stocks</h1><p class="intro">Change expected return, volatility, horizon and number of paths. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-mu">Expected return (%/yr)<output for="c-mu"></output></label><input type="range" id="c-mu" min="0" max="20" step="0.5" value="8"></div><div class="ctl"><label for="c-sigma">Volatility (%/yr)<output for="c-sigma"></output></label><input type="range" id="c-sigma" min="2" max="80" step="1" value="20"></div><div class="ctl"><label for="c-years">Years<output for="c-years"></output></label><input type="range" id="c-years" min="1" max="30" step="1" value="10"></div><div class="ctl"><label for="c-paths">Paths<output for="c-paths"></output></label><input type="range" id="c-paths" min="50" max="800" step="50" value="300"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="rerun">Run again</button><button class="btn btn-ghost" data-action="bonds">Bond-like</button><button class="btn btn-ghost" data-action="stocks">Stock-like</button><button class="btn btn-ghost" data-action="crypto">Very volatile</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Raise volatility and watch the median fall even with the same average return.</p>
+<p class="note">Paths follow geometric Brownian motion, a standard textbook model with normally distributed returns; real markets have fatter tails and crashes. Educational model with illustrative numbers. Not financial advice.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "monte-carlo-stocks", "controls": [{"id": "mu", "label": "Expected return (%/yr)", "min": 0, "max": 20, "step": 0.5, "value": 8}, {"id": "sigma", "label": "Volatility (%/yr)", "min": 2, "max": 80, "step": 1, "value": 20}, {"id": "years", "label": "Years", "min": 1, "max": 30, "step": 1, "value": 10}, {"id": "paths", "label": "Paths", "min": 50, "max": 800, "step": 50, "value": 300}], "tour": [{"text": "A stock-like portfolio.", "action": "stocks"}, {"text": "Bond-like: narrow fan.", "action": "bonds"}, {"text": "Very volatile: huge spread.", "action": "crypto"}, {"text": "Run again.", "action": "rerun"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
