@@ -1288,5 +1288,105 @@
   "kicker": "Where carbon goes",
   "accent": "#ff5a3a",
   "accent2": "#7fbfff"
+ },
+ {
+  "slug": "cell-division",
+  "name": "Cell Division",
+  "tagline": "One cell becomes two, each with a perfect copy of every chromosome.",
+  "description": "Watch a cell divide in 3D. Coloured chromosomes condense into X shapes, line up on the cell's equator, are pulled apart by spindle fibres from two poles, and the cell pinches into two daughters.",
+  "category": "Living Systems",
+  "kicker": "Mitosis",
+  "accent": "#ff5c5c",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "virus-capsid",
+  "name": "Virus Capsid",
+  "tagline": "Viruses build their shells from identical proteins, folded into perfect icosahedra.",
+  "description": "Watch hundreds of protein capsomers fly together into an icosahedral virus shell. Twelve pentagons sit at the corners; hexagons fill the faces. Raise the triangulation number to build bigger viruses.",
+  "category": "Living Systems",
+  "kicker": "Geometry of viruses",
+  "accent": "#ff7a5c",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "natural-selection",
+  "name": "Natural Selection",
+  "tagline": "When soot blackened the trees, dark moths survived, and evolution happened in decades.",
+  "description": "Two hundred moths rest on a tree trunk. Birds pick off the ones that stand out. Darken the bark with industrial soot and watch the dark form spread generation by generation; clean the air and the pale form returns.",
+  "category": "Living Systems",
+  "kicker": "The peppered moth",
+  "accent": "#ffd27a",
+  "accent2": "#e8e4d0"
+ },
+ {
+  "slug": "epidemic",
+  "name": "Epidemic",
+  "tagline": "A few infections, many contacts, and a curve that can explode or fizzle out.",
+  "description": "Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.",
+  "category": "Living Systems",
+  "kicker": "How outbreaks spread",
+  "accent": "#ff4a4a",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "penguin-huddle",
+  "name": "Penguin Huddle",
+  "tagline": "In a \u221240 \u00b0C blizzard, thousands of emperor penguins share warmth by endlessly rotating.",
+  "description": "A huddle of emperor penguins stands in a snowstorm. The most exposed birds on the windward side leave and walk round to the sheltered side, so the whole huddle slowly drifts downwind and everyone gets turns inside.",
+  "category": "Living Systems",
+  "kicker": "Taking turns in the cold",
+  "accent": "#1a1d22",
+  "accent2": "#ffa040"
+ },
+ {
+  "slug": "maple-seed",
+  "name": "Maple Seeds",
+  "tagline": "A maple seed spins as it falls, slowing its descent so the wind can carry it far from home.",
+  "description": "Dozens of maple samaras flutter from a red tree, spinning like helicopter blades. Compare with a dropped stone, take away the wing and see seeds plummet, or add wind to spread them across the meadow.",
+  "category": "Living Systems",
+  "kicker": "Nature's helicopters",
+  "accent": "#c89a4a",
+  "accent2": "#ff5c5c"
+ },
+ {
+  "slug": "termite-mound",
+  "name": "Termite Mound",
+  "tagline": "Without fans or power, a termite mound ventilates itself using the daily swing of sunlight.",
+  "description": "A cut-away cathedral termite mound. By day the sunlit walls warm the air in the outer channels so it rises, flowing down the central chimney; at night the walls cool and the flow reverses. Each flip flushes out carbon dioxide.",
+  "category": "Living Systems",
+  "kicker": "A breathing building",
+  "accent": "#b0703a",
+  "accent2": "#ffe08a"
+ },
+ {
+  "slug": "food-web",
+  "name": "Food Web",
+  "tagline": "Remove the wolves and the rivers change.",
+  "description": "A living food web from Yellowstone: grass, willow, elk, beavers and wolves, linked by glowing flows of energy. Remove the wolves and elk boom while willows and beavers decline; bring them back and the cascade reverses.",
+  "category": "Living Systems",
+  "kicker": "Trophic cascade",
+  "accent": "#bfbfcf",
+  "accent2": "#7fbf4f"
+ },
+ {
+  "slug": "lung-tree",
+  "name": "Lung Tree",
+  "tagline": "Your airways split in two about 23 times, unfolding a surface the size of a badminton court.",
+  "description": "A glowing bronchial tree grows from the windpipe down through generation after generation of branches, ending in tiny air sacs. It gently breathes. Add generations and watch the branch count double each time.",
+  "category": "Living Systems",
+  "kicker": "Branching to breathe",
+  "accent": "#ff8aa0",
+  "accent2": "#ffd0d8"
+ },
+ {
+  "slug": "cochlea",
+  "name": "Cochlea",
+  "tagline": "Inside your ear, a coiled ribbon sorts sound by pitch like a piano keyboard.",
+  "description": "A spiral basilar membrane glows as a travelling wave runs along it, peaking at one place for each pitch: high notes near the base, low notes near the tip. Unroll it to see the whole keyboard laid flat.",
+  "category": "Living Systems",
+  "kicker": "How we hear pitch",
+  "accent": "#c792ff",
+  "accent2": "#ffd27a"
  }
 ]

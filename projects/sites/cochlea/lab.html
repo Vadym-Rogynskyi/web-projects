@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cochlea — Lab</title>
+<meta name="description" content="The interactive lab for Cochlea: A spiral basilar membrane glows as a travelling wave runs along it, peaking at one place for each pitch: high notes near the base, low notes near the tip. Unroll it to see the whole keyboard laid flat.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cochlea — Lab">
+<meta property="og:description" content="The interactive lab for Cochlea: A spiral basilar membrane glows as a travelling wave runs along it, peaking at one place for each pitch: high notes near the base, low notes near the tip. Unroll it to see the whole keyboard laid flat.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c792ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c792ff;--accent2:#ffd27a;--line:rgba(200,160,255,.16);--display:'Playfair Display', Georgia, serif;--body:'Source Sans 3', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Cochlea</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A colourful spiral ribbon inside a pale shell, with a bright bulge where a travelling wave peaks — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Basilar membrane</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Cochlea</h1><p class="intro">Change the frequency and unroll the cochlea. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-freq">Frequency (Hz)<output for="c-freq"></output></label><input type="range" id="c-freq" min="20" max="20000" step="10" value="1000"></div><div class="ctl"><label for="c-unroll">Unroll (0–1)<output for="c-unroll"></output></label><input type="range" id="c-unroll" min="0" max="1" step="0.05" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="low">Low (100 Hz)</button><button class="btn btn-ghost" data-action="mid">Middle (1 kHz)</button><button class="btn btn-ghost" data-action="high">High (8 kHz)</button><button class="btn btn-ghost" data-action="unroll">Unroll</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Try 100 Hz and 8,000 Hz: the peak jumps from the tip to the base.</p>
+<p class="note">Place along the membrane follows the human Greenwood function; the wave envelope and speed are illustrative, not a cochlear mechanics model.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "cochlea", "controls": [{"id": "freq", "label": "Frequency (Hz)", "min": 20, "max": 20000, "step": 10, "value": 1000}, {"id": "unroll", "label": "Unroll (0\u20131)", "min": 0, "max": 1, "step": 0.05, "value": 0}], "tour": [{"text": "A 1 kHz tone.", "set": {"unroll": 0}, "action": "mid"}, {"text": "A low hum.", "action": "low"}, {"text": "A high whistle.", "action": "high"}, {"text": "Unrolled.", "set": {"unroll": 1, "freq": 1000}}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

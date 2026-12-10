@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemic — Lab</title>
+<meta name="description" content="The interactive lab for Epidemic: Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epidemic — Lab">
+<meta property="og:description" content="The interactive lab for Epidemic: Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff4a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ff4a4a;--accent2:#7fffb0;--line:rgba(170,190,215,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}.glass{background:color-mix(in srgb,#0f1216 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Epidemic</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A grid of small figures coloured blue, red, grey and green with a stacked chart of infections above — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Agent-based SIR</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Epidemic</h1><p class="intro">Change transmission, vaccination and distancing. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-beta">Transmission chance<output for="c-beta"></output></label><input type="range" id="c-beta" min="0.05" max="1" step="0.01" value="0.5"></div><div class="ctl"><label for="c-vacc">Vaccinated share<output for="c-vacc"></output></label><input type="range" id="c-vacc" min="0" max="0.95" step="0.01" value="0"></div><div class="ctl"><label for="c-distance">Staying still share<output for="c-distance"></output></label><input type="range" id="c-distance" min="0" max="0.95" step="0.01" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">New outbreak</button><button class="btn btn-ghost" data-action="vax">Vaccinate 70%</button><button class="btn btn-ghost" data-action="distance">Distancing</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Vaccinate above the herd-immunity threshold and the outbreak fizzles.</p>
+<p class="note">An agent-based susceptible–infected–recovered model with random motion. The R₀ shown is a rough estimate from contact rates. It illustrates ideas and does not model any real disease.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "epidemic", "controls": [{"id": "beta", "label": "Transmission chance", "min": 0.05, "max": 1, "step": 0.01, "value": 0.5}, {"id": "vacc", "label": "Vaccinated share", "min": 0, "max": 0.95, "step": 0.01, "value": 0}, {"id": "distance", "label": "Staying still share", "min": 0, "max": 0.95, "step": 0.01, "value": 0}], "tour": [{"text": "An unchecked outbreak.", "set": {"vacc": 0, "distance": 0}, "action": "reset"}, {"text": "70% vaccinated.", "action": "vax"}, {"text": "Distancing.", "set": {"vacc": 0}, "action": "distance"}, {"text": "Lower transmission.", "set": {"beta": 0.2, "distance": 0}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

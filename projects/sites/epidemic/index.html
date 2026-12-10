@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemic — A few infections, many contacts, and a curve that can explode or fizzle out.</title>
+<meta name="description" content="Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epidemic — A few infections, many contacts, and a curve that can explode or fizzle out.">
+<meta property="og:description" content="Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff4a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ff4a4a;--accent2:#7fffb0;--line:rgba(170,190,215,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}.glass{background:color-mix(in srgb,#0f1216 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Epidemic</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">How outbreaks spread</span>
+<h1>Epidemic</h1>
+<p class="tagline">A few infections, many contacts, and a curve that can explode or fizzle out.</p>
+<p class="desc">Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Agent-based SIR</span><span class="chip">Living Systems</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Red: infected. Blue: susceptible. Grey: recovered. Green: vaccinated.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A grid of small figures coloured blue, red, grey and green with a stacked chart of infections above" loading="lazy"><figcaption class="chip">An outbreak</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Mathematics of outbreaks</span><p class="big">In 1927 two Scots <em>wrote the equations of epidemics.</em></p><div class="cols"><p>William Kermack and Anderson McKendrick published the SIR model in 1927, showing that epidemics end before everyone is infected, once susceptible people become scarce.</p><p>The basic reproduction number R₀ is how many people one case infects in a fully susceptible population. If it stays above 1, cases grow.</p><p>Vaccinating enough people removes the fuel. For measles, with an R₀ of 12–18, that means over 90%.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A few infections, many contacts, and a curve that can explode or fizzle out.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>SIR model</h3><p>Susceptible, infected, recovered.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>R₀</h3><p>Average new infections per case.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Herd immunity</h3><p>1 − 1/R₀ protected stops spread.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Distancing</h3><p>Fewer movers, fewer contacts.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1927</strong><span>SIR model published</span></div><div class="stat"><strong>&gt; 1</strong><span>R₀ for growth</span></div><div class="stat"><strong>1 − 1/R₀</strong><span>herd immunity threshold</span></div><div class="stat"><strong>12–18</strong><span>measles R₀</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Contact</h3><p>Infected meet susceptible people.</p></div><div class="step reveal"><h3>Spread</h3><p>Some contacts transmit.</p></div><div class="step reveal"><h3>Recover</h3><p>Immunity builds until spread stops.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Stop the outbreak</h2><p>Try vaccination and distancing.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Epidemic</a>
+<p style="margin-top:16px;max-width:40ch">Hundreds of people wander a town square. Infections pass between people who come close; recovered people are immune. Watch the epidemic curve, then try vaccination or distancing to flatten it.</p>
+<p class="note" style="margin-top:18px">An agent-based susceptible–infected–recovered model with random motion. The R₀ shown is a rough estimate from contact rates. It illustrates ideas and does not model any real disease.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology" rel="noopener">Wikipedia — Compartmental models in epidemiology</a></li><li><a href="https://en.wikipedia.org/wiki/Basic_reproduction_number" rel="noopener">Wikipedia — Basic reproduction number</a></li><li><a href="https://en.wikipedia.org/wiki/Herd_immunity" rel="noopener">Wikipedia — Herd immunity</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../natural-selection/">← Natural Selection</a><a class="chip" href="../penguin-huddle/">Penguin Huddle →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "epidemic", "controls": [{"id": "beta", "label": "Transmission chance", "min": 0.05, "max": 1, "step": 0.01, "value": 0.5}, {"id": "vacc", "label": "Vaccinated share", "min": 0, "max": 0.95, "step": 0.01, "value": 0}, {"id": "distance", "label": "Staying still share", "min": 0, "max": 0.95, "step": 0.01, "value": 0}], "tour": [{"text": "An unchecked outbreak.", "set": {"vacc": 0, "distance": 0}, "action": "reset"}, {"text": "70% vaccinated.", "action": "vax"}, {"text": "Distancing.", "set": {"vacc": 0}, "action": "distance"}, {"text": "Lower transmission.", "set": {"beta": 0.2, "distance": 0}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

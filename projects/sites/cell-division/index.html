@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Division — One cell becomes two, each with a perfect copy of every chromosome.</title>
+<meta name="description" content="Watch a cell divide in 3D. Coloured chromosomes condense into X shapes, line up on the cell&#x27;s equator, are pulled apart by spindle fibres from two poles, and the cell pinches into two daughters.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cell Division — One cell becomes two, each with a perfect copy of every chromosome.">
+<meta property="og:description" content="Watch a cell divide in 3D. Coloured chromosomes condense into X shapes, line up on the cell&#x27;s equator, are pulled apart by spindle fibres from two poles, and the cell pinches into two daughters.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff5c5c;--accent2:#ffd27a;--line:rgba(170,180,255,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Cell Division</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Mitosis</span>
+<h1>Cell Division</h1>
+<p class="tagline">One cell becomes two, each with a perfect copy of every chromosome.</p>
+<p class="desc">Watch a cell divide in 3D. Coloured chromosomes condense into X shapes, line up on the cell&#x27;s equator, are pulled apart by spindle fibres from two poles, and the cell pinches into two daughters.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Mitosis in motion</span><span class="chip">Living Systems</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Coloured shapes are chromosomes; golden dots are the spindle poles.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A translucent cell pinching into two, with coloured chromosomes pulled by fine fibres towards two golden poles" loading="lazy"><figcaption class="chip">Anaphase</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Threads of life</span><p class="big">Walther Flemming <em>saw threads dance in dividing cells.</em></p><div class="cols"><p>In the 1870s and 1880s Walther Flemming stained cells with dyes and saw thread-like structures he called chromatin split and separate. He named the process mitosis, from the Greek for thread.</p><p>Before dividing, a cell copies its DNA so each chromosome has two identical sister chromatids. The spindle attaches to each and pulls one copy to each side.</p><p>Errors cause cells with too many or too few chromosomes, which can lead to disease. Cancer is, in part, cell division out of control.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>One cell becomes two, each with a perfect copy of every chromosome.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Five stages</h3><p>Interphase to cytokinesis.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Spindle</h3><p>Fibres pull chromatids apart.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Exact copies</h3><p>Each daughter gets one of each.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Chromosome number</h3><p>Change how many pairs.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>~37 trillion</strong><span>cells in a human body</span></div><div class="stat"><strong>46</strong><span>chromosomes in a human cell</span></div><div class="stat"><strong>~1 hour</strong><span>mitosis in human cells</span></div><div class="stat"><strong>1882</strong><span>Flemming&#x27;s book</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Copy</h3><p>DNA is duplicated.</p></div><div class="step reveal"><h3>Align</h3><p>Chromosomes line up.</p></div><div class="step reveal"><h3>Separate</h3><p>Copies go to each side; the cell splits.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Watch a cell divide</h2><p>Jump between stages.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Cell Division</a>
+<p style="margin-top:16px;max-width:40ch">Watch a cell divide in 3D. Coloured chromosomes condense into X shapes, line up on the cell&#x27;s equator, are pulled apart by spindle fibres from two poles, and the cell pinches into two daughters.</p>
+<p class="note" style="margin-top:18px">Stages are a smooth schematic sequence; real cells have more chromosomes, a nuclear envelope that breaks down and reforms, and stages that overlap.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Mitosis" rel="noopener">Wikipedia — Mitosis</a></li><li><a href="https://en.wikipedia.org/wiki/Walther_Flemming" rel="noopener">Wikipedia — Walther Flemming</a></li><li><a href="https://en.wikipedia.org/wiki/Cell_cycle" rel="noopener">Wikipedia — Cell cycle</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../carbon-cycle/">← Carbon Cycle</a><a class="chip" href="../virus-capsid/">Virus Capsid →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "cell-division", "controls": [{"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.1, "value": 1}, {"id": "pairs", "label": "Chromosome pairs", "min": 2, "max": 6, "step": 1, "value": 4}], "tour": [{"text": "Prophase: chromosomes condense.", "action": "pro"}, {"text": "Metaphase: lined up.", "action": "meta"}, {"text": "Anaphase: pulled apart.", "action": "ana"}, {"text": "Telophase: two cells.", "action": "telo"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
