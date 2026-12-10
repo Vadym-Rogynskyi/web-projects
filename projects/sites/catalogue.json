@@ -1788,5 +1788,105 @@
   "kicker": "How long is a coast?",
   "accent": "#ffd23a",
   "accent2": "#5a8a4a"
+ },
+ {
+  "slug": "sorting-algorithms",
+  "name": "Sorting Algorithms",
+  "tagline": "Bubble, insertion, quick and merge sort race on the same shuffled bars.",
+  "description": "Four lanes of coloured bars, the same shuffle in each, sorted live by four classic algorithms. Every flash is a real comparison. Count them and see why n log n leaves n\u00b2 far behind as lists grow.",
+  "category": "Data & AI",
+  "kicker": "Four ways to put things in order",
+  "accent": "#5affb0",
+  "accent2": "#ff6a8a"
+ },
+ {
+  "slug": "pathfinding",
+  "name": "Pathfinding",
+  "tagline": "A* search plans a route through a maze, the way games and GPS do.",
+  "description": "A 3D city grid with walls. Watch A*, Dijkstra and greedy search explore from the green start to the red goal: the frontier glows, explored cells sink, and the golden path rises when the goal is found.",
+  "category": "Data & AI",
+  "kicker": "How maps find the way",
+  "accent": "#ffd23a",
+  "accent2": "#9ae0ff"
+ },
+ {
+  "slug": "traffic-jam",
+  "name": "Traffic Jam",
+  "tagline": "Why traffic stops on an open road with no accident in sight.",
+  "description": "Cars circle a ring road following three simple rules. Raise the density and random braking grows into stop-and-go waves that travel backwards. The space-time diagram inside the ring records every jam.",
+  "category": "Physics & Matter",
+  "kicker": "Jams from nowhere",
+  "accent": "#5affb0",
+  "accent2": "#ff3a4a"
+ },
+ {
+  "slug": "wind-turbine",
+  "name": "Wind Turbine",
+  "tagline": "Double the wind and get eight times the power, up to a limit no turbine can beat.",
+  "description": "A 3 MW turbine spins in the breeze while streamlines slow and widen through the rotor. A live power curve shows cut-in, rated power and storm shutdown, next to the 59.3% Betz limit.",
+  "category": "Physics & Matter",
+  "kicker": "Power from moving air",
+  "accent": "#2a6aff",
+  "accent2": "#ff5a3a"
+ },
+ {
+  "slug": "rocket-equation",
+  "name": "Rocket Equation",
+  "tagline": "Why rockets are mostly fuel, and why they drop stages on the way up.",
+  "description": "A staged rocket stands on the pad next to Tsiolkovsky's curve. Change the engine's efficiency, the tank structure and the number of stages, and see whether it can reach the 9.4 km/s needed for orbit.",
+  "category": "Physics & Matter",
+  "kicker": "The tyranny of fuel",
+  "accent": "#5ad0ff",
+  "accent2": "#ffa030"
+ },
+ {
+  "slug": "gps-trilateration",
+  "name": "GPS Trilateration",
+  "tagline": "Four satellites, four spheres and one tiny clock error.",
+  "description": "Satellites 20,000 km up broadcast time signals; the delay sets a sphere of possible positions around each. See the spheres meet over Hickory, NC, and watch a one-microsecond clock error throw the fix off by hundreds of metres unless a fourth satellite corrects it.",
+  "category": "Geography",
+  "kicker": "How your phone knows where it is",
+  "accent": "#3affb0",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "airfoil",
+  "name": "Airfoil",
+  "tagline": "Flow around a wing, from cruise to stall, computed with classic aerodynamics.",
+  "description": "Thousands of tracer particles stream past a cambered wing, faster over the top (orange) and slower beneath (blue). Raise the angle of attack and the green lift arrow grows, until the flow breaks away and the wing stalls.",
+  "category": "Physics & Matter",
+  "kicker": "How wings lift",
+  "accent": "#3aff8a",
+  "accent2": "#ffa03a"
+ },
+ {
+  "slug": "gears",
+  "name": "Gear Train",
+  "tagline": "How a small motor lifts heavy loads: meshing gears in 3D.",
+  "description": "Four metal gears mesh in a compound train. Change tooth counts and watch speeds and torque change by the product of the ratios, with a little lost to friction at each mesh.",
+  "category": "Physics & Matter",
+  "kicker": "Trading speed for strength",
+  "accent": "#c8a050",
+  "accent2": "#9ab0c8"
+ },
+ {
+  "slug": "monty-hall",
+  "name": "Monty Hall Problem",
+  "tagline": "The famous puzzle that fooled mathematicians, played thousands of times.",
+  "description": "Three doors, one car. Pick one, the host opens a goat door, then decide. Games play out on stage while the bars track win rates for staying and switching. Try ten doors to feel why switching wins.",
+  "category": "Math & Pattern",
+  "kicker": "Should you switch?",
+  "accent": "#5affb0",
+  "accent2": "#ff6a8a"
+ },
+ {
+  "slug": "small-world",
+  "name": "Small-World Networks",
+  "tagline": "A few random shortcuts make a huge world small.",
+  "description": "People sit in a ring knowing only their neighbours. Rewire a few links at random and golden shortcuts arc across the circle; the average separation collapses while friend groups stay tight. Ripples show news spreading step by step.",
+  "category": "Data & AI",
+  "kicker": "Six degrees of separation",
+  "accent": "#ffc040",
+  "accent2": "#8a9aff"
  }
 ]

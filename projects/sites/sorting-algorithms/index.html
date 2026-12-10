@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Algorithms — Bubble, insertion, quick and merge sort race on the same shuffled bars.</title>
+<meta name="description" content="Four lanes of coloured bars, the same shuffle in each, sorted live by four classic algorithms. Every flash is a real comparison. Count them and see why n log n leaves n² far behind as lists grow.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sorting Algorithms — Bubble, insertion, quick and merge sort race on the same shuffled bars.">
+<meta property="og:description" content="Four lanes of coloured bars, the same shuffle in each, sorted live by four classic algorithms. Every flash is a real comparison. Count them and see why n log n leaves n² far behind as lists grow.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235affb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5affb0;--accent2:#ff6a8a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sorting Algorithms</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Four ways to put things in order</span>
+<h1>Sorting Algorithms</h1>
+<p class="tagline">Bubble, insertion, quick and merge sort race on the same shuffled bars.</p>
+<p class="desc">Four lanes of coloured bars, the same shuffle in each, sorted live by four classic algorithms. Every flash is a real comparison. Count them and see why n log n leaves n² far behind as lists grow.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Sorting race</span><span class="chip">Data &amp; AI</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="Four rows of rainbow bars, some sorted into neat ramps and others still jumbled" fetchpriority="high"><figcaption class="chip">The sorting race</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="Four rows of rainbow bars, some sorted into neat ramps and others still jumbled — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1945</strong><span>merge sort</span></div><div class="tile t-stat reveal"><strong>1959</strong><span>quicksort</span></div><div class="tile t-stat reveal"><strong>n log n</strong><span>best possible for comparison sorts</span></div><div class="tile t-stat reveal"><strong>n²</strong><span>bubble sort</span></div>
+<div class="tile t-story reveal"><span class="kicker">Order from chaos</span><p class="big">Sorting has been studied <em>since punched cards.</em></p><p>Herman Hollerith&#x27;s tabulators sorted cards in the 1890s; John von Neumann wrote merge sort in 1945; Tony Hoare invented quicksort in 1959.</p><p>Simple sorts like bubble and insertion compare neighbours and take about n² steps. Divide-and-conquer sorts split the list and need about n log n.</p><p>For a million items that is a trillion steps versus about 20 million, which is why the choice matters.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Compare</b><span>Two items at a time.</span></li><li><b>Swap</b><span>Put them in order.</span></li><li><b>Repeat</b><span>Until nothing moves.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>4 algorithms</h3><p>Same input.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Live counts</h3><p>Comparisons.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Inputs</h3><p>Random, reversed, nearly sorted.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Big n</h3><p>See the gap widen.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Start the race</h3><p>Try a reversed list.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Sorting Algorithms</a>
+<p style="margin-top:16px;max-width:40ch">Four lanes of coloured bars, the same shuffle in each, sorted live by four classic algorithms. Every flash is a real comparison. Count them and see why n log n leaves n² far behind as lists grow.</p>
+<p class="note" style="margin-top:18px">Each lane runs the real algorithm step by step (Lomuto-partition quicksort, top-down merge sort); counters are exact.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Sorting_algorithm" rel="noopener">Wikipedia — Sorting algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/Quicksort" rel="noopener">Wikipedia — Quicksort</a></li><li><a href="https://en.wikipedia.org/wiki/Merge_sort" rel="noopener">Wikipedia — Merge sort</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../coastline-paradox/">← Coastline Paradox</a><a class="chip" href="../pathfinding/">Pathfinding →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "sorting-algorithms", "controls": [{"id": "n", "label": "Items", "min": 10, "max": 200, "step": 2, "value": 60}, {"id": "speed", "label": "Steps per second", "min": 2, "max": 800, "step": 2, "value": 30}, {"id": "order", "label": "Input (0 random, 1 reversed, 2 nearly sorted)", "min": 0, "max": 2, "step": 1, "value": 0}], "tour": [{"text": "A random shuffle.", "set": {"speed": 40}, "action": "shuffle"}, {"text": "Reversed input.", "action": "reversed"}, {"text": "Nearly sorted.", "action": "nearly"}, {"text": "Two hundred items.", "action": "big"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

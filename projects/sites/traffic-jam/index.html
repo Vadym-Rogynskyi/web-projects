@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Jam — Why traffic stops on an open road with no accident in sight.</title>
+<meta name="description" content="Cars circle a ring road following three simple rules. Raise the density and random braking grows into stop-and-go waves that travel backwards. The space-time diagram inside the ring records every jam.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Traffic Jam — Why traffic stops on an open road with no accident in sight.">
+<meta property="og:description" content="Cars circle a ring road following three simple rules. Raise the density and random braking grows into stop-and-go waves that travel backwards. The space-time diagram inside the ring records every jam.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235affb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#5affb0;--accent2:#ff3a4a;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Traffic Jam</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Jams from nowhere</span>
+<h1>Traffic Jam</h1>
+<p class="tagline">Why traffic stops on an open road with no accident in sight.</p>
+<p class="desc">Cars circle a ring road following three simple rules. Raise the density and random braking grows into stop-and-go waves that travel backwards. The space-time diagram inside the ring records every jam.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Phantom jams</span><span class="chip">Physics &amp; Matter</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A ring road with green, orange and red cars, and a striped diagram in the middle showing diagonal jam bands" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Stop-and-go waves</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Red: stopped. Orange: slow. Green: moving. Centre: time flows down.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;density&quot;: 0.08}, &quot;action&quot;: &quot;light&quot;}'>
+<span class="kicker">Chapter 1</span><h2>Light traffic</h2><p>At low density everyone cruises.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;critical&quot;}'>
+<span class="kicker">Chapter 2</span><h2>Critical</h2><p>Near 18% small brakes start to spread.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;heavy&quot;}'>
+<span class="kicker">Chapter 3</span><h2>Heavy</h2><p>Jams form and travel backwards.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;calm&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Calm drivers</h2><p>Less random braking smooths flow.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="A ring road with green, orange and red cars, and a striped diagram in the middle showing diagonal jam bands"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Traffic as physics</span><p class="big reveal" style="margin-top:18px">A 1992 model <em>matched real highways.</em></p></div><div class="text reveal"><p>Kai Nagel and Michael Schreckenberg showed that a few rules reproduce real traffic: free flow at low density, stop-and-go above a critical point.</p><p>A Japanese experiment in 2008 put 22 cars on a circular track. Without any obstacle, a jam formed and moved backwards at about 20 km/h.</p><p>Smooth driving and keeping gaps, or adaptive cruise control, can dampen these waves.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1992</strong><span>Nagel–Schreckenberg</span></div><div class="stat"><strong>2008</strong><span>circular-track experiment</span></div><div class="stat"><strong>~15–20%</strong><span>critical density here</span></div><div class="stat"><strong>≈ 20 km/h</strong><span>jam wave speed</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Why traffic stops on an open road with no accident in sight.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>3 rules</h3><p>Accelerate, keep distance, dawdle.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Ring road</h3><p>No bottlenecks.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Backward waves</h3><p>Jams drift upstream.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Flow</h3><p>Cars per step.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Fill the road</h2><p>Find the critical point.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Traffic Jam</a>
+<p style="margin-top:16px;max-width:40ch">Cars circle a ring road following three simple rules. Raise the density and random braking grows into stop-and-go waves that travel backwards. The space-time diagram inside the ring records every jam.</p>
+<p class="note" style="margin-top:18px">The Nagel–Schreckenberg cellular automaton (1992) with 300 cells; each cell is about 7.5 m and each step about one second.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1051/jp1:1992277" rel="noopener">Nagel &amp; Schreckenberg (1992)</a></li><li><a href="https://en.wikipedia.org/wiki/Nagel%E2%80%93Schreckenberg_model" rel="noopener">Wikipedia — Nagel–Schreckenberg model</a></li><li><a href="https://doi.org/10.1088/1367-2630/10/3/033001" rel="noopener">Sugiyama et al. (2008), New J. Phys.</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../pathfinding/">← Pathfinding</a><a class="chip" href="../wind-turbine/">Wind Turbine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "traffic-jam", "controls": [{"id": "density", "label": "Car density", "min": 0.02, "max": 0.6, "step": 0.01, "value": 0.22}, {"id": "brake", "label": "Random braking", "min": 0, "max": 0.6, "step": 0.01, "value": 0.25}, {"id": "vmax", "label": "Speed limit (cells/step)", "min": 1, "max": 8, "step": 1, "value": 5}, {"id": "speed", "label": "Steps per second", "min": 1, "max": 30, "step": 1, "value": 6}], "tour": []}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

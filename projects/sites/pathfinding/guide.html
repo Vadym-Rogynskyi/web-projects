@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathfinding — Guide</title>
+<meta name="description" content="Finding shortest paths.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pathfinding — Guide">
+<meta property="og:description" content="Finding shortest paths.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#ffd23a;--accent2:#9ae0ff;--line:rgba(255,255,255,.12);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}.glass{background:color-mix(in srgb,#050507 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Pathfinding</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Graph search</h1><p>Finding shortest paths.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A grid of dark wall blocks with a glowing golden path winding between them and blue explored cells" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Dijkstra</a><a href="#s1">A*</a><a href="#s2">Greedy</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Dijkstra</h2><p>Expands nodes in order of distance from the start.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">A*</h2><p>Adds a heuristic h; with an admissible h it remains optimal.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Greedy</h2><p>Uses only h; fast but not optimal.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Heuristic</dt><dd>Estimate of remaining cost.</dd></div><div class="surface"><dt>Frontier</dt><dd>Cells waiting to be explored.</dd></div><div class="surface"><dt>Admissible</dt><dd>Never overestimates.</dd></div><div class="surface"><dt>Graph</dt><dd>Nodes joined by edges.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Do GPS apps use A*?</summary><p>Variants with precomputed shortcuts.</p></details><details><summary>Why can greedy be wrong?</summary><p>It ignores the cost already paid.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1109/TSSC.1968.300136" rel="noopener">Hart, Nilsson &amp; Raphael (1968)</a></li><li><a href="https://en.wikipedia.org/wiki/A*_search_algorithm" rel="noopener">Wikipedia — A* search algorithm</a></li><li><a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html" rel="noopener">Red Blob Games — Introduction to A*</a></li></ul><p class="note">Real implementations on an 8-connected grid with Euclidean heuristic; diagonal moves cost √2 and cannot cut corners.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Pathfinding</a>
+<p style="margin-top:16px;max-width:40ch">A 3D city grid with walls. Watch A*, Dijkstra and greedy search explore from the green start to the red goal: the frontier glows, explored cells sink, and the golden path rises when the goal is found.</p>
+<p class="note" style="margin-top:18px">Real implementations on an 8-connected grid with Euclidean heuristic; diagonal moves cost √2 and cannot cut corners.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1109/TSSC.1968.300136" rel="noopener">Hart, Nilsson &amp; Raphael (1968)</a></li><li><a href="https://en.wikipedia.org/wiki/A*_search_algorithm" rel="noopener">Wikipedia — A* search algorithm</a></li><li><a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html" rel="noopener">Red Blob Games — Introduction to A*</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../sorting-algorithms/">← Sorting Algorithms</a><a class="chip" href="../traffic-jam/">Traffic Jam →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "pathfinding", "controls": [{"id": "algo", "label": "Algorithm (0 A*, 1 Dijkstra, 2 greedy)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "walls", "label": "Wall density", "min": 0, "max": 0.4, "step": 0.01, "value": 0.28}, {"id": "speed", "label": "Cells per second", "min": 5, "max": 600, "step": 5, "value": 60}, {"id": "seed", "label": "Maze", "min": 1, "max": 50, "step": 1, "value": 4}], "tour": [{"text": "A* search.", "set": {"speed": 80}, "action": "astar"}, {"text": "Dijkstra.", "action": "dijkstra"}, {"text": "Greedy best-first.", "action": "greedy"}, {"text": "A new maze with A*.", "set": {"algo": 0}, "action": "maze"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

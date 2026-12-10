@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Equation — Why rockets are mostly fuel, and why they drop stages on the way up.</title>
+<meta name="description" content="A staged rocket stands on the pad next to Tsiolkovsky&#x27;s curve. Change the engine&#x27;s efficiency, the tank structure and the number of stages, and see whether it can reach the 9.4 km/s needed for orbit.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rocket Equation — Why rockets are mostly fuel, and why they drop stages on the way up.">
+<meta property="og:description" content="A staged rocket stands on the pad next to Tsiolkovsky&#x27;s curve. Change the engine&#x27;s efficiency, the tank structure and the number of stages, and see whether it can reach the 9.4 km/s needed for orbit.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5ad0ff;--accent2:#ffa030;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rocket Equation</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The tyranny of fuel</span><span class="chip"><span class="dot"></span>Δv budget</span><span class="chip">Physics &amp; Matter</span></div>
+<h1 class="ed-title">Rocket Equation</h1>
+<div class="ed-deck"><p class="tagline">Why rockets are mostly fuel, and why they drop stages on the way up.</p><p class="desc">A staged rocket stands on the pad next to Tsiolkovsky&#x27;s curve. Change the engine&#x27;s efficiency, the tank structure and the number of stages, and see whether it can reach the 9.4 km/s needed for orbit.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A tall white rocket with a red nose cone and an orange flame on a pad beside a blue curve on a chart" fetchpriority="high"><figcaption class="wrap">Staging to orbit</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Δv = vₑ ln R</b>Tsiolkovsky&#x27;s law.</li><li><b>Staging</b>Drop empty tanks.</li><li><b>Isp</b>Engine efficiency.</li><li><b>Orbit</b>≈ 9.4 km/s.</li></ol></aside>
+<article class="ed-article"><span class="kicker">A schoolteacher&#x27;s equation</span><h2>Konstantin Tsiolkovsky <em>wrote it in 1903.</em></h2>
+<div class="ed-cols"><p>Tsiolkovsky showed that the speed a rocket can gain grows only with the logarithm of its mass ratio. Doubling fuel adds far less than double the speed.</p><p>With kerosene engines, a single stage would need over 90% of its lift-off mass to be propellant, with very light tanks.</p><p>Staging throws away empty tanks and engines, so the rest of the rocket accelerates more easily.</p></div>
+<blockquote class="pull reveal">A rocket is mostly a flying fuel tank, because speed grows only with the logarithm of fuel.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A tall white rocket with a red nose cone and an orange flame on a pad beside a blue curve on a chart"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Blue curve: Δv vs mass ratio. Gold line: needed for orbit.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1903</strong><span>Tsiolkovsky&#x27;s paper</span></div><div class="stat"><strong>9.4 km/s</strong><span>to low orbit with losses</span></div><div class="stat"><strong>~3 km/s</strong><span>kerosene exhaust speed</span></div><div class="stat"><strong>4.4 km/s</strong><span>hydrogen exhaust speed</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Burn</h3><p>Throw mass backwards fast.</p></div><div class="step reveal"><h3>Stage</h3><p>Drop empty weight.</p></div><div class="step reveal"><h3>Arrive</h3><p>Reach orbital speed.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Build a rocket</h2><p>Try one stage.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Rocket Equation</a>
+<p style="margin-top:16px;max-width:40ch">A staged rocket stands on the pad next to Tsiolkovsky&#x27;s curve. Change the engine&#x27;s efficiency, the tank structure and the number of stages, and see whether it can reach the 9.4 km/s needed for orbit.</p>
+<p class="note" style="margin-top:18px">Uses the ideal rocket equation with equal stage mass ratios and a 9.4 km/s orbit budget including gravity and drag losses; rocket sizes are illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation" rel="noopener">Wikipedia — Tsiolkovsky rocket equation</a></li><li><a href="https://en.wikipedia.org/wiki/Specific_impulse" rel="noopener">Wikipedia — Specific impulse</a></li><li><a href="https://www.grc.nasa.gov/www/k-12/rocket/rktthsum.html" rel="noopener">NASA — Rocket thrust</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../wind-turbine/">← Wind Turbine</a><a class="chip" href="../gps-trilateration/">GPS Trilateration →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "rocket-equation", "controls": [{"id": "isp", "label": "Specific impulse Isp (s)", "min": 200, "max": 3500, "step": 5, "value": 340}, {"id": "frac", "label": "Propellant fraction per stage", "min": 0.7, "max": 0.97, "step": 0.005, "value": 0.9}, {"id": "stages", "label": "Stages", "min": 1, "max": 4, "step": 1, "value": 2}], "tour": [{"text": "Two kerosene stages.", "set": {"stages": 2}, "action": "kerosene"}, {"text": "A single stage.", "action": "single"}, {"text": "Hydrogen fuel.", "action": "hydrogen"}, {"text": "Three stages.", "action": "three"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

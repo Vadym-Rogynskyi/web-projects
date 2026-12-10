@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monty Hall Problem — The famous puzzle that fooled mathematicians, played thousands of times.</title>
+<meta name="description" content="Three doors, one car. Pick one, the host opens a goat door, then decide. Games play out on stage while the bars track win rates for staying and switching. Try ten doors to feel why switching wins.">
+<meta name="theme-color" content="#1a0b10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monty Hall Problem — The famous puzzle that fooled mathematicians, played thousands of times.">
+<meta property="og:description" content="Three doors, one car. Pick one, the host opens a goat door, then decide. Games play out on stage while the bars track win rates for staying and switching. Try ten doors to feel why switching wins.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235affb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#1a0b10;--surface:#2a1219;--ink:#ffeef2;--muted:#d1a2ae;--accent:#5affb0;--accent2:#ff6a8a;--line:rgba(255,170,190,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#24000a}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Monty Hall Problem</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Should you switch?</span>
+<h1>Monty Hall Problem</h1>
+<p class="tagline">The famous puzzle that fooled mathematicians, played thousands of times.</p>
+<p class="desc">Three doors, one car. Pick one, the host opens a goat door, then decide. Games play out on stage while the bars track win rates for staying and switching. Try ten doors to feel why switching wins.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Let&#x27;s make a deal</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Rows of purple doors on a stage, some open showing grey goats and one golden prize, beside two bars labelled stay and switch" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Stay or switch</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Blue door: your pick. Gold ball: the car.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;doors&quot;: 3, &quot;speed&quot;: 3}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 1</span><h2>One game</h2><p>Pick a door and watch the host.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;thousand&quot;}'>
+<span class="kicker">Chapter 2</span><h2>Many games</h2><p>A thousand games settle the rates.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;ten&quot;}'>
+<span class="kicker">Chapter 3</span><h2>Ten doors</h2><p>With ten doors the logic is clear.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;thousand&quot;}'>
+<span class="kicker">Chapter 4</span><h2>Run them</h2><p>Play a thousand more.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="Rows of purple doors on a stage, some open showing grey goats and one golden prize, beside two bars labelled stay and switch"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">The column that caused a storm</span><p class="big reveal" style="margin-top:18px">Marilyn vos Savant <em>got thousands of angry letters.</em></p></div><div class="text reveal"><p>In 1990 Parade magazine&#x27;s Marilyn vos Savant said you should switch. Many readers, including people with PhDs, insisted she was wrong.</p><p>Your first pick wins 1/3 of the time. The host&#x27;s choice depends on where the car is, so the other closed door carries the remaining 2/3.</p><p>With 100 doors and 98 goats revealed, switching wins 99% of the time.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1/3</strong><span>staying wins</span></div><div class="stat"><strong>2/3</strong><span>switching wins</span></div><div class="stat"><strong>1990</strong><span>Parade column</span></div><div class="stat"><strong>~10,000</strong><span>letters received</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>The famous puzzle that fooled mathematicians, played thousands of times.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Simulation</h3><p>Thousands of games.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Theory</h3><p>1/3 vs 2/3.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>More doors</h3><p>Make it obvious.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Live stage</h3><p>Doors open.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Play the game</h2><p>Run a thousand.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Monty Hall Problem</a>
+<p style="margin-top:16px;max-width:40ch">Three doors, one car. Pick one, the host opens a goat door, then decide. Games play out on stage while the bars track win rates for staying and switching. Try ten doors to feel why switching wins.</p>
+<p class="note" style="margin-top:18px">Each game is simulated with a random car and pick; the host always opens goat doors and leaves one other door closed.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" rel="noopener">Wikipedia — Monty Hall problem</a></li><li><a href="https://doi.org/10.1080/00031305.1975.10479121" rel="noopener">Selvin (1975), letter in The American Statistician</a></li><li><a href="https://en.wikipedia.org/wiki/Conditional_probability" rel="noopener">Wikipedia — Conditional probability</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../gears/">← Gear Train</a><a class="chip" href="../small-world/">Small-World Networks →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "monty-hall", "controls": [{"id": "doors", "label": "Doors", "min": 3, "max": 10, "step": 1, "value": 3}, {"id": "speed", "label": "Game speed", "min": 1, "max": 12, "step": 0.5, "value": 4}], "tour": []}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small-World Networks — Guide</title>
+<meta name="description" content="Connections and distance.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small-World Networks — Guide">
+<meta property="og:description" content="Connections and distance.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc040'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffc040;--accent2:#8a9aff;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Small-World Networks</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Network science</h1><p>Connections and distance.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A ring of blue dots with golden arcs crossing it and colour spreading from one point" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Path length</a><a href="#s1">Clustering coefficient</a><a href="#s2">Small world</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Path length</h2><p>Average shortest number of steps between pairs.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Clustering coefficient</h2><p>How often two friends of a person are friends with each other.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Small world</h2><p>Short paths plus high clustering.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Node</dt><dd>A person or point.</dd></div><div class="surface"><dt>Edge</dt><dd>A link between nodes.</dd></div><div class="surface"><dt>Shortcut</dt><dd>A long-range link.</dd></div><div class="surface"><dt>Breadth-first search</dt><dd>Exploring a network step by step.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why does this matter?</summary><p>Rumours, diseases and ideas spread faster.</p></details><details><summary>Is the world really six steps?</summary><p>Roughly, though estimates vary.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1038/30918" rel="noopener">Watts &amp; Strogatz (1998), Nature</a></li><li><a href="https://en.wikipedia.org/wiki/Small-world_network" rel="noopener">Wikipedia — Small-world network</a></li><li><a href="https://en.wikipedia.org/wiki/Six_degrees_of_separation" rel="noopener">Wikipedia — Six degrees of separation</a></li></ul><p class="note">Builds the Watts–Strogatz model; average path length is measured by breadth-first search from up to 60 starting people.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Small-World Networks</a>
+<p style="margin-top:16px;max-width:40ch">People sit in a ring knowing only their neighbours. Rewire a few links at random and golden shortcuts arc across the circle; the average separation collapses while friend groups stay tight. Ripples show news spreading step by step.</p>
+<p class="note" style="margin-top:18px">Builds the Watts–Strogatz model; average path length is measured by breadth-first search from up to 60 starting people.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1038/30918" rel="noopener">Watts &amp; Strogatz (1998), Nature</a></li><li><a href="https://en.wikipedia.org/wiki/Small-world_network" rel="noopener">Wikipedia — Small-world network</a></li><li><a href="https://en.wikipedia.org/wiki/Six_degrees_of_separation" rel="noopener">Wikipedia — Six degrees of separation</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../monty-hall/">← Monty Hall Problem</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "small-world", "controls": [{"id": "n", "label": "People", "min": 40, "max": 300, "step": 10, "value": 160}, {"id": "k", "label": "Links per person", "min": 2, "max": 12, "step": 2, "value": 6}, {"id": "p", "label": "Rewiring probability", "min": 0, "max": 1, "step": 0.005, "value": 0.05}], "tour": [{"text": "A regular ring.", "action": "regular"}, {"text": "A small world.", "action": "small"}, {"text": "Fully random.", "action": "random"}, {"text": "Back to a small world.", "action": "small"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
