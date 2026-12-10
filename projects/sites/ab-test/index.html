@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B Test — How companies decide which version wins, and why peeking early fools you.</title>
+<meta name="description" content="Virtual visitors stream into version A or B. Two curves show how plausible each conversion rate is; they start wide and narrow as data arrive. Watch the p-value wander, and try an A/A test where both are identical.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A/B Test — How companies decide which version wins, and why peeking early fools you.">
+<meta property="og:description" content="Virtual visitors stream into version A or B. Two curves show how plausible each conversion rate is; they start wide and narrow as data arrive. Watch the p-value wander, and try an A/A test where both are identical.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235fa8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#5fa8ff;--accent2:#ff9a4a;--line:rgba(170,190,215,.15);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-scrolly home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>A/B Test</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="kicker">Is B really better?</span>
+<h1>A/B Test</h1>
+<p class="tagline">How companies decide which version wins, and why peeking early fools you.</p>
+<p class="desc">Virtual visitors stream into version A or B. Two curves show how plausible each conversion rate is; they start wide and narrow as data arrive. Watch the p-value wander, and try an A/A test where both are identical.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Live experiment</span><span class="chip">Data &amp; AI</span></div></div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Two overlapping bell curves, blue and orange, above a crowd of small figures split into two groups" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Testing A against B</span></figcaption></figure>
+</div></section>
+<section class="scrolly"><div class="wrap scrolly-grid">
+<div class="scrolly-text"><div class="scrolly-intro"><span class="kicker">Live</span><h2>It&#x27;s running right now</h2><p class="muted">Green figures converted. The curves show where each true rate probably lies.</p></div><article class="chapter" data-step='{&quot;set&quot;: {&quot;a&quot;: 10, &quot;b&quot;: 12}, &quot;action&quot;: &quot;reset&quot;}'>
+<span class="kicker">Chapter 1</span><h2>Two versions</h2><p>Visitors are split at random.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: null}'>
+<span class="kicker">Chapter 2</span><h2>Uncertain at first</h2><p>With few visitors the curves overlap a lot.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;thousand&quot;}'>
+<span class="kicker">Chapter 3</span><h2>More data</h2><p>A thousand more visitors narrow the curves.</p></article><article class="chapter" data-step='{&quot;set&quot;: {}, &quot;action&quot;: &quot;same&quot;}'>
+<span class="kicker">Chapter 4</span><h2>An A/A test</h2><p>Even identical versions can look different.</p></article></div>
+<div class="scrolly-stage"><div class="scrolly-sticky"><div class="live-canvas"><canvas data-sim="embed" aria-label="Two overlapping bell curves, blue and orange, above a crowd of small figures split into two groups"></canvas><span class="chip"><span class="dot"></span>Scroll to steer</span></div><div class="readouts" data-readouts></div></div></div>
+</div></section>
+<section class="band"><div class="wrap story"><div><span class="kicker">Testing at scale</span><p class="big reveal" style="margin-top:18px">Online experiments <em>settle arguments with data.</em></p></div><div class="text reveal"><p>Randomised experiments go back to agricultural trials by Ronald Fisher in the 1920s. Tech companies now run thousands of A/B tests a year.</p><p>A p-value below 0.05 means a difference this large would be rare if the versions were really the same. It does not mean there is a 95% chance B is better.</p><p>Checking repeatedly and stopping at the first &#x27;significant&#x27; result inflates false positives.</p></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>0.05</strong><span>common significance threshold</span></div><div class="stat"><strong>1920s</strong><span>Fisher&#x27;s experiments</span></div><div class="stat"><strong>50/50</strong><span>random split</span></div><div class="stat"><strong>√n</strong><span>precision grows slowly</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How companies decide which version wins, and why peeking early fools you.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Randomisation</h3><p>Visitors split at random.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Uncertainty</h3><p>Curves narrow with data.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>p-value</h3><p>Chance of a gap this big if no real difference.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Peeking</h3><p>Early looks give false wins.</p></article></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Run an experiment</h2><p>Change the true rates.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>A/B Test</a>
+<p style="margin-top:16px;max-width:40ch">Virtual visitors stream into version A or B. Two curves show how plausible each conversion rate is; they start wide and narrow as data arrive. Watch the p-value wander, and try an A/A test where both are identical.</p>
+<p class="note" style="margin-top:18px">Visitors are simulated with the true rates you set. Curves use a normal approximation to each proportion; the p-value comes from a two-proportion z-test.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/A/B_testing" rel="noopener">Wikipedia — A/B testing</a></li><li><a href="https://en.wikipedia.org/wiki/P-value" rel="noopener">Wikipedia — p-value</a></li><li><a href="https://en.wikipedia.org/wiki/Two-proportion_Z-test" rel="noopener">Wikipedia — Two-proportion Z-test</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../pca/">← Principal Components</a><a class="chip" href="../bayes-theorem/">Bayes&#x27; Theorem →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "ab-test", "controls": [{"id": "a", "label": "True rate A (%)", "min": 1, "max": 30, "step": 0.5, "value": 10}, {"id": "b", "label": "True rate B (%)", "min": 1, "max": 30, "step": 0.5, "value": 12}, {"id": "speed", "label": "Visitors per second", "min": 5, "max": 400, "step": 5, "value": 40}], "tour": [{"text": "A 10% vs 12% test.", "action": "reset"}, {"text": "A big difference.", "action": "big"}, {"text": "An A/A test.", "action": "same"}, {"text": "Add a thousand visitors.", "action": "thousand"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

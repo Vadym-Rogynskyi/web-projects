@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Network — Lab</title>
+<meta name="description" content="The interactive lab for Neural Network: A 2-8-8-1 network trains in real time on circles, a spiral or an XOR pattern. The floor colours show its prediction everywhere, sharpening as it learns; the 3D diagram shows weights growing stronger.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neural Network — Lab">
+<meta property="og:description" content="The interactive lab for Neural Network: A 2-8-8-1 network trains in real time on circles, a spiral or an XOR pattern. The floor colours show its prediction everywhere, sharpening as it learns; the 3D diagram shows weights growing stronger.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234aa8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#4aa8ff;--accent2:#ffa040;--line:rgba(255,255,255,.12);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Neural Network</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A coloured floor split into orange and blue regions around a spiral of dots, and a 3D diagram of connected neurons with red and blue links — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Live training</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Neural Network</h1><p class="intro">Pick a data set, learning rate and hidden-layer size. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-data">Data (0 circles, 1 spiral, 2 XOR)<output for="c-data"></output></label><input type="range" id="c-data" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-lr">Learning rate<output for="c-lr"></output></label><input type="range" id="c-lr" min="0.005" max="0.2" step="0.005" value="0.03"></div><div class="ctl"><label for="c-hidden">Neurons per hidden layer<output for="c-hidden"></output></label><input type="range" id="c-hidden" min="2" max="12" step="1" value="8"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reset">Restart training</button><button class="btn btn-ghost" data-action="circles">Circles</button><button class="btn btn-ghost" data-action="spiral">Spiral</button><button class="btn btn-ghost" data-action="xor">XOR</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">The spiral needs more neurons and patience.</p>
+<p class="note">The network is implemented and trained here with full-batch backpropagation on 300 points; no libraries, no pre-trained weights.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "neural-network", "controls": [{"id": "data", "label": "Data (0 circles, 1 spiral, 2 XOR)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "lr", "label": "Learning rate", "min": 0.005, "max": 0.2, "step": 0.005, "value": 0.03}, {"id": "hidden", "label": "Neurons per hidden layer", "min": 2, "max": 12, "step": 1, "value": 8}], "tour": [{"text": "Circles: quick to learn.", "action": "circles"}, {"text": "XOR.", "action": "xor"}, {"text": "The spiral.", "set": {"hidden": 10}, "action": "spiral"}, {"text": "Too few neurons.", "set": {"hidden": 2}, "action": "reset"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes&#x27; Theorem — Guide</title>
+<meta name="description" content="Updating with evidence.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bayes&#x27; Theorem — Guide">
+<meta property="og:description" content="Updating with evidence.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff3a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff3a4a;--accent2:#ffb040;--line:rgba(170,180,255,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bayes&#x27; Theorem</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Bayes&#x27; theorem</h1><p>Updating with evidence.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A grid of small figures, mostly grey-blue, with a few red and more orange figures standing taller" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Formula</a><a href="#s1">For tests</a><a href="#s2">Lesson</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Formula</h2><p>P(A|B) = P(B|A)·P(A)/P(B).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">For tests</h2><p>PPV = sens·prev / (sens·prev + (1 − spec)·(1 − prev)).</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Lesson</h2><p>The rarer the condition, the more false positives dominate.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Prevalence</dt><dd>Share of people with the condition.</dd></div><div class="surface"><dt>Sensitivity</dt><dd>P(positive | ill).</dd></div><div class="surface"><dt>Specificity</dt><dd>P(negative | healthy).</dd></div><div class="surface"><dt>PPV</dt><dd>P(ill | positive).</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do doctors retest?</summary><p>A second independent positive raises the probability sharply.</p></details><details><summary>Is the test bad?</summary><p>Not necessarily; base rates matter.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Bayes%27_theorem" rel="noopener">Wikipedia — Bayes&#x27; theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" rel="noopener">Wikipedia — Base rate fallacy</a></li><li><a href="https://en.wikipedia.org/wiki/Positive_and_negative_predictive_values" rel="noopener">Wikipedia — Positive and negative predictive values</a></li></ul><p class="note">Each person is randomly assigned a condition and a test result using the rates you set; Bayes&#x27; rule gives the exact probabilities shown.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Bayes&#x27; Theorem</a>
+<p style="margin-top:16px;max-width:40ch">A crowd of 1,000 people. Red ones have a rare condition; raised figures tested positive. Most positives are actually healthy people (orange). Change how common the condition is and how accurate the test is.</p>
+<p class="note" style="margin-top:18px">Each person is randomly assigned a condition and a test result using the rates you set; Bayes&#x27; rule gives the exact probabilities shown.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Bayes%27_theorem" rel="noopener">Wikipedia — Bayes&#x27; theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" rel="noopener">Wikipedia — Base rate fallacy</a></li><li><a href="https://en.wikipedia.org/wiki/Positive_and_negative_predictive_values" rel="noopener">Wikipedia — Positive and negative predictive values</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../ab-test/">← A/B Test</a><a class="chip" href="../queueing/">Queueing →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "bayes-theorem", "controls": [{"id": "prev", "label": "Prevalence (%)", "min": 0.1, "max": 50, "step": 0.1, "value": 1}, {"id": "sens", "label": "Sensitivity (%)", "min": 50, "max": 100, "step": 0.5, "value": 99}, {"id": "spec", "label": "Specificity (%)", "min": 50, "max": 100, "step": 0.1, "value": 95}], "tour": [{"text": "A 1% condition.", "set": {"prev": 1, "spec": 95}}, {"text": "Rarer still.", "action": "rare"}, {"text": "More common.", "action": "common"}, {"text": "A more specific test.", "set": {"prev": 1}, "action": "better"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

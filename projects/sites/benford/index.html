@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benford&#x27;s Law — In real data, numbers starting with 1 are six times as common as those starting with 9.</title>
+<meta name="description" content="Generate thousands of numbers from powers of two, Fibonacci numbers, random products or compound growth and watch their first digits pile up along the gold Benford curve. Uniform random numbers do not.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Benford&#x27;s Law — In real data, numbers starting with 1 are six times as common as those starting with 9.">
+<meta property="og:description" content="Generate thousands of numbers from powers of two, Fibonacci numbers, random products or compound growth and watch their first digits pile up along the gold Benford curve. Uniform random numbers do not.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237f9aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#7f9aff;--accent2:#ffd27a;--line:rgba(29,36,48,.12);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Benford&#x27;s Law</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The first-digit surprise</span><span class="chip"><span class="dot"></span>First-digit bars</span><span class="chip">Data &amp; AI</span></div>
+<h1 class="ed-title">Benford&#x27;s Law</h1>
+<div class="ed-deck"><p class="tagline">In real data, numbers starting with 1 are six times as common as those starting with 9.</p><p class="desc">Generate thousands of numbers from powers of two, Fibonacci numbers, random products or compound growth and watch their first digits pile up along the gold Benford curve. Uniform random numbers do not.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="Bars decreasing from 1 to 9 with a gold curve along their tops" fetchpriority="high"><figcaption class="wrap">Powers of two</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>log₁₀(1 + 1/d)</b>The Benford formula.</li><li><b>Scale-free</b>Works across orders of magnitude.</li><li><b>Not uniform</b>Random digits do not follow it.</li><li><b>Fraud checks</b>Made-up numbers often fail.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The dirty pages</span><h2>Worn logarithm tables <em>revealed a hidden law.</em></h2>
+<div class="ed-cols"><p>In 1881 Simon Newcomb noticed that the first pages of logarithm books were dirtier than the last. Frank Benford tested the idea on 20,000 numbers in 1938.</p><p>Data that grow multiplicatively, or span many orders of magnitude, spend more &#x27;time&#x27; starting with 1 on a logarithmic scale.</p><p>Forensic accountants and election analysts use it as a red flag, though deviation alone does not prove fraud.</p></div>
+<blockquote class="pull reveal">One is the loneliest number, except in the first digit, where it wins three times in ten.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Bars decreasing from 1 to 9 with a gold curve along their tops"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Bars: share of each first digit. Gold: Benford&#x27;s prediction.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>30.1%</strong><span>first digit 1</span></div><div class="stat"><strong>4.6%</strong><span>first digit 9</span></div><div class="stat"><strong>1881</strong><span>Newcomb</span></div><div class="stat"><strong>1938</strong><span>Benford</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Collect</h3><p>Gather many numbers.</p></div><div class="step reveal"><h3>Count</h3><p>Tally first digits.</p></div><div class="step reveal"><h3>Compare</h3><p>Check against log₁₀(1 + 1/d).</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Test a data set</h2><p>Switch between sources.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Benford&#x27;s Law</a>
+<p style="margin-top:16px;max-width:40ch">Generate thousands of numbers from powers of two, Fibonacci numbers, random products or compound growth and watch their first digits pile up along the gold Benford curve. Uniform random numbers do not.</p>
+<p class="note" style="margin-top:18px">Data sets are generated in the browser; the fit uses a chi-square statistic against Benford&#x27;s distribution.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Benford%27s_law" rel="noopener">Wikipedia — Benford&#x27;s law</a></li><li><a href="https://mathworld.wolfram.com/BenfordsLaw.html" rel="noopener">Wolfram MathWorld — Benford&#x27;s law</a></li><li><a href="https://en.wikipedia.org/wiki/Simon_Newcomb" rel="noopener">Wikipedia — Simon Newcomb</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../k-means/">← k-Means Clustering</a><a class="chip" href="../gradient-descent/">Gradient Descent →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "benford", "controls": [{"id": "set", "label": "Data set (0\u20134)", "min": 0, "max": 4, "step": 1, "value": 0}, {"id": "n", "label": "Numbers", "min": 200, "max": 20000, "step": 100, "value": 2000}], "tour": [{"text": "Powers of two.", "action": "pow"}, {"text": "Fibonacci.", "action": "fib"}, {"text": "Uniform random: no Benford.", "action": "uni"}, {"text": "Compound growth.", "action": "growth"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

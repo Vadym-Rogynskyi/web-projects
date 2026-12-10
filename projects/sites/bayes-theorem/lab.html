@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes&#x27; Theorem — Lab</title>
+<meta name="description" content="The interactive lab for Bayes&#x27; Theorem: A crowd of 1,000 people. Red ones have a rare condition; raised figures tested positive. Most positives are actually healthy people (orange). Change how common the condition is and how accurate the test is.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bayes&#x27; Theorem — Lab">
+<meta property="og:description" content="The interactive lab for Bayes&#x27; Theorem: A crowd of 1,000 people. Red ones have a rare condition; raised figures tested positive. Most positives are actually healthy people (orange). Change how common the condition is and how accurate the test is.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff3a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff3a4a;--accent2:#ffb040;--line:rgba(170,180,255,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bayes&#x27; Theorem</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A grid of small figures, mostly grey-blue, with a few red and more orange figures standing taller — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>A crowd of 1,000</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Bayes&#x27; Theorem</h1><p class="intro">Change prevalence, sensitivity and specificity. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-prev">Prevalence (%)<output for="c-prev"></output></label><input type="range" id="c-prev" min="0.1" max="50" step="0.1" value="1"></div><div class="ctl"><label for="c-sens">Sensitivity (%)<output for="c-sens"></output></label><input type="range" id="c-sens" min="50" max="100" step="0.5" value="99"></div><div class="ctl"><label for="c-spec">Specificity (%)<output for="c-spec"></output></label><input type="range" id="c-spec" min="50" max="100" step="0.1" value="95"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="rare">Rare condition</button><button class="btn btn-ghost" data-action="common">Common condition</button><button class="btn btn-ghost" data-action="better">Better test</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Raise specificity to 99.5% and watch false alarms drop.</p>
+<p class="note">Each person is randomly assigned a condition and a test result using the rates you set; Bayes&#x27; rule gives the exact probabilities shown.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "bayes-theorem", "controls": [{"id": "prev", "label": "Prevalence (%)", "min": 0.1, "max": 50, "step": 0.1, "value": 1}, {"id": "sens", "label": "Sensitivity (%)", "min": 50, "max": 100, "step": 0.5, "value": 99}, {"id": "spec", "label": "Specificity (%)", "min": 50, "max": 100, "step": 0.1, "value": 95}], "tour": [{"text": "A 1% condition.", "set": {"prev": 1, "spec": 95}}, {"text": "Rarer still.", "action": "rare"}, {"text": "More common.", "action": "common"}, {"text": "A more specific test.", "set": {"prev": 1}, "action": "better"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

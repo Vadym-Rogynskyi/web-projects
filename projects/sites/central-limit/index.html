@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Limit Theorem — Add up enough random things and a bell curve appears, whatever you started with.</title>
+<meta name="description" content="Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central Limit Theorem — Add up enough random things and a bell curve appears, whatever you started with.">
+<meta property="og:description" content="Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237f8aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#7f8aff;--accent2:#ffd27a;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Central Limit Theorem</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Why bells are everywhere</span>
+<h1>Central Limit Theorem</h1>
+<p class="tagline">Add up enough random things and a bell curve appears, whatever you started with.</p>
+<p class="desc">Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Dice histogram</span><span class="chip">Data &amp; AI</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A 3D histogram shaped like a bell with a gold curve over it" fetchpriority="high"><figcaption class="chip">Sums of five dice</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A 3D histogram shaped like a bell with a gold curve over it — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1733</strong><span>de Moivre</span></div><div class="tile t-stat reveal"><strong>σ√n</strong><span>spread of a sum</span></div><div class="tile t-stat reveal"><strong>≈ 68%</strong><span>within 1 SD</span></div><div class="tile t-stat reveal"><strong>≈ 95%</strong><span>within 2 SD</span></div>
+<div class="tile t-story reveal"><span class="kicker">The most important theorem in statistics</span><p class="big">De Moivre found <em>the bell hiding in coin tosses.</em></p><p>Abraham de Moivre showed in 1733 that the number of heads in many coin tosses follows a bell-shaped curve. Pierre-Simon Laplace generalised the idea.</p><p>The central limit theorem says sums or averages of many independent random quantities tend toward a normal distribution, almost regardless of their original shape.</p><p>It is why heights, measurement errors and polling averages look bell-shaped, and why statisticians can compute margins of error.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Roll</b><span>Throw several dice.</span></li><li><b>Add</b><span>Record the sum.</span></li><li><b>Repeat</b><span>The histogram becomes a bell.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Any shape in</h3><p>Flat or lopsided dice.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Bell out</h3><p>Sums become normal.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>√n spread</h3><p>Width grows slowly.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Live rolls</h3><p>Thousands per minute.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Roll the dice</h3><p>Change how many.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Central Limit Theorem</a>
+<p style="margin-top:16px;max-width:40ch">Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.</p>
+<p class="note" style="margin-top:18px">Dice are simulated with fair or deliberately lopsided faces; the gold curve is the normal distribution with the theoretical mean and standard deviation.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Central_limit_theorem" rel="noopener">Wikipedia — Central limit theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Normal_distribution" rel="noopener">Wikipedia — Normal distribution</a></li><li><a href="https://en.wikipedia.org/wiki/Abraham_de_Moivre" rel="noopener">Wikipedia — Abraham de Moivre</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../lorenz-curve/">← Lorenz Curve</a><a class="chip" href="../linear-regression/">Linear Regression →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "central-limit", "controls": [{"id": "dice", "label": "Dice per roll", "min": 1, "max": 12, "step": 1, "value": 3}, {"id": "skew", "label": "Lopsided dice (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}, {"id": "rate", "label": "Roll speed", "min": 1, "max": 200, "step": 1, "value": 30}], "tour": [{"text": "Three dice.", "set": {"dice": 3, "skew": 0}}, {"text": "One die: flat.", "action": "one"}, {"text": "Ten dice: a bell.", "action": "ten"}, {"text": "Lopsided dice, still a bell.", "set": {"dice": 10, "skew": 1}, "action": "burst"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

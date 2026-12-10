@@ -1488,5 +1488,105 @@
   "kicker": "Measuring inequality",
   "accent": "#ffc04a",
   "accent2": "#ff7a5c"
+ },
+ {
+  "slug": "central-limit",
+  "name": "Central Limit Theorem",
+  "tagline": "Add up enough random things and a bell curve appears, whatever you started with.",
+  "description": "Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.",
+  "category": "Data & AI",
+  "kicker": "Why bells are everywhere",
+  "accent": "#7f8aff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "linear-regression",
+  "name": "Linear Regression",
+  "tagline": "The workhorse of data science: draw the best straight line (or plane) through noisy data.",
+  "description": "A 3D cloud of simulated house sales, priced by size and age with noise. A gold plane is fitted by least squares; red sticks show residuals. Add noise or outliers and watch the fit and R\u00b2 change.",
+  "category": "Data & AI",
+  "kicker": "Fitting a plane",
+  "accent": "#ffc04a",
+  "accent2": "#ff5c6a"
+ },
+ {
+  "slug": "k-means",
+  "name": "k-Means Clustering",
+  "tagline": "An algorithm that sorts points into groups with no labels, just by moving centres around.",
+  "description": "Nine hundred points float in 3D, secretly from four clusters. Glowing centres hop to the average of their points, step after step, until nothing moves. Choose k too small or too large and see what goes wrong.",
+  "category": "Data & AI",
+  "kicker": "Finding groups",
+  "accent": "#ff5c6a",
+  "accent2": "#5fd0ff"
+ },
+ {
+  "slug": "benford",
+  "name": "Benford's Law",
+  "tagline": "In real data, numbers starting with 1 are six times as common as those starting with 9.",
+  "description": "Generate thousands of numbers from powers of two, Fibonacci numbers, random products or compound growth and watch their first digits pile up along the gold Benford curve. Uniform random numbers do not.",
+  "category": "Data & AI",
+  "kicker": "The first-digit surprise",
+  "accent": "#7f9aff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "gradient-descent",
+  "name": "Gradient Descent",
+  "tagline": "Every AI model learns by walking downhill on a landscape of its own mistakes.",
+  "description": "Three glowing balls race down a 3D loss landscape: plain gradient descent, momentum and Adam. Change the learning rate and the terrain, and see who reaches the bottom first, who oscillates and who flies off.",
+  "category": "Data & AI",
+  "kicker": "How machines learn",
+  "accent": "#7fffb0",
+  "accent2": "#ff5c8a"
+ },
+ {
+  "slug": "neural-network",
+  "name": "Neural Network",
+  "tagline": "A tiny neural network learns, live in your browser, to tell two kinds of points apart.",
+  "description": "A 2-8-8-1 network trains in real time on circles, a spiral or an XOR pattern. The floor colours show its prediction everywhere, sharpening as it learns; the 3D diagram shows weights growing stronger.",
+  "category": "Data & AI",
+  "kicker": "Watch a brain learn",
+  "accent": "#4aa8ff",
+  "accent2": "#ffa040"
+ },
+ {
+  "slug": "pca",
+  "name": "Principal Components",
+  "tagline": "Find the few directions that capture most of what's going on.",
+  "description": "A 3D cloud of correlated data with three arrows: the principal components, sized by how much variation each explains. Press project and the cloud flattens onto its best 2D view while keeping most of the information.",
+  "category": "Data & AI",
+  "kicker": "Seeing the shape of data",
+  "accent": "#ff5c6a",
+  "accent2": "#7fffb0"
+ },
+ {
+  "slug": "ab-test",
+  "name": "A/B Test",
+  "tagline": "How companies decide which version wins, and why peeking early fools you.",
+  "description": "Virtual visitors stream into version A or B. Two curves show how plausible each conversion rate is; they start wide and narrow as data arrive. Watch the p-value wander, and try an A/A test where both are identical.",
+  "category": "Data & AI",
+  "kicker": "Is B really better?",
+  "accent": "#5fa8ff",
+  "accent2": "#ff9a4a"
+ },
+ {
+  "slug": "bayes-theorem",
+  "name": "Bayes' Theorem",
+  "tagline": "A 99% accurate test for a rare condition is usually wrong when it says yes.",
+  "description": "A crowd of 1,000 people. Red ones have a rare condition; raised figures tested positive. Most positives are actually healthy people (orange). Change how common the condition is and how accurate the test is.",
+  "category": "Data & AI",
+  "kicker": "When tests mislead",
+  "accent": "#ff3a4a",
+  "accent2": "#ffb040"
+ },
+ {
+  "slug": "queueing",
+  "name": "Queueing",
+  "tagline": "At 80% busy a checkout line is fine; at 98% it is a disaster.",
+  "description": "Shoppers arrive at random and queue for tills in 3D. Raise the arrival rate toward capacity and watch the line suddenly balloon. Compare the simulated average wait with the Erlang C formula.",
+  "category": "Data & AI",
+  "kicker": "Why lines explode",
+  "accent": "#3a6aff",
+  "accent2": "#ff9a4a"
  }
 ]

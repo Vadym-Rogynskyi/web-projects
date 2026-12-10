@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Descent — Every AI model learns by walking downhill on a landscape of its own mistakes.</title>
+<meta name="description" content="Three glowing balls race down a 3D loss landscape: plain gradient descent, momentum and Adam. Change the learning rate and the terrain, and see who reaches the bottom first, who oscillates and who flies off.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gradient Descent — Every AI model learns by walking downhill on a landscape of its own mistakes.">
+<meta property="og:description" content="Three glowing balls race down a 3D loss landscape: plain gradient descent, momentum and Adam. Change the learning rate and the terrain, and see who reaches the bottom first, who oscillates and who flies off.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fffb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7fffb0;--accent2:#ff5c8a;--line:rgba(170,180,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Gradient Descent</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">How machines learn</span>
+<h1>Gradient Descent</h1>
+<p class="tagline">Every AI model learns by walking downhill on a landscape of its own mistakes.</p>
+<p class="desc">Three glowing balls race down a 3D loss landscape: plain gradient descent, momentum and Adam. Change the learning rate and the terrain, and see who reaches the bottom first, who oscillates and who flies off.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Optimiser race</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">White: gradient descent. Pink: momentum. Green: Adam.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A colourful bowl-shaped landscape with three coloured trails winding down toward the lowest point" loading="lazy"><figcaption class="chip">Racing downhill</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Downhill all the way</span><p class="big">Cauchy described <em>the method in 1847.</em></p><div class="cols"><p>Augustin-Louis Cauchy proposed gradient descent in 1847 for solving equations. Today it trains nearly every neural network.</p><p>The gradient points uphill, so you step the other way. Too small a step crawls; too large overshoots and diverges.</p><p>Momentum (Polyak, 1964) and Adam (Kingma and Ba, 2014) speed it up; Adam is the default in much of deep learning.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Every AI model learns by walking downhill on a landscape of its own mistakes.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Gradient</h3><p>The direction of steepest climb.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Learning rate</h3><p>Step size: crucial.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Momentum</h3><p>Rolls through small bumps.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Adam</h3><p>Adaptive steps per direction.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1847</strong><span>Cauchy&#x27;s method</span></div><div class="stat"><strong>1964</strong><span>momentum</span></div><div class="stat"><strong>2014</strong><span>Adam optimiser</span></div><div class="stat"><strong>3</strong><span>optimisers racing</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Measure</h3><p>Compute the slope.</p></div><div class="step reveal"><h3>Step</h3><p>Move against it.</p></div><div class="step reveal"><h3>Repeat</h3><p>Until the loss stops falling.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Race the optimisers</h2><p>Change the learning rate.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Gradient Descent</a>
+<p style="margin-top:16px;max-width:40ch">Three glowing balls race down a 3D loss landscape: plain gradient descent, momentum and Adam. Change the learning rate and the terrain, and see who reaches the bottom first, who oscillates and who flies off.</p>
+<p class="note" style="margin-top:18px">Two-dimensional test functions stand in for real loss surfaces that have millions of dimensions. The update rules are the standard ones.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Gradient_descent" rel="noopener">Wikipedia — Gradient descent</a></li><li><a href="https://arxiv.org/abs/1412.6980" rel="noopener">Kingma &amp; Ba (2014), Adam: A method for stochastic optimization</a></li><li><a href="https://en.wikipedia.org/wiki/Rosenbrock_function" rel="noopener">Wikipedia — Rosenbrock function</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../benford/">← Benford&#x27;s Law</a><a class="chip" href="../neural-network/">Neural Network →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "gradient-descent", "controls": [{"id": "lr", "label": "Learning rate", "min": 0.001, "max": 0.12, "step": 0.001, "value": 0.02}, {"id": "surface", "label": "Landscape (0 valley, 1 bumpy)", "min": 0, "max": 1, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "A banana-shaped valley.", "set": {"surface": 0}, "action": "restart"}, {"text": "Tiny steps: slow.", "action": "small"}, {"text": "Huge steps: overshooting.", "action": "big"}, {"text": "Many local minima.", "set": {"lr": 0.02}, "action": "bumpy"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

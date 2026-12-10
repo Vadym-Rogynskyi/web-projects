@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Limit Theorem — Lab</title>
+<meta name="description" content="The interactive lab for Central Limit Theorem: Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central Limit Theorem — Lab">
+<meta property="og:description" content="The interactive lab for Central Limit Theorem: Dice roll continuously and their sums pile up into a 3D histogram. With one die it is flat; with three it is already a bell; even lopsided dice give a bell once you add enough. A gold normal curve shows the prediction.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237f8aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#7f8aff;--accent2:#ffd27a;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Central Limit Theorem</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A 3D histogram shaped like a bell with a gold curve over it — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Dice histogram</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Central Limit Theorem</h1><p class="intro">Change the number of dice, fairness and rolling rate. Drag to orbit.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-dice">Dice per roll<output for="c-dice"></output></label><input type="range" id="c-dice" min="1" max="12" step="1" value="3"></div><div class="ctl"><label for="c-skew">Lopsided dice (0/1)<output for="c-skew"></output></label><input type="range" id="c-skew" min="0" max="1" step="1" value="0"></div><div class="ctl"><label for="c-rate">Roll speed<output for="c-rate"></output></label><input type="range" id="c-rate" min="1" max="200" step="1" value="30"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="one">One die</button><button class="btn btn-ghost" data-action="two">Two dice</button><button class="btn btn-ghost" data-action="ten">Ten dice</button><button class="btn btn-ghost" data-action="skew">Toggle lopsided</button><button class="btn btn-ghost" data-action="burst">Roll 5,000 now</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Switch to lopsided dice and add more of them.</p>
+<p class="note">Dice are simulated with fair or deliberately lopsided faces; the gold curve is the normal distribution with the theoretical mean and standard deviation.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "central-limit", "controls": [{"id": "dice", "label": "Dice per roll", "min": 1, "max": 12, "step": 1, "value": 3}, {"id": "skew", "label": "Lopsided dice (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}, {"id": "rate", "label": "Roll speed", "min": 1, "max": 200, "step": 1, "value": 30}], "tour": [{"text": "Three dice.", "set": {"dice": 3, "skew": 0}}, {"text": "One die: flat.", "action": "one"}, {"text": "Ten dice: a bell.", "action": "ten"}, {"text": "Lopsided dice, still a bell.", "set": {"dice": 10, "skew": 1}, "action": "burst"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

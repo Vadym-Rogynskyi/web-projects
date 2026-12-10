@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principal Components — Find the few directions that capture most of what&#x27;s going on.</title>
+<meta name="description" content="A 3D cloud of correlated data with three arrows: the principal components, sized by how much variation each explains. Press project and the cloud flattens onto its best 2D view while keeping most of the information.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Principal Components — Find the few directions that capture most of what&#x27;s going on.">
+<meta property="og:description" content="A 3D cloud of correlated data with three arrows: the principal components, sized by how much variation each explains. Press project and the cloud flattens onto its best 2D view while keeping most of the information.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5c6a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff5c6a;--accent2:#7fffb0;--line:rgba(200,160,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Principal Components</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Seeing the shape of data</span>
+<h1>Principal Components</h1>
+<p class="tagline">Find the few directions that capture most of what&#x27;s going on.</p>
+<p class="desc">A 3D cloud of correlated data with three arrows: the principal components, sized by how much variation each explains. Press project and the cloud flattens onto its best 2D view while keeping most of the information.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>PCA in 3D</span><span class="chip">Data &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A tilted elongated cloud of glowing points with red, green and blue arrows from its centre" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Principal axes</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A tilted elongated cloud of glowing points with red, green and blue arrows from its centre"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Red: first component. Green: second. Blue: third.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Find the few directions that capture most of what&#x27;s going on.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Variance</h3><p>How spread out data are.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Eigenvectors</h3><p>Natural axes of the cloud.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Projection</h3><p>Flatten while keeping information.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Dimensionality reduction</h3><p>Fewer numbers, same story.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Pearson&#x27;s axes</span><p class="big reveal" style="margin-top:18px">PCA dates back to <em>1901.</em></p></div>
+<div class="text reveal"><p>Karl Pearson described principal components in 1901; Harold Hotelling developed them further in 1933.</p><p>The first component is the direction of greatest variance; each next one is perpendicular and captures the most remaining.</p><p>PCA compresses images, finds patterns in genes and helps visualise data with hundreds of dimensions.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1901</strong><span>Pearson</span></div><div class="stat"><strong>3</strong><span>components in 3D</span></div><div class="stat"><strong>%</strong><span>variance explained per axis</span></div><div class="stat"><strong>2D</strong><span>best flat view</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Centre</h3><p>Subtract the mean.</p></div><div class="step reveal"><h3>Covariance</h3><p>Measure how variables move together.</p></div><div class="step reveal"><h3>Rotate</h3><p>Use the eigenvectors as new axes.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Flatten the data</h2><p>Project onto two components.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Principal Components</a>
+<p style="margin-top:16px;max-width:40ch">A 3D cloud of correlated data with three arrows: the principal components, sized by how much variation each explains. Press project and the cloud flattens onto its best 2D view while keeping most of the information.</p>
+<p class="note" style="margin-top:18px">Eigenvectors are computed from the sample covariance with the Jacobi method; data are simulated Gaussian.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Principal_component_analysis" rel="noopener">Wikipedia — Principal component analysis</a></li><li><a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors" rel="noopener">Wikipedia — Eigenvalues and eigenvectors</a></li><li><a href="https://scikit-learn.org/stable/modules/decomposition.html#pca" rel="noopener">scikit-learn — PCA</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../neural-network/">← Neural Network</a><a class="chip" href="../ab-test/">A/B Test →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "pca", "controls": [{"id": "stretch", "label": "Long-axis spread", "min": 1, "max": 5, "step": 0.1, "value": 3}, {"id": "flat", "label": "Thin-axis spread", "min": 0.1, "max": 3, "step": 0.1, "value": 0.4}], "tour": [{"text": "An elongated cloud.", "set": {"stretch": 3, "flat": 0.4}, "action": "new"}, {"text": "Project onto two components.", "action": "project"}, {"text": "Restore.", "action": "project"}, {"text": "A round cloud.", "action": "ball"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
