@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Chains — Guide</title>
+<meta name="description" content="A token hops between states and its long-run share settles down.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markov Chains — Guide">
+<meta property="og:description" content="A token hops between states and its long-run share settles down.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd23a;--accent2:#5ab0ff;--line:rgba(200,160,255,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Markov Chains</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Markov Chains</h1><p>A token hops between states and its long-run share settles down.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Coloured spheres joined by arcs with bars and a white token" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Markov property</a><a href="#s1">Stationary distribution</a><a href="#s2">Convergence</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Markov property</h2><p>The future depends only on the present.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Stationary distribution</h2><p>π with πP = π.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Convergence</h2><p>Irreducible, aperiodic chains forget where they started.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>State</dt><dd>Where the chain is.</dd></div><div class="surface"><dt>Transition matrix</dt><dd>Probabilities between states.</dd></div><div class="surface"><dt>Stationary distribution</dt><dd>Long-run shares.</dd></div><div class="surface"><dt>Absorbing state</dt><dd>Once in, never out.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do shares converge?</summary><p>Ergodic theorem for Markov chains.</p></details><details><summary>Is PageRank exactly this?</summary><p>The original formula, yes.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Markov_chain" rel="noopener">Wikipedia — Markov chain</a></li><li><a href="http://infolab.stanford.edu/~backrub/google.html" rel="noopener">Brin &amp; Page (1998), PageRank</a></li><li><a href="https://www.americanscientist.org/article/first-links-in-the-markov-chain" rel="noopener">Hayes (2013), First links in the Markov chain</a></li></ul><p class="note">Exact transition matrices; stationary distribution by power iteration; real random hops.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Markov Chains</a>
+<p style="margin-top:16px;max-width:40ch">States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.</p>
+<p class="note" style="margin-top:18px">Exact transition matrices; stationary distribution by power iteration; real random hops.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Markov_chain" rel="noopener">Wikipedia — Markov chain</a></li><li><a href="http://infolab.stanford.edu/~backrub/google.html" rel="noopener">Brin &amp; Page (1998), PageRank</a></li><li><a href="https://www.americanscientist.org/article/first-links-in-the-markov-chain" rel="noopener">Hayes (2013), First links in the Markov chain</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../linear-programming/">← Linear Programming</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "markov-chains", "controls": [{"id": "chain", "label": "Chain (0 weather, 1 web, 2 gambler, 3 mood)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "speed", "label": "Hops per second", "min": 0.5, "max": 60, "step": 0.5, "value": 3}], "tour": [{"text": "Weather.", "action": "weather"}, {"text": "Faster.", "action": "fast"}, {"text": "PageRank.", "action": "web"}, {"text": "Gambler's ruin.", "action": "gambler"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

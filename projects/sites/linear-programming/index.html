@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Programming — The simplex method walks edge to edge to the best plan.</title>
+<meta name="description" content="Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linear Programming — The simplex method walks edge to edge to the best plan.">
+<meta property="og:description" content="Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#ff5a7a;--accent2:#ffd23a;--line:rgba(43,33,22,.14);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Linear Programming</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Climbing a polyhedron</span><span class="chip"><span class="dot"></span>Optimisation</span><span class="chip">Math &amp; Pattern</span></div>
+<h1 class="ed-title">Linear Programming</h1>
+<div class="ed-deck"><p class="tagline">The simplex method walks edge to edge to the best plan.</p><p class="desc">Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A blue translucent polyhedron with a red path and gold plane" fetchpriority="high"><figcaption class="wrap">A blue translucent polyhedron</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Polyhedron</b>Feasible region.</li><li><b>Simplex</b>Edge walk.</li><li><b>3 problems</b>Factory, diet, gem.</li><li><b>Level plane</b>Objective.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Planning the Berlin Airlift</span><h2>George Dantzig <em>invented the simplex method in 1947.</em></h2>
+<div class="ed-cols"><p>Leonid Kantorovich had developed linear programming in 1939 for Soviet industry.</p><p>Dantzig&#x27;s method planned logistics for the US Air Force and the Berlin airlift.</p><p>Today LP schedules airlines, blends fuels and routes internet traffic.</p></div>
+<blockquote class="pull reveal">However many constraints there are, the best plan is always waiting at a corner.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A blue translucent polyhedron with a red path and gold plane"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold: the optimal corner.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1939</strong><span>Kantorovich</span></div><div class="stat"><strong>1947</strong><span>simplex method</span></div><div class="stat"><strong>1975</strong><span>Nobel (Kantorovich, Koopmans)</span></div><div class="stat"><strong>1</strong><span>optimal corner</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Constrain</h3><p>Half-spaces.</p></div><div class="step reveal"><h3>Start</h3><p>At a corner.</p></div><div class="step reveal"><h3>Climb</h3><p>Along improving edges.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>The optimum is always at a corner (or along a whole edge or face).</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Linear Programming</a>
+<p style="margin-top:16px;max-width:40ch">Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.</p>
+<p class="note" style="margin-top:18px">Exact vertex enumeration; simplex path by steepest improving edge.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Linear_programming" rel="noopener">Wikipedia — Linear programming</a></li><li><a href="https://en.wikipedia.org/wiki/Simplex_algorithm" rel="noopener">Wikipedia — Simplex algorithm</a></li><li><a href="https://press.princeton.edu/books/paperback/9780691059136/linear-programming-and-extensions" rel="noopener">Dantzig, Linear Programming and Extensions (1963)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../convex-hull/">← Convex Hull</a><a class="chip" href="../markov-chains/">Markov Chains →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "linear-programming", "controls": [{"id": "prob", "label": "Problem (0 factory, 1 diet, 2 gem)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Walk speed", "min": 0.1, "max": 3, "step": 0.05, "value": 0.8}], "tour": [{"text": "Factory.", "action": "factory"}, {"text": "Diet.", "action": "diet"}, {"text": "Gem.", "action": "gem"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

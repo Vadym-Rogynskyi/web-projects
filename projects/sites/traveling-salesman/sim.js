@@ -1,0 +1,28 @@
+// The travelling salesman on a globe: visit every city once and return, along great-circle arcs, as briefly as
+// possible. A nearest-neighbour tour is built first, then 2-opt repeatedly reverses a stretch of the route whenever
+// that removes a crossing and shortens it. The problem is NP-hard; these heuristics get within a few percent.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+import { panel } from '../kit/chart.js';
+import { edgeSet } from '../kit/four.js';
+export async function create(canvas, { params, mode }) {
+  const P = { cities: 60, speed: 20, seed: 3, ...params };
+  const st = stage(canvas, mode, { clear: 0x05070c, starsN: 700, starsR: 200, cam: { radius: 15, posterRadius: 12, phi: 1.1, theta: 0.4, auto: 0.04 }, hemi: [0xdfe8ff, 0x202030, 1.0], sun: [0xffffff, 1.4, 10, 10, 10] });
+  const { scene } = st; const R = 4;
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.995, 64, 40), new THREE.MeshStandardMaterial({ color: 0x14243a, roughness: 0.8 })));
+  scene.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(R, 24, 16)), new THREE.LineBasicMaterial({ color: 0x2a4a6a, transparent: true, opacity: 0.3 })));
+  const MAXC = 200, SEG = 16; const cityM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd23a }), MAXC); scene.add(cityM);
+  const route = edgeSet(MAXC * SEG, 0.035, new THREE.MeshStandardMaterial({ color: 0xff7a5a, emissive: 0x662211 })); scene.add(route.mesh);
+  const pn = panel(2.1, 1.1, 512); scene.add(st.cam); st.cam.add(pn); pn.position.set(2.7, 1.65, -7.5);
+  let C, tour, len0, phase, i2, swaps, hist, key = '';
+  const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+  const tl = () => { let s = 0; for (let i = 0; i < tour.length; i++) s += ang(C[tour[i]], C[tour[(i + 1) % tour.length]]); return s; };
+  function reset() { let s = Math.round(P.seed) * 7919 + 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; const n = Math.round(P.cities); C = Array.from({ length: n }, () => { const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), z, r * Math.sin(a)]; }); tour = [0]; const left = new Set(C.map((_, i) => i)); left.delete(0); while (left.size) { const last = C[tour[tour.length - 1]]; let b = -1, bd = 9; left.forEach((j) => { const d = ang(last, C[j]); if (d < bd) { bd = d; b = j; } }); tour.push(b); left.delete(b); } len0 = tl(); phase = 'nn'; i2 = 0; swaps = 0; hist = [len0]; }
+  function opt() { const n = tour.length; for (let tries = 0; tries < n; tries++) { const i = i2 % n; i2++; for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = C[tour[i]], b = C[tour[i + 1]], c = C[tour[j]], d = C[tour[(j + 1) % n]]; if (ang(a, c) + ang(b, d) < ang(a, b) + ang(c, d) - 1e-9) { const seg = tour.slice(i + 1, j + 1).reverse(); tour.splice(i + 1, seg.length, ...seg); swaps++; hist.push(tl()); if (hist.length > 200) hist.shift(); return true; } } if (i2 > n * 3 && tries === n - 1) phase = 'done'; } return false; }
+  const v = new THREE.Vector3(), m4 = new THREE.Matrix4();
+  function draw() { C.forEach((c, i) => { m4.makeTranslation(c[0] * R, c[1] * R, c[2] * R); cityM.setMatrixAt(i, m4); }); cityM.count = C.length; cityM.instanceMatrix.needsUpdate = true; let k = 0, prev = null; const first = []; for (let i = 0; i < tour.length; i++) { const a = new THREE.Vector3(...C[tour[i]]), b = new THREE.Vector3(...C[tour[(i + 1) % tour.length]]); const th = a.angleTo(b); for (let s = 0; s <= SEG; s++) { const t = s / SEG; if (th < 1e-6) v.copy(a); else v.copy(a).multiplyScalar(Math.sin((1 - t) * th) / Math.sin(th)).addScaledVector(b, Math.sin(t * th) / Math.sin(th)); const q = [v.x * R * 1.012, v.y * R * 1.012, v.z * R * 1.012]; if (s > 0) route.set(k++, prev, q); prev = q; } } route.done(k);
+    const g = pn.ctx, W = pn.cw, H = pn.ch; g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(8,10,20,0.8)'; g.fillRect(0, 0, W, H); const mx = Math.max(...hist), mn = Math.min(...hist) * 0.98; g.strokeStyle = '#ff7a5a'; g.lineWidth = 3; g.beginPath(); hist.forEach((h, i) => { const X = 10 + i / Math.max(1, hist.length - 1) * (W - 20), Y = 50 + (mx - h) / Math.max(1e-9, mx - mn) * (H - 64); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); g.fillStyle = '#dfe6ff'; g.font = '600 22px Inter, sans-serif'; g.fillText('Tour length ' + (tl() * 6371).toFixed(0) + ' km', 12, 30); pn.refresh(); }
+  reset(); key = Math.round(P.cities) + ':' + Math.round(P.seed); if (mode === 'poster') { let k = 0; while (phase !== 'done' && k++ < 5000) opt(); } draw(); let acc = 0;
+  return sim({ st, P, step(dt) { const k = Math.round(P.cities) + ':' + Math.round(P.seed); if (k !== key) { key = k; reset(); } if (mode !== 'poster' && phase !== 'done') { acc += dt * P.speed; let c = 0; while (acc > 1 && c++ < 50) { acc--; phase = phase === 'nn' ? '2opt' : phase; if (!opt() && phase === 'done') break; } } draw(); },
+    action(a) { if (a === 'new') { P.seed = Math.round(P.seed) + 1; } if (a === 'fast') P.speed = 300; if (a === 'many') P.cities = 150; if (a === 'few') P.cities = 20; if (a === 'restart') reset(); },
+    readouts: () => [['Cities', String(C.length)], ['Stage', phase === 'nn' ? 'nearest-neighbour tour' : phase === 'done' ? '2-opt converged' : 'improving with 2-opt'], ['Tour length (Earth-sized)', fmt(tl() * 6371, 0) + ' km'], ['Saved vs first tour', fmt((1 - tl() / len0) * 100, 1) + '%'], ['2-opt swaps', String(swaps)], ['Possible tours', C.length > 20 ? '≈ 10^' + Math.round(Array.from({ length: C.length - 1 }, (_, i) => Math.log10(i + 1)).reduce((a, b) => a + b, 0) - Math.log10(2)) : '(n−1)!/2']] });
+}

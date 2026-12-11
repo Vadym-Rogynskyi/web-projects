@@ -2688,5 +2688,105 @@
   "kicker": "The million-dollar landscape",
   "accent": "#ffd23a",
   "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "bezier-curves",
+  "name": "B\u00e9zier Curves",
+  "tagline": "Watch de Casteljau's algorithm build a smooth curve from straight lines.",
+  "description": "Control points drift through 3D. For each moment t, the scaffolding splits every segment at the same fraction, again and again, until one point remains: the red dot that rides the gold curve. The panel shows the Bernstein weights.",
+  "category": "Math & Pattern",
+  "kicker": "How fonts and logos are drawn",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "conic-sections",
+  "name": "Conic Sections",
+  "tagline": "Circle, ellipse, parabola, hyperbola: four cuts of one shape.",
+  "description": "A gold plane tilts through a double cone. The red curve where they meet turns from circle to ellipse, becomes a parabola exactly when the plane matches the cone's slope, and then splits into the two branches of a hyperbola.",
+  "category": "Math & Pattern",
+  "kicker": "Slicing a double cone",
+  "accent": "#ff5a7a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "solids-of-revolution",
+  "name": "Solids of Revolution",
+  "tagline": "Including Gabriel's horn: paint it? impossible. Fill it? easy.",
+  "description": "A gold curve sweeps around the x-axis into a glassy solid, then thin coins appear for the disk method. Volumes and surface areas are computed live, including Gabriel's horn with finite volume and infinite area.",
+  "category": "Math & Pattern",
+  "kicker": "Spin a curve, get a volume",
+  "accent": "#5ab0ff",
+  "accent2": "#ff8a5a"
+ },
+ {
+  "slug": "parametric-surfaces",
+  "name": "Parametric Surfaces",
+  "tagline": "A gallery that melts from torus to seashell to Boy's surface.",
+  "description": "Every point is given by a formula in two parameters, u and v. The same grid of (u, v) is bent into a torus, a logarithmic seashell, Dini's spiral, Boy's surface, a trefoil-knot tube and a twisted ribbon, morphing smoothly between them.",
+  "category": "Math & Pattern",
+  "kicker": "Shapes from two numbers",
+  "accent": "#ff7a5a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "graph-coloring",
+  "name": "Graph Colouring",
+  "tagline": "Colour every node so no neighbours match, with as few colours as possible.",
+  "description": "Five graphs float in 3D: the Petersen graph, a tesseract, a map on a globe, a complete graph and a grid. The DSatur algorithm colours the most constrained node first; red edges would mark clashes.",
+  "category": "Math & Pattern",
+  "kicker": "Four colours suffice",
+  "accent": "#ff5a6a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "traveling-salesman",
+  "name": "Travelling Salesman",
+  "tagline": "Plan a tour of cities on a globe and watch 2-opt untangle it.",
+  "description": "Cities dot a globe. A greedy nearest-neighbour tour comes first, full of crossings; 2-opt then keeps reversing stretches of the route whenever that makes it shorter. The chart tracks the falling distance.",
+  "category": "Math & Pattern",
+  "kicker": "The shortest round trip",
+  "accent": "#ff7a5a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "delaunay",
+  "name": "Delaunay Triangulation",
+  "tagline": "Turn scattered heights into a terrain, one point at a time.",
+  "description": "Points land one by one. Each new point clears the triangles whose circumcircle contains it (gold ring) and re-fans the hole. The finished mesh is a terrain model with no skinny triangles.",
+  "category": "Math & Pattern",
+  "kicker": "The fairest triangles",
+  "accent": "#ffd23a",
+  "accent2": "#6ae07a"
+ },
+ {
+  "slug": "convex-hull",
+  "name": "Convex Hull",
+  "tagline": "Build the tightest convex shell around a 3D cloud, point by point.",
+  "description": "Points arrive one at a time. If a new point lies outside, the faces that can see it are torn away and replaced by a fan to the newcomer. Gold points sit on the hull; Euler's V \u2212 E + F = 2 stays true at every step.",
+  "category": "Math & Pattern",
+  "kicker": "Shrink-wrap for points",
+  "accent": "#5ad0ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "linear-programming",
+  "name": "Linear Programming",
+  "tagline": "The simplex method walks edge to edge to the best plan.",
+  "description": "Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.",
+  "category": "Math & Pattern",
+  "kicker": "Climbing a polyhedron",
+  "accent": "#ff5a7a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "markov-chains",
+  "name": "Markov Chains",
+  "tagline": "A token hops between states and its long-run share settles down.",
+  "description": "States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.",
+  "category": "Math & Pattern",
+  "kicker": "Memoryless wandering",
+  "accent": "#ffd23a",
+  "accent2": "#5ab0ff"
  }
 ]

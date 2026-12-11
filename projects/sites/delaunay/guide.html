@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delaunay Triangulation — Guide</title>
+<meta name="description" content="Turn scattered heights into a terrain, one point at a time.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delaunay Triangulation — Guide">
+<meta property="og:description" content="Turn scattered heights into a terrain, one point at a time.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#ffd23a;--accent2:#6ae07a;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}.glass{background:color-mix(in srgb,#0b130d 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Delaunay Triangulation</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Delaunay Triangulation</h1><p>Turn scattered heights into a terrain, one point at a time.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A green faceted terrain with a gold circle" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Empty-circle property</a><a href="#s1">Bowyer–Watson</a><a href="#s2">Duality</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Empty-circle property</h2><p>No point inside any circumcircle.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Bowyer–Watson</h2><p>Delete &#x27;bad&#x27; triangles, re-fan the cavity.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Duality</h2><p>Join Voronoi neighbours to get Delaunay.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Triangulation</dt><dd>Splitting into triangles.</dd></div><div class="surface"><dt>Circumcircle</dt><dd>Circle through a triangle&#x27;s corners.</dd></div><div class="surface"><dt>TIN</dt><dd>Triangulated irregular network.</dd></div><div class="surface"><dt>Voronoi diagram</dt><dd>Nearest-point regions.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why avoid thin triangles?</summary><p>They cause numerical errors.</p></details><details><summary>Is it unique?</summary><p>Yes, unless four points are concyclic.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Delaunay_triangulation" rel="noopener">Wikipedia — Delaunay triangulation</a></li><li><a href="https://en.wikipedia.org/wiki/Bowyer%E2%80%93Watson_algorithm" rel="noopener">Wikipedia — Bowyer–Watson algorithm</a></li><li><a href="https://doi.org/10.1007/978-3-540-77974-2" rel="noopener">de Berg et al., Computational Geometry (2008)</a></li></ul><p class="note">Real Bowyer–Watson insertion on random points; heights from a smooth landscape.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Delaunay Triangulation</a>
+<p style="margin-top:16px;max-width:40ch">Points land one by one. Each new point clears the triangles whose circumcircle contains it (gold ring) and re-fans the hole. The finished mesh is a terrain model with no skinny triangles.</p>
+<p class="note" style="margin-top:18px">Real Bowyer–Watson insertion on random points; heights from a smooth landscape.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Delaunay_triangulation" rel="noopener">Wikipedia — Delaunay triangulation</a></li><li><a href="https://en.wikipedia.org/wiki/Bowyer%E2%80%93Watson_algorithm" rel="noopener">Wikipedia — Bowyer–Watson algorithm</a></li><li><a href="https://doi.org/10.1007/978-3-540-77974-2" rel="noopener">de Berg et al., Computational Geometry (2008)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../traveling-salesman/">← Travelling Salesman</a><a class="chip" href="../convex-hull/">Convex Hull →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "delaunay", "controls": [{"id": "points", "label": "Points", "min": 20, "max": 500, "step": 10, "value": 160}, {"id": "speed", "label": "Points per second", "min": 1, "max": 100, "step": 1, "value": 12}, {"id": "relief", "label": "Relief (0/1)", "min": 0, "max": 1, "step": 0.05, "value": 1}], "tour": [{"text": "Build it.", "action": "restart"}, {"text": "Faster.", "action": "fast"}, {"text": "Finish.", "action": "finish"}, {"text": "500 points.", "action": "many"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

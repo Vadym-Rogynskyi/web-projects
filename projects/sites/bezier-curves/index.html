@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bézier Curves — Watch de Casteljau&#x27;s algorithm build a smooth curve from straight lines.</title>
+<meta name="description" content="Control points drift through 3D. For each moment t, the scaffolding splits every segment at the same fraction, again and again, until one point remains: the red dot that rides the gold curve. The panel shows the Bernstein weights.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bézier Curves — Watch de Casteljau&#x27;s algorithm build a smooth curve from straight lines.">
+<meta property="og:description" content="Control points drift through 3D. For each moment t, the scaffolding splits every segment at the same fraction, again and again, until one point remains: the red dot that rides the gold curve. The panel shows the Bernstein weights.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd23a;--accent2:#ff5a7a;--line:rgba(170,190,215,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bézier Curves</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">How fonts and logos are drawn</span>
+<h1>Bézier Curves</h1>
+<p class="tagline">Watch de Casteljau&#x27;s algorithm build a smooth curve from straight lines.</p>
+<p class="desc">Control points drift through 3D. For each moment t, the scaffolding splits every segment at the same fraction, again and again, until one point remains: the red dot that rides the gold curve. The panel shows the Bernstein weights.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Computer graphics</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A gold curve with coloured scaffold lines and white control points" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A gold curve</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A gold curve with coloured scaffold lines and white control points"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Each colour is one level of interpolation.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Watch de Casteljau&#x27;s algorithm build a smooth curve from straight lines.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>de Casteljau</h3><p>Live scaffold.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Degree 2–7</h3><p>Pick it.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Bernstein</h3><p>Weight panel.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>3D</h3><p>Floating points.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Car bodies and fonts</span><p class="big reveal" style="margin-top:18px">Pierre Bézier and Paul de Casteljau <em>designed curves for Renault and Citroën.</em></p></div>
+<div class="text reveal"><p>Both worked independently in the early 1960s on curves for car bodies.</p><p>Every TrueType and PostScript font, SVG icon and vector logo is built from Bézier curves.</p><p>The curve always stays inside the convex hull of its control points.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1959</strong><span>de Casteljau</span></div><div class="stat"><strong>1962</strong><span>Bézier at Renault</span></div><div class="stat"><strong>3</strong><span>degree in PostScript fonts</span></div><div class="stat"><strong>2</strong><span>degree in TrueType</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Connect</h3><p>Control points.</p></div><div class="step reveal"><h3>Split</h3><p>At fraction t.</p></div><div class="step reveal"><h3>Repeat</h3><p>Until one point.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Endpoints are always on the curve; middle points only pull it.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Bézier Curves</a>
+<p style="margin-top:16px;max-width:40ch">Control points drift through 3D. For each moment t, the scaffolding splits every segment at the same fraction, again and again, until one point remains: the red dot that rides the gold curve. The panel shows the Bernstein weights.</p>
+<p class="note" style="margin-top:18px">Exact de Casteljau evaluation and Bernstein polynomials for degrees 2 to 7.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/B%C3%A9zier_curve" rel="noopener">Wikipedia — Bézier curve</a></li><li><a href="https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm" rel="noopener">Wikipedia — De Casteljau&#x27;s algorithm</a></li><li><a href="https://pomax.github.io/bezierinfo/" rel="noopener">Pomax — A Primer on Bézier Curves</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../riemann-zeta/">← Riemann Zeta</a><a class="chip" href="../conic-sections/">Conic Sections →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "bezier-curves", "controls": [{"id": "degree", "label": "Degree", "min": 2, "max": 7, "step": 1, "value": 4}, {"id": "speed", "label": "Speed", "min": 0.05, "max": 1, "step": 0.01, "value": 0.25}, {"id": "wobble", "label": "Control points drift (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Degree 4.", "set": {"degree": 4}, "action": "still"}, {"text": "Quadratic.", "action": "quad"}, {"text": "Cubic.", "action": "cubic"}, {"text": "Degree 7.", "action": "high"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

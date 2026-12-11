@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Programming — Lab</title>
+<meta name="description" content="The interactive lab for Linear Programming: Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linear Programming — Lab">
+<meta property="og:description" content="The interactive lab for Linear Programming: Constraints carve a convex polyhedron of feasible plans. The gold arrow points toward better objective values and the gold plane sweeps along it. The red path is the simplex method hopping corner to corner until it reaches the optimum.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#ff5a7a;--accent2:#ffd23a;--line:rgba(43,33,22,.14);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Linear Programming</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A blue translucent polyhedron with a red path and gold plane — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Optimisation</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Linear Programming</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-prob">Problem (0 factory, 1 diet, 2 gem)<output for="c-prob"></output></label><input type="range" id="c-prob" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-speed">Walk speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.1" max="3" step="0.05" value="0.8"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="factory">Factory</button><button class="btn btn-ghost" data-action="diet">Diet</button><button class="btn btn-ghost" data-action="gem">Gem</button><button class="btn btn-ghost" data-action="replay">Replay</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">The optimum is always at a corner (or along a whole edge or face).</p>
+<p class="note">Exact vertex enumeration; simplex path by steepest improving edge.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "linear-programming", "controls": [{"id": "prob", "label": "Problem (0 factory, 1 diet, 2 gem)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Walk speed", "min": 0.1, "max": 3, "step": 0.05, "value": 0.8}], "tour": [{"text": "Factory.", "action": "factory"}, {"text": "Diet.", "action": "diet"}, {"text": "Gem.", "action": "gem"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

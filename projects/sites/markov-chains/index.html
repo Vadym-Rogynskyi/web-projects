@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Chains — A token hops between states and its long-run share settles down.</title>
+<meta name="description" content="States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markov Chains — A token hops between states and its long-run share settles down.">
+<meta property="og:description" content="States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd23a;--accent2:#5ab0ff;--line:rgba(200,160,255,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Markov Chains</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Memoryless wandering</span>
+<h1>Markov Chains</h1>
+<p class="tagline">A token hops between states and its long-run share settles down.</p>
+<p class="desc">States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Probability</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="Coloured spheres joined by arcs with bars and a white token" fetchpriority="high"><figcaption class="chip">Coloured spheres joined by arcs</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="Coloured spheres joined by arcs with bars and a white token — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1913</strong><span>Markov&#x27;s Onegin study</span></div><div class="tile t-stat reveal"><strong>0.85</strong><span>PageRank damping</span></div><div class="tile t-stat reveal"><strong>π = πP</strong><span>stationary rule</span></div><div class="tile t-stat reveal"><strong>1</strong><span>row sums</span></div>
+<div class="tile t-story reveal"><span class="kicker">Poetry statistics</span><p class="big">Andrey Markov <em>counted vowels in Pushkin&#x27;s Eugene Onegin in 1913.</em></p><p>He showed that dependent events still obey laws of large numbers.</p><p>Google&#x27;s original PageRank is the stationary distribution of a random web surfer.</p><p>Markov chains power speech recognition, finance models and Monte Carlo sampling.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Be</b><span>In a state.</span></li><li><b>Roll</b><span>Using the row of P.</span></li><li><b>Repeat</b><span>Shares converge.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>4 chains</h3><p>Weather to PageRank.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Token</h3><p>Random hops.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Stationary</h3><p>Exact π.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Absorbing</h3><p>Gambler&#x27;s ruin.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>In the gambler chain the token always ends at $0 or $4.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Markov Chains</a>
+<p style="margin-top:16px;max-width:40ch">States are glowing spheres; arrows are as thick as their transition probabilities. A white token hops by chance. Bars show how often it has visited each state; white caps mark the exact stationary distribution it approaches.</p>
+<p class="note" style="margin-top:18px">Exact transition matrices; stationary distribution by power iteration; real random hops.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Markov_chain" rel="noopener">Wikipedia — Markov chain</a></li><li><a href="http://infolab.stanford.edu/~backrub/google.html" rel="noopener">Brin &amp; Page (1998), PageRank</a></li><li><a href="https://www.americanscientist.org/article/first-links-in-the-markov-chain" rel="noopener">Hayes (2013), First links in the Markov chain</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../linear-programming/">← Linear Programming</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "markov-chains", "controls": [{"id": "chain", "label": "Chain (0 weather, 1 web, 2 gambler, 3 mood)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "speed", "label": "Hops per second", "min": 0.5, "max": 60, "step": 0.5, "value": 3}], "tour": [{"text": "Weather.", "action": "weather"}, {"text": "Faster.", "action": "fast"}, {"text": "PageRank.", "action": "web"}, {"text": "Gambler's ruin.", "action": "gambler"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
