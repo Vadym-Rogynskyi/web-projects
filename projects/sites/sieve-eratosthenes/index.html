@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sieve of Eratosthenes — Strike out multiples, and only the primes are left standing.</title>
+<meta name="description" content="Numbers stand as blocks. Take the first survivor, 2, and knock down every multiple; then 3, then 5. Once you pass √N, every block still standing is prime, and they rise in gold.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sieve of Eratosthenes — Strike out multiples, and only the primes are left standing.">
+<meta property="og:description" content="Numbers stand as blocks. Take the first survivor, 2, and knock down every multiple; then 3, then 5. Once you pass √N, every block still standing is prime, and they rise in gold.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#ffd23a;--accent2:#e8735a;--line:rgba(43,33,22,.14);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sieve of Eratosthenes</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Primes by elimination</span>
+<h1>Sieve of Eratosthenes</h1>
+<p class="tagline">Strike out multiples, and only the primes are left standing.</p>
+<p class="desc">Numbers stand as blocks. Take the first survivor, 2, and knock down every multiple; then 3, then 5. Once you pass √N, every block still standing is prime, and they rise in gold.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Prime sieve</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A grid of blocks with gold primes rising above dark struck blocks" fetchpriority="high"><figcaption class="chip">A grid of blocks</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A grid of blocks with gold primes rising above dark struck blocks — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>240 BC</strong><span>Eratosthenes</span></div><div class="tile t-stat reveal"><strong>78</strong><span>primes below 400</span></div><div class="tile t-stat reveal"><strong>√N</strong><span>last sieving prime</span></div><div class="tile t-stat reveal"><strong>N/ln N</strong><span>prime estimate</span></div>
+<div class="tile t-story reveal"><span class="kicker">A Greek algorithm</span><p class="big">Eratosthenes of Cyrene <em>described this around 240 BC.</em></p><p>He also measured Earth&#x27;s circumference with shadows.</p><p>The sieve needs only addition and runs in about N log log N steps.</p><p>Variants still find primes for cryptography research today.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Start</b><span>At 2.</span></li><li><b>Strike</b><span>Multiples from p².</span></li><li><b>Next</b><span>Unstruck number.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Step by step</h3><p>Every strike shown.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>√N</h3><p>Stop early.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Up to 2,400</h3><p>Numbers.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Count</h3><p>Prime counting.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>With 6 columns, primes line up in two columns.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Sieve of Eratosthenes</a>
+<p style="margin-top:16px;max-width:40ch">Numbers stand as blocks. Take the first survivor, 2, and knock down every multiple; then 3, then 5. Once you pass √N, every block still standing is prime, and they rise in gold.</p>
+<p class="note" style="margin-top:18px">The exact algorithm, striking multiples from p² upward, animated step by step.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes" rel="noopener">Wikipedia — Sieve of Eratosthenes</a></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Wikipedia — Prime number theorem</a></li><li><a href="https://en.wikipedia.org/wiki/Eratosthenes" rel="noopener">Wikipedia — Eratosthenes</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../dragon-curve/">← Dragon Curve</a><a class="chip" href="../eigenvectors/">Eigenvectors →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "sieve-eratosthenes", "controls": [{"id": "N", "label": "Largest number", "min": 50, "max": 2400, "step": 10, "value": 400}, {"id": "speed", "label": "Strikes per second", "min": 1, "max": 120, "step": 1, "value": 6}, {"id": "cols", "label": "Columns", "min": 6, "max": 50, "step": 1, "value": 20}], "tour": [{"text": "Sieve.", "action": "restart"}, {"text": "Faster.", "action": "fast"}, {"text": "Finish.", "action": "finish"}, {"text": "Six columns.", "action": "six"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

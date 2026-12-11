@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal Surfaces — Lab</title>
+<meta name="description" content="The interactive lab for Minimal Surfaces: Soap films settle into surfaces with zero mean curvature. The helicoid and catenoid belong to one family: turn a single angle and one bends into the other. Enneper and Scherk surfaces are here too.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minimal Surfaces — Lab">
+<meta property="og:description" content="The interactive lab for Minimal Surfaces: Soap films settle into surfaces with zero mean curvature. The helicoid and catenoid belong to one family: turn a single angle and one bends into the other. Enneper and Scherk surfaces are here too.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#5ad0ff;--accent2:#ffd27a;--line:rgba(160,210,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}.glass{background:color-mix(in srgb,#071a2c 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Minimal Surfaces</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="An iridescent twisted surface with a gold grid — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Zero mean curvature</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Minimal Surfaces</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-kind">Surface (0 family, 1 Enneper, 2 Scherk)<output for="c-kind"></output></label><input type="range" id="c-kind" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-alpha">Bend α (0 helicoid → 1 catenoid)<output for="c-alpha"></output></label><input type="range" id="c-alpha" min="0" max="1" step="0.01" value="0"></div><div class="ctl"><label for="c-auto">Auto-bend (0/1)<output for="c-auto"></output></label><input type="range" id="c-auto" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="family">Bend</button><button class="btn btn-ghost" data-action="helicoid">Helicoid</button><button class="btn btn-ghost" data-action="catenoid">Catenoid</button><button class="btn btn-ghost" data-action="enneper">Enneper</button><button class="btn btn-ghost" data-action="scherk">Scherk</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Halfway, the surface is neither helicoid nor catenoid, yet still minimal.</p>
+<p class="note">Exact associate-family, Enneper and Scherk parametrisations.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "minimal-surfaces", "controls": [{"id": "kind", "label": "Surface (0 family, 1 Enneper, 2 Scherk)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "alpha", "label": "Bend \u03b1 (0 helicoid \u2192 1 catenoid)", "min": 0, "max": 1, "step": 0.01, "value": 0}, {"id": "auto", "label": "Auto-bend (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Bend it.", "action": "family"}, {"text": "Catenoid.", "action": "catenoid"}, {"text": "Enneper.", "action": "enneper"}, {"text": "Scherk.", "action": "scherk"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

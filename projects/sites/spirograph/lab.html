@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirograph — Lab</title>
+<meta name="description" content="The interactive lab for Spirograph: Choose the ring, the gear and where the pen sits. The gear rolls, the pen draws a hypotrochoid, and each lap is lifted a little so the pattern rises into a glowing tower. Flip the gear outside for an epitrochoid.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spirograph — Lab">
+<meta property="og:description" content="The interactive lab for Spirograph: Choose the ring, the gear and where the pen sits. The gear rolls, the pen draws a hypotrochoid, and each lap is lifted a little so the pattern rises into a glowing tower. Flip the gear outside for an epitrochoid.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e8735a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#faf6ee;--surface:#ffffff;--ink:#1d2430;--muted:#667085;--accent:#e8735a;--accent2:#5ab0ff;--line:rgba(29,36,48,.12);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Spirograph</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A rainbow lace tower drawn by a blue gear inside a silver ring — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Roulette curves</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Spirograph</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-R">Ring teeth R<output for="c-R"></output></label><input type="range" id="c-R" min="60" max="120" step="1" value="96"></div><div class="ctl"><label for="c-r">Gear teeth r<output for="c-r"></output></label><input type="range" id="c-r" min="10" max="90" step="1" value="52"></div><div class="ctl"><label for="c-d">Pen distance d<output for="c-d"></output></label><input type="range" id="c-d" min="0" max="80" step="1" value="40"></div><div class="ctl"><label for="c-speed">Speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="8" step="0.1" value="1.2"></div><div class="ctl"><label for="c-rise">Tower rise (0/1)<output for="c-rise"></output></label><input type="range" id="c-rise" min="0" max="1" step="0.05" value="1"></div><div class="ctl"><label for="c-outside">Gear outside (0/1)<output for="c-outside"></output></label><input type="range" id="c-outside" min="0" max="1" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="lace">Lace</button><button class="btn btn-ghost" data-action="rose">Rose</button><button class="btn btn-ghost" data-action="star">Star</button><button class="btn btn-ghost" data-action="outside">Inside/outside</button><button class="btn btn-ghost" data-action="fast">Fast</button><button class="btn btn-ghost" data-action="finish">Finish</button><button class="btn btn-ghost" data-action="restart">Restart</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Gear teeth sharing no factor with the ring make the longest drawings.</p>
+<p class="note">Exact hypotrochoid and epitrochoid equations; petals and laps from greatest common divisors.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "spirograph", "controls": [{"id": "R", "label": "Ring teeth R", "min": 60, "max": 120, "step": 1, "value": 96}, {"id": "r", "label": "Gear teeth r", "min": 10, "max": 90, "step": 1, "value": 52}, {"id": "d", "label": "Pen distance d", "min": 0, "max": 80, "step": 1, "value": 40}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 8, "step": 0.1, "value": 1.2}, {"id": "rise", "label": "Tower rise (0/1)", "min": 0, "max": 1, "step": 0.05, "value": 1}, {"id": "outside", "label": "Gear outside (0/1)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Lace.", "action": "lace"}, {"text": "Rose.", "action": "rose"}, {"text": "Star.", "action": "star"}, {"text": "Outside.", "action": "outside"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

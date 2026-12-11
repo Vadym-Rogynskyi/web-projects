@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Walks — Wander randomly in 1, 2 or 3 dimensions — will you get home?</title>
+<meta name="description" content="Hundreds of walkers take random unit steps on a lattice. Their cloud spreads like √steps, shown by the gold shell, and the panel tracks how far they&#x27;ve strayed. Walkers who return home turn gold.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Random Walks — Wander randomly in 1, 2 or 3 dimensions — will you get home?">
+<meta property="og:description" content="Hundreds of walkers take random unit steps on a lattice. Their cloud spreads like √steps, shown by the gold shell, and the panel tracks how far they&#x27;ve strayed. Walkers who return home turn gold.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5ad0ff;--accent2:#ffd23a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Random Walks</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">The drunkard and the bird</span>
+<h1>Random Walks</h1>
+<p class="tagline">Wander randomly in 1, 2 or 3 dimensions — will you get home?</p>
+<p class="desc">Hundreds of walkers take random unit steps on a lattice. Their cloud spreads like √steps, shown by the gold shell, and the panel tracks how far they&#x27;ve strayed. Walkers who return home turn gold.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Lattice random walks</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Gold walkers have been back to the origin.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A cloud of blue and gold dots with rainbow trails" loading="lazy"><figcaption class="chip">A cloud of blue and gold dots</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Pólya&#x27;s theorem</span><p class="big">George Pólya <em>proved in 1921 that 3D walkers may never return.</em></p><div class="cols"><p>In one or two dimensions a random walker is certain to come home eventually.</p><p>In three dimensions there is only about a 34% chance.</p><p>Random walks model diffusion, stock prices and how molecules find each other.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Wander randomly in 1, 2 or 3 dimensions — will you get home?</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>1D, 2D, 3D</h3><p>Switch dimension.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>√n</h3><p>Spreading law.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Returns</h3><p>Pólya&#x27;s theorem.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Trails</h3><p>Follow a few.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1921</strong><span>Pólya</span></div><div class="stat"><strong>34%</strong><span>3D return chance</span></div><div class="stat"><strong>100%</strong><span>1D and 2D</span></div><div class="stat"><strong>√n</strong><span>typical distance</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Step</h3><p>Random direction.</p></div><div class="step reveal"><h3>Repeat</h3><p>Thousands of times.</p></div><div class="step reveal"><h3>Measure</h3><p>Spread and returns.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>In 1D almost everyone comes home within a few hundred steps.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Random Walks</a>
+<p style="margin-top:16px;max-width:40ch">Hundreds of walkers take random unit steps on a lattice. Their cloud spreads like √steps, shown by the gold shell, and the panel tracks how far they&#x27;ve strayed. Walkers who return home turn gold.</p>
+<p class="note" style="margin-top:18px">True random steps; RMS distance and return fraction measured live.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1007/BF01458701" rel="noopener">Pólya (1921)</a></li><li><a href="https://en.wikipedia.org/wiki/Random_walk" rel="noopener">Wikipedia — Random walk</a></li><li><a href="https://mathworld.wolfram.com/PolyasRandomWalkConstants.html" rel="noopener">Wolfram MathWorld — Pólya&#x27;s Random Walk Constants</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../spirograph/">← Spirograph</a><a class="chip" href="../riemann-zeta/">Riemann Zeta →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "random-walk-3d", "controls": [{"id": "walkers", "label": "Walkers", "min": 20, "max": 1000, "step": 10, "value": 300}, {"id": "dim", "label": "Dimension", "min": 1, "max": 3, "step": 1, "value": 3}, {"id": "speed", "label": "Steps per second", "min": 1, "max": 400, "step": 1, "value": 30}, {"id": "trails", "label": "Trails shown", "min": 0, "max": 12, "step": 1, "value": 6}], "tour": [{"text": "3D walk.", "action": "d3"}, {"text": "Faster.", "action": "fast"}, {"text": "2D.", "action": "d2"}, {"text": "1D.", "action": "d1"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollonian Gasket — Fill every gap with the biggest circle that fits, forever.</title>
+<meta name="description" content="Three circles kiss inside a fourth. In each curved triangle between them fits a new circle, and so on without end. Descartes&#x27; theorem gives each new circle exactly; from (−1, 2, 2, 3) every curvature is a whole number.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apollonian Gasket — Fill every gap with the biggest circle that fits, forever.">
+<meta property="og:description" content="Three circles kiss inside a fourth. In each curved triangle between them fits a new circle, and so on without end. Descartes&#x27; theorem gives each new circle exactly; from (−1, 2, 2, 3) every curvature is a whole number.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff7aff;--accent2:#ffd23a;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Apollonian Gasket</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Circles in every gap</span>
+<h1>Apollonian Gasket</h1>
+<p class="tagline">Fill every gap with the biggest circle that fits, forever.</p>
+<p class="desc">Three circles kiss inside a fourth. In each curved triangle between them fits a new circle, and so on without end. Descartes&#x27; theorem gives each new circle exactly; from (−1, 2, 2, 3) every curvature is a whole number.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Descartes circle theorem</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="Colourful nested discs packed inside a ring" fetchpriority="high"><figcaption class="chip">Colourful nested discs packed inside a ring</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="Colourful nested discs packed inside a ring — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1643</strong><span>Descartes</span></div><div class="tile t-stat reveal"><strong>1936</strong><span>Soddy&#x27;s poem</span></div><div class="tile t-stat reveal"><strong>≈1.3057</strong><span>fractal dimension</span></div><div class="tile t-stat reveal"><strong>−1,2,2,3</strong><span>root quadruple</span></div>
+<div class="tile t-story reveal"><span class="kicker">Kissing circles</span><p class="big">René Descartes <em>wrote the kissing-circle formula in a 1643 letter.</em></p><p>For four mutually tangent circles, (k₁+k₂+k₃+k₄)² = 2(k₁²+k₂²+k₃²+k₄²).</p><p>Apollonius of Perga posed the tangent-circle problem around 200 BC.</p><p>Frederick Soddy rediscovered the theorem and published it as a poem in Nature, 1936.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Seed</b><span>Four kissing circles.</span></li><li><b>Flip</b><span>Each across the other three.</span></li><li><b>Repeat</b><span>Down to tiny sizes.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Descartes</h3><p>Exact recursion.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Integers</h3><p>All curvatures.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>4 seeds</h3><p>Root quadruples.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Growth</h3><p>Animated.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>Every curvature in the gasket is a whole number.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Apollonian Gasket</a>
+<p style="margin-top:16px;max-width:40ch">Three circles kiss inside a fourth. In each curved triangle between them fits a new circle, and so on without end. Descartes&#x27; theorem gives each new circle exactly; from (−1, 2, 2, 3) every curvature is a whole number.</p>
+<p class="note" style="margin-top:18px">Exact complex Descartes recursion, thousands of circles shown as discs.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Apollonian_gasket" rel="noopener">Wikipedia — Apollonian gasket</a></li><li><a href="https://en.wikipedia.org/wiki/Descartes%27_theorem" rel="noopener">Wikipedia — Descartes&#x27; theorem</a></li><li><a href="https://arxiv.org/abs/math/0010298" rel="noopener">Graham et al., Apollonian circle packings (2003)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../minimal-surfaces/">← Minimal Surfaces</a><a class="chip" href="../dragon-curve/">Dragon Curve →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "apollonian-gasket", "controls": [{"id": "config", "label": "Root quadruple (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "minr", "label": "Smallest radius", "min": 0.003, "max": 0.05, "step": 0.001, "value": 0.012}, {"id": "grow", "label": "Grow animation (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Grow.", "action": "regrow"}, {"text": "Another seed.", "action": "b"}, {"text": "Deeper.", "action": "deep"}, {"text": "Seed D.", "action": "d"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

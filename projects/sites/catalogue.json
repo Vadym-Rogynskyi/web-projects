@@ -2588,5 +2588,105 @@
   "kicker": "e^{i\u03c0} + 1 = 0",
   "accent": "#ffd23a",
   "accent2": "#ff6a8a"
+ },
+ {
+  "slug": "pascal-triangle",
+  "name": "Pascal's Triangle",
+  "tagline": "Colour the binomial coefficients and a fractal appears.",
+  "description": "Each entry is the sum of the two above it. Raise each column by the size of its number, or colour by remainder: modulo 2 gives Sierpi\u0144ski's triangle, modulo 3 and 5 give their own fractals.",
+  "category": "Math & Pattern",
+  "kicker": "Hidden patterns in a number pyramid",
+  "accent": "#ffd23a",
+  "accent2": "#5a8aff"
+ },
+ {
+  "slug": "pi-monte-carlo",
+  "name": "\u03c0 from Random Darts",
+  "tagline": "Throw random points into a cube and count how many land in the sphere.",
+  "description": "Darts fill a cube; gold ones land inside the inscribed sphere. Their share tends to \u03c0/6, so \u03c0 \u2248 6 \u00d7 inside / total. The floor runs the classic 2D version, and a live chart shows the estimate wobbling toward \u03c0.",
+  "category": "Math & Pattern",
+  "kicker": "Monte Carlo in 3D",
+  "accent": "#ffd23a",
+  "accent2": "#5ac8ff"
+ },
+ {
+  "slug": "minimal-surfaces",
+  "name": "Minimal Surfaces",
+  "tagline": "Watch a helicoid bend into a catenoid without stretching.",
+  "description": "Soap films settle into surfaces with zero mean curvature. The helicoid and catenoid belong to one family: turn a single angle and one bends into the other. Enneper and Scherk surfaces are here too.",
+  "category": "Math & Pattern",
+  "kicker": "Shapes of soap films",
+  "accent": "#5ad0ff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "apollonian-gasket",
+  "name": "Apollonian Gasket",
+  "tagline": "Fill every gap with the biggest circle that fits, forever.",
+  "description": "Three circles kiss inside a fourth. In each curved triangle between them fits a new circle, and so on without end. Descartes' theorem gives each new circle exactly; from (\u22121, 2, 2, 3) every curvature is a whole number.",
+  "category": "Math & Pattern",
+  "kicker": "Circles in every gap",
+  "accent": "#ff7aff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "dragon-curve",
+  "name": "Dragon Curve",
+  "tagline": "Fold a strip in half again and again, then open every crease.",
+  "description": "A strip folded n times and opened to right angles traces the Heighway dragon. Here every crease opens together from flat to 90\u00b0, and the strip climbs as it goes so its coils show in 3D. Four dragons tile the plane.",
+  "category": "Math & Pattern",
+  "kicker": "Folding paper into a fractal",
+  "accent": "#e8735a",
+  "accent2": "#5ab8e8"
+ },
+ {
+  "slug": "sieve-eratosthenes",
+  "name": "Sieve of Eratosthenes",
+  "tagline": "Strike out multiples, and only the primes are left standing.",
+  "description": "Numbers stand as blocks. Take the first survivor, 2, and knock down every multiple; then 3, then 5. Once you pass \u221aN, every block still standing is prime, and they rise in gold.",
+  "category": "Math & Pattern",
+  "kicker": "Primes by elimination",
+  "accent": "#ffd23a",
+  "accent2": "#e8735a"
+ },
+ {
+  "slug": "eigenvectors",
+  "name": "Eigenvectors",
+  "tagline": "A matrix bends a sphere into an ellipsoid; a few arrows only stretch.",
+  "description": "Arrows on a sphere are transformed by a 3\u00d73 matrix. Most of them turn (colour shows how much). The bold eigenvectors stay on their own lines, stretching by their eigenvalues; for symmetric matrices they become the ellipsoid's axes.",
+  "category": "Math & Pattern",
+  "kicker": "Directions that don't turn",
+  "accent": "#ffd23a",
+  "accent2": "#5a8aff"
+ },
+ {
+  "slug": "spirograph",
+  "name": "Spirograph",
+  "tagline": "A gear rolls inside a ring and its pen draws a tower of loops.",
+  "description": "Choose the ring, the gear and where the pen sits. The gear rolls, the pen draws a hypotrochoid, and each lap is lifted a little so the pattern rises into a glowing tower. Flip the gear outside for an epitrochoid.",
+  "category": "Math & Pattern",
+  "kicker": "Gears that draw",
+  "accent": "#e8735a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "random-walk-3d",
+  "name": "Random Walks",
+  "tagline": "Wander randomly in 1, 2 or 3 dimensions \u2014 will you get home?",
+  "description": "Hundreds of walkers take random unit steps on a lattice. Their cloud spreads like \u221asteps, shown by the gold shell, and the panel tracks how far they've strayed. Walkers who return home turn gold.",
+  "category": "Math & Pattern",
+  "kicker": "The drunkard and the bird",
+  "accent": "#5ad0ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "riemann-zeta",
+  "name": "Riemann Zeta",
+  "tagline": "See the zeros that keep the secrets of the primes.",
+  "description": "\u03b6(s) painted over the critical strip: height is log|\u03b6|, colour is its angle. The pits are non-trivial zeros, and every one shown sits on the white critical line Re(s) = \u00bd. A red marker walks up that line.",
+  "category": "Math & Pattern",
+  "kicker": "The million-dollar landscape",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
  }
 ]
