@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transistor — How a MOSFET turns on: electrons gather under the gate and current flows.</title>
+<meta name="description" content="A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transistor — How a MOSFET turns on: electrons gather under the gate and current flows.">
+<meta property="og:description" content="A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d0a050'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#d0a050;--accent2:#9ae8ff;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Transistor</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The switch inside everything</span><span class="chip"><span class="dot"></span>MOSFET cross-section</span><span class="chip">Technology</span></div>
+<h1 class="ed-title">Transistor</h1>
+<div class="ed-deck"><p class="tagline">How a MOSFET turns on: electrons gather under the gate and current flows.</p><p class="desc">A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A cutaway transistor with a gold gate and blue regions and cyan electrons" fetchpriority="high"><figcaption class="wrap">A cutaway transistor</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Gate</b>Voltage controls the channel.</li><li><b>Threshold</b>On above V_th.</li><li><b>Regions</b>Linear or saturation.</li><li><b>Curve</b>Current vs gate voltage.</li></ol></aside>
+<article class="ed-article"><span class="kicker">The most-made object</span><h2>Bell Labs <em>invented the transistor in 1947.</em></h2>
+<div class="ed-cols"><p>The first transistor was a point-contact device. The MOSFET, demonstrated in 1959–60, became the building block of chips.</p><p>A thin oxide insulates the gate; its electric field attracts electrons to form a conducting channel.</p><p>Over 10²² transistors have been manufactured, more than any other human-made object.</p></div>
+<blockquote class="pull reveal">Every phone holds billions of these switches, each one a tiny gate that pulls electrons into line.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A cutaway transistor with a gold gate and blue regions and cyan electrons"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Cyan dots: electrons. Gold block: the gate.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1947</strong><span>first transistor</span></div><div class="stat"><strong>1959</strong><span>MOSFET</span></div><div class="stat"><strong>~10²²</strong><span>ever made</span></div><div class="stat"><strong>~1 nm</strong><span>modern oxide thickness</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Bias</h3><p>Raise gate voltage.</p></div><div class="step reveal"><h3>Invert</h3><p>Electrons form a channel.</p></div><div class="step reveal"><h3>Conduct</h3><p>Current flows source → drain.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Raise the gate voltage slowly and watch the channel appear.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Transistor</a>
+<p style="margin-top:16px;max-width:40ch">A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.</p>
+<p class="note" style="margin-top:18px">Current follows the long-channel square-law model in relative units; electron motion is illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/MOSFET" rel="noopener">Wikipedia — MOSFET</a></li><li><a href="https://en.wikipedia.org/wiki/History_of_the_transistor" rel="noopener">Wikipedia — History of the transistor</a></li><li><a href="https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/" rel="noopener">Computer History Museum — 1960 MOS transistor</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cpu-pipeline/">← CPU Pipeline</a><a class="chip" href="../cache-memory/">Cache Memory →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "transistor", "controls": [{"id": "vg", "label": "Gate voltage (V)", "min": 0, "max": 2, "step": 0.01, "value": 1.2}, {"id": "vd", "label": "Drain voltage (V)", "min": 0.05, "max": 2, "step": 0.01, "value": 1}, {"id": "vth", "label": "Threshold voltage (V)", "min": 0.2, "max": 1, "step": 0.01, "value": 0.5}], "tour": [{"text": "Off.", "action": "off"}, {"text": "Near threshold.", "action": "edge"}, {"text": "Fully on.", "action": "on"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

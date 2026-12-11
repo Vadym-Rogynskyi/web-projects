@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasterization — Guide</title>
+<meta name="description" content="How a graphics card turns 3D triangles into the pixels on your screen.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rasterization — Guide">
+<meta property="og:description" content="How a graphics card turns 3D triangles into the pixels on your screen.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237fd0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#7fd0ff;--accent2:#ff5fa8;--line:rgba(255,255,255,.12);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}.glass{background:color-mix(in srgb,#050507 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Rasterization</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Rasterization</h1><p>How a graphics card turns 3D triangles into the pixels on your screen.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A wireframe torus knot next to a wall of coloured pixel blocks" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Projection</a><a href="#s1">Coverage</a><a href="#s2">Depth test</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Projection</h2><p>Divide x and y by depth for perspective.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Coverage</h2><p>A pixel is inside if all three edge functions agree in sign.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Depth test</h2><p>Store the nearest depth per pixel.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Fragment</dt><dd>Candidate pixel from a triangle.</dd></div><div class="surface"><dt>Z-buffer</dt><dd>Per-pixel depth memory.</dd></div><div class="surface"><dt>Back-face culling</dt><dd>Skip triangles facing away.</dd></div><div class="surface"><dt>Aliasing</dt><dd>Jagged edges.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>How is this different from ray tracing?</summary><p>Rasterization loops over triangles; ray tracing over pixels.</p></details><details><summary>What is anti-aliasing?</summary><p>Sampling each pixel several times.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Rasterisation" rel="noopener">Wikipedia — Rasterisation</a></li><li><a href="https://en.wikipedia.org/wiki/Z-buffering" rel="noopener">Wikipedia — Z-buffering</a></li><li><a href="https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html" rel="noopener">Scratchapixel — Rasterization</a></li></ul><p class="note">Real edge-function rasterization with back-face culling and a z-buffer at low resolution.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Rasterization</a>
+<p style="margin-top:16px;max-width:40ch">A spinning wireframe model and a wall of chunky 3D pixels. A real software rasterizer projects each triangle, tests which pixels it covers and keeps the nearest with a depth buffer.</p>
+<p class="note" style="margin-top:18px">Real edge-function rasterization with back-face culling and a z-buffer at low resolution.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Rasterisation" rel="noopener">Wikipedia — Rasterisation</a></li><li><a href="https://en.wikipedia.org/wiki/Z-buffering" rel="noopener">Wikipedia — Z-buffering</a></li><li><a href="https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html" rel="noopener">Scratchapixel — Rasterization</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cache-memory/">← Cache Memory</a><a class="chip" href="../ray-tracing/">Ray Tracing →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "rasterization", "controls": [{"id": "res", "label": "Resolution", "min": 12, "max": 64, "step": 1, "value": 40}, {"id": "model", "label": "Model (0 knot, 1 sphere, 2 torus)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "spin", "label": "Spin speed", "min": 0, "max": 3, "step": 0.1, "value": 1}], "tour": [{"text": "Torus knot.", "action": "knot"}, {"text": "Low resolution.", "action": "low"}, {"text": "High resolution.", "action": "high"}, {"text": "A sphere.", "action": "ico"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

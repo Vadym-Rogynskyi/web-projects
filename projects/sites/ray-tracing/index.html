@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ray Tracing — Shoot a ray through every pixel and follow it into a scene of mirrors and shadows.</title>
+<meta name="description" content="Three glossy spheres on a checkerboard. A real ray tracer fills the screen pixel by pixel while yellow lines show sample rays bouncing toward the light and off mirrors.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ray Tracing — Shoot a ray through every pixel and follow it into a scene of mirrors and shadows.">
+<meta property="og:description" content="Three glossy spheres on a checkerboard. A real ray tracer fills the screen pixel by pixel while yellow lines show sample rays bouncing toward the light and off mirrors.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffe14a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffe14a;--accent2:#ff5a4a;--line:rgba(170,180,255,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ray Tracing</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Following light backwards</span>
+<h1>Ray Tracing</h1>
+<p class="tagline">Shoot a ray through every pixel and follow it into a scene of mirrors and shadows.</p>
+<p class="desc">Three glossy spheres on a checkerboard. A real ray tracer fills the screen pixel by pixel while yellow lines show sample rays bouncing toward the light and off mirrors.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Recursive ray tracer</span><span class="chip">Technology</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Three coloured spheres on a checkerboard with yellow ray lines and a glowing screen" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Three coloured spheres on a checkerboard</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Three coloured spheres on a checkerboard with yellow ray lines and a glowing screen"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Yellow lines: camera, shadow and reflection rays.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Shoot a ray through every pixel and follow it into a scene of mirrors and shadows.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real tracer</h3><p>Pixel by pixel.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Shadows</h3><p>Rays to the light.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Reflections</h3><p>Up to 6 bounces.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Progressive</h3><p>Watch it fill.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Rays of light</span><p class="big reveal" style="margin-top:18px">Turner Whitted <em>rendered reflections in 1980.</em></p></div>
+<div class="text reveal"><p>Ray tracing follows light paths in reverse, from the eye into the scene.</p><p>Whitted&#x27;s 1980 algorithm added recursive reflection and refraction rays, producing realistic images that took hours per frame.</p><p>Today GPUs have dedicated ray-tracing hardware and films use path tracing with thousands of rays per pixel.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1980</strong><span>Whitted ray tracing</span></div><div class="stat"><strong>6</strong><span>max bounces here</span></div><div class="stat"><strong>2018</strong><span>real-time RT GPUs</span></div><div class="stat"><strong>1000s</strong><span>rays/pixel in films</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Shoot</h3><p>A ray per pixel.</p></div><div class="step reveal"><h3>Hit</h3><p>Find the nearest sphere.</p></div><div class="step reveal"><h3>Light</h3><p>Shadow and reflection rays.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>One bounce removes reflections; six shows mirrors in mirrors.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Ray Tracing</a>
+<p style="margin-top:16px;max-width:40ch">Three glossy spheres on a checkerboard. A real ray tracer fills the screen pixel by pixel while yellow lines show sample rays bouncing toward the light and off mirrors.</p>
+<p class="note" style="margin-top:18px">Whitted-style ray tracing with hard shadows and mirror reflections, computed in your browser.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1145/358876.358882" rel="noopener">Whitted (1980), An improved illumination model</a></li><li><a href="https://en.wikipedia.org/wiki/Ray_tracing_(graphics)" rel="noopener">Wikipedia — Ray tracing (graphics)</a></li><li><a href="https://raytracing.github.io/" rel="noopener">Ray Tracing in One Weekend</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../rasterization/">← Rasterization</a><a class="chip" href="../photolithography/">Photolithography →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "ray-tracing", "controls": [{"id": "bounces", "label": "Bounces", "min": 1, "max": 6, "step": 1, "value": 3}, {"id": "res", "label": "Image width", "min": 48, "max": 192, "step": 8, "value": 96}, {"id": "speed", "label": "Rays per tick", "min": 100, "max": 3000, "step": 50, "value": 600}], "tour": [{"text": "Three bounces.", "action": "restart"}, {"text": "No reflections.", "action": "flat"}, {"text": "Mirror world.", "action": "mirror"}, {"text": "Sharper image.", "action": "sharp"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

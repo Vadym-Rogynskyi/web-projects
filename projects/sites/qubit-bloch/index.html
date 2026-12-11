@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubit — Quantum gates rotate a qubit around the Bloch sphere; measurement makes it choose.</title>
+<meta name="description" content="A golden arrow on the Bloch sphere is your qubit. Apply X, Y, Z, H, S and T gates and watch it rotate; measure once or a thousand times and see quantum probabilities appear.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qubit — Quantum gates rotate a qubit around the Bloch sphere; measurement makes it choose.">
+<meta property="og:description" content="A golden arrow on the Bloch sphere is your qubit. Apply X, Y, Z, H, S and T gates and watch it rotate; measure once or a thousand times and see quantum probabilities appear.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd23a;--accent2:#5a7aff;--line:rgba(200,160,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Qubit</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A bit on a sphere</span>
+<h1>Qubit</h1>
+<p class="tagline">Quantum gates rotate a qubit around the Bloch sphere; measurement makes it choose.</p>
+<p class="desc">A golden arrow on the Bloch sphere is your qubit. Apply X, Y, Z, H, S and T gates and watch it rotate; measure once or a thousand times and see quantum probabilities appear.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Bloch sphere</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Gold arrow: the qubit state. Bars: measurement results.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A translucent blue sphere with a golden arrow and a trail" loading="lazy"><figcaption class="chip">A translucent blue sphere</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Beyond 0 and 1</span><p class="big">Felix Bloch&#x27;s sphere <em>maps every qubit state.</em></p><div class="cols"><p>A classical bit is 0 or 1. A qubit can be α|0⟩ + β|1⟩, drawn as a point on a sphere.</p><p>Gates are rotations: Hadamard sends |0⟩ to the equator, an equal superposition.</p><p>Measurement gives 0 with probability |α|² and leaves the qubit in that state.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Quantum gates rotate a qubit around the Bloch sphere; measurement makes it choose.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>6 gates</h3><p>X Y Z H S T.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Superposition</h3><p>Any point on the sphere.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Measurement</h3><p>Born rule.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>1,000 shots</h3><p>Statistics.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>2</strong><span>basis states</span></div><div class="stat"><strong>|α|²</strong><span>P(0)</span></div><div class="stat"><strong>H</strong><span>creates superposition</span></div><div class="stat"><strong>1,000</strong><span>shots per click</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Prepare</h3><p>Start at |0⟩.</p></div><div class="step reveal"><h3>Rotate</h3><p>Apply gates.</p></div><div class="step reveal"><h3>Measure</h3><p>Collapse to 0 or 1.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>H then measure 1,000× gives about 50/50.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Qubit</a>
+<p style="margin-top:16px;max-width:40ch">A golden arrow on the Bloch sphere is your qubit. Apply X, Y, Z, H, S and T gates and watch it rotate; measure once or a thousand times and see quantum probabilities appear.</p>
+<p class="note" style="margin-top:18px">Exact single-qubit pure-state rotations; measurement samples Born-rule probabilities.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Bloch_sphere" rel="noopener">Wikipedia — Bloch sphere</a></li><li><a href="https://en.wikipedia.org/wiki/Quantum_logic_gate" rel="noopener">Wikipedia — Quantum logic gate</a></li><li><a href="https://learning.quantum.ibm.com/" rel="noopener">IBM Quantum Learning</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../moores-law/">← Moore&#x27;s Law</a><a class="chip" href="../hard-drive/">Hard Drive →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "qubit-bloch", "controls": [{"id": "theta", "label": "Polar angle \u03b8 (\u00b0)", "min": 0, "max": 180, "step": 1, "value": 60}, {"id": "phi", "label": "Azimuth \u03c6 (\u00b0)", "min": 0, "max": 360, "step": 1, "value": 30}], "tour": [{"text": "Start at zero.", "action": "reset"}, {"text": "Hadamard.", "action": "h"}, {"text": "Phase gate S.", "action": "s"}, {"text": "Measure a thousand times.", "action": "shots"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

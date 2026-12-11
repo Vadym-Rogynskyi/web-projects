@@ -1888,5 +1888,105 @@
   "kicker": "Six degrees of separation",
   "accent": "#ffc040",
   "accent2": "#8a9aff"
+ },
+ {
+  "slug": "logic-gates",
+  "name": "Logic Gates",
+  "tagline": "Twenty tiny switches add two numbers, and you can watch the carry ripple.",
+  "description": "A 4-bit adder built gate by gate on a glowing circuit board. Set two numbers and watch signals flow through XOR, AND and OR gates, with the carry rippling from bit to bit.",
+  "category": "Technology",
+  "kicker": "How computers add",
+  "accent": "#3aff9a",
+  "accent2": "#ffb020"
+ },
+ {
+  "slug": "cpu-pipeline",
+  "name": "CPU Pipeline",
+  "tagline": "How a processor works on five instructions at once, and what slows it down.",
+  "description": "Instructions glide through fetch, decode, execute, memory and write-back like cars on a production line. Add data hazards and branch mispredictions to see stalls and flushes, and compare cycles per instruction with and without pipelining.",
+  "category": "Technology",
+  "kicker": "An assembly line for instructions",
+  "accent": "#4ab0ff",
+  "accent2": "#ff6a9a"
+ },
+ {
+  "slug": "transistor",
+  "name": "Transistor",
+  "tagline": "How a MOSFET turns on: electrons gather under the gate and current flows.",
+  "description": "A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.",
+  "category": "Technology",
+  "kicker": "The switch inside everything",
+  "accent": "#d0a050",
+  "accent2": "#9ae8ff"
+ },
+ {
+  "slug": "cache-memory",
+  "name": "Cache Memory",
+  "tagline": "Small, fast caches hide slow memory, if your program has good habits.",
+  "description": "A tower of memory levels from L1 to RAM. A real LRU cache simulator runs your access pattern: loops and hot data stay in fast caches, random access falls all the way to RAM.",
+  "category": "Technology",
+  "kicker": "Why fast chips wait",
+  "accent": "#5affb0",
+  "accent2": "#ff7a5a"
+ },
+ {
+  "slug": "rasterization",
+  "name": "Rasterization",
+  "tagline": "How a graphics card turns 3D triangles into the pixels on your screen.",
+  "description": "A spinning wireframe model and a wall of chunky 3D pixels. A real software rasterizer projects each triangle, tests which pixels it covers and keeps the nearest with a depth buffer.",
+  "category": "Technology",
+  "kicker": "Triangles to pixels",
+  "accent": "#7fd0ff",
+  "accent2": "#ff5fa8"
+ },
+ {
+  "slug": "ray-tracing",
+  "name": "Ray Tracing",
+  "tagline": "Shoot a ray through every pixel and follow it into a scene of mirrors and shadows.",
+  "description": "Three glossy spheres on a checkerboard. A real ray tracer fills the screen pixel by pixel while yellow lines show sample rays bouncing toward the light and off mirrors.",
+  "category": "Technology",
+  "kicker": "Following light backwards",
+  "accent": "#ffe14a",
+  "accent2": "#ff5a4a"
+ },
+ {
+  "slug": "photolithography",
+  "name": "Photolithography",
+  "tagline": "How factories draw billions of transistors with ultraviolet light.",
+  "description": "A wafer spins while one die is built up layer by layer: coat, expose through a mask, develop, etch. Switch light sources from mercury lamps to EUV and watch the smallest printable feature shrink.",
+  "category": "Technology",
+  "kicker": "Printing chips with light",
+  "accent": "#8a5aff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "moores-law",
+  "name": "Moore's Law",
+  "tagline": "From 2,300 transistors to 208 billion on a chip.",
+  "description": "Glowing towers for fourteen landmark chips, 1971 to 2024, on a log scale. A gold line fits the real data; set your own doubling time and compare with Gordon Moore's prediction.",
+  "category": "Technology",
+  "kicker": "Fifty years of doubling",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a8a"
+ },
+ {
+  "slug": "qubit-bloch",
+  "name": "Qubit",
+  "tagline": "Quantum gates rotate a qubit around the Bloch sphere; measurement makes it choose.",
+  "description": "A golden arrow on the Bloch sphere is your qubit. Apply X, Y, Z, H, S and T gates and watch it rotate; measure once or a thousand times and see quantum probabilities appear.",
+  "category": "Technology",
+  "kicker": "A bit on a sphere",
+  "accent": "#ffd23a",
+  "accent2": "#5a7aff"
+ },
+ {
+  "slug": "hard-drive",
+  "name": "Hard Drive",
+  "tagline": "Why mechanical drives wait, and why SSDs feel instant.",
+  "description": "A mirror-like platter spins while the read/write arm swings to each requested track and waits for the data to rotate underneath. Compare laptop, desktop and server drives with an SSD.",
+  "category": "Technology",
+  "kicker": "Spinning platters, seeking heads",
+  "accent": "#ffd23a",
+  "accent2": "#ff3a6a"
  }
 ]

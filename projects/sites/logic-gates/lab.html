@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Gates — Lab</title>
+<meta name="description" content="The interactive lab for Logic Gates: A 4-bit adder built gate by gate on a glowing circuit board. Set two numbers and watch signals flow through XOR, AND and OR gates, with the carry rippling from bit to bit.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logic Gates — Lab">
+<meta property="og:description" content="The interactive lab for Logic Gates: A 4-bit adder built gate by gate on a glowing circuit board. Set two numbers and watch signals flow through XOR, AND and OR gates, with the carry rippling from bit to bit.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%233aff9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#3aff9a;--accent2:#ffb020;--line:rgba(255,255,255,.12);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Logic Gates</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A green circuit board with glowing gate blocks and lit wires — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Ripple-carry adder</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Logic Gates</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-a">Number A<output for="c-a"></output></label><input type="range" id="c-a" min="0" max="15" step="1" value="11"></div><div class="ctl"><label for="c-b">Number B<output for="c-b"></output></label><input type="range" id="c-b" min="0" max="15" step="1" value="6"></div><div class="ctl"><label for="c-delay">Gate delay (s, slowed)<output for="c-delay"></output></label><input type="range" id="c-delay" min="0.05" max="1" step="0.05" value="0.35"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="random">Random</button><button class="btn btn-ghost" data-action="ripple">15 + 1 (long ripple)</button><button class="btn btn-ghost" data-action="max">15 + 15</button><button class="btn btn-ghost" data-action="zero">0 + 0</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">15 + 1 makes the carry ripple through every bit.</p>
+<p class="note">Gate logic is exact; the propagation delay is a slowed-down illustration (real gates switch in picoseconds).</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "logic-gates", "controls": [{"id": "a", "label": "Number A", "min": 0, "max": 15, "step": 1, "value": 11}, {"id": "b", "label": "Number B", "min": 0, "max": 15, "step": 1, "value": 6}, {"id": "delay", "label": "Gate delay (s, slowed)", "min": 0.05, "max": 1, "step": 0.05, "value": 0.35}], "tour": [{"text": "11 + 6.", "set": {"a": 11, "b": 6}}, {"text": "Longest ripple.", "action": "ripple"}, {"text": "Fifteen plus fifteen.", "action": "max"}, {"text": "Random numbers.", "action": "random"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

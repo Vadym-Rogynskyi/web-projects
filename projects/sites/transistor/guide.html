@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transistor — Guide</title>
+<meta name="description" content="How a MOSFET turns on: electrons gather under the gate and current flows.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transistor — Guide">
+<meta property="og:description" content="How a MOSFET turns on: electrons gather under the gate and current flows.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d0a050'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#d0a050;--accent2:#9ae8ff;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Transistor</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Transistor</h1><p>How a MOSFET turns on: electrons gather under the gate and current flows.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A cutaway transistor with a gold gate and blue regions and cyan electrons" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Structure</a><a href="#s1">Square law</a><a href="#s2">Switching</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Structure</h2><p>Source and drain are n-type; the substrate p-type; the gate is separated by oxide.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Square law</h2><p>In saturation I_D ∝ (V_G − V_th)²/2.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Switching</h2><p>Digital chips use transistors as on/off switches.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>MOSFET</dt><dd>Metal–oxide–semiconductor field-effect transistor.</dd></div><div class="surface"><dt>Threshold voltage</dt><dd>Gate voltage that forms a channel.</dd></div><div class="surface"><dt>Channel</dt><dd>Conducting layer under the gate.</dd></div><div class="surface"><dt>CMOS</dt><dd>Paired n- and p-type transistors.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do chips get hot?</summary><p>Leakage and switching currents.</p></details><details><summary>Are modern transistors flat?</summary><p>No, FinFET and gate-all-around wrap the channel.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/MOSFET" rel="noopener">Wikipedia — MOSFET</a></li><li><a href="https://en.wikipedia.org/wiki/History_of_the_transistor" rel="noopener">Wikipedia — History of the transistor</a></li><li><a href="https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/" rel="noopener">Computer History Museum — 1960 MOS transistor</a></li></ul><p class="note">Current follows the long-channel square-law model in relative units; electron motion is illustrative.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Transistor</a>
+<p style="margin-top:16px;max-width:40ch">A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.</p>
+<p class="note" style="margin-top:18px">Current follows the long-channel square-law model in relative units; electron motion is illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/MOSFET" rel="noopener">Wikipedia — MOSFET</a></li><li><a href="https://en.wikipedia.org/wiki/History_of_the_transistor" rel="noopener">Wikipedia — History of the transistor</a></li><li><a href="https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/" rel="noopener">Computer History Museum — 1960 MOS transistor</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cpu-pipeline/">← CPU Pipeline</a><a class="chip" href="../cache-memory/">Cache Memory →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "transistor", "controls": [{"id": "vg", "label": "Gate voltage (V)", "min": 0, "max": 2, "step": 0.01, "value": 1.2}, {"id": "vd", "label": "Drain voltage (V)", "min": 0.05, "max": 2, "step": 0.01, "value": 1}, {"id": "vth", "label": "Threshold voltage (V)", "min": 0.2, "max": 1, "step": 0.01, "value": 0.5}], "tour": [{"text": "Off.", "action": "off"}, {"text": "Near threshold.", "action": "edge"}, {"text": "Fully on.", "action": "on"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

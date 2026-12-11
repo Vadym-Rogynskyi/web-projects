@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transistor — Lab</title>
+<meta name="description" content="The interactive lab for Transistor: A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transistor — Lab">
+<meta property="og:description" content="The interactive lab for Transistor: A 3D cross-section of a MOSFET with drifting electrons. Raise the gate voltage past threshold and a channel forms between source and drain; the live curve plots drain current with the square-law model.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d0a050'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#d0a050;--accent2:#9ae8ff;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Transistor</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A cutaway transistor with a gold gate and blue regions and cyan electrons — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>MOSFET cross-section</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Transistor</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-vg">Gate voltage (V)<output for="c-vg"></output></label><input type="range" id="c-vg" min="0" max="2" step="0.01" value="1.2"></div><div class="ctl"><label for="c-vd">Drain voltage (V)<output for="c-vd"></output></label><input type="range" id="c-vd" min="0.05" max="2" step="0.01" value="1"></div><div class="ctl"><label for="c-vth">Threshold voltage (V)<output for="c-vth"></output></label><input type="range" id="c-vth" min="0.2" max="1" step="0.01" value="0.5"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="off">Off</button><button class="btn btn-ghost" data-action="edge">At threshold</button><button class="btn btn-ghost" data-action="on">Fully on</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Raise the gate voltage slowly and watch the channel appear.</p>
+<p class="note">Current follows the long-channel square-law model in relative units; electron motion is illustrative.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "transistor", "controls": [{"id": "vg", "label": "Gate voltage (V)", "min": 0, "max": 2, "step": 0.01, "value": 1.2}, {"id": "vd", "label": "Drain voltage (V)", "min": 0.05, "max": 2, "step": 0.01, "value": 1}, {"id": "vth", "label": "Threshold voltage (V)", "min": 0.2, "max": 1, "step": 0.01, "value": 0.5}], "tour": [{"text": "Off.", "action": "off"}, {"text": "Near threshold.", "action": "edge"}, {"text": "Fully on.", "action": "on"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
