@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Model — Lab</title>
+<meta name="description" content="The interactive lab for Diffusion Model: Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diffusion Model — Lab">
+<meta property="og:description" content="The interactive lab for Diffusion Model: Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff7aff;--accent2:#6a5aaa;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Diffusion Model</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A cloud of glowing points forming a spiral above faint ghost points — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Reverse diffusion</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Diffusion Model</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-shape">Shape (0–3)<output for="c-shape"></output></label><input type="range" id="c-shape" min="0" max="3" step="1" value="0"></div><div class="ctl"><label for="c-steps">Denoising steps<output for="c-steps"></output></label><input type="range" id="c-steps" min="10" max="150" step="1" value="60"></div><div class="ctl"><label for="c-stoch">Stochasticity<output for="c-stoch"></output></label><input type="range" id="c-stoch" min="0" max="1" step="0.05" value="0.3"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="again">Generate again</button><button class="btn btn-ghost" data-action="next">Next shape</button><button class="btn btn-ghost" data-action="det">Deterministic</button><button class="btn btn-ghost" data-action="noisy">Very stochastic</button><button class="btn btn-ghost" data-action="instant">Finish now</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Fewer steps make blurrier shapes.</p>
+<p class="note">Uses the exact score of a smoothed dataset instead of a trained neural network, so this shows the ideal sampler; 2D points stand in for image pixels.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "diffusion-model", "controls": [{"id": "shape", "label": "Shape (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "steps", "label": "Denoising steps", "min": 10, "max": 150, "step": 1, "value": 60}, {"id": "stoch", "label": "Stochasticity", "min": 0, "max": 1, "step": 0.05, "value": 0.3}], "tour": [{"text": "Generate a spiral.", "set": {"shape": 0}, "action": "again"}, {"text": "A heart.", "action": "next"}, {"text": "Deterministic sampling.", "action": "det"}, {"text": "Finish instantly.", "action": "instant"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

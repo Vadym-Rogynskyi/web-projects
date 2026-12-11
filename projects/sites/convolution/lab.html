@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution — Lab</title>
+<meta name="description" content="The interactive lab for Convolution: An image becomes a field of blocks; a kernel cube scans it and writes a feature map on the right. Switch between edge detectors, blur, sharpen and emboss to see what each picks out.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convolution — Lab">
+<meta property="og:description" content="The interactive lab for Convolution: An image becomes a field of blocks; a kernel cube scans it and writes a feature map on the right. Switch between edge detectors, blur, sharpen and emboss to see what each picks out.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#4ab0ff;--line:rgba(170,180,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Convolution</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Two fields of blocks with a gold window and a floating 3×3 kernel — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Image convolution</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Convolution</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-kernel">Kernel (0–5)<output for="c-kernel"></output></label><input type="range" id="c-kernel" min="0" max="5" step="1" value="0"></div><div class="ctl"><label for="c-speed">Pixels per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="5" max="600" step="5" value="60"></div><div class="ctl"><label for="c-relu">ReLU (0/1)<output for="c-relu"></output></label><input type="range" id="c-relu" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="vedge">Vertical edges</button><button class="btn btn-ghost" data-action="hedge">Horizontal edges</button><button class="btn btn-ghost" data-action="blur">Blur</button><button class="btn btn-ghost" data-action="sharpen">Sharpen</button><button class="btn btn-ghost" data-action="emboss">Emboss</button><button class="btn btn-ghost" data-action="outline">Outline</button><button class="btn btn-ghost" data-action="instant">Finish</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Edge kernels sum to zero, so flat areas vanish.</p>
+<p class="note">Real 3×3 convolutions with standard kernels (Sobel, Gaussian blur, sharpen) on a 28×28 image, with optional ReLU.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "convolution", "controls": [{"id": "kernel", "label": "Kernel (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 0}, {"id": "speed", "label": "Pixels per second", "min": 5, "max": 600, "step": 5, "value": 60}, {"id": "relu", "label": "ReLU (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Vertical edges.", "action": "vedge"}, {"text": "Horizontal edges.", "action": "hedge"}, {"text": "Blur.", "action": "blur"}, {"text": "Outline.", "action": "outline"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Tree — Watch a tree split the space with yes/no questions.</title>
+<meta name="description" content="Coloured points sit on a floor of predicted regions. Increase the depth and new walls slice the space into purer boxes; watch training accuracy climb while test accuracy peaks and then falls.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decision Tree — Watch a tree split the space with yes/no questions.">
+<meta property="og:description" content="Coloured points sit on a floor of predicted regions. Increase the depth and new walls slice the space into purer boxes; watch training accuracy climb while test accuracy peaks and then falls.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd23a;--accent2:#4ab0ff;--line:rgba(170,190,215,.15);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Decision Tree</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Twenty questions for data</span>
+<h1>Decision Tree</h1>
+<p class="tagline">Watch a tree split the space with yes/no questions.</p>
+<p class="desc">Coloured points sit on a floor of predicted regions. Increase the depth and new walls slice the space into purer boxes; watch training accuracy climb while test accuracy peaks and then falls.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>CART classifier</span><span class="chip">Data &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A floor of red and blue tiles with translucent coloured walls and dots" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A floor of red and blue tiles</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A floor of red and blue tiles with translucent coloured walls and dots"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Walls: split questions. Tile colour: prediction.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Watch a tree split the space with yes/no questions.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Gini</h3><p>Purity measure.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Depth</h3><p>1 to 12.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Overfitting</h3><p>Test vs train.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>3 datasets</h3><p>Circle, XOR, wave.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Questions all the way down</span><p class="big reveal" style="margin-top:18px">Trees <em>are still a data scientist&#x27;s favourite.</em></p></div>
+<div class="text reveal"><p>Breiman and colleagues published CART in 1984. Each split picks the feature and threshold that make the children purest.</p><p>Shallow trees underfit; very deep trees memorise noise.</p><p>Forests of trees (random forests, gradient boosting) win many real-world prediction contests.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1984</strong><span>CART</span></div><div class="stat"><strong>2</strong><span>features here</span></div><div class="stat"><strong>12</strong><span>max depth</span></div><div class="stat"><strong>300</strong><span>training points</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Search</h3><p>Try every split.</p></div><div class="step reveal"><h3>Choose</h3><p>Lowest Gini.</p></div><div class="step reveal"><h3>Recurse</h3><p>Split each side again.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Past depth ~6 the test accuracy drops: overfitting.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Decision Tree</a>
+<p style="margin-top:16px;max-width:40ch">Coloured points sit on a floor of predicted regions. Increase the depth and new walls slice the space into purer boxes; watch training accuracy climb while test accuracy peaks and then falls.</p>
+<p class="note" style="margin-top:18px">A real CART tree using Gini impurity on 300 noisy training points, evaluated on 300 fresh test points.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1201/9781315139470" rel="noopener">Breiman et al. (1984), Classification and Regression Trees</a></li><li><a href="https://en.wikipedia.org/wiki/Decision_tree_learning" rel="noopener">Wikipedia — Decision tree learning</a></li><li><a href="https://scikit-learn.org/stable/modules/tree.html" rel="noopener">scikit-learn — Decision trees</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../q-learning/">← Q-Learning</a><a class="chip" href="../convolution/">Convolution →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "decision-tree", "controls": [{"id": "depth", "label": "Max depth", "min": 1, "max": 12, "step": 1, "value": 3}, {"id": "noise", "label": "Label noise", "min": 0, "max": 0.4, "step": 0.01, "value": 0.12}, {"id": "data", "label": "Dataset (0 circle, 1 XOR, 2 wave)", "min": 0, "max": 2, "step": 1, "value": 0}], "tour": [{"text": "Depth 3.", "set": {"depth": 3}}, {"text": "Very deep.", "action": "deep"}, {"text": "XOR data.", "action": "xor"}, {"text": "A single split.", "action": "shallow"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

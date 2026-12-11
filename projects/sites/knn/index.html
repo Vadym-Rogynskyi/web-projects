@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k-Nearest Neighbours — Classify by majority vote of the closest examples.</title>
+<meta name="description" content="Three colour classes of points cover a floor painted with the k-NN decision for every spot. A probe roams the space, drawing lines to its k nearest neighbours and taking their vote.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="k-Nearest Neighbours — Classify by majority vote of the closest examples.">
+<meta property="og:description" content="Three colour classes of points cover a floor painted with the k-NN decision for every spot. A probe roams the space, drawing lines to its k nearest neighbours and taking their vote.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#ff5a7a;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>k-Nearest Neighbours</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Ask the neighbours</span>
+<h1>k-Nearest Neighbours</h1>
+<p class="tagline">Classify by majority vote of the closest examples.</p>
+<p class="desc">Three colour classes of points cover a floor painted with the k-NN decision for every spot. A probe roams the space, drawing lines to its k nearest neighbours and taking their vote.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Instance-based learning</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Lines join the probe to its k nearest neighbours.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A coloured floor with red, blue and green points and a white probe" loading="lazy"><figcaption class="chip">A coloured floor</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Lazy learning</span><p class="big">k-NN <em>needs no training at all.</em></p><div class="cols"><p>Fix and Hodges described nearest-neighbour classification in 1951.</p><p>It stores the data and only computes when asked, so prediction can be slow on large data.</p><p>Small k fits noise; larger k smooths the boundary but can blur small classes.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Classify by majority vote of the closest examples.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Majority vote</h3><p>Simple rule.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>k</h3><p>1 to 25.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Boundaries</h3><p>Smooth or jagged.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Probe</h3><p>Live vote.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1951</strong><span>Fix &amp; Hodges</span></div><div class="stat"><strong>k</strong><span>neighbours</span></div><div class="stat"><strong>3</strong><span>classes</span></div><div class="stat"><strong>2,500</strong><span>floor cells</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Measure</h3><p>Distance to every point.</p></div><div class="step reveal"><h3>Pick</h3><p>The k closest.</p></div><div class="step reveal"><h3>Vote</h3><p>Majority wins.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>k = 1 makes islands around every stray point.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>k-Nearest Neighbours</a>
+<p style="margin-top:16px;max-width:40ch">Three colour classes of points cover a floor painted with the k-NN decision for every spot. A probe roams the space, drawing lines to its k nearest neighbours and taking their vote.</p>
+<p class="note" style="margin-top:18px">Real k-NN with Euclidean distance; the floor is evaluated on a 50×50 grid.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm" rel="noopener">Wikipedia — k-nearest neighbors algorithm</a></li><li><a href="https://doi.org/10.1109/TIT.1967.1053964" rel="noopener">Cover &amp; Hart (1967), Nearest neighbor pattern classification</a></li><li><a href="https://scikit-learn.org/stable/modules/neighbors.html" rel="noopener">scikit-learn — Nearest neighbors</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../convolution/">← Convolution</a><a class="chip" href="../svm/">Support Vector Machine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "knn", "controls": [{"id": "k", "label": "k", "min": 1, "max": 25, "step": 1, "value": 5}, {"id": "spread", "label": "Class spread", "min": 0.5, "max": 3.5, "step": 0.1, "value": 1.6}, {"id": "n", "label": "Points per class", "min": 10, "max": 120, "step": 5, "value": 60}], "tour": [{"text": "k = 5.", "set": {"k": 5}}, {"text": "k = 1.", "action": "k1"}, {"text": "k = 15.", "action": "k15"}, {"text": "Overlapping classes.", "action": "mixed"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

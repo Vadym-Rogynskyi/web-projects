@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Learning — Lab</title>
+<meta name="description" content="The interactive lab for Q-Learning: A small agent explores a grid with walls, pits and a golden goal. With each step it updates its Q-table; towers rise where it expects reward and arrows show the policy it has learned.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Q-Learning — Lab">
+<meta property="og:description" content="The interactive lab for Q-Learning: A small agent explores a grid with walls, pits and a golden goal. With each step it updates its Q-table; towers rise where it expects reward and arrows show the policy it has learned.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234affe0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#4affe0;--accent2:#ffd23a;--line:rgba(255,255,255,.12);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Q-Learning</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A grid of blue towers rising toward a gold square with white arrows — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Tabular reinforcement learning</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Q-Learning</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-eps">Exploration ε<output for="c-eps"></output></label><input type="range" id="c-eps" min="0" max="1" step="0.01" value="0.2"></div><div class="ctl"><label for="c-alpha">Learning rate α<output for="c-alpha"></output></label><input type="range" id="c-alpha" min="0.05" max="1" step="0.05" value="0.5"></div><div class="ctl"><label for="c-gamma">Discount γ<output for="c-gamma"></output></label><input type="range" id="c-gamma" min="0.5" max="0.99" step="0.01" value="0.95"></div><div class="ctl"><label for="c-speed">Steps per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="3000" step="1" value="60"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="turbo">Turbo</button><button class="btn btn-ghost" data-action="watch">Watch slowly</button><button class="btn btn-ghost" data-action="explore">More exploring</button><button class="btn btn-ghost" data-action="exploit">Less exploring</button><button class="btn btn-ghost" data-action="reset">Forget everything</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Turbo for a few seconds, then watch it take the short route.</p>
+<p class="note">Real Q-learning with ε-greedy exploration on a 10×10 grid; rewards: +10 goal, −10 pit, −0.1 per step.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "q-learning", "controls": [{"id": "eps", "label": "Exploration \u03b5", "min": 0, "max": 1, "step": 0.01, "value": 0.2}, {"id": "alpha", "label": "Learning rate \u03b1", "min": 0.05, "max": 1, "step": 0.05, "value": 0.5}, {"id": "gamma", "label": "Discount \u03b3", "min": 0.5, "max": 0.99, "step": 0.01, "value": 0.95}, {"id": "speed", "label": "Steps per second", "min": 1, "max": 3000, "step": 1, "value": 60}], "tour": [{"text": "Start learning.", "set": {"speed": 60}, "action": "reset"}, {"text": "Turbo training.", "action": "turbo"}, {"text": "Watch the policy.", "action": "watch"}, {"text": "Exploit.", "action": "exploit"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

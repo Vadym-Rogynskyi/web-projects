@@ -1,0 +1,28 @@
+// Convolution — the operation inside every image-recognition network. A small 3×3 kernel slides over the image;
+// at each spot it multiplies and sums the pixels under it. Edge kernels light up outlines, blur softens, sharpen
+// boosts detail. The output wall is computed for real from the input image.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+import { label } from '../kit/chart.js';
+const K = [['Edge (vertical)', [-1, 0, 1, -2, 0, 2, -1, 0, 1]], ['Edge (horizontal)', [-1, -2, -1, 0, 0, 0, 1, 2, 1]], ['Blur', [1, 2, 1, 2, 4, 2, 1, 2, 1].map((v) => v / 16)], ['Sharpen', [0, -1, 0, -1, 5, -1, 0, -1, 0]], ['Emboss', [-2, -1, 0, -1, 1, 1, 0, 1, 2]], ['Outline', [-1, -1, -1, -1, 8, -1, -1, -1, -1]]];
+export async function create(canvas, { params, mode }) {
+  const P = { kernel: 0, speed: 60, relu: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x07070c, cam: { radius: 34, posterRadius: 28, phi: 1.0, theta: 0.0, target: [0, 0, 0], auto: 0.006 }, hemi: [0xffffff, 0x202030, 1.1], sun: [0xffffff, 1.3, 10, 20, 10] });
+  const { scene } = st; const N = 28, S = 0.42;
+  const img = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = x - 13.5, dy = y - 13.5; let v = 0; if (Math.abs(Math.hypot(dx, dy) - 8) < 1.6) v = 1; if (Math.abs(dx - dy * 0.1) < 1.3 && Math.abs(dy) < 6) v = 1; if (x > 3 && x < 9 && y > 20 && y < 25) v = 0.6; img[y * N + x] = v; }
+  const mk = (ox) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(S * 0.92, 1, S * 0.92).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ roughness: 0.5 }), N * N); m.position.x = ox; m.frustumCulled = false; scene.add(m); return m; };
+  const inM = mk(-7.5), outM = mk(7.5); const l1 = label('Input image', { size: 0.7, color: '#e8ecff' }), l2 = label('Feature map', { size: 0.7, color: '#e8ecff' }); l1.position.set(-7.5, 0.2, 7); l2.position.set(7.5, 0.2, 7); scene.add(l1, l2);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(S * 3, 0.1, S * 3), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.45 })); scene.add(win);
+  const kg = new THREE.Group(); kg.position.set(0, 4, 0); scene.add(kg); const kc = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: 0xffffff })); m.position.set((i % 3 - 1) * 0.95, 0, (Math.floor(i / 3) - 1) * 0.95); kg.add(m); const l = label('', { size: 0.32, color: '#000' }); l.position.copy(m.position).add(new THREE.Vector3(0, 0.55, 0)); kg.add(l); kc.push([m, l]); }
+  const beam = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd23a })); beam.frustumCulled = false; scene.add(beam);
+  let out = new Float32Array(N * N), pos = 0; const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  const conv = (x, y) => { const k = K[Math.round(P.kernel)][1]; let s = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const xx = Math.min(N - 1, Math.max(0, x + i)), yy = Math.min(N - 1, Math.max(0, y + j)); s += img[yy * N + xx] * k[(j + 1) * 3 + i + 1]; } return P.relu > 0.5 ? Math.max(0, s) : s; };
+  function drawIn() { for (let i = 0; i < N * N; i++) { const x = i % N, y = Math.floor(i / N); m4.makeScale(1, 0.1 + img[i] * 1.2, 1); m4.setPosition((x - N / 2 + 0.5) * S, 0, (y - N / 2 + 0.5) * S); inM.setMatrixAt(i, m4); col.setHSL(0.6, 0.6, 0.15 + img[i] * 0.6); inM.setColorAt(i, col); } inM.instanceMatrix.needsUpdate = true; inM.instanceColor.needsUpdate = true; }
+  function drawOut(upto) { for (let i = 0; i < N * N; i++) { const x = i % N, y = Math.floor(i / N); const v = i < upto ? out[i] : 0; m4.makeScale(1, 0.05 + Math.min(3, Math.abs(v)) * 0.8, 1); m4.setPosition((x - N / 2 + 0.5) * S, 0, (y - N / 2 + 0.5) * S); outM.setMatrixAt(i, m4); col.setHSL(v >= 0 ? 0.1 : 0.55, 0.9, i < upto ? 0.2 + Math.min(0.5, Math.abs(v) * 0.25) : 0.08); outM.setColorAt(i, col); } outM.instanceMatrix.needsUpdate = true; outM.instanceColor.needsUpdate = true; }
+  function kernelVis() { const k = K[Math.round(P.kernel)][1]; kc.forEach(([m, l], i) => { const v = k[i]; m.material.color.setHSL(v >= 0 ? 0.12 : 0.58, 0.9, 0.35 + Math.min(0.4, Math.abs(v) * 0.08)); m.scale.y = 0.3 + Math.min(2, Math.abs(v)) * 0.5; l.set(fmt(v, Math.abs(v) < 1 && v !== 0 ? 2 : 0)); }); }
+  function recompute() { for (let i = 0; i < N * N; i++) out[i] = conv(i % N, Math.floor(i / N)); kernelVis(); pos = 0; }
+  drawIn(); recompute(); if (mode === 'poster') pos = N * N; drawOut(pos); let acc = 0;
+  return sim({ st, P, set() { recompute(); },
+    step(dt) { if (mode === 'poster') return; acc += dt * P.speed; while (acc > 1) { acc--; pos++; if (pos > N * N + 60) { P.kernel = (Math.round(P.kernel) + 1) % K.length; recompute(); } } const p = Math.min(N * N - 1, pos); const x = p % N, y = Math.floor(p / N); win.position.set(-7.5 + (x - N / 2 + 0.5) * S, 1.5, (y - N / 2 + 0.5) * S); kg.position.set(-7.5 + (x - N / 2 + 0.5) * S, 4.5, (y - N / 2 + 0.5) * S); beam.geometry.dispose(); beam.geometry = new THREE.BufferGeometry().setFromPoints([win.position.clone(), new THREE.Vector3(7.5 + (x - N / 2 + 0.5) * S, 1.5, (y - N / 2 + 0.5) * S)]); drawOut(pos); },
+    action(a) { const m = { vedge: 0, hedge: 1, blur: 2, sharpen: 3, emboss: 4, outline: 5 }[a]; if (m !== undefined) { P.kernel = m; recompute(); } if (a === 'instant') pos = N * N; },
+    readouts: () => [['Kernel', K[Math.round(P.kernel)][0]], ['Kernel sum', fmt(K[Math.round(P.kernel)][1].reduce((a, b) => a + b), 2)], ['Position', Math.min(N * N, pos) + ' / ' + N * N], ['Multiply-adds per output', '9'], ['ReLU after', P.relu > 0.5 ? 'yes (negatives → 0)' : 'no']] });
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Learning — Guide</title>
+<meta name="description" content="An agent learns a maze from rewards alone.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Q-Learning — Guide">
+<meta property="og:description" content="An agent learns a maze from rewards alone.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234affe0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#4affe0;--accent2:#ffd23a;--line:rgba(255,255,255,.12);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Q-Learning</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Q-Learning</h1><p>An agent learns a maze from rewards alone.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A grid of blue towers rising toward a gold square with white arrows" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Bellman update</a><a href="#s1">Exploration</a><a href="#s2">Convergence</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Bellman update</h2><p>Q(s,a) ← Q(s,a) + α[r + γ maxₐ′ Q(s′,a′) − Q(s,a)].</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Exploration</h2><p>ε-greedy: random action with probability ε.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Convergence</h2><p>With enough exploration, Q converges to optimal values.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Agent</dt><dd>The learner.</dd></div><div class="surface"><dt>State</dt><dd>Where it is.</dd></div><div class="surface"><dt>Reward</dt><dd>Feedback signal.</dd></div><div class="surface"><dt>Policy</dt><dd>Rule for choosing actions.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is this how ChatGPT learns?</summary><p>RLHF uses related ideas with neural networks.</p></details><details><summary>Why negative step reward?</summary><p>To prefer short paths.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1007/BF00992698" rel="noopener">Watkins &amp; Dayan (1992), Q-learning</a></li><li><a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener">Sutton &amp; Barto, Reinforcement Learning: An Introduction</a></li><li><a href="https://en.wikipedia.org/wiki/Q-learning" rel="noopener">Wikipedia — Q-learning</a></li></ul><p class="note">Real Q-learning with ε-greedy exploration on a 10×10 grid; rewards: +10 goal, −10 pit, −0.1 per step.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Q-Learning</a>
+<p style="margin-top:16px;max-width:40ch">A small agent explores a grid with walls, pits and a golden goal. With each step it updates its Q-table; towers rise where it expects reward and arrows show the policy it has learned.</p>
+<p class="note" style="margin-top:18px">Real Q-learning with ε-greedy exploration on a 10×10 grid; rewards: +10 goal, −10 pit, −0.1 per step.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1007/BF00992698" rel="noopener">Watkins &amp; Dayan (1992), Q-learning</a></li><li><a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener">Sutton &amp; Barto, Reinforcement Learning: An Introduction</a></li><li><a href="https://en.wikipedia.org/wiki/Q-learning" rel="noopener">Wikipedia — Q-learning</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../diffusion-model/">← Diffusion Model</a><a class="chip" href="../decision-tree/">Decision Tree →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "q-learning", "controls": [{"id": "eps", "label": "Exploration \u03b5", "min": 0, "max": 1, "step": 0.01, "value": 0.2}, {"id": "alpha", "label": "Learning rate \u03b1", "min": 0.05, "max": 1, "step": 0.05, "value": 0.5}, {"id": "gamma", "label": "Discount \u03b3", "min": 0.5, "max": 0.99, "step": 0.01, "value": 0.95}, {"id": "speed", "label": "Steps per second", "min": 1, "max": 3000, "step": 1, "value": 60}], "tour": [{"text": "Start learning.", "set": {"speed": 60}, "action": "reset"}, {"text": "Turbo training.", "action": "turbo"}, {"text": "Watch the policy.", "action": "watch"}, {"text": "Exploit.", "action": "exploit"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

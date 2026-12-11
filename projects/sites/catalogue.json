@@ -2188,5 +2188,105 @@
   "kicker": "Finding truth in noisy data",
   "accent": "#5affb0",
   "accent2": "#ff4a6a"
+ },
+ {
+  "slug": "attention",
+  "name": "Attention",
+  "tagline": "Pick a word and see where a transformer's attention flows.",
+  "description": "Words sit on an arc; glowing threads show how strongly the chosen word attends to every other word, using the real softmax(q\u00b7k/\u221ad) formula. Try the classic puzzle: who does \"it\" refer to?",
+  "category": "Data & AI",
+  "kicker": "How transformers read",
+  "accent": "#ffd23a",
+  "accent2": "#3a6aff"
+ },
+ {
+  "slug": "word-embeddings",
+  "name": "Word Embeddings",
+  "tagline": "king \u2212 man + woman \u2248 queen, computed in 3D.",
+  "description": "Words float in a 3D space where similar meanings cluster and relationships become arrows. Watch vector arithmetic solve analogies like Paris \u2212 France + Japan.",
+  "category": "Data & AI",
+  "kicker": "Meaning as geometry",
+  "accent": "#ffd23a",
+  "accent2": "#ff6a8a"
+ },
+ {
+  "slug": "diffusion-model",
+  "name": "Diffusion Model",
+  "tagline": "How image generators turn random static into pictures.",
+  "description": "Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.",
+  "category": "Data & AI",
+  "kicker": "Art from noise",
+  "accent": "#ff7aff",
+  "accent2": "#6a5aaa"
+ },
+ {
+  "slug": "q-learning",
+  "name": "Q-Learning",
+  "tagline": "An agent learns a maze from rewards alone.",
+  "description": "A small agent explores a grid with walls, pits and a golden goal. With each step it updates its Q-table; towers rise where it expects reward and arrows show the policy it has learned.",
+  "category": "Data & AI",
+  "kicker": "Learning by trial and error",
+  "accent": "#4affe0",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "decision-tree",
+  "name": "Decision Tree",
+  "tagline": "Watch a tree split the space with yes/no questions.",
+  "description": "Coloured points sit on a floor of predicted regions. Increase the depth and new walls slice the space into purer boxes; watch training accuracy climb while test accuracy peaks and then falls.",
+  "category": "Data & AI",
+  "kicker": "Twenty questions for data",
+  "accent": "#ffd23a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "convolution",
+  "name": "Convolution",
+  "tagline": "A 3\u00d73 kernel slides across an image and finds features.",
+  "description": "An image becomes a field of blocks; a kernel cube scans it and writes a feature map on the right. Switch between edge detectors, blur, sharpen and emboss to see what each picks out.",
+  "category": "Data & AI",
+  "kicker": "How AI sees edges",
+  "accent": "#ffd23a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "knn",
+  "name": "k-Nearest Neighbours",
+  "tagline": "Classify by majority vote of the closest examples.",
+  "description": "Three colour classes of points cover a floor painted with the k-NN decision for every spot. A probe roams the space, drawing lines to its k nearest neighbours and taking their vote.",
+  "category": "Data & AI",
+  "kicker": "Ask the neighbours",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "svm",
+  "name": "Support Vector Machine",
+  "tagline": "Separate two classes with the biggest possible margin.",
+  "description": "Red and blue points lie on a grid; a white wall learns to separate them, flanked by gold margin bands. Gold rings mark the support vectors, the only points that matter.",
+  "category": "Data & AI",
+  "kicker": "The widest street",
+  "accent": "#ffd23a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "genetic-algorithm",
+  "name": "Genetic Algorithm",
+  "tagline": "Rockets breed and mutate until they fly around a wall.",
+  "description": "Fifty rockets launch with random thrust instructions. The closest to the green target become parents; their children mix genes and mutate. Generation by generation, the swarm learns a path around the red barrier.",
+  "category": "Data & AI",
+  "kicker": "Evolution as a problem solver",
+  "accent": "#5affb0",
+  "accent2": "#ff4a5a"
+ },
+ {
+  "slug": "markov-text",
+  "name": "Markov Text",
+  "tagline": "Predict the next word from the current one, and write new sentences.",
+  "description": "Every word of a short original story is a glowing node; edges show which words followed which. A walker hops along them, writing fresh sentences one probable word at a time.",
+  "category": "Data & AI",
+  "kicker": "The ancestor of chatbots",
+  "accent": "#ffd23a",
+  "accent2": "#8a7aff"
  }
 ]

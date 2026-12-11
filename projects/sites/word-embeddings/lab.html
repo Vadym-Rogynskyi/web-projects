@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Embeddings — Lab</title>
+<meta name="description" content="The interactive lab for Word Embeddings: Words float in a 3D space where similar meanings cluster and relationships become arrows. Watch vector arithmetic solve analogies like Paris − France + Japan.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Word Embeddings — Lab">
+<meta property="og:description" content="The interactive lab for Word Embeddings: Words float in a 3D space where similar meanings cluster and relationships become arrows. Watch vector arithmetic solve analogies like Paris − France + Japan.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#ff6a8a;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Word Embeddings</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Glowing word spheres in clusters with pink and cyan arrows and a gold marker — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Vector analogies</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Word Embeddings</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-query">Analogy (0–5)<output for="c-query"></output></label><input type="range" id="c-query" min="0" max="5" step="1" value="0"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="king">King − man + woman</button><button class="btn btn-ghost" data-action="capital">Paris − France + Japan</button><button class="btn btn-ghost" data-action="tense">Walk − walked + swam</button><button class="btn btn-ghost" data-action="young">Puppy − dog + cat</button><button class="btn btn-ghost" data-action="kyiv">Rome − Italy + Ukraine</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">The pink arrows are parallel: same relationship, different place.</p>
+<p class="note">A hand-built 3D map illustrating how embeddings behave; real models learn hundreds of dimensions from text. Arithmetic and nearest-neighbour search are real.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "word-embeddings", "controls": [{"id": "query", "label": "Analogy (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 0}], "tour": [{"text": "Royalty.", "action": "king"}, {"text": "Capitals.", "action": "capital"}, {"text": "Verb tense.", "action": "tense"}, {"text": "Young animals.", "action": "young"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

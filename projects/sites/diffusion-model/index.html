@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Model — How image generators turn random static into pictures.</title>
+<meta name="description" content="Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diffusion Model — How image generators turn random static into pictures.">
+<meta property="og:description" content="Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff7aff;--accent2:#6a5aaa;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Diffusion Model</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Art from noise</span>
+<h1>Diffusion Model</h1>
+<p class="tagline">How image generators turn random static into pictures.</p>
+<p class="desc">Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Reverse diffusion</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Faint purple: the training data. Bright: generated points.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A cloud of glowing points forming a spiral above faint ghost points" loading="lazy"><figcaption class="chip">A cloud of glowing points forming a spiral above faint ghost</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Reversing entropy</span><p class="big">Diffusion models <em>took over image generation.</em></p><div class="cols"><p>Sohl-Dickstein et al. (2015) and Ho et al. (2020) showed that learning to undo small amounts of noise lets you generate data.</p><p>Song et al. described the same process with a &#x27;score&#x27;: the gradient of log-probability.</p><p>DALL·E 2, Stable Diffusion and Imagen are diffusion models working on images instead of 2D points.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How image generators turn random static into pictures.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Noise → data</h3><p>Step by step.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Score</h3><p>Points uphill in probability.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Samplers</h3><p>Deterministic or stochastic.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>4 shapes</h3><p>Auto-cycle.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>2015</strong><span>first diffusion model</span></div><div class="stat"><strong>2020</strong><span>DDPM</span></div><div class="stat"><strong>60</strong><span>steps here</span></div><div class="stat"><strong>1000s</strong><span>steps in early models</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Noise</h3><p>Start from random points.</p></div><div class="step reveal"><h3>Score</h3><p>Find the likelier direction.</p></div><div class="step reveal"><h3>Step</h3><p>Repeat as noise shrinks.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Fewer steps make blurrier shapes.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Diffusion Model</a>
+<p style="margin-top:16px;max-width:40ch">Six hundred points start as pure noise and are nudged, step by step, toward a spiral, a heart, a smiley or the letters AI. Each nudge follows the score: the direction toward more likely data.</p>
+<p class="note" style="margin-top:18px">Uses the exact score of a smoothed dataset instead of a trained neural network, so this shows the ideal sampler; 2D points stand in for image pixels.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Ho, Jain &amp; Abbeel (2020), DDPM</a></li><li><a href="https://arxiv.org/abs/2011.13456" rel="noopener">Song et al. (2021), Score-based generative modeling</a></li><li><a href="https://en.wikipedia.org/wiki/Diffusion_model" rel="noopener">Wikipedia — Diffusion model</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../word-embeddings/">← Word Embeddings</a><a class="chip" href="../q-learning/">Q-Learning →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "diffusion-model", "controls": [{"id": "shape", "label": "Shape (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "steps", "label": "Denoising steps", "min": 10, "max": 150, "step": 1, "value": 60}, {"id": "stoch", "label": "Stochasticity", "min": 0, "max": 1, "step": 0.05, "value": 0.3}], "tour": [{"text": "Generate a spiral.", "set": {"shape": 0}, "action": "again"}, {"text": "A heart.", "action": "next"}, {"text": "Deterministic sampling.", "action": "det"}, {"text": "Finish instantly.", "action": "instant"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

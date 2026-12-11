@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention — Pick a word and see where a transformer&#x27;s attention flows.</title>
+<meta name="description" content="Words sit on an arc; glowing threads show how strongly the chosen word attends to every other word, using the real softmax(q·k/√d) formula. Try the classic puzzle: who does &quot;it&quot; refer to?">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Attention — Pick a word and see where a transformer&#x27;s attention flows.">
+<meta property="og:description" content="Words sit on an arc; glowing threads show how strongly the chosen word attends to every other word, using the real softmax(q·k/√d) formula. Try the classic puzzle: who does &quot;it&quot; refer to?">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd23a;--accent2:#3a6aff;--line:rgba(200,160,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Attention</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">How transformers read</span>
+<h1>Attention</h1>
+<p class="tagline">Pick a word and see where a transformer&#x27;s attention flows.</p>
+<p class="desc">Words sit on an arc; glowing threads show how strongly the chosen word attends to every other word, using the real softmax(q·k/√d) formula. Try the classic puzzle: who does &quot;it&quot; refer to?</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Scaled dot-product attention</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Thread thickness and gold bars show attention weight.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="Words on an arc joined by glowing threads of different thickness" loading="lazy"><figcaption class="chip">Words on an arc joined by glowing threads of different thick</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Attention is all you need</span><p class="big">A 2017 paper <em>changed AI.</em></p><div class="cols"><p>The transformer architecture (Vaswani et al., 2017) replaced recurrence with attention: every word looks at every other word at once.</p><p>Each word produces a query, key and value; matching queries to keys decides how much of each value flows in.</p><p>Stacked layers with many heads power GPT, Claude and other large language models.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Pick a word and see where a transformer&#x27;s attention flows.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>q·k/√d</h3><p>Real formula.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Softmax</h3><p>Weights sum to 1.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>4 heads</h3><p>Different views.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Temperature</h3><p>Sharp or soft.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>2017</strong><span>transformer paper</span></div><div class="stat"><strong>√d</strong><span>scaling factor</span></div><div class="stat"><strong>96+</strong><span>layers in large models</span></div><div class="stat"><strong>4</strong><span>heads here</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Project</h3><p>Make queries and keys.</p></div><div class="step reveal"><h3>Score</h3><p>Dot products.</p></div><div class="step reveal"><h3>Softmax</h3><p>Turn scores into weights.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>High temperature spreads attention evenly.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Attention</a>
+<p style="margin-top:16px;max-width:40ch">Words sit on an arc; glowing threads show how strongly the chosen word attends to every other word, using the real softmax(q·k/√d) formula. Try the classic puzzle: who does &quot;it&quot; refer to?</p>
+<p class="note" style="margin-top:18px">Embeddings and projection weights are small hand-built toys, not a trained model; the attention computation is the real formula.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al. (2017), Attention Is All You Need</a></li><li><a href="https://jalammar.github.io/illustrated-transformer/" rel="noopener">Jay Alammar — The Illustrated Transformer</a></li><li><a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)" rel="noopener">Wikipedia — Attention (machine learning)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../kalman-filter/">← Kalman Filter</a><a class="chip" href="../word-embeddings/">Word Embeddings →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "attention", "controls": [{"id": "sent", "label": "Sentence (0\u20132)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "query", "label": "Query word index", "min": 0, "max": 12, "step": 1, "value": 7}, {"id": "head", "label": "Attention head (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "temp", "label": "Temperature", "min": 0.2, "max": 4, "step": 0.05, "value": 1}], "tour": [{"text": "Where does 'it' look?", "action": "it"}, {"text": "Another sentence.", "action": "next"}, {"text": "Sharper attention.", "action": "sharp"}, {"text": "Another head.", "action": "head"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution — Guide</title>
+<meta name="description" content="A 3×3 kernel slides across an image and finds features.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convolution — Guide">
+<meta property="og:description" content="A 3×3 kernel slides across an image and finds features.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#4ab0ff;--line:rgba(170,180,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Convolution</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Convolution</h1><p>A 3×3 kernel slides across an image and finds features.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Two fields of blocks with a gold window and a floating 3×3 kernel" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Convolution</a><a href="#s1">Learned kernels</a><a href="#s2">Feature maps</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Convolution</h2><p>Output = Σ kernel × patch, slid across the image.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Learned kernels</h2><p>In CNNs, kernel weights are learned by gradient descent.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Feature maps</h2><p>Stacks of outputs, one per kernel.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Kernel</dt><dd>Small weight grid.</dd></div><div class="surface"><dt>Stride</dt><dd>Step size of the slide.</dd></div><div class="surface"><dt>Padding</dt><dd>Border handling.</dd></div><div class="surface"><dt>ReLU</dt><dd>max(0, x).</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Do networks use these exact kernels?</summary><p>They learn similar ones in early layers.</p></details><details><summary>What about colour?</summary><p>Kernels span all colour channels.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1162/neco.1989.1.4.541" rel="noopener">LeCun et al. (1989), Backpropagation applied to handwritten zip code recognition</a></li><li><a href="https://en.wikipedia.org/wiki/Kernel_(image_processing)" rel="noopener">Wikipedia — Kernel (image processing)</a></li><li><a href="https://en.wikipedia.org/wiki/Convolutional_neural_network" rel="noopener">Wikipedia — Convolutional neural network</a></li></ul><p class="note">Real 3×3 convolutions with standard kernels (Sobel, Gaussian blur, sharpen) on a 28×28 image, with optional ReLU.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Convolution</a>
+<p style="margin-top:16px;max-width:40ch">An image becomes a field of blocks; a kernel cube scans it and writes a feature map on the right. Switch between edge detectors, blur, sharpen and emboss to see what each picks out.</p>
+<p class="note" style="margin-top:18px">Real 3×3 convolutions with standard kernels (Sobel, Gaussian blur, sharpen) on a 28×28 image, with optional ReLU.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1162/neco.1989.1.4.541" rel="noopener">LeCun et al. (1989), Backpropagation applied to handwritten zip code recognition</a></li><li><a href="https://en.wikipedia.org/wiki/Kernel_(image_processing)" rel="noopener">Wikipedia — Kernel (image processing)</a></li><li><a href="https://en.wikipedia.org/wiki/Convolutional_neural_network" rel="noopener">Wikipedia — Convolutional neural network</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../decision-tree/">← Decision Tree</a><a class="chip" href="../knn/">k-Nearest Neighbours →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "convolution", "controls": [{"id": "kernel", "label": "Kernel (0\u20135)", "min": 0, "max": 5, "step": 1, "value": 0}, {"id": "speed", "label": "Pixels per second", "min": 5, "max": 600, "step": 5, "value": 60}, {"id": "relu", "label": "ReLU (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Vertical edges.", "action": "vedge"}, {"text": "Horizontal edges.", "action": "hedge"}, {"text": "Blur.", "action": "blur"}, {"text": "Outline.", "action": "outline"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

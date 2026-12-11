@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Text — Predict the next word from the current one, and write new sentences.</title>
+<meta name="description" content="Every word of a short original story is a glowing node; edges show which words followed which. A walker hops along them, writing fresh sentences one probable word at a time.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markov Text — Predict the next word from the current one, and write new sentences.">
+<meta property="og:description" content="Every word of a short original story is a glowing node; edges show which words followed which. A walker hops along them, writing fresh sentences one probable word at a time.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ffd23a;--accent2:#8a7aff;--line:rgba(200,160,255,.16);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Markov Text</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">The ancestor of chatbots</span><span class="chip"><span class="dot"></span>Bigram language model</span><span class="chip">Data &amp; AI</span></div>
+<h1 class="ed-title">Markov Text</h1>
+<div class="ed-deck"><p class="tagline">Predict the next word from the current one, and write new sentences.</p><p class="desc">Every word of a short original story is a glowing node; edges show which words followed which. A walker hops along them, writing fresh sentences one probable word at a time.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="A 3D network of word nodes with a golden walker and generated text above" fetchpriority="high"><figcaption class="wrap">A 3D network of word nodes</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Bigrams</b>One word of memory.</li><li><b>Graph</b>Words and transitions.</li><li><b>Sampling</b>Probabilities.</li><li><b>Live writing</b>Endless text.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Counting words</span><h2>Andrey Markov <em>counted letters in Pushkin in 1913.</em></h2>
+<div class="ed-cols"><p>Markov analysed the sequence of vowels and consonants in Eugene Onegin, founding the theory of Markov chains.</p><p>Claude Shannon used word chains in 1948 to generate English-like text.</p><p>Today&#x27;s language models also predict the next token, but condition on thousands of previous ones using neural networks.</p></div>
+<blockquote class="pull reveal">Predicting the next word is old; predicting it well is what changed.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A 3D network of word nodes with a golden walker and generated text above"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold sphere: the current word. Text above: what it has written.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1913</strong><span>Markov&#x27;s analysis</span></div><div class="stat"><strong>1948</strong><span>Shannon&#x27;s experiment</span></div><div class="stat"><strong>1</strong><span>word of context</span></div><div class="stat"><strong>~100</strong><span>training words</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Count</h3><p>Which word follows which.</p></div><div class="step reveal"><h3>Sample</h3><p>Pick a next word.</p></div><div class="step reveal"><h3>Repeat</h3><p>Build a sentence.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Locally sensible, globally rambling: the limits of one word of memory.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Markov Text</a>
+<p style="margin-top:16px;max-width:40ch">Every word of a short original story is a glowing node; edges show which words followed which. A walker hops along them, writing fresh sentences one probable word at a time.</p>
+<p class="note" style="margin-top:18px">A real word-level bigram model built from a 100-word original passage; next words are sampled in proportion to counts.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Markov_chain" rel="noopener">Wikipedia — Markov chain</a></li><li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" rel="noopener">Shannon (1948), A Mathematical Theory of Communication</a></li><li><a href="https://en.wikipedia.org/wiki/N-gram" rel="noopener">Wikipedia — n-gram</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../genetic-algorithm/">← Genetic Algorithm</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "markov-text", "controls": [{"id": "speed", "label": "Words per second", "min": 0.5, "max": 10, "step": 0.5, "value": 2.5}], "tour": [{"text": "Start writing.", "action": "restart"}, {"text": "Faster.", "action": "fast"}, {"text": "Slow down.", "action": "slow"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
