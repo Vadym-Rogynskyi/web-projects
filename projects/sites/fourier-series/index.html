@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier Series — Stack enough sine waves and you can build a square wave.</title>
+<meta name="description" content="Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fourier Series — Stack enough sine waves and you can build a square wave.">
+<meta property="og:description" content="Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#5ad0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Fourier Series</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Waves from waves</span>
+<h1>Fourier Series</h1>
+<p class="tagline">Stack enough sine waves and you can build a square wave.</p>
+<p class="desc">Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Harmonic synthesis</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">White ghost: the target wave.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="Coloured sine ribbons behind a gold square-ish wave" loading="lazy"><figcaption class="chip">Coloured sine ribbons behind a gold square-ish wave</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Heat and harmony</span><p class="big">Joseph Fourier <em>claimed in 1807 that any function is a sum of sines.</em></p><div class="cols"><p>Fourier was studying heat flow; mathematicians doubted him for decades.</p><p>Today the same idea compresses MP3s and JPEGs and powers every spectrum analyser.</p><p>Near a jump the sum always overshoots by about 9%, however many terms you add: the Gibbs phenomenon.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Stack enough sine waves and you can build a square wave.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Harmonics</h3><p>Up to 24 ribbons.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>3 waves</h3><p>Square, saw, triangle.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Gibbs</h3><p>9% overshoot.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Travelling</h3><p>Phase moves.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1807</strong><span>Fourier</span></div><div class="stat"><strong>8.95%</strong><span>Gibbs overshoot</span></div><div class="stat"><strong>1/k</strong><span>square-wave amplitudes</span></div><div class="stat"><strong>1/k²</strong><span>triangle amplitudes</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Pick</h3><p>A wave.</p></div><div class="step reveal"><h3>Add</h3><p>Harmonics one by one.</p></div><div class="step reveal"><h3>Compare</h3><p>Sum vs target.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>The triangle wave converges much faster: its terms shrink like 1/k².</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Fourier Series</a>
+<p style="margin-top:16px;max-width:40ch">Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.</p>
+<p class="note" style="margin-top:18px">Exact Fourier coefficients for square, sawtooth and triangle waves, summed live.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Fourier_series" rel="noopener">Wikipedia — Fourier series</a></li><li><a href="https://en.wikipedia.org/wiki/Gibbs_phenomenon" rel="noopener">Wikipedia — Gibbs phenomenon</a></li><li><a href="https://archive.org/details/thorieanalytiq00four" rel="noopener">Fourier, Théorie analytique de la chaleur (1822)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tesseract-slices/">← Tesseract Slices</a><a class="chip" href="../taylor-series/">Taylor Series →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "fourier-series", "controls": [{"id": "n", "label": "Harmonics", "min": 1, "max": 24, "step": 1, "value": 5}, {"id": "wave", "label": "Wave (0 square, 1 saw, 2 triangle)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Phase speed", "min": 0, "max": 2, "step": 0.05, "value": 0.5}, {"id": "auto", "label": "Auto-build (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Build a square wave.", "action": "build"}, {"text": "Sawtooth.", "action": "saw"}, {"text": "Triangle.", "action": "tri"}, {"text": "24 terms.", "action": "many"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

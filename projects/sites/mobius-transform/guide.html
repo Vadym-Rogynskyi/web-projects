@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Möbius Transformations — Guide</title>
+<meta name="description" content="Move a sphere, and its shadow performs every Möbius map.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Möbius Transformations — Guide">
+<meta property="og:description" content="Move a sphere, and its shadow performs every Möbius map.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd27a;--accent2:#5ab0ff;--line:rgba(170,190,215,.15);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Möbius Transformations</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Möbius Transformations</h1><p>Move a sphere, and its shadow performs every Möbius map.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A checkered ball above its stretched checker shadow" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Formula</a><a href="#s1">Stereographic projection</a><a href="#s2">Types</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Formula</h2><p>f(z) = (az + b)/(cz + d), ad − bc ≠ 0.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Stereographic projection</h2><p>Line from the north pole through the sphere point to the plane.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Types</h2><p>Elliptic, parabolic, hyperbolic, loxodromic.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Riemann sphere</dt><dd>Plane plus a point at infinity.</dd></div><div class="surface"><dt>Conformal</dt><dd>Angle-preserving.</dd></div><div class="surface"><dt>Inversion</dt><dd>z → 1/z̄ type map.</dd></div><div class="surface"><dt>Loxodromic</dt><dd>Spiralling Möbius map.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why a sphere?</summary><p>Möbius maps are rigid motions of the Riemann sphere, seen in projection.</p></details><details><summary>Do circles stay circles?</summary><p>Yes, or become lines.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1090/noti/2008/55/10/p1226" rel="noopener">Arnold &amp; Rogness (2008), Möbius transformations revealed</a></li><li><a href="https://en.wikipedia.org/wiki/M%C3%B6bius_transformation" rel="noopener">Wikipedia — Möbius transformation</a></li><li><a href="https://en.wikipedia.org/wiki/Riemann_sphere" rel="noopener">Wikipedia — Riemann sphere</a></li></ul><p class="note">Exact per-vertex stereographic projection from the moving sphere&#x27;s top onto a 180 × 180 plane.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Möbius Transformations</a>
+<p style="margin-top:16px;max-width:40ch">A checkered sphere sits on the complex plane with a light at its north pole. Its shadow is a stereographic projection. Slide, spin, lift or roll the ball, and the shadow on the plane undergoes translations, rotations, zooms and inversions.</p>
+<p class="note" style="margin-top:18px">Exact per-vertex stereographic projection from the moving sphere&#x27;s top onto a 180 × 180 plane.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1090/noti/2008/55/10/p1226" rel="noopener">Arnold &amp; Rogness (2008), Möbius transformations revealed</a></li><li><a href="https://en.wikipedia.org/wiki/M%C3%B6bius_transformation" rel="noopener">Wikipedia — Möbius transformation</a></li><li><a href="https://en.wikipedia.org/wiki/Riemann_sphere" rel="noopener">Wikipedia — Riemann sphere</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../domain-coloring/">← Domain Colouring</a><a class="chip" href="../hyperbolic-tiling/">Hyperbolic Tiling →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "mobius-transform", "controls": [{"id": "motion", "label": "Motion (0 slide \u2026 4 all)", "min": 0, "max": 4, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.5}, {"id": "grid", "label": "Checker size", "min": 4, "max": 16, "step": 1, "value": 8}], "tour": [{"text": "Slide.", "action": "slide"}, {"text": "Lift.", "action": "zoom"}, {"text": "Roll over.", "action": "flip"}, {"text": "Loxodromic.", "action": "spiral"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

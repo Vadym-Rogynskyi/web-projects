@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton Fractal — Newton&#x27;s method in the complex plane paints fractal borders.</title>
+<meta name="description" content="Every point of the plane runs Newton&#x27;s method on zⁿ − 1. Colour shows which root it reaches, height shows how many steps it took. A white path shows one point&#x27;s journey.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Newton Fractal — Newton&#x27;s method in the complex plane paints fractal borders.">
+<meta property="og:description" content="Every point of the plane runs Newton&#x27;s method on zⁿ − 1. Colour shows which root it reaches, height shows how many steps it took. A white path shows one point&#x27;s journey.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff5a7a;--accent2:#5ad0ff;--line:rgba(200,160,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Newton Fractal</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Where root-finding gets lost</span>
+<h1>Newton Fractal</h1>
+<p class="tagline">Newton&#x27;s method in the complex plane paints fractal borders.</p>
+<p class="desc">Every point of the plane runs Newton&#x27;s method on zⁿ − 1. Colour shows which root it reaches, height shows how many steps it took. A white path shows one point&#x27;s journey.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Complex dynamics</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Tall ridges: slow, chaotic starting points.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A coloured terrain with three basins and jagged ridges" loading="lazy"><figcaption class="chip">A coloured terrain</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">A question from Cayley</span><p class="big">Arthur Cayley <em>asked about this in 1879.</em></p><div class="cols"><p>Newton&#x27;s method finds roots quickly when you start close.</p><p>In the complex plane, starting points between roots behave chaotically.</p><p>Every boundary point touches all basins at once: a fractal border.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Newton&#x27;s method in the complex plane paints fractal borders.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Basins</h3><p>One colour per root.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Height</h3><p>Steps to converge.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Damping</h3><p>Change the step.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Path</h3><p>One point&#x27;s journey.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1879</strong><span>Cayley</span></div><div class="stat"><strong>3</strong><span>roots of z³−1</span></div><div class="stat"><strong>2</strong><span>convergence order</span></div><div class="stat"><strong>∞</strong><span>detail at borders</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Start</h3><p>Anywhere.</p></div><div class="step reveal"><h3>Iterate</h3><p>z ← z − f/f′.</p></div><div class="step reveal"><h3>Colour</h3><p>By root.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Overshooting (a &gt; 1) makes the fractal grow black holes of non-convergence.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Newton Fractal</a>
+<p style="margin-top:16px;max-width:40ch">Every point of the plane runs Newton&#x27;s method on zⁿ − 1. Colour shows which root it reaches, height shows how many steps it took. A white path shows one point&#x27;s journey.</p>
+<p class="note" style="margin-top:18px">Exact Newton iterations with optional damping on a 220 × 220 grid.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Newton_fractal" rel="noopener">Wikipedia — Newton fractal</a></li><li><a href="https://en.wikipedia.org/wiki/Newton%27s_method" rel="noopener">Wikipedia — Newton&#x27;s method</a></li><li><a href="https://doi.org/10.1007/s002220100149" rel="noopener">Hubbard, Schleicher &amp; Sutherland (2001)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../taylor-series/">← Taylor Series</a><a class="chip" href="../julia-terrain/">Julia Terrain →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "newton-fractal", "controls": [{"id": "n", "label": "Degree n", "min": 3, "max": 7, "step": 1, "value": 3}, {"id": "a", "label": "Step factor a", "min": 0.4, "max": 1.6, "step": 0.05, "value": 1}, {"id": "zoom", "label": "View half-width", "min": 0.3, "max": 2.5, "step": 0.05, "value": 1.6}, {"id": "hgt", "label": "Height scale", "min": 0, "max": 2, "step": 0.05, "value": 1}], "tour": [{"text": "z\u00b3 \u2212 1.", "action": "cubic"}, {"text": "Zoom in.", "action": "zoom"}, {"text": "Five roots.", "action": "five"}, {"text": "Damped steps.", "action": "damped"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

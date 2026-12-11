@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier Series — Lab</title>
+<meta name="description" content="The interactive lab for Fourier Series: Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fourier Series — Lab">
+<meta property="og:description" content="The interactive lab for Fourier Series: Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#5ad0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Fourier Series</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Coloured sine ribbons behind a gold square-ish wave — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Harmonic synthesis</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Fourier Series</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-n">Harmonics<output for="c-n"></output></label><input type="range" id="c-n" min="1" max="24" step="1" value="5"></div><div class="ctl"><label for="c-wave">Wave (0 square, 1 saw, 2 triangle)<output for="c-wave"></output></label><input type="range" id="c-wave" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-speed">Phase speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0" max="2" step="0.05" value="0.5"></div><div class="ctl"><label for="c-auto">Auto-build (0/1)<output for="c-auto"></output></label><input type="range" id="c-auto" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="square">Square</button><button class="btn btn-ghost" data-action="saw">Sawtooth</button><button class="btn btn-ghost" data-action="tri">Triangle</button><button class="btn btn-ghost" data-action="one">One term</button><button class="btn btn-ghost" data-action="many">24 terms</button><button class="btn btn-ghost" data-action="build">Build up</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">The triangle wave converges much faster: its terms shrink like 1/k².</p>
+<p class="note">Exact Fourier coefficients for square, sawtooth and triangle waves, summed live.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "fourier-series", "controls": [{"id": "n", "label": "Harmonics", "min": 1, "max": 24, "step": 1, "value": 5}, {"id": "wave", "label": "Wave (0 square, 1 saw, 2 triangle)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Phase speed", "min": 0, "max": 2, "step": 0.05, "value": 0.5}, {"id": "auto", "label": "Auto-build (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Build a square wave.", "action": "build"}, {"text": "Sawtooth.", "action": "saw"}, {"text": "Triangle.", "action": "tri"}, {"text": "24 terms.", "action": "many"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

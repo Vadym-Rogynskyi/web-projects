@@ -2488,5 +2488,105 @@
   "kicker": "Cutting a 4D cube",
   "accent": "#7a8aff",
   "accent2": "#ffd27a"
+ },
+ {
+  "slug": "fourier-series",
+  "name": "Fourier Series",
+  "tagline": "Stack enough sine waves and you can build a square wave.",
+  "description": "Each harmonic is a coloured ribbon set back in depth; the gold curve in front is their sum. Add terms and watch a square, sawtooth or triangle wave appear, with the stubborn Gibbs overshoot at every jump.",
+  "category": "Math & Pattern",
+  "kicker": "Waves from waves",
+  "accent": "#ffd23a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "taylor-series",
+  "name": "Taylor Series",
+  "tagline": "How calculators compute sin, e\u02e3 and logarithms.",
+  "description": "Stack polynomial approximations of rising order behind the true function. For sin and e\u02e3 they hug the curve further and further out; for ln(1+x) and 1/(1\u2212x) they fail beyond a radius, shown by the green band.",
+  "category": "Math & Pattern",
+  "kicker": "Polynomials that mimic",
+  "accent": "#ffd23a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "newton-fractal",
+  "name": "Newton Fractal",
+  "tagline": "Newton's method in the complex plane paints fractal borders.",
+  "description": "Every point of the plane runs Newton's method on z\u207f \u2212 1. Colour shows which root it reaches, height shows how many steps it took. A white path shows one point's journey.",
+  "category": "Math & Pattern",
+  "kicker": "Where root-finding gets lost",
+  "accent": "#ff5a7a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "julia-terrain",
+  "name": "Julia Terrain",
+  "tagline": "Fly over Julia sets as c wanders around the Mandelbrot set.",
+  "description": "Each point is iterated through z\u00b2 + c. Points that escape quickly sit low; points that never escape form a dark plateau. As c traces the edge of the Mandelbrot cardioid, the plateau sprouts rabbits, dragons and spirals.",
+  "category": "Math & Pattern",
+  "kicker": "Landscapes of z\u00b2 + c",
+  "accent": "#ff7a5a",
+  "accent2": "#7a8aff"
+ },
+ {
+  "slug": "domain-coloring",
+  "name": "Domain Colouring",
+  "tagline": "Paint every point by the angle of f(z) and raise it by its size.",
+  "description": "A complex function turns one plane into another, too many dimensions to graph. Here hue shows the angle of f(z), height shows log|f(z)| and bright rings mark doublings. Zeros are pits where all colours meet, poles are towers.",
+  "category": "Math & Pattern",
+  "kicker": "Seeing complex functions",
+  "accent": "#ff5a7a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "mobius-transform",
+  "name": "M\u00f6bius Transformations",
+  "tagline": "Move a sphere, and its shadow performs every M\u00f6bius map.",
+  "description": "A checkered sphere sits on the complex plane with a light at its north pole. Its shadow is a stereographic projection. Slide, spin, lift or roll the ball, and the shadow on the plane undergoes translations, rotations, zooms and inversions.",
+  "category": "Math & Pattern",
+  "kicker": "Revealed by a rolling ball",
+  "accent": "#ffd27a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "hyperbolic-tiling",
+  "name": "Hyperbolic Tiling",
+  "tagline": "Seven triangles at every corner: only possible in curved space.",
+  "description": "Regular polygons fill the Poincar\u00e9 disk, smaller and smaller toward the rim yet all the same size in hyperbolic distance. The disk is wrapped onto a dome and slides with a hyperbolic translation.",
+  "category": "Math & Pattern",
+  "kicker": "Escher's endless floors",
+  "accent": "#c78af2",
+  "accent2": "#f4d36b"
+ },
+ {
+  "slug": "riemann-sums",
+  "name": "Riemann Sums",
+  "tagline": "Approximate the volume under a surface with ever-thinner columns.",
+  "description": "A translucent surface floats over a square. Columns sampled at a corner, the centre or a random point fill the space below it. Refine the grid and the total volume closes in on the exact double integral.",
+  "category": "Math & Pattern",
+  "kicker": "Volume from boxes",
+  "accent": "#ff8a3a",
+  "accent2": "#5ac8ff"
+ },
+ {
+  "slug": "derivative-tangent",
+  "name": "Derivatives in 3D",
+  "tagline": "A point walks a landscape, carrying its tangent plane and uphill arrow.",
+  "description": "On a surface z = f(x, y), the blue and green slices give the partial derivatives, the gold plane is the best flat approximation, and the red arrow points straight uphill: the gradient.",
+  "category": "Math & Pattern",
+  "kicker": "Slopes, planes and gradients",
+  "accent": "#ffd23a",
+  "accent2": "#ff4a6a"
+ },
+ {
+  "slug": "euler-identity",
+  "name": "Euler's Identity",
+  "tagline": "The most beautiful equation, as a helix and a spiral.",
+  "description": "As \u03b8 grows, e^{i\u03b8} traces a gold helix whose shadows are cosine and sine. In front, the power series of e^{i\u03c0} is drawn as arrows, each turning a right angle, spiralling in to land on \u22121.",
+  "category": "Math & Pattern",
+  "kicker": "e^{i\u03c0} + 1 = 0",
+  "accent": "#ffd23a",
+  "accent2": "#ff6a8a"
  }
 ]

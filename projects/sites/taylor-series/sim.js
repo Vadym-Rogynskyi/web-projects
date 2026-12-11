@@ -13,7 +13,7 @@ const F = [
 ];
 export async function create(canvas, { params, mode }) {
   const P = { fn: 0, n: 3, a: 0, auto: 1, ...params };
-  const st = stage(canvas, mode, { clear: 0x080a10, cam: { radius: 28, posterRadius: 23, phi: 1.25, theta: 0.5, target: [0, 4, -4], auto: 0.012 }, hemi: [0xffffff, 0x202030, 1.1], sun: [0xffffff, 1.3, 10, 20, 15] });
+  const st = stage(canvas, mode, { clear: 0x080a10, cam: { radius: 34, posterRadius: 27, phi: 1.3, theta: 0.45, target: [0, 5, -3], auto: 0.012 }, hemi: [0xffffff, 0x202030, 1.1], sun: [0xffffff, 1.3, 10, 20, 15] });
   const { scene } = st; const S = 260, MAXN = 25; let ax = null, fi = -1;
   const curves = []; for (let k = 0; k <= MAXN; k++) { const l = polyline(S, new THREE.Color().setHSL(0.58 + k * 0.012, 0.7, 0.62), { opacity: 0.85 }); scene.add(l); curves.push(l); }
   const gold = edgeSet(S, 0.08, new THREE.MeshStandardMaterial({ color: 0xffd23a, emissive: 0x553300 })), cur = edgeSet(S, 0.06, new THREE.MeshStandardMaterial({ color: 0x5ad0ff, emissive: 0x113344 })); scene.add(gold.mesh, cur.mesh);

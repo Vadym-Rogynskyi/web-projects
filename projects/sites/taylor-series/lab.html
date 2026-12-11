@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taylor Series — Lab</title>
+<meta name="description" content="The interactive lab for Taylor Series: Stack polynomial approximations of rising order behind the true function. For sin and eˣ they hug the curve further and further out; for ln(1+x) and 1/(1−x) they fail beyond a radius, shown by the green band.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taylor Series — Lab">
+<meta property="og:description" content="The interactive lab for Taylor Series: Stack polynomial approximations of rising order behind the true function. For sin and eˣ they hug the curve further and further out; for ln(1+x) and 1/(1−x) they fail beyond a radius, shown by the green band.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#5ad0ff;--line:rgba(170,180,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Taylor Series</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A gold curve with blue polynomial curves fanning behind — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Power series</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Taylor Series</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-fn">Function (0 sin, 1 exp, 2 ln, 3 geometric)<output for="c-fn"></output></label><input type="range" id="c-fn" min="0" max="3" step="1" value="0"></div><div class="ctl"><label for="c-n">Order<output for="c-n"></output></label><input type="range" id="c-n" min="0" max="25" step="1" value="3"></div><div class="ctl"><label for="c-a">Centre a<output for="c-a"></output></label><input type="range" id="c-a" min="-2" max="2" step="0.05" value="0"></div><div class="ctl"><label for="c-auto">Auto-build (0/1)<output for="c-auto"></output></label><input type="range" id="c-auto" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="sin">sin x</button><button class="btn btn-ghost" data-action="exp">eˣ</button><button class="btn btn-ghost" data-action="log">ln(1+x)</button><button class="btn btn-ghost" data-action="geo">1/(1−x)</button><button class="btn btn-ghost" data-action="build">Build</button><button class="btn btn-ghost" data-action="high">Order 25</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">For ln(1+x), high orders explode beyond x = 1.</p>
+<p class="note">Exact derivatives at the centre a; polynomial partial sums evaluated live.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "taylor-series", "controls": [{"id": "fn", "label": "Function (0 sin, 1 exp, 2 ln, 3 geometric)", "min": 0, "max": 3, "step": 1, "value": 0}, {"id": "n", "label": "Order", "min": 0, "max": 25, "step": 1, "value": 3}, {"id": "a", "label": "Centre a", "min": -2, "max": 2, "step": 0.05, "value": 0}, {"id": "auto", "label": "Auto-build (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Build sin x.", "set": {"fn": 0}, "action": "build"}, {"text": "e\u02e3.", "action": "exp"}, {"text": "ln(1+x).", "action": "log"}, {"text": "Geometric series.", "action": "geo"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

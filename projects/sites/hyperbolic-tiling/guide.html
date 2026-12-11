@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperbolic Tiling — Guide</title>
+<meta name="description" content="Seven triangles at every corner: only possible in curved space.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hyperbolic Tiling — Guide">
+<meta property="og:description" content="Seven triangles at every corner: only possible in curved space.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c78af2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c78af2;--accent2:#f4d36b;--line:rgba(200,160,255,.16);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hyperbolic Tiling</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Hyperbolic Tiling</h1><p>Seven triangles at every corner: only possible in curved space.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A coloured dome tiled with shrinking polygons" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Condition</a><a href="#s1">Geodesics</a><a href="#s2">Area</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Condition</h2><p>Hyperbolic iff 1/p + 1/q &lt; 1/2.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Geodesics</h2><p>Circles meeting the rim at right angles.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Area</h2><p>A p-gon with corner angle 2π/q has area (p−2)π − 2πp/q.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Poincaré disk</dt><dd>Model of the hyperbolic plane.</dd></div><div class="surface"><dt>Geodesic</dt><dd>Shortest path.</dd></div><div class="surface"><dt>Schläfli symbol</dt><dd>{p, q}.</dd></div><div class="surface"><dt>Curvature</dt><dd>Here negative.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do tiles shrink?</summary><p>The disk compresses infinite space.</p></details><details><summary>Are there infinitely many tilings?</summary><p>Yes, any p, q with (p−2)(q−2) &gt; 4.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Uniform_tilings_in_hyperbolic_plane" rel="noopener">Wikipedia — Uniform tilings in hyperbolic plane</a></li><li><a href="https://en.wikipedia.org/wiki/Poincar%C3%A9_disk_model" rel="noopener">Wikipedia — Poincaré disk model</a></li><li><a href="https://en.wikipedia.org/wiki/Circle_Limit_III" rel="noopener">Wikipedia — Circle Limit III</a></li></ul><p class="note">Exact per-pixel folding by reflections and circle inversions for any valid {p, q}.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hyperbolic Tiling</a>
+<p style="margin-top:16px;max-width:40ch">Regular polygons fill the Poincaré disk, smaller and smaller toward the rim yet all the same size in hyperbolic distance. The disk is wrapped onto a dome and slides with a hyperbolic translation.</p>
+<p class="note" style="margin-top:18px">Exact per-pixel folding by reflections and circle inversions for any valid {p, q}.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Uniform_tilings_in_hyperbolic_plane" rel="noopener">Wikipedia — Uniform tilings in hyperbolic plane</a></li><li><a href="https://en.wikipedia.org/wiki/Poincar%C3%A9_disk_model" rel="noopener">Wikipedia — Poincaré disk model</a></li><li><a href="https://en.wikipedia.org/wiki/Circle_Limit_III" rel="noopener">Wikipedia — Circle Limit III</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../mobius-transform/">← Möbius Transformations</a><a class="chip" href="../riemann-sums/">Riemann Sums →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hyperbolic-tiling", "controls": [{"id": "p", "label": "Polygon sides p", "min": 3, "max": 9, "step": 1, "value": 7}, {"id": "q", "label": "Polygons per corner q", "min": 3, "max": 9, "step": 1, "value": 3}, {"id": "speed", "label": "Translation speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.4}, {"id": "dome", "label": "Dome (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "{7, 3}.", "action": "73"}, {"text": "{5, 4}.", "action": "54"}, {"text": "{4, 5}.", "action": "45"}, {"text": "Flat disk.", "action": "flat"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
