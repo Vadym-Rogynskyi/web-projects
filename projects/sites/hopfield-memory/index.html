@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopfield Memory — A network recalls a whole picture from a damaged one.</title>
+<meta name="description" content="A 10×10 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hopfield Memory — A network recalls a whole picture from a damaged one.">
+<meta property="og:description" content="A 10×10 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5ad0ff;--accent2:#ffd23a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hopfield Memory</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Memories as valleys</span>
+<h1>Hopfield Memory</h1>
+<p class="tagline">A network recalls a whole picture from a damaged one.</p>
+<p class="desc">A 10×10 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Associative memory</span><span class="chip">Data &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A grid of raised blue blocks forming a letter with gold thumbnails" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A grid of raised blue blocks forming a letter</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A grid of raised blue blocks forming a letter with gold thumbnails"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">White flashes: neurons flipping.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A network recalls a whole picture from a damaged one.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Hebbian</h3><p>Fire together, wire together.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Energy</h3><p>Always falls.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Recall</h3><p>From noise.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>3 memories</h3><p>O, 1, X.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Content-addressable memory</span><p class="big reveal" style="margin-top:18px">John Hopfield <em>won the 2024 Nobel Prize for this.</em></p></div>
+<div class="text reveal"><p>Hopfield&#x27;s 1982 network stores patterns in symmetric weights and recalls them by descending an energy landscape.</p><p>Give it part of a memory and it completes the rest.</p><p>Hopfield and Geoffrey Hinton shared the 2024 Nobel Prize in Physics for foundational work on neural networks.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1982</strong><span>Hopfield</span></div><div class="stat"><strong>2024</strong><span>Nobel Prize</span></div><div class="stat"><strong>~0.14N</strong><span>capacity</span></div><div class="stat"><strong>100</strong><span>neurons</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Store</h3><p>Hebb&#x27;s rule.</p></div><div class="step reveal"><h3>Corrupt</h3><p>Flip some pixels.</p></div><div class="step reveal"><h3>Recall</h3><p>Neurons settle.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Above ~45% noise it may fall into the wrong memory.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hopfield Memory</a>
+<p style="margin-top:16px;max-width:40ch">A 10×10 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.</p>
+<p class="note" style="margin-top:18px">Real Hopfield network with Hebbian weights and asynchronous updates; three 100-pixel patterns.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1073/pnas.79.8.2554" rel="noopener">Hopfield (1982)</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/summary/" rel="noopener">Nobel Prize in Physics 2024</a></li><li><a href="https://en.wikipedia.org/wiki/Hopfield_network" rel="noopener">Wikipedia — Hopfield network</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../self-organizing-map/">← Self-Organizing Map</a><a class="chip" href="../random-forest/">Random Forest →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hopfield-memory", "controls": [{"id": "noise", "label": "Corruption", "min": 0, "max": 0.5, "step": 0.01, "value": 0.3}, {"id": "target", "label": "Memory (0 O, 1 one, 2 X)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Updates per second", "min": 5, "max": 500, "step": 5, "value": 30}], "tour": [{"text": "Recall O.", "set": {"target": 0}, "action": "noisy"}, {"text": "Next memory.", "action": "next"}, {"text": "Heavy noise.", "action": "heavy"}, {"text": "Settle.", "action": "settle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

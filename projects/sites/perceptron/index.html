@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perceptron — A line that learns from its mistakes, and the one puzzle it can&#x27;t solve.</title>
+<meta name="description" content="Red and blue points and a golden wall. Every misclassified point nudges the wall. On separable data it settles; on XOR it never stops wobbling.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perceptron — A line that learns from its mistakes, and the one puzzle it can&#x27;t solve.">
+<meta property="og:description" content="Red and blue points and a golden wall. Every misclassified point nudges the wall. On separable data it settles; on XOR it never stops wobbling.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#4ab0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Perceptron</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">The first learning machine</span>
+<h1>Perceptron</h1>
+<p class="tagline">A line that learns from its mistakes, and the one puzzle it can&#x27;t solve.</p>
+<p class="desc">Red and blue points and a golden wall. Every misclassified point nudges the wall. On separable data it settles; on XOR it never stops wobbling.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Perceptron rule</span><span class="chip">Data &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Red and blue spheres with a translucent gold wall" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Red and blue spheres</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Red and blue spheres with a translucent gold wall"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">White rings flash where the rule updates.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A line that learns from its mistakes, and the one puzzle it can&#x27;t solve.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Mistake-driven</h3><p>Learns from errors.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Convergence</h3><p>Guaranteed if separable.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>XOR</h3><p>Its famous failure.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Live</h3><p>Every update shown.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">The perceptron</span><p class="big reveal" style="margin-top:18px">Frank Rosenblatt <em>built a learning machine in 1958.</em></p></div>
+<div class="text reveal"><p>The Mark I Perceptron learned to recognise simple shapes with a camera and motorised weights.</p><p>Minsky and Papert&#x27;s 1969 book showed a single layer cannot learn XOR, cooling the field for years.</p><p>Stacking layers and training with backpropagation later solved it.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1958</strong><span>Rosenblatt</span></div><div class="stat"><strong>1969</strong><span>Minsky &amp; Papert</span></div><div class="stat"><strong>3</strong><span>weights</span></div><div class="stat"><strong>80</strong><span>points</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Predict</h3><p>Which side of the line?</p></div><div class="step reveal"><h3>Check</h3><p>Is it wrong?</p></div><div class="step reveal"><h3>Nudge</h3><p>Move the line toward it.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>On XOR the error never reaches zero.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Perceptron</a>
+<p style="margin-top:16px;max-width:40ch">Red and blue points and a golden wall. Every misclassified point nudges the wall. On separable data it settles; on XOR it never stops wobbling.</p>
+<p class="note" style="margin-top:18px">Rosenblatt&#x27;s update rule w ← w + η·y·x on synthetic 2D data.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1037/h0042519" rel="noopener">Rosenblatt (1958)</a></li><li><a href="https://en.wikipedia.org/wiki/Perceptron" rel="noopener">Wikipedia — Perceptron</a></li><li><a href="https://en.wikipedia.org/wiki/Perceptrons_(book)" rel="noopener">Wikipedia — Perceptrons (book)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../markov-text/">← Markov Text</a><a class="chip" href="../overfitting/">Overfitting →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "perceptron", "controls": [{"id": "lr", "label": "Learning rate", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1}, {"id": "data", "label": "Data (0 separable, 1 noisy, 2 XOR)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Points per second", "min": 1, "max": 200, "step": 1, "value": 8}], "tour": [{"text": "Separable data.", "action": "sep"}, {"text": "Fast forward.", "action": "fast"}, {"text": "XOR.", "action": "xor"}, {"text": "Noisy data.", "action": "noisy"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

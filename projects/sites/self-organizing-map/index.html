@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Organizing Map — A grid of neurons unfolds to wrap a sphere, torus or ribbon.</title>
+<meta name="description" content="A flexible blue mesh starts crumpled at the centre and stretches to cover golden data points. Neighbours pull together, so the sheet stays smooth while it learns the shape.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Self-Organizing Map — A grid of neurons unfolds to wrap a sphere, torus or ribbon.">
+<meta property="og:description" content="A flexible blue mesh starts crumpled at the centre and stretches to cover golden data points. Neighbours pull together, so the sheet stays smooth while it learns the shape.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237a8aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#7a8aff;--accent2:#ffd23a;--line:rgba(200,160,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Self-Organizing Map</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A sheet that learns shapes</span>
+<h1>Self-Organizing Map</h1>
+<p class="tagline">A grid of neurons unfolds to wrap a sphere, torus or ribbon.</p>
+<p class="desc">A flexible blue mesh starts crumpled at the centre and stretches to cover golden data points. Neighbours pull together, so the sheet stays smooth while it learns the shape.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Kohonen network</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Gold: data. Blue sheet: the neurons.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A blue mesh wrapped around a sphere of golden dots" loading="lazy"><figcaption class="chip">A blue mesh wrapped around a sphere of golden dots</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Maps in the brain</span><p class="big">Teuvo Kohonen <em>modelled cortex maps in 1982.</em></p><div class="cols"><p>Brains keep neighbouring body parts neighbouring in the cortex. Kohonen&#x27;s network reproduces that.</p><p>Each sample pulls its best-matching neuron and nearby neurons toward it.</p><p>SOMs are used to visualise high-dimensional data on 2D grids.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A grid of neurons unfolds to wrap a sphere, torus or ribbon.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Competitive</h3><p>Winner takes most.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Neighbourhood</h3><p>Smooth map.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>3 shapes</h3><p>Sphere, torus, ribbon.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Decay</h3><p>Coarse to fine.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1982</strong><span>Kohonen</span></div><div class="stat"><strong>20×20</strong><span>neurons</span></div><div class="stat"><strong>20,000</strong><span>steps</span></div><div class="stat"><strong>3</strong><span>shapes</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Sample</h3><p>A random data point.</p></div><div class="step reveal"><h3>Match</h3><p>Nearest neuron.</p></div><div class="step reveal"><h3>Pull</h3><p>It and its neighbours move.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>A flat sheet can&#x27;t cover a sphere without a seam.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Self-Organizing Map</a>
+<p style="margin-top:16px;max-width:40ch">A flexible blue mesh starts crumpled at the centre and stretches to cover golden data points. Neighbours pull together, so the sheet stays smooth while it learns the shape.</p>
+<p class="note" style="margin-top:18px">Real SOM training with a Gaussian neighbourhood and decaying radius and learning rate.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1007/BF00337288" rel="noopener">Kohonen (1982)</a></li><li><a href="https://en.wikipedia.org/wiki/Self-organizing_map" rel="noopener">Wikipedia — Self-organizing map</a></li><li><a href="https://en.wikipedia.org/wiki/Teuvo_Kohonen" rel="noopener">Wikipedia — Teuvo Kohonen</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../multi-armed-bandit/">← Multi-Armed Bandit</a><a class="chip" href="../hopfield-memory/">Hopfield Memory →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "self-organizing-map", "controls": [{"id": "shape", "label": "Shape (0 sphere, 1 torus, 2 ribbon)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "size", "label": "Grid size", "min": 6, "max": 30, "step": 1, "value": 20}, {"id": "speed", "label": "Speed", "min": 10, "max": 3000, "step": 10, "value": 200}], "tour": [{"text": "Sphere.", "action": "sphere"}, {"text": "Turbo.", "action": "turbo"}, {"text": "Torus.", "action": "torus"}, {"text": "Ribbon.", "action": "ribbon"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

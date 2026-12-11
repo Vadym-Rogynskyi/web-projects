@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>t-SNE — Hidden clusters untangle from high-dimensional data into 3D.</title>
+<meta name="description" content="180 points live in 20 dimensions. t-SNE starts them as a tight ball in 3D and pushes and pulls until the six hidden clusters separate. Colours are the true labels, which the algorithm never sees.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="t-SNE — Hidden clusters untangle from high-dimensional data into 3D.">
+<meta property="og:description" content="180 points live in 20 dimensions. t-SNE starts them as a tight ball in 3D and pushes and pulls until the six hidden clusters separate. Colours are the true labels, which the algorithm never sees.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff7aff;--accent2:#4affe0;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>t-SNE</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Seeing 20 dimensions</span>
+<h1>t-SNE</h1>
+<p class="tagline">Hidden clusters untangle from high-dimensional data into 3D.</p>
+<p class="desc">180 points live in 20 dimensions. t-SNE starts them as a tight ball in 3D and pushes and pulls until the six hidden clusters separate. Colours are the true labels, which the algorithm never sees.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Dimensionality reduction</span><span class="chip">Data &amp; AI</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Colours are true clusters, unknown to t-SNE.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="Six coloured clusters of spheres floating in 3D" loading="lazy"><figcaption class="chip">Six coloured clusters of spheres floating in 3D</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Making maps of data</span><p class="big">t-SNE <em>became the go-to picture of embeddings.</em></p><div class="cols"><p>Laurens van der Maaten and Geoffrey Hinton introduced t-SNE in 2008.</p><p>It keeps local neighbourhoods but not global distances, so cluster sizes and gaps can mislead.</p><p>Biologists use it to map single cells; AI researchers to peek inside networks.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Hidden clusters untangle from high-dimensional data into 3D.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Perplexity</h3><p>Neighbourhood size.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Exact</h3><p>All pairs.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>3D</h3><p>Orbit it.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Unsupervised</h3><p>No labels used.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>2008</strong><span>t-SNE</span></div><div class="stat"><strong>20</strong><span>original dimensions</span></div><div class="stat"><strong>180</strong><span>points</span></div><div class="stat"><strong>Student-t</strong><span>3D similarity</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Measure</h3><p>High-D similarities.</p></div><div class="step reveal"><h3>Match</h3><p>3D similarities.</p></div><div class="step reveal"><h3>Descend</h3><p>Move points.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Distances between clusters in t-SNE are not meaningful.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>t-SNE</a>
+<p style="margin-top:16px;max-width:40ch">180 points live in 20 dimensions. t-SNE starts them as a tight ball in 3D and pushes and pulls until the six hidden clusters separate. Colours are the true labels, which the algorithm never sees.</p>
+<p class="note" style="margin-top:18px">Exact t-SNE (no approximation) with perplexity calibration, early exaggeration and momentum, on synthetic Gaussian clusters.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html" rel="noopener">van der Maaten &amp; Hinton (2008)</a></li><li><a href="https://distill.pub/2016/misread-tsne/" rel="noopener">Distill — How to use t-SNE effectively</a></li><li><a href="https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding" rel="noopener">Wikipedia — t-SNE</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../llm-sampling/">← LLM Sampling</a><a class="chip" href="../naive-bayes/">Naive Bayes →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tsne", "controls": [{"id": "perp", "label": "Perplexity", "min": 3, "max": 60, "step": 1, "value": 20}, {"id": "lr", "label": "Learning rate", "min": 10, "max": 200, "step": 5, "value": 60}, {"id": "clusters", "label": "Hidden clusters", "min": 2, "max": 10, "step": 1, "value": 6}], "tour": [{"text": "Six clusters.", "set": {"clusters": 6}, "action": "restart"}, {"text": "Low perplexity.", "action": "lowperp"}, {"text": "High perplexity.", "action": "highperp"}, {"text": "Ten clusters.", "action": "many"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

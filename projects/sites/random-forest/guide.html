@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Forest — Guide</title>
+<meta name="description" content="Many noisy trees vote and beat any one of them.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Random Forest — Guide">
+<meta property="og:description" content="Many noisy trees vote and beat any one of them.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%238ab0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#8ab0ff;--accent2:#ff9a7a;--line:rgba(170,230,170,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Random Forest</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Random Forest</h1><p>Many noisy trees vote and beat any one of them.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A smooth red and blue floor with six small jagged maps above" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Bagging</a><a href="#s1">Random features</a><a href="#s2">Out-of-bag</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Bagging</h2><p>Bootstrap aggregating reduces variance.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Random features</h2><p>Decorrelate trees.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Out-of-bag</h2><p>Unused samples estimate error.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Ensemble</dt><dd>Combination of models.</dd></div><div class="surface"><dt>Bootstrap</dt><dd>Sampling with replacement.</dd></div><div class="surface"><dt>Variance</dt><dd>Sensitivity to data.</dd></div><div class="surface"><dt>Vote</dt><dd>Majority or average.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Better than one tree?</summary><p>Usually much better.</p></details><details><summary>Vs gradient boosting?</summary><p>Boosting often wins with tuning.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1023/A:1010933404324" rel="noopener">Breiman (2001), Random Forests</a></li><li><a href="https://en.wikipedia.org/wiki/Random_forest" rel="noopener">Wikipedia — Random forest</a></li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html" rel="noopener">scikit-learn — Ensembles</a></li></ul><p class="note">Real trees on bootstrap samples with random features and thresholds; accuracies on 400 test points.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Random Forest</a>
+<p style="margin-top:16px;max-width:40ch">Six floating maps show individual trees, each jagged. The big floor is the forest&#x27;s average vote: smoother and more accurate on test data.</p>
+<p class="note" style="margin-top:18px">Real trees on bootstrap samples with random features and thresholds; accuracies on 400 test points.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1023/A:1010933404324" rel="noopener">Breiman (2001), Random Forests</a></li><li><a href="https://en.wikipedia.org/wiki/Random_forest" rel="noopener">Wikipedia — Random forest</a></li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html" rel="noopener">scikit-learn — Ensembles</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hopfield-memory/">← Hopfield Memory</a><a class="chip" href="../tokenizer-bpe/">Tokenizer (BPE) →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "random-forest", "controls": [{"id": "trees", "label": "Trees", "min": 1, "max": 80, "step": 1, "value": 25}, {"id": "depth", "label": "Max depth", "min": 1, "max": 14, "step": 1, "value": 6}, {"id": "noise", "label": "Label noise", "min": 0, "max": 0.4, "step": 0.01, "value": 0.15}], "tour": [{"text": "Twenty-five trees.", "set": {"trees": 25}, "action": "regrow"}, {"text": "One tree.", "action": "one"}, {"text": "Eighty trees.", "action": "many"}, {"text": "Deep trees.", "action": "deep"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

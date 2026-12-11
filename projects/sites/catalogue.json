@@ -2288,5 +2288,105 @@
   "kicker": "The ancestor of chatbots",
   "accent": "#ffd23a",
   "accent2": "#8a7aff"
+ },
+ {
+  "slug": "perceptron",
+  "name": "Perceptron",
+  "tagline": "A line that learns from its mistakes, and the one puzzle it can't solve.",
+  "description": "Red and blue points and a golden wall. Every misclassified point nudges the wall. On separable data it settles; on XOR it never stops wobbling.",
+  "category": "Data & AI",
+  "kicker": "The first learning machine",
+  "accent": "#ffd23a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "overfitting",
+  "name": "Overfitting",
+  "tagline": "Why the model that fits training data best often predicts worst.",
+  "description": "Polynomials from degree 0 to 15 fit noisy samples of a sine wave. Watch the gold curve thread every point while the test error in the side chart rises in a U-shape.",
+  "category": "Data & AI",
+  "kicker": "Too good to be true",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "multi-armed-bandit",
+  "name": "Multi-Armed Bandit",
+  "tagline": "Three strategies race to find the best slot machine.",
+  "description": "Five slot machines with hidden payout rates. \u03b5-greedy, UCB1 and Thompson sampling play side by side; bars show where each spends its pulls and readouts track reward and regret.",
+  "category": "Data & AI",
+  "kicker": "Explore or exploit?",
+  "accent": "#ffd23a",
+  "accent2": "#5affb0"
+ },
+ {
+  "slug": "self-organizing-map",
+  "name": "Self-Organizing Map",
+  "tagline": "A grid of neurons unfolds to wrap a sphere, torus or ribbon.",
+  "description": "A flexible blue mesh starts crumpled at the centre and stretches to cover golden data points. Neighbours pull together, so the sheet stays smooth while it learns the shape.",
+  "category": "Data & AI",
+  "kicker": "A sheet that learns shapes",
+  "accent": "#7a8aff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "hopfield-memory",
+  "name": "Hopfield Memory",
+  "tagline": "A network recalls a whole picture from a damaged one.",
+  "description": "A 10\u00d710 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.",
+  "category": "Data & AI",
+  "kicker": "Memories as valleys",
+  "accent": "#5ad0ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "random-forest",
+  "name": "Random Forest",
+  "tagline": "Many noisy trees vote and beat any one of them.",
+  "description": "Six floating maps show individual trees, each jagged. The big floor is the forest's average vote: smoother and more accurate on test data.",
+  "category": "Data & AI",
+  "kicker": "Wisdom of the trees",
+  "accent": "#8ab0ff",
+  "accent2": "#ff9a7a"
+ },
+ {
+  "slug": "tokenizer-bpe",
+  "name": "Tokenizer (BPE)",
+  "tagline": "Watch byte-pair encoding grow a vocabulary from letters to words.",
+  "description": "A paragraph starts as single-letter blocks. Each second the most common adjacent pair merges into a new token; blocks grow into syllables and words and the token count falls.",
+  "category": "Data & AI",
+  "kicker": "How AI reads text",
+  "accent": "#ffd27a",
+  "accent2": "#8a7aff"
+ },
+ {
+  "slug": "llm-sampling",
+  "name": "LLM Sampling",
+  "tagline": "How a chatbot picks its next word, and why it can be creative or boring.",
+  "description": "Ten candidate next words stand as bars of probability. Turn temperature, top-k and top-p and watch the bars reshape; a golden ball drops onto each sampled word.",
+  "category": "Data & AI",
+  "kicker": "Temperature, top-k, top-p",
+  "accent": "#ffd23a",
+  "accent2": "#8a7aff"
+ },
+ {
+  "slug": "tsne",
+  "name": "t-SNE",
+  "tagline": "Hidden clusters untangle from high-dimensional data into 3D.",
+  "description": "180 points live in 20 dimensions. t-SNE starts them as a tight ball in 3D and pushes and pulls until the six hidden clusters separate. Colours are the true labels, which the algorithm never sees.",
+  "category": "Data & AI",
+  "kicker": "Seeing 20 dimensions",
+  "accent": "#ff7aff",
+  "accent2": "#4affe0"
+ },
+ {
+  "slug": "naive-bayes",
+  "name": "Naive Bayes",
+  "tagline": "Count words, multiply probabilities, sort the mail.",
+  "description": "Envelopes fall into Inbox or Spam. Towers show how strongly each word signals spam (red) or normal mail (green). Change the prior and see borderline messages flip.",
+  "category": "Data & AI",
+  "kicker": "The spam filter",
+  "accent": "#ff5a6a",
+  "accent2": "#5affb0"
  }
 ]

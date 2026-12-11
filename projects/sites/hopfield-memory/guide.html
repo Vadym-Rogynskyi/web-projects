@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopfield Memory — Guide</title>
+<meta name="description" content="A network recalls a whole picture from a damaged one.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hopfield Memory — Guide">
+<meta property="og:description" content="A network recalls a whole picture from a damaged one.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5ad0ff;--accent2:#ffd23a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hopfield Memory</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Hopfield Memory</h1><p>A network recalls a whole picture from a damaged one.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A grid of raised blue blocks forming a letter with gold thumbnails" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Weights</a><a href="#s1">Update</a><a href="#s2">Energy</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Weights</h2><p>wᵢⱼ = (1/N) Σ ξᵢ ξⱼ over stored patterns.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Update</h2><p>sᵢ ← sign(Σ wᵢⱼ sⱼ).</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Energy</h2><p>E = −½ Σ wᵢⱼ sᵢ sⱼ never increases.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Attractor</dt><dd>State the network falls into.</dd></div><div class="surface"><dt>Hebbian learning</dt><dd>Strengthen co-active links.</dd></div><div class="surface"><dt>Spurious state</dt><dd>Unwanted memory mix.</dd></div><div class="surface"><dt>Capacity</dt><dd>How many patterns fit.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why inverted patterns?</summary><p>−ξ is also a minimum.</p></details><details><summary>Relation to transformers?</summary><p>Modern Hopfield networks resemble attention.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1073/pnas.79.8.2554" rel="noopener">Hopfield (1982)</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/summary/" rel="noopener">Nobel Prize in Physics 2024</a></li><li><a href="https://en.wikipedia.org/wiki/Hopfield_network" rel="noopener">Wikipedia — Hopfield network</a></li></ul><p class="note">Real Hopfield network with Hebbian weights and asynchronous updates; three 100-pixel patterns.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hopfield Memory</a>
+<p style="margin-top:16px;max-width:40ch">A 10×10 grid of neurons stores three pictures. Show it a noisy one and neurons flip, one by one, until it falls into the nearest memory, lowering its energy all the way.</p>
+<p class="note" style="margin-top:18px">Real Hopfield network with Hebbian weights and asynchronous updates; three 100-pixel patterns.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1073/pnas.79.8.2554" rel="noopener">Hopfield (1982)</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/summary/" rel="noopener">Nobel Prize in Physics 2024</a></li><li><a href="https://en.wikipedia.org/wiki/Hopfield_network" rel="noopener">Wikipedia — Hopfield network</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../self-organizing-map/">← Self-Organizing Map</a><a class="chip" href="../random-forest/">Random Forest →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hopfield-memory", "controls": [{"id": "noise", "label": "Corruption", "min": 0, "max": 0.5, "step": 0.01, "value": 0.3}, {"id": "target", "label": "Memory (0 O, 1 one, 2 X)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Updates per second", "min": 5, "max": 500, "step": 5, "value": 30}], "tour": [{"text": "Recall O.", "set": {"target": 0}, "action": "noisy"}, {"text": "Next memory.", "action": "next"}, {"text": "Heavy noise.", "action": "heavy"}, {"text": "Settle.", "action": "settle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

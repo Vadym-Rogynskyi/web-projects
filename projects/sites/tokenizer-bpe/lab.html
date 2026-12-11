@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenizer (BPE) — Lab</title>
+<meta name="description" content="The interactive lab for Tokenizer (BPE): A paragraph starts as single-letter blocks. Each second the most common adjacent pair merges into a new token; blocks grow into syllables and words and the token count falls.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokenizer (BPE) — Lab">
+<meta property="og:description" content="The interactive lab for Tokenizer (BPE): A paragraph starts as single-letter blocks. Each second the most common adjacent pair merges into a new token; blocks grow into syllables and words and the token count falls.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd27a;--accent2:#8a7aff;--line:rgba(170,190,215,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tokenizer (BPE)</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Rows of coloured blocks labelled with letters and word pieces — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Byte-pair encoding</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Tokenizer (BPE)</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-speed">Merges per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="6" step="0.1" value="1.2"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="step">One merge</button><button class="btn btn-ghost" data-action="ten">Ten merges</button><button class="btn btn-ghost" data-action="reset">Reset</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">&#x27;the&#x27; becomes a token within a few merges.</p>
+<p class="note">Real BPE merges learned on the displayed text (character-level, within words).</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "tokenizer-bpe", "controls": [{"id": "speed", "label": "Merges per second", "min": 0.2, "max": 6, "step": 0.1, "value": 1.2}], "tour": [{"text": "Start from letters.", "action": "reset"}, {"text": "Ten merges.", "action": "ten"}, {"text": "One more.", "action": "step"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
