@@ -1988,5 +1988,105 @@
   "kicker": "Spinning platters, seeking heads",
   "accent": "#ffd23a",
   "accent2": "#ff3a6a"
+ },
+ {
+  "slug": "packet-routing",
+  "name": "Packet Routing",
+  "tagline": "Packets hop router to router on the shortest path, and reroute when links fail.",
+  "description": "Twenty-eight routers float in 3D, joined by links. Coloured packets travel shortest paths found by Dijkstra's algorithm. Cut the busiest links and watch traffic flow around the damage.",
+  "category": "Technology",
+  "kicker": "How the internet finds a way",
+  "accent": "#4ad0ff",
+  "accent2": "#ff6a9a"
+ },
+ {
+  "slug": "tcp-congestion",
+  "name": "TCP Congestion Control",
+  "tagline": "How computers share a link without crashing it.",
+  "description": "Each sender grows its window until packets are lost, then backs off. Watch the classic sawtooth for one, two or three flows sharing a link, and compare TCP Reno with Tahoe.",
+  "category": "Technology",
+  "kicker": "The internet's sawtooth",
+  "accent": "#4ab0ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "beamforming",
+  "name": "Beamforming",
+  "tagline": "How 5G and radar aim beams by delaying waves.",
+  "description": "A row of antennas radiates waves across a 3D surface. Adjust the phase delays and a strong beam swings left or right. Add antennas to sharpen it, or space them too far apart to create ghost beams.",
+  "category": "Technology",
+  "kicker": "Steering radio without moving",
+  "accent": "#ffd23a",
+  "accent2": "#4affe0"
+ },
+ {
+  "slug": "satellite-constellation",
+  "name": "Satellite Constellation",
+  "tagline": "Hundreds of satellites in neat shells, linked by lasers.",
+  "description": "Watch a Walker constellation of up to 1,600 satellites circle a real-coastline Earth, with laser links to neighbours. Switch to a polar Iridium-like layout or the high GPS shell and compare periods and signal delays.",
+  "category": "Technology",
+  "kicker": "A mesh around the planet",
+  "accent": "#4affe0",
+  "accent2": "#ffffff"
+ },
+ {
+  "slug": "hash-chain",
+  "name": "Blockchain Hash Chain",
+  "tagline": "Real SHA-256 mining in your browser, and why changing history breaks the chain.",
+  "description": "Six blocks of transactions, each holding the SHA-256 hash of the one before. Watch nonces spin until a hash starts with zeros, then tamper with block 1 and see every later link turn red.",
+  "category": "Technology",
+  "kicker": "Tamper-evident ledgers",
+  "accent": "#5affb0",
+  "accent2": "#ff4a5a"
+ },
+ {
+  "slug": "diffie-hellman",
+  "name": "Diffie\u2013Hellman",
+  "tagline": "How two strangers agree on a key while everyone listens.",
+  "description": "Alice and Bob pick private numbers, swap g^x mod p over a wire Eve can see, and both compute the same secret. Exact modular arithmetic with primes from 23 to over two billion.",
+  "category": "Technology",
+  "kicker": "Sharing a secret in public",
+  "accent": "#4ab0ff",
+  "accent2": "#ff6a9a"
+ },
+ {
+  "slug": "huffman-coding",
+  "name": "Huffman Coding",
+  "tagline": "Watch a compression tree grow from your text.",
+  "description": "Letters become glowing spheres sized by frequency. The two rarest merge again and again until one tree remains; each path gives a binary code. See how many bits are saved over plain ASCII.",
+  "category": "Technology",
+  "kicker": "Short codes for common letters",
+  "accent": "#4ad0ff",
+  "accent2": "#ffb03a"
+ },
+ {
+  "slug": "hamming-code",
+  "name": "Hamming Code",
+  "tagline": "Three overlapping circles catch and fix any single flipped bit.",
+  "description": "Four data bits and three parity bits sit in a 3D Venn diagram. Noise flips a bit; the circles that fail their parity check point straight to the culprit, and it's corrected.",
+  "category": "Technology",
+  "kicker": "Self-correcting bits",
+  "accent": "#ffd23a",
+  "accent2": "#ff3a3a"
+ },
+ {
+  "slug": "jpeg-dct",
+  "name": "JPEG Compression",
+  "tagline": "How JPEG throws away detail you won't miss.",
+  "description": "An image is split into 8\u00d78 blocks and each turned into 64 cosine patterns. Lower the quality and the standard JPEG table rounds away high frequencies: watch the coefficient bars vanish and blocks appear.",
+  "category": "Technology",
+  "kicker": "Squeezing images with cosines",
+  "accent": "#ffb03a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "signal-modulation",
+  "name": "Signal Modulation",
+  "tagline": "BPSK to 64-QAM: more bits per wave, more need for a clean signal.",
+  "description": "A carrier wave changes shape with each symbol while a constellation fills with noisy received points. Push to 64-QAM or lower the signal-to-noise ratio and watch red errors appear.",
+  "category": "Technology",
+  "kicker": "Bits riding a radio wave",
+  "accent": "#4affe0",
+  "accent2": "#ff3a5a"
  }
 ]

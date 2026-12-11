@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP Congestion Control — Lab</title>
+<meta name="description" content="The interactive lab for TCP Congestion Control: Each sender grows its window until packets are lost, then backs off. Watch the classic sawtooth for one, two or three flows sharing a link, and compare TCP Reno with Tahoe.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TCP Congestion Control — Lab">
+<meta property="og:description" content="The interactive lab for TCP Congestion Control: Each sender grows its window until packets are lost, then backs off. Watch the classic sawtooth for one, two or three flows sharing a link, and compare TCP Reno with Tahoe.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234ab0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#4ab0ff;--accent2:#ffd23a;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>TCP Congestion Control</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A chart of zigzag lines in blue, pink and green with packets in a pipe — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>AIMD sawtooth</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">TCP Congestion Control</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-cap">Link capacity<output for="c-cap"></output></label><input type="range" id="c-cap" min="20" max="100" step="1" value="60"></div><div class="ctl"><label for="c-flows">Connections<output for="c-flows"></output></label><input type="range" id="c-flows" min="1" max="3" step="1" value="2"></div><div class="ctl"><label for="c-algo">Algorithm (1 Reno, 0 Tahoe)<output for="c-algo"></output></label><input type="range" id="c-algo" min="0" max="1" step="1" value="1"></div><div class="ctl"><label for="c-speed">Round trips per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="20" step="1" value="6"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="reno">Reno</button><button class="btn btn-ghost" data-action="tahoe">Tahoe</button><button class="btn btn-ghost" data-action="one">One flow</button><button class="btn btn-ghost" data-action="three">Three flows</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Tahoe drops back to 1; Reno halves.</p>
+<p class="note">A round-trip-level model of slow start, additive increase and multiplicative decrease; losses occur when total windows exceed capacity.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "tcp-congestion", "controls": [{"id": "cap", "label": "Link capacity", "min": 20, "max": 100, "step": 1, "value": 60}, {"id": "flows", "label": "Connections", "min": 1, "max": 3, "step": 1, "value": 2}, {"id": "algo", "label": "Algorithm (1 Reno, 0 Tahoe)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "speed", "label": "Round trips per second", "min": 1, "max": 20, "step": 1, "value": 6}], "tour": [{"text": "Two flows with Reno.", "set": {"flows": 2}, "action": "reno"}, {"text": "Tahoe.", "action": "tahoe"}, {"text": "One flow.", "action": "one"}, {"text": "Three flows share.", "action": "three"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

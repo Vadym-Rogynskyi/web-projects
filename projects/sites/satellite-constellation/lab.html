@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite Constellation — Lab</title>
+<meta name="description" content="The interactive lab for Satellite Constellation: Watch a Walker constellation of up to 1,600 satellites circle a real-coastline Earth, with laser links to neighbours. Switch to a polar Iridium-like layout or the high GPS shell and compare periods and signal delays.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Satellite Constellation — Lab">
+<meta property="og:description" content="The interactive lab for Satellite Constellation: Watch a Walker constellation of up to 1,600 satellites circle a real-coastline Earth, with laser links to neighbours. Switch to a polar Iridium-like layout or the high GPS shell and compare periods and signal delays.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234affe0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#4affe0;--accent2:#ffffff;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Satellite Constellation</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A globe surrounded by a glowing mesh of satellites and green links — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Walker constellation</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Satellite Constellation</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-planes">Orbital planes<output for="c-planes"></output></label><input type="range" id="c-planes" min="3" max="40" step="1" value="22"></div><div class="ctl"><label for="c-per">Satellites per plane<output for="c-per"></output></label><input type="range" id="c-per" min="3" max="40" step="1" value="22"></div><div class="ctl"><label for="c-inc">Inclination (°)<output for="c-inc"></output></label><input type="range" id="c-inc" min="0" max="98" step="1" value="53"></div><div class="ctl"><label for="c-alt">Altitude (km)<output for="c-alt"></output></label><input type="range" id="c-alt" min="300" max="21000" step="10" value="550"></div><div class="ctl"><label for="c-links">Show links (0/1)<output for="c-links"></output></label><input type="range" id="c-links" min="0" max="1" step="1" value="1"></div><div class="ctl"><label for="c-speed">Time speed ×<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="600" step="1" value="60"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="starlink">Starlink-like shell</button><button class="btn btn-ghost" data-action="polar">Iridium-like polar</button><button class="btn btn-ghost" data-action="gps">GPS-like</button><button class="btn btn-ghost" data-action="mega">1,600 satellites</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Polar layouts cover the poles; inclined shells focus on populated latitudes.</p>
+<p class="note">Orbits follow Kepler&#x27;s third law for circular orbits; the layouts are simplified versions of real systems, not live positions.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "satellite-constellation", "controls": [{"id": "planes", "label": "Orbital planes", "min": 3, "max": 40, "step": 1, "value": 22}, {"id": "per", "label": "Satellites per plane", "min": 3, "max": 40, "step": 1, "value": 22}, {"id": "inc", "label": "Inclination (\u00b0)", "min": 0, "max": 98, "step": 1, "value": 53}, {"id": "alt", "label": "Altitude (km)", "min": 300, "max": 21000, "step": 10, "value": 550}, {"id": "links", "label": "Show links (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "speed", "label": "Time speed \u00d7", "min": 1, "max": 600, "step": 1, "value": 60}], "tour": [{"text": "A low shell.", "action": "starlink"}, {"text": "Polar orbits.", "action": "polar"}, {"text": "The GPS shell.", "action": "gps"}, {"text": "A mega-constellation.", "action": "mega"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

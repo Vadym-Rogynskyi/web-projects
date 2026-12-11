@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Modulation — Lab</title>
+<meta name="description" content="The interactive lab for Signal Modulation: A carrier wave changes shape with each symbol while a constellation fills with noisy received points. Push to 64-QAM or lower the signal-to-noise ratio and watch red errors appear.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Signal Modulation — Lab">
+<meta property="og:description" content="The interactive lab for Signal Modulation: A carrier wave changes shape with each symbol while a constellation fills with noisy received points. Push to 64-QAM or lower the signal-to-noise ratio and watch red errors appear.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234affe0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#4affe0;--accent2:#ff3a5a;--line:rgba(255,255,255,.12);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Signal Modulation</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A wavy cyan line beside a grid of gold rings with clouds of dots — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Constellations and noise</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Signal Modulation</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-mod">Scheme (0 BPSK … 3 64-QAM)<output for="c-mod"></output></label><input type="range" id="c-mod" min="0" max="3" step="1" value="2"></div><div class="ctl"><label for="c-snr">SNR (dB)<output for="c-snr"></output></label><input type="range" id="c-snr" min="0" max="35" step="0.5" value="18"></div><div class="ctl"><label for="c-speed">Symbols per tick<output for="c-speed"></output></label><input type="range" id="c-speed" min="1" max="20" step="1" value="3"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="bpsk">BPSK</button><button class="btn btn-ghost" data-action="qpsk">QPSK</button><button class="btn btn-ghost" data-action="qam16">16-QAM</button><button class="btn btn-ghost" data-action="qam64">64-QAM</button><button class="btn btn-ghost" data-action="noisy">Noisy</button><button class="btn btn-ghost" data-action="clean">Clean</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">64-QAM needs about 12 dB more than QPSK for the same error rate.</p>
+<p class="note">Symbols are sent through simulated Gaussian noise and decided by nearest point; error rates are measured, with an approximate bits-per-error mapping.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "signal-modulation", "controls": [{"id": "mod", "label": "Scheme (0 BPSK \u2026 3 64-QAM)", "min": 0, "max": 3, "step": 1, "value": 2}, {"id": "snr", "label": "SNR (dB)", "min": 0, "max": 35, "step": 0.5, "value": 18}, {"id": "speed", "label": "Symbols per tick", "min": 1, "max": 20, "step": 1, "value": 3}], "tour": [{"text": "16-QAM.", "set": {"snr": 18}, "action": "qam16"}, {"text": "64-QAM.", "action": "qam64"}, {"text": "Noisy channel.", "action": "noisy"}, {"text": "Back to BPSK.", "action": "bpsk"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beamforming — How 5G and radar aim beams by delaying waves.</title>
+<meta name="description" content="A row of antennas radiates waves across a 3D surface. Adjust the phase delays and a strong beam swings left or right. Add antennas to sharpen it, or space them too far apart to create ghost beams.">
+<meta name="theme-color" content="#071a2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beamforming — How 5G and radar aim beams by delaying waves.">
+<meta property="og:description" content="A row of antennas radiates waves across a 3D surface. Adjust the phase delays and a strong beam swings left or right. Add antennas to sharpen it, or space them too far apart to create ghost beams.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#071a2c;--surface:#0c2640;--ink:#eaf5ff;--muted:#9ab8d0;--accent:#ffd23a;--accent2:#4affe0;--line:rgba(160,210,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1200}.glass{background:color-mix(in srgb,#071a2c 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Beamforming</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Steering radio without moving</span>
+<h1>Beamforming</h1>
+<p class="tagline">How 5G and radar aim beams by delaying waves.</p>
+<p class="desc">A row of antennas radiates waves across a 3D surface. Adjust the phase delays and a strong beam swings left or right. Add antennas to sharpen it, or space them too far apart to create ghost beams.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Phased array</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Bright colour = strong signal. Gold rods: antennas.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A rippling colourful wave surface with gold antennas at one edge" loading="lazy"><figcaption class="chip">A rippling colourful wave surface</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Aim without moving</span><p class="big">Phased arrays <em>steer in microseconds.</em></p><div class="cols"><p>Karl Ferdinand Braun demonstrated directional antennas around 1905. Military radars in the 1950s–60s made phased arrays practical.</p><p>Each antenna&#x27;s signal is delayed slightly so the waves line up in the chosen direction.</p><p>5G base stations use dozens of antennas to send separate beams to different phones.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How 5G and radar aim beams by delaying waves.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Interference</h3><p>Waves add up.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Steering</h3><p>Phase delays.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Width</h3><p>More antennas, narrower.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Grating lobes</h3><p>Spacing too big.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>λ/2</strong><span>ideal spacing</span></div><div class="stat"><strong>~102°/N</strong><span>beam width at λ/2</span></div><div class="stat"><strong>64</strong><span>antennas in many 5G panels</span></div><div class="stat"><strong>µs</strong><span>to re-steer</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Delay</h3><p>Shift each antenna&#x27;s phase.</p></div><div class="step reveal"><h3>Add</h3><p>Waves reinforce in one direction.</p></div><div class="step reveal"><h3>Steer</h3><p>Change the delay.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Spacing above half a wavelength creates extra beams.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Beamforming</a>
+<p style="margin-top:16px;max-width:40ch">A row of antennas radiates waves across a 3D surface. Adjust the phase delays and a strong beam swings left or right. Add antennas to sharpen it, or space them too far apart to create ghost beams.</p>
+<p class="note" style="margin-top:18px">The surface is the real superposition of cylindrical waves from each antenna; amplitudes are relative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Beamforming" rel="noopener">Wikipedia — Beamforming</a></li><li><a href="https://en.wikipedia.org/wiki/Phased_array" rel="noopener">Wikipedia — Phased array</a></li><li><a href="https://en.wikipedia.org/wiki/Antenna_array" rel="noopener">Wikipedia — Array factor</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tcp-congestion/">← TCP Congestion Control</a><a class="chip" href="../satellite-constellation/">Satellite Constellation →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "beamforming", "controls": [{"id": "n", "label": "Antennas", "min": 1, "max": 16, "step": 1, "value": 8}, {"id": "steer", "label": "Steering angle (\u00b0)", "min": -60, "max": 60, "step": 1, "value": 20}, {"id": "spacing", "label": "Spacing (wavelengths)", "min": 0.25, "max": 1.5, "step": 0.05, "value": 0.5}], "tour": [{"text": "Eight antennas.", "set": {"n": 8, "spacing": 0.5}, "action": "center"}, {"text": "Steer right.", "action": "right"}, {"text": "Steer left.", "action": "left"}, {"text": "Sixteen antennas.", "action": "big"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

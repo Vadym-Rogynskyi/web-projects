@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPEG Compression — Guide</title>
+<meta name="description" content="How JPEG throws away detail you won&#x27;t miss.">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JPEG Compression — Guide">
+<meta property="og:description" content="How JPEG throws away detail you won&#x27;t miss.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb03a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4efe4;--surface:#fffaf1;--ink:#24201a;--muted:#74695a;--accent:#ffb03a;--accent2:#4ab0ff;--line:rgba(36,32,26,.14);--display:'DM Serif Display', Georgia, serif;--body:'Atkinson Hyperlegible', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#fff7ef}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>JPEG Compression</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>JPEG Compression</h1><p>How JPEG throws away detail you won&#x27;t miss.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Two square images side by side with a 3D bar chart of coefficients" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">DCT</a><a href="#s1">Quantization</a><a href="#s2">Entropy coding</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">DCT</h2><p>F(u,v) = ¼C(u)C(v)ΣΣ f(x,y) cos((2x+1)uπ/16) cos((2y+1)vπ/16).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Quantization</h2><p>Divide by a table entry and round: the lossy step.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Entropy coding</h2><p>Zig-zag order, run-length and Huffman coding follow.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>DCT</dt><dd>Discrete cosine transform.</dd></div><div class="surface"><dt>Coefficient</dt><dd>Weight of one pattern.</dd></div><div class="surface"><dt>Quantization</dt><dd>Rounding to coarse steps.</dd></div><div class="surface"><dt>PSNR</dt><dd>Peak signal-to-noise ratio.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why 8×8?</summary><p>A trade-off between efficiency and speed in 1992 hardware.</p></details><details><summary>Is PNG different?</summary><p>PNG is lossless.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/JPEG" rel="noopener">Wikipedia — JPEG</a></li><li><a href="https://en.wikipedia.org/wiki/Discrete_cosine_transform" rel="noopener">Wikipedia — Discrete cosine transform</a></li><li><a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf" rel="noopener">ITU T.81 (JPEG standard)</a></li></ul><p class="note">Real 8×8 DCT and the standard JPEG luminance quantization table with libjpeg-style quality scaling; entropy coding is not included.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>JPEG Compression</a>
+<p style="margin-top:16px;max-width:40ch">An image is split into 8×8 blocks and each turned into 64 cosine patterns. Lower the quality and the standard JPEG table rounds away high frequencies: watch the coefficient bars vanish and blocks appear.</p>
+<p class="note" style="margin-top:18px">Real 8×8 DCT and the standard JPEG luminance quantization table with libjpeg-style quality scaling; entropy coding is not included.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/JPEG" rel="noopener">Wikipedia — JPEG</a></li><li><a href="https://en.wikipedia.org/wiki/Discrete_cosine_transform" rel="noopener">Wikipedia — Discrete cosine transform</a></li><li><a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf" rel="noopener">ITU T.81 (JPEG standard)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hamming-code/">← Hamming Code</a><a class="chip" href="../signal-modulation/">Signal Modulation →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "jpeg-dct", "controls": [{"id": "quality", "label": "Quality", "min": 1, "max": 100, "step": 1, "value": 30}, {"id": "block", "label": "Block shown", "min": 0, "max": 63, "step": 1, "value": 27}], "tour": [{"text": "Quality 30.", "action": "mid"}, {"text": "High quality.", "action": "high"}, {"text": "Low quality.", "action": "low"}, {"text": "Worst quality.", "action": "worst"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

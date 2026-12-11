@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain Hash Chain — Lab</title>
+<meta name="description" content="The interactive lab for Blockchain Hash Chain: Six blocks of transactions, each holding the SHA-256 hash of the one before. Watch nonces spin until a hash starts with zeros, then tamper with block 1 and see every later link turn red.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blockchain Hash Chain — Lab">
+<meta property="og:description" content="The interactive lab for Blockchain Hash Chain: Six blocks of transactions, each holding the SHA-256 hash of the one before. Watch nonces spin until a hash starts with zeros, then tamper with block 1 and see every later link turn red.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235affb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#5affb0;--accent2:#ff4a5a;--line:rgba(255,255,255,.12);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Blockchain Hash Chain</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Glowing cubes in a row joined by green and red links with hash labels — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>SHA-256 proof of work</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Blockchain Hash Chain</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-diff">Difficulty (leading zeros)<output for="c-diff"></output></label><input type="range" id="c-diff" min="1" max="5" step="1" value="3"></div><div class="ctl"><label for="c-speed">Hashes per tick<output for="c-speed"></output></label><input type="range" id="c-speed" min="50" max="3000" step="50" value="400"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="tamper">Tamper with block 1</button><button class="btn btn-ghost" data-action="restore">Restore and re-mine</button><button class="btn btn-ghost" data-action="harder">Harder</button><button class="btn btn-ghost" data-action="easier">Easier</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Each extra zero makes mining 16× harder.</p>
+<p class="note">Uses a real SHA-256 implementation (verified against the standard test vector) and genuine proof-of-work with low difficulty.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "hash-chain", "controls": [{"id": "diff", "label": "Difficulty (leading zeros)", "min": 1, "max": 5, "step": 1, "value": 3}, {"id": "speed", "label": "Hashes per tick", "min": 50, "max": 3000, "step": 50, "value": 400}], "tour": [{"text": "Mine the chain.", "set": {"diff": 3}, "action": "restore"}, {"text": "Tamper with history.", "action": "tamper"}, {"text": "Restore.", "action": "restore"}, {"text": "Make it harder.", "action": "harder"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

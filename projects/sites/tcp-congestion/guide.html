@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP Congestion Control — Guide</title>
+<meta name="description" content="How computers share a link without crashing it.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TCP Congestion Control — Guide">
+<meta property="og:description" content="How computers share a link without crashing it.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234ab0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#4ab0ff;--accent2:#ffd23a;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>TCP Congestion Control</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>TCP Congestion Control</h1><p>How computers share a link without crashing it.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A chart of zigzag lines in blue, pink and green with packets in a pipe" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Congestion window</a><a href="#s1">AIMD</a><a href="#s2">Modern variants</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Congestion window</h2><p>How many packets may be in flight unacknowledged.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">AIMD</h2><p>Grow by one per round trip; halve on loss.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Modern variants</h2><p>CUBIC and BBR are common today.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>cwnd</dt><dd>Congestion window.</dd></div><div class="surface"><dt>RTT</dt><dd>Round-trip time.</dd></div><div class="surface"><dt>Slow start</dt><dd>Exponential growth phase.</dd></div><div class="surface"><dt>Packet loss</dt><dd>Signal of congestion.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why is it called slow start?</summary><p>It starts small, even though it grows fast.</p></details><details><summary>Does Wi-Fi loss confuse TCP?</summary><p>Yes, it can mistake noise for congestion.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1145/52324.52356" rel="noopener">Jacobson (1988), Congestion avoidance and control</a></li><li><a href="https://en.wikipedia.org/wiki/TCP_congestion_control" rel="noopener">Wikipedia — TCP congestion control</a></li><li><a href="https://en.wikipedia.org/wiki/Additive_increase/multiplicative_decrease" rel="noopener">Wikipedia — AIMD</a></li></ul><p class="note">A round-trip-level model of slow start, additive increase and multiplicative decrease; losses occur when total windows exceed capacity.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>TCP Congestion Control</a>
+<p style="margin-top:16px;max-width:40ch">Each sender grows its window until packets are lost, then backs off. Watch the classic sawtooth for one, two or three flows sharing a link, and compare TCP Reno with Tahoe.</p>
+<p class="note" style="margin-top:18px">A round-trip-level model of slow start, additive increase and multiplicative decrease; losses occur when total windows exceed capacity.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1145/52324.52356" rel="noopener">Jacobson (1988), Congestion avoidance and control</a></li><li><a href="https://en.wikipedia.org/wiki/TCP_congestion_control" rel="noopener">Wikipedia — TCP congestion control</a></li><li><a href="https://en.wikipedia.org/wiki/Additive_increase/multiplicative_decrease" rel="noopener">Wikipedia — AIMD</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../packet-routing/">← Packet Routing</a><a class="chip" href="../beamforming/">Beamforming →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tcp-congestion", "controls": [{"id": "cap", "label": "Link capacity", "min": 20, "max": 100, "step": 1, "value": 60}, {"id": "flows", "label": "Connections", "min": 1, "max": 3, "step": 1, "value": 2}, {"id": "algo", "label": "Algorithm (1 Reno, 0 Tahoe)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "speed", "label": "Round trips per second", "min": 1, "max": 20, "step": 1, "value": 6}], "tour": [{"text": "Two flows with Reno.", "set": {"flows": 2}, "action": "reno"}, {"text": "Tahoe.", "action": "tahoe"}, {"text": "One flow.", "action": "one"}, {"text": "Three flows share.", "action": "three"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

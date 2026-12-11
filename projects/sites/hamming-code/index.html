@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamming Code — Three overlapping circles catch and fix any single flipped bit.</title>
+<meta name="description" content="Four data bits and three parity bits sit in a 3D Venn diagram. Noise flips a bit; the circles that fail their parity check point straight to the culprit, and it&#x27;s corrected.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hamming Code — Three overlapping circles catch and fix any single flipped bit.">
+<meta property="og:description" content="Four data bits and three parity bits sit in a 3D Venn diagram. Noise flips a bit; the circles that fail their parity check point straight to the culprit, and it&#x27;s corrected.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd23a;--accent2:#ff3a3a;--line:rgba(170,190,215,.15);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hamming Code</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Self-correcting bits</span>
+<h1>Hamming Code</h1>
+<p class="tagline">Three overlapping circles catch and fix any single flipped bit.</p>
+<p class="desc">Four data bits and three parity bits sit in a 3D Venn diagram. Noise flips a bit; the circles that fail their parity check point straight to the culprit, and it&#x27;s corrected.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Hamming(7,4)</span><span class="chip">Technology</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Three coloured rings overlapping with seven bit discs" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Three coloured rings overlapping</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Three coloured rings overlapping with seven bit discs"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Each ring is one parity check. Red disc: the flipped bit.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Three overlapping circles catch and fix any single flipped bit.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>7 bits</h3><p>4 data, 3 parity.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Syndrome</h3><p>Locates the error.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Auto-fix</h3><p>Single errors.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Live demo</h3><p>Random noise.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Fixing errors</span><p class="big reveal" style="margin-top:18px">Richard Hamming <em>got tired of weekend crashes.</em></p></div>
+<div class="text reveal"><p>At Bell Labs in the late 1940s, Hamming&#x27;s long weekend jobs failed whenever a relay misread a bit.</p><p>His 1950 code adds parity bits so that any single error can be located and fixed automatically.</p><p>Descendants protect RAM (ECC), QR codes, deep-space probes and SSDs.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1950</strong><span>Hamming&#x27;s paper</span></div><div class="stat"><strong>3</strong><span>parity bits</span></div><div class="stat"><strong>1</strong><span>error corrected</span></div><div class="stat"><strong>ECC</strong><span>memory uses it</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Encode</h3><p>Add parity bits.</p></div><div class="step reveal"><h3>Check</h3><p>Recompute parity.</p></div><div class="step reveal"><h3>Fix</h3><p>The syndrome names the bit.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Try flipping each position: the syndrome is its binary number.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hamming Code</a>
+<p style="margin-top:16px;max-width:40ch">Four data bits and three parity bits sit in a 3D Venn diagram. Noise flips a bit; the circles that fail their parity check point straight to the culprit, and it&#x27;s corrected.</p>
+<p class="note" style="margin-top:18px">Exact Hamming(7,4) encoding, syndrome decoding and correction of single-bit errors.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x" rel="noopener">Hamming (1950), Error detecting and error correcting codes</a></li><li><a href="https://en.wikipedia.org/wiki/Hamming(7,4)" rel="noopener">Wikipedia — Hamming(7,4)</a></li><li><a href="https://en.wikipedia.org/wiki/ECC_memory" rel="noopener">Wikipedia — ECC memory</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../huffman-coding/">← Huffman Coding</a><a class="chip" href="../jpeg-dct/">JPEG Compression →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hamming-code", "controls": [{"id": "data", "label": "Data value (0\u201315)", "min": 0, "max": 15, "step": 1, "value": 11}, {"id": "flip", "label": "Bit flipped (0 none, 1\u20137)", "min": 0, "max": 7, "step": 1, "value": 5}], "tour": [{"text": "Bit 5 flipped.", "set": {"flip": 5}}, {"text": "Random error.", "action": "random"}, {"text": "No error.", "action": "noerr"}, {"text": "New data.", "action": "newdata"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

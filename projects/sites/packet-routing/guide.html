@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet Routing — Guide</title>
+<meta name="description" content="Packets hop router to router on the shortest path, and reroute when links fail.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Packet Routing — Guide">
+<meta property="og:description" content="Packets hop router to router on the shortest path, and reroute when links fail.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#4ad0ff;--accent2:#ff6a9a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Packet Routing</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Packet Routing</h1><p>Packets hop router to router on the shortest path, and reroute when links fail.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A 3D web of blue router cubes and glowing links with coloured packets" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Packet switching</a><a href="#s1">Routing table</a><a href="#s2">Link state</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Packet switching</h2><p>Data split into independent packets with headers.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Routing table</h2><p>Each router knows the next hop toward every destination.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Link state</h2><p>Routers share link costs and run Dijkstra.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Router</dt><dd>Device that forwards packets.</dd></div><div class="surface"><dt>Hop</dt><dd>One link traversal.</dd></div><div class="surface"><dt>Latency</dt><dd>Time to deliver.</dd></div><div class="surface"><dt>OSPF</dt><dd>Open Shortest Path First protocol.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Does every packet take the same path?</summary><p>Usually, unless routes change.</p></details><details><summary>What is BGP?</summary><p>The protocol linking networks of different companies.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Packet_switching" rel="noopener">Wikipedia — Packet switching</a></li><li><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" rel="noopener">Wikipedia — Dijkstra&#x27;s algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/Open_Shortest_Path_First" rel="noopener">Wikipedia — Open Shortest Path First</a></li></ul><p class="note">Routes use Dijkstra&#x27;s algorithm with distance as link cost, like the OSPF protocol; the network is randomly generated.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Packet Routing</a>
+<p style="margin-top:16px;max-width:40ch">Twenty-eight routers float in 3D, joined by links. Coloured packets travel shortest paths found by Dijkstra&#x27;s algorithm. Cut the busiest links and watch traffic flow around the damage.</p>
+<p class="note" style="margin-top:18px">Routes use Dijkstra&#x27;s algorithm with distance as link cost, like the OSPF protocol; the network is randomly generated.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Packet_switching" rel="noopener">Wikipedia — Packet switching</a></li><li><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" rel="noopener">Wikipedia — Dijkstra&#x27;s algorithm</a></li><li><a href="https://en.wikipedia.org/wiki/Open_Shortest_Path_First" rel="noopener">Wikipedia — Open Shortest Path First</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hard-drive/">← Hard Drive</a><a class="chip" href="../tcp-congestion/">TCP Congestion Control →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "packet-routing", "controls": [{"id": "routers", "label": "Routers", "min": 10, "max": 60, "step": 1, "value": 28}, {"id": "links", "label": "Links per router", "min": 2, "max": 6, "step": 1, "value": 3}, {"id": "rate", "label": "Packets per second", "min": 1, "max": 40, "step": 1, "value": 6}, {"id": "seed", "label": "Network", "min": 1, "max": 40, "step": 1, "value": 3}], "tour": [{"text": "Normal traffic.", "set": {"rate": 6}, "action": "heal"}, {"text": "Cut the busiest link.", "action": "cut"}, {"text": "Cut five more.", "action": "cut5"}, {"text": "A traffic storm.", "action": "storm"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

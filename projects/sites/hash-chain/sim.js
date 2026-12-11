@@ -1,0 +1,30 @@
+// Hash Chain — a blockchain is a list of blocks where each block stores the SHA-256 fingerprint of the one before.
+// Mining means trying nonces until the hash starts with enough zeros. Tamper with an old block and every later link
+// breaks (red) until all of them are mined again. Hashes here are real SHA-256, computed in your browser.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+import { label } from '../kit/chart.js';
+const K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+function sha256(str) { const b = new TextEncoder().encode(str), l = b.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n); m.set(b); m[l] = 0x80; const bits = l * 8; m[n - 4] = bits >>> 24; m[n - 3] = (bits >>> 16) & 255; m[n - 2] = (bits >>> 8) & 255; m[n - 1] = bits & 255;
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], w = new Uint32Array(64), r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < n; o += 64) { for (let i = 0; i < 16; i++) w[i] = (m[o + i * 4] << 24) | (m[o + i * 4 + 1] << 16) | (m[o + i * 4 + 2] << 8) | m[o + i * 4 + 3]; for (let i = 16; i < 64; i++) { const s0 = r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0; }
+    let [a, bb, c, d, e, f, g, h] = H; for (let i = 0; i < 64; i++) { const S1 = r(e, 6) ^ r(e, 11) ^ r(e, 25), ch = (e & f) ^ (~e & g), t1 = (h + S1 + ch + K[i] + w[i]) | 0, S0 = r(a, 2) ^ r(a, 13) ^ r(a, 22), mj = (a & bb) ^ (a & c) ^ (bb & c), t2 = (S0 + mj) | 0; h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0; }
+  return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join(''); }
+const TX = ['Ana pays Ben 5', 'Ben pays Cai 2', 'Cai pays Dee 7', 'Dee pays Eli 1', 'Eli pays Fay 3', 'Fay pays Gus 4', 'Gus pays Ana 6'];
+export async function create(canvas, { params, mode }) {
+  const P = { diff: 3, speed: 400, ...params };
+  const st = stage(canvas, mode, { clear: 0x07060a, cam: { radius: 40, posterRadius: 34, phi: 1.2, theta: 0.2, target: [0, 1, 0], auto: 0.008 }, hemi: [0xffffff, 0x202030, 1.1], sun: [0xffffff, 1.4, 10, 30, 20] });
+  const { scene } = st; const NB = 6; const blocks = [];
+  for (let i = 0; i < NB; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, 3.2), new THREE.MeshStandardMaterial({ color: 0x2a2e40, metalness: 0.6, roughness: 0.3, emissive: 0x000000 })); m.position.set((i - (NB - 1) / 2) * 5.2, 0, 0); scene.add(m); const lb = label('', { size: 0.42, color: '#e8ecff', bg: 'rgba(0,0,0,0.6)' }); lb.position.set(m.position.x, 2.9, 0); scene.add(lb); const lk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 2, 10).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x5affb0, emissive: 0x115533 })); lk.position.set(m.position.x + 2.6, 0, 0); if (i < NB - 1) scene.add(lk); blocks.push({ m, lb, lk, data: TX[i], nonce: 0, hash: '', ok: false }); }
+  let cur = 0, tries = 0, totTries = 0;
+  const content = (i) => i + '|' + (i ? blocks[i - 1].hash : '0'.repeat(64)) + '|' + blocks[i].data + '|' + blocks[i].nonce;
+  const good = (h) => h.startsWith('0'.repeat(Math.round(P.diff)));
+  function validate() { let broken = false; blocks.forEach((b, i) => { const h = sha256(content(i)); b.ok = !broken && h === b.hash && good(h); if (!b.ok) broken = true; }); cur = blocks.findIndex((b) => !b.ok); }
+  function draw() { blocks.forEach((b, i) => { b.m.material.color.set(b.ok ? 0x1f6a4a : i === cur ? 0x6a5a1f : 0x5a1f2a); b.m.material.emissive.set(b.ok ? 0x0a3020 : i === cur ? 0x302808 : 0x300810); b.lk.material.color.set(blocks[i + 1] && blocks[i + 1].ok ? 0x5affb0 : 0xff4a5a); b.lb.set('#' + i + ' · ' + b.data + ' · nonce ' + b.nonce + ' · ' + (b.hash && b.ok ? b.hash.slice(0, 10) + '…' : b.ok ? '' : 'needs mining')); }); }
+  function mine(n) { if (cur < 0) return; const b = blocks[cur]; for (let k = 0; k < n; k++) { const h = sha256(content(cur)); tries++; totTries++; if (good(h)) { b.hash = h; validate(); tries = 0; return; } b.nonce++; } }
+  validate(); if (mode === 'poster') { let g = 0; while (cur >= 0 && g++ < 400000) mine(1000); } draw();
+  return sim({ st, P, set(k) { if (k === 'diff') { validate(); draw(); } },
+    step(dt) { if (mode === 'poster') return; mine(Math.ceil(P.speed * dt * 10)); draw(); blocks.forEach((b, i) => (b.m.rotation.y = i === cur ? b.m.rotation.y + dt * 2 : b.m.rotation.y * 0.9)); },
+    action(a) { if (a === 'tamper') { blocks[1].data = 'Ben pays Cai 2000'; validate(); } if (a === 'restore') { blocks[1].data = TX[1]; blocks.forEach((b) => (b.hash = '')); validate(); } if (a === 'harder') { P.diff = Math.min(5, Math.round(P.diff) + 1); validate(); } if (a === 'easier') { P.diff = Math.max(1, Math.round(P.diff) - 1); validate(); } draw(); },
+    readouts: () => [['Difficulty', Math.round(P.diff) + ' leading zero hex digits (1 in ' + fmt(16 ** Math.round(P.diff), 0) + ')'], ['Valid blocks', blocks.filter((b) => b.ok).length + ' / ' + NB], ['Mining block', cur < 0 ? 'chain complete ✓' : '#' + cur], ['Tries on this block', fmt(tries, 0)], ['Hashes computed', fmt(totTries, 0)]] });
+}
