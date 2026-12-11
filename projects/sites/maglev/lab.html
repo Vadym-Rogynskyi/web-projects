@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maglev — Lab</title>
+<meta name="description" content="The interactive lab for Maglev: A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maglev — Lab">
+<meta property="og:description" content="The interactive lab for Maglev: A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232a6ad8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#2a6ad8;--accent2:#ff5a6a;--line:rgba(16,34,58,.13);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Maglev</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A white maglev train over a guideway of red and blue coils — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Electromagnetic suspension</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Maglev</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-speed">Speed (km/h)<output for="c-speed"></output></label><input type="range" id="c-speed" min="50" max="600" step="5" value="300"></div><div class="ctl"><label for="c-kp">Controller gain<output for="c-kp"></output></label><input type="range" id="c-kp" min="0.3" max="3" step="0.05" value="1"></div><div class="ctl"><label for="c-bump">Gust strength<output for="c-bump"></output></label><input type="range" id="c-bump" min="0" max="3" step="0.05" value="0.5"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="shanghai">431 km/h</button><button class="btn btn-ghost" data-action="chuo">505 km/h</button><button class="btn btn-ghost" data-action="slow">100 km/h</button><button class="btn btn-ghost" data-action="stiff">Stiff control</button><button class="btn btn-ghost" data-action="loose">Loose control</button><button class="btn btn-ghost" data-action="gust">Gusty</button><button class="btn btn-ghost" data-action="calm">Calm</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">With loose control the gap wobbles widely after each gust.</p>
+<p class="note">Simulated unstable magnetic levitation with a PID controller at 400 Hz; linear-motor wave shown as coil polarity.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "maglev", "controls": [{"id": "speed", "label": "Speed (km/h)", "min": 50, "max": 600, "step": 5, "value": 300}, {"id": "kp", "label": "Controller gain", "min": 0.3, "max": 3, "step": 0.05, "value": 1}, {"id": "bump", "label": "Gust strength", "min": 0, "max": 3, "step": 0.05, "value": 0.5}], "tour": [{"text": "Shanghai speed.", "action": "shanghai"}, {"text": "Gusts.", "action": "gust"}, {"text": "Loose control.", "action": "loose"}, {"text": "Stiff control.", "action": "stiff"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

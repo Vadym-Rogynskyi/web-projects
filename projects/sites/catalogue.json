@@ -2788,5 +2788,105 @@
   "kicker": "Memoryless wandering",
   "accent": "#ffd23a",
   "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "tokamak",
+  "name": "Tokamak",
+  "tagline": "Fusion plasma spiralling along twisted magnetic field lines.",
+  "description": "Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.",
+  "category": "Technology",
+  "kicker": "A star in a magnetic bottle",
+  "accent": "#ff6aff",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "chain-reaction",
+  "name": "Chain Reaction",
+  "tagline": "Split one nucleus and its neutrons may split two more.",
+  "description": "A sphere of uranium nuclei: green ones can fission. Neutrons fly out, hit nuclei, release 2\u20133 more, or escape and get absorbed by control rods. The chart shows whether the population dies away, holds steady or explodes.",
+  "category": "Technology",
+  "kicker": "Neutrons multiplying",
+  "accent": "#9affff",
+  "accent2": "#ffb04a"
+ },
+ {
+  "slug": "power-grid",
+  "name": "Power Grid",
+  "tagline": "Watch power divide across lines \u2014 and how one failure cascades.",
+  "description": "Power plants, a solar farm and cities sit on a 3D map. Electricity splits among lines according to physics, not contracts; colour shows how loaded each line is. Trip a line and its flow jumps to neighbours, which may trip too.",
+  "category": "Technology",
+  "kicker": "Keeping the lights on",
+  "accent": "#6aff7a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "radar",
+  "name": "Radar",
+  "tagline": "A spinning dish, pulses going out, echoes coming home.",
+  "description": "Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.",
+  "category": "Technology",
+  "kicker": "Seeing with radio echoes",
+  "accent": "#6aff9a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "mri-spins",
+  "name": "MRI Spins",
+  "tagline": "Tiny nuclear magnets tip over, wobble and whisper back.",
+  "description": "A grid of hydrogen spins precesses around the scanner's field. A radio pulse tips them 90\u00b0; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T\u2082) and stand back up (T\u2081).",
+  "category": "Technology",
+  "kicker": "How a scanner listens to your body",
+  "accent": "#ffd23a",
+  "accent2": "#ff5a7a"
+ },
+ {
+  "slug": "jet-engine",
+  "name": "Jet Engine",
+  "tagline": "Suck, squeeze, bang, blow \u2014 with most air going around the core.",
+  "description": "A cut-away turbofan: the big fan spins, blue bypass air streams around the outside, and core air is squeezed, set alight in the combustor and expanded through the turbine, glowing from blue to white-hot.",
+  "category": "Technology",
+  "kicker": "Inside a turbofan",
+  "accent": "#ff7a2a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "maglev",
+  "name": "Maglev",
+  "tagline": "Magnets lift the train and a travelling wave pulls it along.",
+  "description": "A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit \u2014 watch the chart.",
+  "category": "Technology",
+  "kicker": "Trains that float",
+  "accent": "#2a6ad8",
+  "accent2": "#ff5a6a"
+ },
+ {
+  "slug": "touchscreen",
+  "name": "Touchscreen",
+  "tagline": "Capacitance changes under each fingertip, mapped in 3D.",
+  "description": "Beneath the glass, rows and columns of transparent electrodes cross. Fingers hovering and touching change the capacitance at nearby crossings, shown as bars. The controller finds peaks and pinpoints each touch (gold rings) more finely than the grid.",
+  "category": "Technology",
+  "kicker": "How glass feels a finger",
+  "accent": "#ffd23a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "enigma-machine",
+  "name": "Enigma Machine",
+  "tagline": "Watch a key press snake through three rotors and back.",
+  "description": "Three lettered rotors turn like an odometer every time a key is pressed. The gold path shows the current entering, passing through each rotor's wiring, bouncing off the reflector and returning (red) to light a lamp. Messages encrypt live.",
+  "category": "Technology",
+  "kicker": "Rotors, reflector, and a fatal flaw",
+  "accent": "#ffd23a",
+  "accent2": "#ff6a4a"
+ },
+ {
+  "slug": "carbon-nanotube",
+  "name": "Carbon Nanotube",
+  "tagline": "Roll a hexagon sheet into a tube; the angle decides metal or semiconductor.",
+  "description": "A sheet of graphene curls up into a seamless tube. Choose the chirality (n, m): armchair, zigzag or chiral. Diameter, angle and electronic type follow exactly, and gold atoms mark metallic tubes.",
+  "category": "Technology",
+  "kicker": "Rolling graphene",
+  "accent": "#b08a3a",
+  "accent2": "#5ad0ff"
  }
 ]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enigma Machine — Watch a key press snake through three rotors and back.</title>
+<meta name="description" content="Three lettered rotors turn like an odometer every time a key is pressed. The gold path shows the current entering, passing through each rotor&#x27;s wiring, bouncing off the reflector and returning (red) to light a lamp. Messages encrypt live.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enigma Machine — Watch a key press snake through three rotors and back.">
+<meta property="og:description" content="Three lettered rotors turn like an odometer every time a key is pressed. The gold path shows the current entering, passing through each rotor&#x27;s wiring, bouncing off the reflector and returning (red) to light a lamp. Messages encrypt live.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#ffd23a;--accent2:#ff6a4a;--line:rgba(43,33,22,.14);--display:'Cormorant Garamond', Georgia, serif;--body:'Karla', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-editorial home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Enigma Machine</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="ed-head"><div class="wrap"><div class="ed-meta"><span class="kicker">Rotors, reflector, and a fatal flaw</span><span class="chip"><span class="dot"></span>Rotor cipher</span><span class="chip">Technology</span></div>
+<h1 class="ed-title">Enigma Machine</h1>
+<div class="ed-deck"><p class="tagline">Watch a key press snake through three rotors and back.</p><p class="desc">Three lettered rotors turn like an odometer every time a key is pressed. The gold path shows the current entering, passing through each rotor&#x27;s wiring, bouncing off the reflector and returning (red) to light a lamp. Messages encrypt live.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div></div></div></section>
+<figure class="ed-cover"><img src="cover.jpg" alt="Three lettered drums with a glowing gold and red wire path" fetchpriority="high"><figcaption class="wrap">Three lettered drums</figcaption></figure>
+<section class="band"><div class="wrap ed-body">
+<aside class="ed-side reveal"><span class="kicker">In this issue</span><ol><li><b>Real wiring</b>Rotors I–III.</li><li><b>Stepping</b>Including double-step.</li><li><b>Path</b>Through every contact.</li><li><b>Messages</b>Encrypt live.</li></ol></aside>
+<article class="ed-article"><span class="kicker">Breaking the unbreakable</span><h2>Polish mathematicians <em>first broke Enigma in 1932.</em></h2>
+<div class="ed-cols"><p>Marian Rejewski, Jerzy Różycki and Henryk Zygalski passed their methods to Britain in 1939.</p><p>At Bletchley Park, Alan Turing&#x27;s bombes searched settings using known plaintext.</p><p>Because of the reflector, no letter ever encrypts to itself, which ruled out many settings.</p></div>
+<blockquote class="pull reveal">A machine that could never turn a letter into itself — and that single rule helped break it.</blockquote></article>
+</div></section>
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Three lettered drums with a glowing gold and red wire path"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold: the way in. Red: the way back.</p><div class="readouts" data-readouts></div></div>
+</div></section>
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1932</strong><span>Polish break</span></div><div class="stat"><strong>3</strong><span>rotors</span></div><div class="stat"><strong>26³</strong><span>rotor positions</span></div><div class="stat"><strong>10²⁰</strong><span>daily key space</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Step</h3><p>Rotors advance.</p></div><div class="step reveal"><h3>Route</h3><p>Through wiring and reflector.</p></div><div class="step reveal"><h3>Light</h3><p>The output lamp.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Type the ciphertext back in at the same settings and you get the message.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Enigma Machine</a>
+<p style="margin-top:16px;max-width:40ch">Three lettered rotors turn like an odometer every time a key is pressed. The gold path shows the current entering, passing through each rotor&#x27;s wiring, bouncing off the reflector and returning (red) to light a lamp. Messages encrypt live.</p>
+<p class="note" style="margin-top:18px">Exact Enigma I wiring (rotors I, II, III; reflector B) with double-stepping; verified against the AAAAA → BDZGO test vector.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Enigma_machine" rel="noopener">Wikipedia — Enigma machine</a></li><li><a href="https://en.wikipedia.org/wiki/Enigma_rotor_details" rel="noopener">Wikipedia — Enigma rotor details</a></li><li><a href="https://bletchleypark.org.uk/our-story/enigma/" rel="noopener">Bletchley Park — Enigma</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../touchscreen/">← Touchscreen</a><a class="chip" href="../carbon-nanotube/">Carbon Nanotube →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "enigma-machine", "controls": [{"id": "speed", "label": "Keys per second", "min": 0.2, "max": 6, "step": 0.1, "value": 1.2}, {"id": "msg", "label": "Message (0\u20133)", "min": 0, "max": 3, "step": 1, "value": 2}], "tour": [{"text": "Encrypt.", "action": "reset"}, {"text": "Faster.", "action": "fast"}, {"text": "Next message.", "action": "next"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

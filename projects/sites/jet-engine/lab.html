@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jet Engine — Lab</title>
+<meta name="description" content="The interactive lab for Jet Engine: A cut-away turbofan: the big fan spins, blue bypass air streams around the outside, and core air is squeezed, set alight in the combustor and expanded through the turbine, glowing from blue to white-hot.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jet Engine — Lab">
+<meta property="og:description" content="The interactive lab for Jet Engine: A cut-away turbofan: the big fan spins, blue bypass air streams around the outside, and core air is squeezed, set alight in the combustor and expanded through the turbine, glowing from blue to white-hot.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ff7a2a;--accent2:#5ad0ff;--line:rgba(170,190,215,.15);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}.glass{background:color-mix(in srgb,#0f1216 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jet Engine</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A cut-away jet engine with blue and orange particle streams — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Gas turbines</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Jet Engine</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-throttle">Throttle<output for="c-throttle"></output></label><input type="range" id="c-throttle" min="0.05" max="1" step="0.01" value="0.7"></div><div class="ctl"><label for="c-bypass">Bypass ratio<output for="c-bypass"></output></label><input type="range" id="c-bypass" min="0.5" max="12" step="0.5" value="9"></div><div class="ctl"><label for="c-cut">Cut-away (0/1)<output for="c-cut"></output></label><input type="range" id="c-cut" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="idle">Idle</button><button class="btn btn-ghost" data-action="cruise">Cruise</button><button class="btn btn-ghost" data-action="takeoff">Take-off</button><button class="btn btn-ghost" data-action="lowbp">Low bypass</button><button class="btn btn-ghost" data-action="highbp">High bypass</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Turn the bypass ratio down and most air goes through the hot core.</p>
+<p class="note">Illustrative cut-away with particle airflow; temperatures, pressures and thrust are typical values scaled by throttle.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "jet-engine", "controls": [{"id": "throttle", "label": "Throttle", "min": 0.05, "max": 1, "step": 0.01, "value": 0.7}, {"id": "bypass", "label": "Bypass ratio", "min": 0.5, "max": 12, "step": 0.5, "value": 9}, {"id": "cut", "label": "Cut-away (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Cruise.", "action": "cruise"}, {"text": "Take-off.", "action": "takeoff"}, {"text": "Low bypass.", "action": "lowbp"}, {"text": "Idle.", "action": "idle"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

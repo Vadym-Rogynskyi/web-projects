@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar — A spinning dish, pulses going out, echoes coming home.</title>
+<meta name="description" content="Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radar — A spinning dish, pulses going out, echoes coming home.">
+<meta property="og:description" content="Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%236aff9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#6aff9a;--accent2:#ffd23a;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}.glass{background:color-mix(in srgb,#0b130d 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Radar</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Seeing with radio echoes</span>
+<h1>Radar</h1>
+<p class="tagline">A spinning dish, pulses going out, echoes coming home.</p>
+<p class="desc">Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Pulse radar</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">1 ring = 50 km.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A radar dish with green beam and planes over a ringed field" loading="lazy"><figcaption class="chip">A radar dish</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">The Battle of Britain</span><p class="big">Chain Home radars <em>warned of incoming raids in 1940.</em></p><div class="cols"><p>Robert Watson-Watt demonstrated radar detection of an aircraft in 1935.</p><p>Radar measures range from echo delay and bearing from antenna direction.</p><p>Today radars guide airliners, watch weather and drive adaptive cruise control.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A spinning dish, pulses going out, echoes coming home.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Pulses</h3><p>Out and back.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>PPI scope</h3><p>Blips.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Beam width</h3><p>Resolution.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Targets</h3><p>Up to 12.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1935</strong><span>Daventry experiment</span></div><div class="stat"><strong>300,000 km/s</strong><span>pulse speed</span></div><div class="stat"><strong>6.7 µs</strong><span>per km round trip</span></div><div class="stat"><strong>1940</strong><span>Chain Home in battle</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Transmit</h3><p>A short pulse.</p></div><div class="step reveal"><h3>Wait</h3><p>For an echo.</p></div><div class="step reveal"><h3>Plot</h3><p>Range and bearing.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>A narrow beam separates close aircraft; a wide one merges them.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Radar</a>
+<p style="margin-top:16px;max-width:40ch">Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.</p>
+<p class="note" style="margin-top:18px">Kinematic model: pulse travel and echo timing r = c·t/2; scaled for visibility.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Radar" rel="noopener">Wikipedia — Radar</a></li><li><a href="https://en.wikipedia.org/wiki/Chain_Home" rel="noopener">Wikipedia — Chain Home</a></li><li><a href="https://www.mheducation.com/highered/product/introduction-radar-systems-skolnik/M9780072909807.html" rel="noopener">Skolnik, Introduction to Radar Systems</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../power-grid/">← Power Grid</a><a class="chip" href="../mri-spins/">MRI Spins →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "radar", "controls": [{"id": "rpm", "label": "Antenna rpm", "min": 2, "max": 40, "step": 1, "value": 12}, {"id": "targets", "label": "Targets", "min": 0, "max": 12, "step": 1, "value": 6}, {"id": "beam", "label": "Beam width (\u00b0)", "min": 1, "max": 15, "step": 0.5, "value": 6}], "tour": [{"text": "Busy sky.", "action": "busy"}, {"text": "Narrow beam.", "action": "narrow"}, {"text": "Fast sweep.", "action": "fast"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

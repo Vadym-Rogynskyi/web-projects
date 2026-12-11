@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokamak — Fusion plasma spiralling along twisted magnetic field lines.</title>
+<meta name="description" content="Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokamak — Fusion plasma spiralling along twisted magnetic field lines.">
+<meta property="og:description" content="Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff6aff;--accent2:#5ad0ff;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tokamak</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A star in a magnetic bottle</span>
+<h1>Tokamak</h1>
+<p class="tagline">Fusion plasma spiralling along twisted magnetic field lines.</p>
+<p class="desc">Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Magnetic confinement fusion</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Coloured lines: magnetic field lines at four radii.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A glowing pink ring of plasma inside copper coils" loading="lazy"><figcaption class="chip">A glowing pink ring of plasma inside copper coils</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Sun on Earth</span><p class="big">Soviet physicists <em>built the first tokamaks in the 1950s.</em></p><div class="cols"><p>Fusing hydrogen isotopes releases enormous energy, but needs temperatures ten times the Sun&#x27;s core.</p><p>No material can touch such plasma, so magnetic fields hold it in a torus.</p><p>ITER in France aims to make ten times more fusion power than it consumes.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Fusion plasma spiralling along twisted magnetic field lines.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Field lines</h3><p>Helical twist.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Gyration</h3><p>Ions orbit lines.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>q</h3><p>Safety factor.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>ITER</h3><p>Real scale.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>150 M°C</strong><span>plasma temperature</span></div><div class="stat"><strong>17.6 MeV</strong><span>per D–T fusion</span></div><div class="stat"><strong>10×</strong><span>ITER gain goal</span></div><div class="stat"><strong>1958</strong><span>tokamak results shared</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Heat</h3><p>Gas to plasma.</p></div><div class="step reveal"><h3>Confine</h3><p>Twisted magnetic field.</p></div><div class="step reveal"><h3>Fuse</h3><p>Deuterium + tritium.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Below q ≈ 2 at the edge, real plasmas kink and disrupt.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Tokamak</a>
+<p style="margin-top:16px;max-width:40ch">Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.</p>
+<p class="note" style="margin-top:18px">Illustrative particle model: field lines with q(r) twist, ions gyrating and streaming along them; ITER figures for scale.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://www.iter.org/mach/Tokamak" rel="noopener">ITER — What is a tokamak?</a></li><li><a href="https://en.wikipedia.org/wiki/Tokamak" rel="noopener">Wikipedia — Tokamak</a></li><li><a href="https://en.wikipedia.org/wiki/Safety_factor_(plasma_physics)" rel="noopener">Wikipedia — Safety factor (plasma physics)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../markov-chains/">← Markov Chains</a><a class="chip" href="../chain-reaction/">Chain Reaction →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tokamak", "controls": [{"id": "q", "label": "Twist (safety factor)", "min": 0.8, "max": 5, "step": 0.05, "value": 3}, {"id": "temp", "label": "Temperature", "min": 0.2, "max": 2, "step": 0.05, "value": 1}, {"id": "n", "label": "Particles", "min": 200, "max": 3000, "step": 50, "value": 1500}, {"id": "coils", "label": "Show coils (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Stable plasma.", "action": "safe"}, {"text": "Hotter.", "action": "hot"}, {"text": "Low q.", "action": "low"}, {"text": "Hide coils.", "action": "coils"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

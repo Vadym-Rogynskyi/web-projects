@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokamak — Lab</title>
+<meta name="description" content="The interactive lab for Tokamak: Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokamak — Lab">
+<meta property="og:description" content="The interactive lab for Tokamak: Glowing ions race around a doughnut-shaped vacuum vessel, gyrating tightly around helical field lines. Change the twist (safety factor q) and the temperature, and see why the plasma never touches the walls.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff6aff;--accent2:#5ad0ff;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tokamak</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A glowing pink ring of plasma inside copper coils — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Magnetic confinement fusion</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Tokamak</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-q">Twist (safety factor)<output for="c-q"></output></label><input type="range" id="c-q" min="0.8" max="5" step="0.05" value="3"></div><div class="ctl"><label for="c-temp">Temperature<output for="c-temp"></output></label><input type="range" id="c-temp" min="0.2" max="2" step="0.05" value="1"></div><div class="ctl"><label for="c-n">Particles<output for="c-n"></output></label><input type="range" id="c-n" min="200" max="3000" step="50" value="1500"></div><div class="ctl"><label for="c-coils">Show coils (0/1)<output for="c-coils"></output></label><input type="range" id="c-coils" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="safe">q ≈ 3</button><button class="btn btn-ghost" data-action="low">Low q</button><button class="btn btn-ghost" data-action="hot">Hot</button><button class="btn btn-ghost" data-action="cold">Cold</button><button class="btn btn-ghost" data-action="coils">Coils on/off</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Below q ≈ 2 at the edge, real plasmas kink and disrupt.</p>
+<p class="note">Illustrative particle model: field lines with q(r) twist, ions gyrating and streaming along them; ITER figures for scale.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "tokamak", "controls": [{"id": "q", "label": "Twist (safety factor)", "min": 0.8, "max": 5, "step": 0.05, "value": 3}, {"id": "temp", "label": "Temperature", "min": 0.2, "max": 2, "step": 0.05, "value": 1}, {"id": "n", "label": "Particles", "min": 200, "max": 3000, "step": 50, "value": 1500}, {"id": "coils", "label": "Show coils (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Stable plasma.", "action": "safe"}, {"text": "Hotter.", "action": "hot"}, {"text": "Low q.", "action": "low"}, {"text": "Hide coils.", "action": "coils"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar — Guide</title>
+<meta name="description" content="A spinning dish, pulses going out, echoes coming home.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radar — Guide">
+<meta property="og:description" content="A spinning dish, pulses going out, echoes coming home.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%236aff9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#6aff9a;--accent2:#ffd23a;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}.glass{background:color-mix(in srgb,#0b130d 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Radar</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Radar</h1><p>A spinning dish, pulses going out, echoes coming home.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A radar dish with green beam and planes over a ringed field" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Range</a><a href="#s1">Bearing</a><a href="#s2">Doppler</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Range</h2><p>r = c·t/2 from the round-trip delay.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Bearing</h2><p>Antenna direction at echo time.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Doppler</h2><p>Frequency shift gives radial speed.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>PPI</dt><dd>Plan position indicator scope.</dd></div><div class="surface"><dt>Pulse repetition</dt><dd>Pulses per second.</dd></div><div class="surface"><dt>Beamwidth</dt><dd>Angular spread of the beam.</dd></div><div class="surface"><dt>Echo</dt><dd>Reflected signal.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do blips fade?</summary><p>The screen phosphor decayed between sweeps.</p></details><details><summary>Can stealth planes hide?</summary><p>They scatter echoes away from the radar.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Radar" rel="noopener">Wikipedia — Radar</a></li><li><a href="https://en.wikipedia.org/wiki/Chain_Home" rel="noopener">Wikipedia — Chain Home</a></li><li><a href="https://www.mheducation.com/highered/product/introduction-radar-systems-skolnik/M9780072909807.html" rel="noopener">Skolnik, Introduction to Radar Systems</a></li></ul><p class="note">Kinematic model: pulse travel and echo timing r = c·t/2; scaled for visibility.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Radar</a>
+<p style="margin-top:16px;max-width:40ch">Green pulses leave a rotating dish; when one strikes an aircraft it turns gold and races back. The round scope paints a fading blip at the right range and bearing, just like an air-traffic display.</p>
+<p class="note" style="margin-top:18px">Kinematic model: pulse travel and echo timing r = c·t/2; scaled for visibility.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Radar" rel="noopener">Wikipedia — Radar</a></li><li><a href="https://en.wikipedia.org/wiki/Chain_Home" rel="noopener">Wikipedia — Chain Home</a></li><li><a href="https://www.mheducation.com/highered/product/introduction-radar-systems-skolnik/M9780072909807.html" rel="noopener">Skolnik, Introduction to Radar Systems</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../power-grid/">← Power Grid</a><a class="chip" href="../mri-spins/">MRI Spins →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "radar", "controls": [{"id": "rpm", "label": "Antenna rpm", "min": 2, "max": 40, "step": 1, "value": 12}, {"id": "targets", "label": "Targets", "min": 0, "max": 12, "step": 1, "value": 6}, {"id": "beam", "label": "Beam width (\u00b0)", "min": 1, "max": 15, "step": 0.5, "value": 6}], "tour": [{"text": "Busy sky.", "action": "busy"}, {"text": "Narrow beam.", "action": "narrow"}, {"text": "Fast sweep.", "action": "fast"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

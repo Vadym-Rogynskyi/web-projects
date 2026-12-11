@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maglev — Guide</title>
+<meta name="description" content="Magnets lift the train and a travelling wave pulls it along.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maglev — Guide">
+<meta property="og:description" content="Magnets lift the train and a travelling wave pulls it along.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232a6ad8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#2a6ad8;--accent2:#ff5a6a;--line:rgba(16,34,58,.13);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Maglev</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Maglev</h1><p>Magnets lift the train and a travelling wave pulls it along.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A white maglev train over a guideway of red and blue coils" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Instability</a><a href="#s1">Control</a><a href="#s2">Propulsion</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Instability</h2><p>Magnetic pull grows as the gap shrinks (Earnshaw&#x27;s theorem).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Control</h2><p>Current = base + gain × (gap error, its integral, its rate).</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Propulsion</h2><p>Linear synchronous motor: field wave speed = train speed.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>EMS</dt><dd>Electromagnetic suspension.</dd></div><div class="surface"><dt>Linear motor</dt><dd>Unrolled electric motor.</dd></div><div class="surface"><dt>PID controller</dt><dd>Feedback on error, integral, derivative.</dd></div><div class="surface"><dt>Air gap</dt><dd>Space between magnet and rail.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why not just permanent magnets?</summary><p>Static magnet levitation is unstable.</p></details><details><summary>Is it efficient?</summary><p>At high speed, air drag dominates.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Maglev" rel="noopener">Wikipedia — Maglev</a></li><li><a href="https://en.wikipedia.org/wiki/Shanghai_maglev_train" rel="noopener">Wikipedia — Shanghai maglev train</a></li><li><a href="https://en.wikipedia.org/wiki/Electromagnetic_suspension" rel="noopener">Wikipedia — Electromagnetic suspension</a></li></ul><p class="note">Simulated unstable magnetic levitation with a PID controller at 400 Hz; linear-motor wave shown as coil polarity.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Maglev</a>
+<p style="margin-top:16px;max-width:40ch">A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.</p>
+<p class="note" style="margin-top:18px">Simulated unstable magnetic levitation with a PID controller at 400 Hz; linear-motor wave shown as coil polarity.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Maglev" rel="noopener">Wikipedia — Maglev</a></li><li><a href="https://en.wikipedia.org/wiki/Shanghai_maglev_train" rel="noopener">Wikipedia — Shanghai maglev train</a></li><li><a href="https://en.wikipedia.org/wiki/Electromagnetic_suspension" rel="noopener">Wikipedia — Electromagnetic suspension</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../jet-engine/">← Jet Engine</a><a class="chip" href="../touchscreen/">Touchscreen →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "maglev", "controls": [{"id": "speed", "label": "Speed (km/h)", "min": 50, "max": 600, "step": 5, "value": 300}, {"id": "kp", "label": "Controller gain", "min": 0.3, "max": 3, "step": 0.05, "value": 1}, {"id": "bump", "label": "Gust strength", "min": 0, "max": 3, "step": 0.05, "value": 0.5}], "tour": [{"text": "Shanghai speed.", "action": "shanghai"}, {"text": "Gusts.", "action": "gust"}, {"text": "Loose control.", "action": "loose"}, {"text": "Stiff control.", "action": "stiff"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

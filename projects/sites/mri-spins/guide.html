@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI Spins — Guide</title>
+<meta name="description" content="Tiny nuclear magnets tip over, wobble and whisper back.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MRI Spins — Guide">
+<meta property="og:description" content="Tiny nuclear magnets tip over, wobble and whisper back.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#ff5a7a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MRI Spins</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>MRI Spins</h1><p>Tiny nuclear magnets tip over, wobble and whisper back.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Gold arrows on a grid with a red arrow and a decaying signal trace" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Larmor</a><a href="#s1">T₂</a><a href="#s2">T₁</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Larmor</h2><p>f = γB₀/2π, 42.58 MHz per tesla for protons.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">T₂</h2><p>Transverse signal decays as spins dephase.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">T₁</h2><p>Longitudinal magnetisation recovers along B₀.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Precession</dt><dd>Wobbling rotation of a spin axis.</dd></div><div class="surface"><dt>RF pulse</dt><dd>Radio burst that tips spins.</dd></div><div class="surface"><dt>FID</dt><dd>Free induction decay signal.</dd></div><div class="surface"><dt>Spin echo</dt><dd>Refocused signal after 180°.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is MRI radiation?</summary><p>Radio waves and magnets only.</p></details><details><summary>Why is it loud?</summary><p>Switching gradient coils vibrate.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Magnetic_resonance_imaging" rel="noopener">Wikipedia — Magnetic resonance imaging</a></li><li><a href="https://en.wikipedia.org/wiki/Bloch_equations" rel="noopener">Wikipedia — Bloch equations</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2003/summary/" rel="noopener">Nobel Prize in Medicine 2003</a></li></ul><p class="note">Bloch-equation model with T₁, T₂ and field inhomogeneity; precession slowed ~10⁸× for viewing.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>MRI Spins</a>
+<p style="margin-top:16px;max-width:40ch">A grid of hydrogen spins precesses around the scanner&#x27;s field. A radio pulse tips them 90°; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T₂) and stand back up (T₁).</p>
+<p class="note" style="margin-top:18px">Bloch-equation model with T₁, T₂ and field inhomogeneity; precession slowed ~10⁸× for viewing.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Magnetic_resonance_imaging" rel="noopener">Wikipedia — Magnetic resonance imaging</a></li><li><a href="https://en.wikipedia.org/wiki/Bloch_equations" rel="noopener">Wikipedia — Bloch equations</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2003/summary/" rel="noopener">Nobel Prize in Medicine 2003</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../radar/">← Radar</a><a class="chip" href="../jet-engine/">Jet Engine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "mri-spins", "controls": [{"id": "B0", "label": "Field B\u2080 (T)", "min": 0.5, "max": 7, "step": 0.1, "value": 3}, {"id": "T1", "label": "T\u2081 (display s)", "min": 0.2, "max": 5, "step": 0.05, "value": 2.5}, {"id": "T2", "label": "T\u2082 (display s)", "min": 0.05, "max": 3, "step": 0.05, "value": 0.9}, {"id": "flip", "label": "Auto pulse angle (\u00b0)", "min": 10, "max": 180, "step": 5, "value": 90}, {"id": "inhom", "label": "Field unevenness", "min": 0, "max": 2, "step": 0.05, "value": 0.6}], "tour": [{"text": "Tip the spins.", "action": "p90"}, {"text": "Spin echo.", "action": "p180"}, {"text": "Fat.", "action": "fat"}, {"text": "Water.", "action": "water"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

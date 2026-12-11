@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI Spins — Tiny nuclear magnets tip over, wobble and whisper back.</title>
+<meta name="description" content="A grid of hydrogen spins precesses around the scanner&#x27;s field. A radio pulse tips them 90°; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T₂) and stand back up (T₁).">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MRI Spins — Tiny nuclear magnets tip over, wobble and whisper back.">
+<meta property="og:description" content="A grid of hydrogen spins precesses around the scanner&#x27;s field. A radio pulse tips them 90°; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T₂) and stand back up (T₁).">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#ff5a7a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MRI Spins</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">How a scanner listens to your body</span>
+<h1>MRI Spins</h1>
+<p class="tagline">Tiny nuclear magnets tip over, wobble and whisper back.</p>
+<p class="desc">A grid of hydrogen spins precesses around the scanner&#x27;s field. A radio pulse tips them 90°; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T₂) and stand back up (T₁).</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Nuclear magnetic resonance</span><span class="chip">Technology</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Gold arrows on a grid with a red arrow and a decaying signal trace" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Gold arrows on a grid</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Gold arrows on a grid with a red arrow and a decaying signal trace"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The red arrow is the sum of all spins.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Tiny nuclear magnets tip over, wobble and whisper back.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Precession</h3><p>Larmor frequency.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>90° pulse</h3><p>Tip over.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>T₁, T₂</h3><p>Relaxation.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Spin echo</h3><p>180° refocus.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Nobel-winning images</span><p class="big reveal" style="margin-top:18px">Paul Lauterbur and Peter Mansfield <em>won the 2003 Nobel Prize for MRI.</em></p></div>
+<div class="text reveal"><p>Felix Bloch and Edward Purcell discovered nuclear magnetic resonance in 1946.</p><p>Tissues differ in T₁ and T₂, giving MRI its soft-tissue contrast without X-rays.</p><p>A 3 T scanner makes protons precess at about 128 million turns per second.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>42.58 MHz/T</strong><span>proton frequency</span></div><div class="stat"><strong>1946</strong><span>NMR discovered</span></div><div class="stat"><strong>2003</strong><span>Nobel Prize</span></div><div class="stat"><strong>3 T</strong><span>common scanner</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Align</h3><p>Along B₀.</p></div><div class="step reveal"><h3>Tip</h3><p>With an RF pulse.</p></div><div class="step reveal"><h3>Listen</h3><p>As they relax.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Hit 180° after the spins fan out, and they regroup into an echo.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>MRI Spins</a>
+<p style="margin-top:16px;max-width:40ch">A grid of hydrogen spins precesses around the scanner&#x27;s field. A radio pulse tips them 90°; they spin in step and the red arrow (net magnetisation) sweeps around, sending a signal. Then they fan out (T₂) and stand back up (T₁).</p>
+<p class="note" style="margin-top:18px">Bloch-equation model with T₁, T₂ and field inhomogeneity; precession slowed ~10⁸× for viewing.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Magnetic_resonance_imaging" rel="noopener">Wikipedia — Magnetic resonance imaging</a></li><li><a href="https://en.wikipedia.org/wiki/Bloch_equations" rel="noopener">Wikipedia — Bloch equations</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2003/summary/" rel="noopener">Nobel Prize in Medicine 2003</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../radar/">← Radar</a><a class="chip" href="../jet-engine/">Jet Engine →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "mri-spins", "controls": [{"id": "B0", "label": "Field B\u2080 (T)", "min": 0.5, "max": 7, "step": 0.1, "value": 3}, {"id": "T1", "label": "T\u2081 (display s)", "min": 0.2, "max": 5, "step": 0.05, "value": 2.5}, {"id": "T2", "label": "T\u2082 (display s)", "min": 0.05, "max": 3, "step": 0.05, "value": 0.9}, {"id": "flip", "label": "Auto pulse angle (\u00b0)", "min": 10, "max": 180, "step": 5, "value": 90}, {"id": "inhom", "label": "Field unevenness", "min": 0, "max": 2, "step": 0.05, "value": 0.6}], "tour": [{"text": "Tip the spins.", "action": "p90"}, {"text": "Spin echo.", "action": "p180"}, {"text": "Fat.", "action": "fat"}, {"text": "Water.", "action": "water"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

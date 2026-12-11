@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maglev — Magnets lift the train and a travelling wave pulls it along.</title>
+<meta name="description" content="A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maglev — Magnets lift the train and a travelling wave pulls it along.">
+<meta property="og:description" content="A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232a6ad8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#2a6ad8;--accent2:#ff5a6a;--line:rgba(16,34,58,.13);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Maglev</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">Trains that float</span>
+<h1>Maglev</h1>
+<p class="tagline">Magnets lift the train and a travelling wave pulls it along.</p>
+<p class="desc">A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Electromagnetic suspension</span><span class="chip">Technology</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A white maglev train over a guideway of red and blue coils" fetchpriority="high"><figcaption class="chip">A white maglev train over a guideway of red and blue coils</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A white maglev train over a guideway of red and blue coils — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>431 km/h</strong><span>Shanghai service</span></div><div class="tile t-stat reveal"><strong>603 km/h</strong><span>L0 record (2015)</span></div><div class="tile t-stat reveal"><strong>10 mm</strong><span>typical gap</span></div><div class="tile t-stat reveal"><strong>2004</strong><span>Shanghai opening</span></div>
+<div class="tile t-story reveal"><span class="kicker">Shanghai&#x27;s flying train</span><p class="big">The Shanghai Transrapid <em>has carried passengers at 431 km/h since 2004.</em></p><p>Electromagnetic suspension is unstable by itself; only fast feedback keeps the gap steady.</p><p>Japan&#x27;s L0 series reached 603 km/h in 2015, the rail speed record.</p><p>With no wheels there is no rolling friction, only air drag.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Lift</b><span>Magnets pull up to the rail.</span></li><li><b>Hold</b><span>Controller trims current.</span></li><li><b>Push</b><span>Coil wave moves.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Levitation</h3><p>Feedback control.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Linear motor</h3><p>Travelling wave.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Gusts</h3><p>Disturbances.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Records</h3><p>Real speeds.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>With loose control the gap wobbles widely after each gust.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Maglev</a>
+<p style="margin-top:16px;max-width:40ch">A white train hovers over its guideway. Coils along the track flip polarity in a wave (red/blue) that drags the train forward. A feedback controller holds the air gap at 10 mm even when gusts hit — watch the chart.</p>
+<p class="note" style="margin-top:18px">Simulated unstable magnetic levitation with a PID controller at 400 Hz; linear-motor wave shown as coil polarity.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Maglev" rel="noopener">Wikipedia — Maglev</a></li><li><a href="https://en.wikipedia.org/wiki/Shanghai_maglev_train" rel="noopener">Wikipedia — Shanghai maglev train</a></li><li><a href="https://en.wikipedia.org/wiki/Electromagnetic_suspension" rel="noopener">Wikipedia — Electromagnetic suspension</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../jet-engine/">← Jet Engine</a><a class="chip" href="../touchscreen/">Touchscreen →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "maglev", "controls": [{"id": "speed", "label": "Speed (km/h)", "min": 50, "max": 600, "step": 5, "value": 300}, {"id": "kp", "label": "Controller gain", "min": 0.3, "max": 3, "step": 0.05, "value": 1}, {"id": "bump", "label": "Gust strength", "min": 0, "max": 3, "step": 0.05, "value": 0.5}], "tour": [{"text": "Shanghai speed.", "action": "shanghai"}, {"text": "Gusts.", "action": "gust"}, {"text": "Loose control.", "action": "loose"}, {"text": "Stiff control.", "action": "stiff"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

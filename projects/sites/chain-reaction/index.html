@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain Reaction — Split one nucleus and its neutrons may split two more.</title>
+<meta name="description" content="A sphere of uranium nuclei: green ones can fission. Neutrons fly out, hit nuclei, release 2–3 more, or escape and get absorbed by control rods. The chart shows whether the population dies away, holds steady or explodes.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chain Reaction — Split one nucleus and its neutrons may split two more.">
+<meta property="og:description" content="A sphere of uranium nuclei: green ones can fission. Neutrons fly out, hit nuclei, release 2–3 more, or escape and get absorbed by control rods. The chart shows whether the population dies away, holds steady or explodes.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%239affff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#9affff;--accent2:#ffb04a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Chain Reaction</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Neutrons multiplying</span>
+<h1>Chain Reaction</h1>
+<p class="tagline">Split one nucleus and its neutrons may split two more.</p>
+<p class="desc">A sphere of uranium nuclei: green ones can fission. Neutrons fly out, hit nuclei, release 2–3 more, or escape and get absorbed by control rods. The chart shows whether the population dies away, holds steady or explodes.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Nuclear fission</span><span class="chip">Technology</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Green and grey dots inside a sphere with cyan neutrons and orange flashes" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Green and grey dots inside a sphere</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Green and grey dots inside a sphere with cyan neutrons and orange flashes"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Measured k is next-generation neutrons per lost neutron.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Split one nucleus and its neutrons may split two more.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>k</h3><p>Multiplication factor.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Control rods</h3><p>Absorb neutrons.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Enrichment</h3><p>Fissile share.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Log chart</h3><p>Population.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Under a stadium</span><p class="big reveal" style="margin-top:18px">Enrico Fermi&#x27;s team <em>ran the first reactor in Chicago in 1942.</em></p></div>
+<div class="text reveal"><p>Chicago Pile-1 reached a self-sustaining chain reaction with k just above 1.</p><p>Reactors hold k = 1 with control rods; weapons need k well above 1 very quickly.</p><p>Each fission releases about 200 MeV, millions of times a chemical reaction.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1942</strong><span>Chicago Pile-1</span></div><div class="stat"><strong>2–3</strong><span>neutrons per fission</span></div><div class="stat"><strong>200 MeV</strong><span>energy per fission</span></div><div class="stat"><strong>k = 1</strong><span>steady reactor</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Fire</h3><p>A neutron.</p></div><div class="step reveal"><h3>Split</h3><p>A fissile nucleus.</p></div><div class="step reveal"><h3>Multiply</h3><p>2–3 new neutrons.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>A bigger core leaks fewer neutrons, raising k: that is critical mass.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Chain Reaction</a>
+<p style="margin-top:16px;max-width:40ch">A sphere of uranium nuclei: green ones can fission. Neutrons fly out, hit nuclei, release 2–3 more, or escape and get absorbed by control rods. The chart shows whether the population dies away, holds steady or explodes.</p>
+<p class="note" style="margin-top:18px">Monte Carlo toy model: straight-line neutrons, contact fission, 2–3 new neutrons, leakage and rod absorption.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Nuclear_chain_reaction" rel="noopener">Wikipedia — Nuclear chain reaction</a></li><li><a href="https://en.wikipedia.org/wiki/Chicago_Pile-1" rel="noopener">Wikipedia — Chicago Pile-1</a></li><li><a href="https://www.nrc.gov/reading-rm/basic-ref/glossary/fission-fissioning.html" rel="noopener">U.S. NRC — Fission</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tokamak/">← Tokamak</a><a class="chip" href="../power-grid/">Power Grid →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "chain-reaction", "controls": [{"id": "enrich", "label": "Fissile share", "min": 0.05, "max": 1, "step": 0.01, "value": 0.6}, {"id": "rods", "label": "Control-rod absorption", "min": 0, "max": 2, "step": 0.05, "value": 0.3}, {"id": "size", "label": "Core radius", "min": 3, "max": 7, "step": 0.1, "value": 5}], "tour": [{"text": "Restart.", "action": "restart"}, {"text": "Pull the rods.", "action": "pull"}, {"text": "Insert rods.", "action": "insert"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

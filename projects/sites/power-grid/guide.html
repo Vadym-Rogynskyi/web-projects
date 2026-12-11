@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Grid — Guide</title>
+<meta name="description" content="Watch power divide across lines — and how one failure cascades.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Power Grid — Guide">
+<meta property="og:description" content="Watch power divide across lines — and how one failure cascades.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%236aff7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#6aff7a;--accent2:#ffd23a;--line:rgba(170,230,170,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Power Grid</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Power Grid</h1><p>Watch power divide across lines — and how one failure cascades.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Glowing lines between factories and city blocks on a dark map" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">DC power flow</a><a href="#s1">Slack bus</a><a href="#s2">Cascade</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">DC power flow</h2><p>Flow on a line = (θᵢ − θⱼ)/x.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Slack bus</h2><p>One plant balances the total.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Cascade</h2><p>Overloaded lines trip, shifting flow again.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Bus</dt><dd>Node in the grid.</dd></div><div class="surface"><dt>Load</dt><dd>Power drawn.</dd></div><div class="surface"><dt>Rating</dt><dd>Safe line capacity.</dd></div><div class="surface"><dt>Cascade</dt><dd>Chain of failures.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why can&#x27;t power avoid a broken line?</summary><p>It does; it reroutes over the rest, overloading them.</p></details><details><summary>Is AC different?</summary><p>Yes; DC flow is a standard approximation.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Power-flow_study" rel="noopener">Wikipedia — Power-flow study</a></li><li><a href="https://www.energy.gov/oe/articles/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and" rel="noopener">U.S.–Canada Power System Outage Task Force (2004)</a></li><li><a href="https://en.wikipedia.org/wiki/Cascading_failure" rel="noopener">Wikipedia — Cascading failure</a></li></ul><p class="note">Exact DC power-flow solve (Bθ = P) on an 11-bus toy network with simple overload tripping.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Power Grid</a>
+<p style="margin-top:16px;max-width:40ch">Power plants, a solar farm and cities sit on a 3D map. Electricity splits among lines according to physics, not contracts; colour shows how loaded each line is. Trip a line and its flow jumps to neighbours, which may trip too.</p>
+<p class="note" style="margin-top:18px">Exact DC power-flow solve (Bθ = P) on an 11-bus toy network with simple overload tripping.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Power-flow_study" rel="noopener">Wikipedia — Power-flow study</a></li><li><a href="https://www.energy.gov/oe/articles/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and" rel="noopener">U.S.–Canada Power System Outage Task Force (2004)</a></li><li><a href="https://en.wikipedia.org/wiki/Cascading_failure" rel="noopener">Wikipedia — Cascading failure</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../chain-reaction/">← Chain Reaction</a><a class="chip" href="../radar/">Radar →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "power-grid", "controls": [{"id": "demand", "label": "Demand multiplier", "min": 0.4, "max": 1.6, "step": 0.01, "value": 1}, {"id": "solar", "label": "Solar output", "min": 0, "max": 1, "step": 0.01, "value": 0.5}, {"id": "trip", "label": "Tripped line (\u22121 none)", "min": -1, "max": 15, "step": 1, "value": -1}], "tour": [{"text": "Normal day.", "action": "restore"}, {"text": "Trip a line.", "action": "trip"}, {"text": "Peak demand.", "action": "peak"}, {"text": "Night.", "action": "night"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

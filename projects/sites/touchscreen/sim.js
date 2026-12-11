@@ -1,0 +1,25 @@
+// How a phone feels your finger. A projected-capacitive screen has a grid of transparent row and column electrodes.
+// A finger near a crossing steals some of the electric field and lowers the mutual capacitance there. The controller
+// scans every crossing (the bars), finds the peaks and computes each touch point as a weighted centroid — finer than the
+// electrode spacing.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+export async function create(canvas, { params, mode }) {
+  const P = { fingers: 2, noise: 0.08, reach: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x0a0b10, cam: { radius: 18, posterRadius: 14, phi: 0.9, theta: 0.35, auto: 0.015 }, hemi: [0xffffff, 0x223, 1.1], sun: [0xffffff, 1.5, 10, 14, 8] });
+  const { scene } = st; const NX = 16, NY = 26, SP = 0.42, W = NX * SP, H = NY * SP;
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.12, H + 0.6), new THREE.MeshPhysicalMaterial({ color: 0x223044, roughness: 0.1, transparent: true, opacity: 0.5, clearcoat: 1 })); glass.position.y = -0.1; scene.add(glass);
+  const rows = new THREE.InstancedMesh(new THREE.BoxGeometry(W, 0.02, 0.06), new THREE.MeshBasicMaterial({ color: 0x3a8adf, transparent: true, opacity: 0.6 }), NY), cols = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.02, H), new THREE.MeshBasicMaterial({ color: 0x3adf8a, transparent: true, opacity: 0.6 }), NX); const m4 = new THREE.Matrix4();
+  for (let j = 0; j < NY; j++) { m4.makeTranslation(0, 0, -H / 2 + (j + 0.5) * SP); rows.setMatrixAt(j, m4); } for (let i = 0; i < NX; i++) { m4.makeTranslation(-W / 2 + (i + 0.5) * SP, 0.02, 0); cols.setMatrixAt(i, m4); } scene.add(rows, cols);
+  const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(SP * 0.7, 1, SP * 0.7), new THREE.MeshStandardMaterial({ roughness: 0.4 }), NX * NY); bars.frustumCulled = false; scene.add(bars);
+  const fingers = []; for (let k = 0; k < 3; k++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 2.4, 8, 16), new THREE.MeshStandardMaterial({ color: 0xe8b89a, roughness: 0.6, transparent: true, opacity: 0.75 })); scene.add(f); const dot = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.32, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23a, side: THREE.DoubleSide })); scene.add(dot); fingers.push({ f, dot, p: [0, 0], h: 0, est: null }); }
+  let T = 0; const c = new THREE.Color(); const sig = new Float32Array(NX * NY);
+  function step(dt) { T += dt; const n = Math.round(P.fingers);
+    fingers.forEach((F, k) => { const on = k < n; const t = T * 0.5 + k * 2.1; F.p = [Math.sin(t * (1 + 0.3 * k)) * W * 0.38, Math.cos(t * 0.7 + k) * H * 0.38]; F.h = on ? Math.max(0, 0.6 + 0.6 * Math.sin(T * 1.3 + k * 1.7)) : 5; F.f.position.set(F.p[0], F.h + 1.7, F.p[1]); F.f.visible = on; });
+    sig.fill(0); for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = -W / 2 + (i + 0.5) * SP, z = -H / 2 + (j + 0.5) * SP; let s = 0; fingers.forEach((F, k) => { if (k >= n) return; const d2 = (x - F.p[0]) ** 2 + (z - F.p[1]) ** 2, hh = F.h + 0.3; s += P.reach * 1.2 / (1 + d2 / 0.35 + hh * hh * 2.5); }); s += (Math.random() - 0.5) * P.noise; sig[j * NX + i] = s; }
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const s = Math.max(0, sig[j * NX + i]), hh = 0.02 + s * 2.2; m4.makeScale(1, hh, 1).setPosition(-W / 2 + (i + 0.5) * SP, hh / 2 + 0.05, -H / 2 + (j + 0.5) * SP); bars.setMatrixAt(j * NX + i, m4); bars.setColorAt(j * NX + i, c.setHSL(0.62 - Math.min(1, s * 1.6) * 0.55, 0.85, 0.35 + Math.min(1, s) * 0.3)); } bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true;
+    fingers.forEach((F, k) => { F.est = null; F.dot.visible = false; if (k >= n) return; const ci = Math.round((F.p[0] + W / 2) / SP - 0.5), cj = Math.round((F.p[1] + H / 2) / SP - 0.5); let sw = 0, sx = 0, sz = 0, pk = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= NX || j >= NY) continue; const s = Math.max(0, sig[j * NX + i] - 0.1); pk = Math.max(pk, sig[j * NX + i]); sw += s; sx += s * (-W / 2 + (i + 0.5) * SP); sz += s * (-H / 2 + (j + 0.5) * SP); } if (pk > 0.35 && sw > 0) { F.est = [sx / sw, sz / sw]; F.dot.position.set(F.est[0], 0.08, F.est[1]); F.dot.visible = true; } }); }
+  step(mode === 'poster' ? 1.3 : 0.01);
+  return sim({ st, P, step(dt) { if (mode !== 'poster') step(dt); },
+    action(a) { if (a === 'one') P.fingers = 1; if (a === 'pinch') P.fingers = 2; if (a === 'three') P.fingers = 3; if (a === 'noisy') P.noise = 0.35; if (a === 'clean') P.noise = 0.02; if (a === 'glove') P.reach = 0.4; },
+    readouts: () => { const n = Math.round(P.fingers), t = fingers.slice(0, n).filter((F) => F.est); const err = t.length ? t.reduce((s, F) => s + Math.hypot(F.est[0] - F.p[0], F.est[1] - F.p[1]), 0) / t.length : 0; return [['Electrode grid', NX + ' columns × ' + NY + ' rows'], ['Crossings scanned', String(NX * NY) + ' per frame'], ['Touches detected', t.length + ' of ' + n], ['Centroid error', t.length ? fmt(err / SP * 4.2, 2) + ' mm' : '—'], ['Electrode pitch', '≈ 4.2 mm']]; } });
+}
