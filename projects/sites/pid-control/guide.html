@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID Control — Guide</title>
+<meta name="description" content="Tune P, I and D to balance a pole on a moving cart.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PID Control — Guide">
+<meta property="og:description" content="Tune P, I and D to balance a pole on a moving cart.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff5a7a;--accent2:#3a8aff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>PID Control</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>PID Control</h1><p>Tune P, I and D to balance a pole on a moving cart.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A blue cart on a rail with a yellow pole and a pink trace on a chart" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Control law</a><a href="#s1">Stability</a><a href="#s2">Tuning</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Control law</h2><p>u = Kp·e + Ki·∫e dt + Kd·de/dt.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Stability</h2><p>Too much gain causes oscillation; too little is sluggish.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Tuning</h2><p>Methods like Ziegler–Nichols give starting points.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Error</dt><dd>Difference from the setpoint.</dd></div><div class="surface"><dt>Setpoint</dt><dd>Desired value.</dd></div><div class="surface"><dt>Overshoot</dt><dd>Going past the target.</dd></div><div class="surface"><dt>Settling time</dt><dd>Time to stay near the target.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why is balancing hard?</summary><p>The upright position is unstable.</p></details><details><summary>Do robots use PID?</summary><p>Often, inside more advanced controllers.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/PID_controller" rel="noopener">Wikipedia — PID controller</a></li><li><a href="https://en.wikipedia.org/wiki/Inverted_pendulum" rel="noopener">Wikipedia — Inverted pendulum</a></li><li><a href="https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers" rel="noopener">Åström &amp; Murray, Feedback Systems</a></li></ul><p class="note">Standard cart-pole dynamics (Barto et al.) integrated in small steps; the controller adds a small position term to stay on the rail.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>PID Control</a>
+<p style="margin-top:16px;max-width:40ch">A cart slides on a rail to keep a pole upright. Set the proportional, integral and derivative gains, kick the pole and watch the angle trace settle, oscillate or collapse.</p>
+<p class="note" style="margin-top:18px">Standard cart-pole dynamics (Barto et al.) integrated in small steps; the controller adds a small position term to stay on the rail.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/PID_controller" rel="noopener">Wikipedia — PID controller</a></li><li><a href="https://en.wikipedia.org/wiki/Inverted_pendulum" rel="noopener">Wikipedia — Inverted pendulum</a></li><li><a href="https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers" rel="noopener">Åström &amp; Murray, Feedback Systems</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../lidar-scan/">← LiDAR Scanner</a><a class="chip" href="../3d-printer/">3D Printer →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "pid-control", "controls": [{"id": "kp", "label": "P gain", "min": 0, "max": 200, "step": 1, "value": 60}, {"id": "ki", "label": "I gain", "min": 0, "max": 20, "step": 0.5, "value": 2}, {"id": "kd", "label": "D gain", "min": 0, "max": 40, "step": 0.5, "value": 12}], "tour": [{"text": "Tuned controller.", "action": "tuned"}, {"text": "Kick it.", "action": "kick"}, {"text": "P only.", "action": "ponly"}, {"text": "Kick again.", "action": "kick"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

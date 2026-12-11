@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiDAR Scanner — A spinning laser builds a 3D point cloud of a city street, beam by beam.</title>
+<meta name="description" content="A rooftop sensor sweeps 8 to 64 laser beams around a ghostly street of buildings, cars, trees and a pedestrian. Each hit becomes a coloured point; in seconds a full 3D map appears.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LiDAR Scanner — A spinning laser builds a 3D point cloud of a city street, beam by beam.">
+<meta property="og:description" content="A rooftop sensor sweeps 8 to 64 laser beams around a ghostly street of buildings, cars, trees and a pedestrian. Each hit becomes a coloured point; in seconds a full 3D map appears.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff2a4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff2a4a;--accent2:#4affe0;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>LiDAR Scanner</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">Seeing with lasers</span>
+<h1>LiDAR Scanner</h1>
+<p class="tagline">A spinning laser builds a 3D point cloud of a city street, beam by beam.</p>
+<p class="desc">A rooftop sensor sweeps 8 to 64 laser beams around a ghostly street of buildings, cars, trees and a pedestrian. Each hit becomes a coloured point; in seconds a full 3D map appears.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Point cloud</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Colour = distance. Red lines: live laser beams.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A dark scene filled with a colourful 3D point cloud of buildings and trees" loading="lazy"><figcaption class="chip">A dark scene filled</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Light detection and ranging</span><p class="big">Lasers <em>measured the Moon in 1962.</em></p><div class="cols"><p>LiDAR times pulses of laser light: distance = speed of light × time ÷ 2.</p><p>Spinning multi-beam units popularised by the 2007 DARPA Urban Challenge let cars see in 3D.</p><p>Today LiDAR maps forests from the air, scans archaeological sites and sits in some phones.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A spinning laser builds a 3D point cloud of a city street, beam by beam.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Ray casting</h3><p>Real geometry hits.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Beams</h3><p>8 to 64.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Noise</h3><p>Range error.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>60k points</h3><p>Rolling cloud.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>200 ns</strong><span>round trip at 30 m</span></div><div class="stat"><strong>64</strong><span>beams here</span></div><div class="stat"><strong>2007</strong><span>DARPA Urban Challenge</span></div><div class="stat"><strong>~1 cm</strong><span>typical accuracy</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Pulse</h3><p>Fire a laser.</p></div><div class="step reveal"><h3>Time</h3><p>Measure the echo.</p></div><div class="step reveal"><h3>Place</h3><p>Turn distance into a point.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>With 8 beams you see stripes; with 64 a solid picture.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>LiDAR Scanner</a>
+<p style="margin-top:16px;max-width:40ch">A rooftop sensor sweeps 8 to 64 laser beams around a ghostly street of buildings, cars, trees and a pedestrian. Each hit becomes a coloured point; in seconds a full 3D map appears.</p>
+<p class="note" style="margin-top:18px">Every point comes from a real ray cast into the 3D scene with optional range noise; colours encode distance.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Lidar" rel="noopener">Wikipedia — Lidar</a></li><li><a href="https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2007)" rel="noopener">Wikipedia — DARPA Grand Challenge (2007)</a></li><li><a href="https://www.usgs.gov/faqs/what-lidar-data-and-where-can-i-download-it" rel="noopener">USGS — What is lidar?</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../quadcopter/">← Quadcopter</a><a class="chip" href="../pid-control/">PID Control →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "lidar-scan", "controls": [{"id": "beams", "label": "Beams", "min": 4, "max": 64, "step": 1, "value": 32}, {"id": "rate", "label": "Spin rate", "min": 1, "max": 30, "step": 1, "value": 10}, {"id": "noise", "label": "Range noise", "min": 0, "max": 0.2, "step": 0.005, "value": 0.02}], "tour": [{"text": "Thirty-two beams.", "set": {"beams": 32}, "action": "clear"}, {"text": "Sixty-four beams.", "action": "dense"}, {"text": "Eight beams.", "action": "sparse"}, {"text": "Noisy sensor.", "action": "noisy"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

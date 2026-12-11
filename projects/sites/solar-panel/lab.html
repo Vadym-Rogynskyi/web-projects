@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Panel — Lab</title>
+<meta name="description" content="The interactive lab for Solar Panel: Three panels track the Sun across your chosen sky: fixed, single-axis and dual-axis. The Sun&#x27;s path is computed for latitude and date, and the chart compares power through the day.">
+<meta name="theme-color" content="#f3ead8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solar Panel — Lab">
+<meta property="og:description" content="The interactive lab for Solar Panel: Three panels track the Sun across your chosen sky: fixed, single-axis and dual-axis. The Sun&#x27;s path is computed for latitude and date, and the chart compares power through the day.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffe14a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ead8;--surface:#fff8ea;--ink:#2b2116;--muted:#7f6c54;--accent:#ffe14a;--accent2:#3ad0ff;--line:rgba(43,33,22,.14);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#fff6ec}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Solar Panel</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="Three dark blue solar panels on posts under a dashed golden Sun arc — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Sun tracking</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">Solar Panel</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-lat">Latitude (°)<output for="c-lat"></output></label><input type="range" id="c-lat" min="-60" max="65" step="0.5" value="35.7"></div><div class="ctl"><label for="c-day">Day of year<output for="c-day"></output></label><input type="range" id="c-day" min="1" max="365" step="1" value="172"></div><div class="ctl"><label for="c-tilt">Fixed panel tilt (°)<output for="c-tilt"></output></label><input type="range" id="c-tilt" min="0" max="80" step="1" value="30"></div><div class="ctl"><label for="c-speed">Hours per second<output for="c-speed"></output></label><input type="range" id="c-speed" min="0.2" max="4" step="0.1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="summer">June 21</button><button class="btn btn-ghost" data-action="winter">December 21</button><button class="btn btn-ghost" data-action="hickory">Hickory, NC</button><button class="btn btn-ghost" data-action="equator">Equator</button><button class="btn btn-ghost" data-action="north">60°N</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Trackers gain most at high latitudes in summer.</p>
+<p class="note">Solar position from the standard declination and hour-angle formulas; clear-sky irradiance uses a simple air-mass model and 20% efficiency.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "solar-panel", "controls": [{"id": "lat", "label": "Latitude (\u00b0)", "min": -60, "max": 65, "step": 0.5, "value": 35.7}, {"id": "day", "label": "Day of year", "min": 1, "max": 365, "step": 1, "value": 172}, {"id": "tilt", "label": "Fixed panel tilt (\u00b0)", "min": 0, "max": 80, "step": 1, "value": 30}, {"id": "speed", "label": "Hours per second", "min": 0.2, "max": 4, "step": 0.1, "value": 1}], "tour": [{"text": "Summer in Hickory.", "action": "summer"}, {"text": "Winter.", "action": "winter"}, {"text": "At 60\u00b0N.", "action": "north"}, {"text": "On the equator.", "action": "equator"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

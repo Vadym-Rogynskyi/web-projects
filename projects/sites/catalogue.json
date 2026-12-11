@@ -2088,5 +2088,105 @@
   "kicker": "Bits riding a radio wave",
   "accent": "#4affe0",
   "accent2": "#ff3a5a"
+ },
+ {
+  "slug": "robot-arm",
+  "name": "Robot Arm",
+  "tagline": "How a robot works out every joint angle to put its hand exactly where it wants.",
+  "description": "An orange industrial arm follows a figure-eight, a circle or a pick-and-place path. The FABRIK solver recalculates every joint each frame; add or remove joints and watch the motion change.",
+  "category": "Technology",
+  "kicker": "Inverse kinematics live",
+  "accent": "#ff8a2a",
+  "accent2": "#4affe0"
+ },
+ {
+  "slug": "quadcopter",
+  "name": "Quadcopter",
+  "tagline": "Four spinning rotors and a feedback loop keep a drone level and on course.",
+  "description": "A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.",
+  "category": "Technology",
+  "kicker": "How drones fly",
+  "accent": "#ff3a8a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "lidar-scan",
+  "name": "LiDAR Scanner",
+  "tagline": "A spinning laser builds a 3D point cloud of a city street, beam by beam.",
+  "description": "A rooftop sensor sweeps 8 to 64 laser beams around a ghostly street of buildings, cars, trees and a pedestrian. Each hit becomes a coloured point; in seconds a full 3D map appears.",
+  "category": "Technology",
+  "kicker": "Seeing with lasers",
+  "accent": "#ff2a4a",
+  "accent2": "#4affe0"
+ },
+ {
+  "slug": "pid-control",
+  "name": "PID Control",
+  "tagline": "Tune P, I and D to balance a pole on a moving cart.",
+  "description": "A cart slides on a rail to keep a pole upright. Set the proportional, integral and derivative gains, kick the pole and watch the angle trace settle, oscillate or collapse.",
+  "category": "Technology",
+  "kicker": "Balancing with feedback",
+  "accent": "#ff5a7a",
+  "accent2": "#3a8aff"
+ },
+ {
+  "slug": "3d-printer",
+  "name": "3D Printer",
+  "tagline": "Watch a printer slice a shape and lay down every line of plastic.",
+  "description": "A fused-filament printer traces perimeters and zig-zag infill, layer after layer, until a vase, twisted tower or bowl rises from the bed. Change layer height and infill and see the toolpath length change.",
+  "category": "Technology",
+  "kicker": "Building layer by layer",
+  "accent": "#ff7a2a",
+  "accent2": "#4ab0ff"
+ },
+ {
+  "slug": "electric-motor",
+  "name": "Electric Motor",
+  "tagline": "How a DC motor turns current into rotation, and why it slows under load.",
+  "description": "A copper coil spins between red and blue magnets while a commutator flips the current every half turn. Change voltage, load and field strength; speed, current and torque follow real motor equations.",
+  "category": "Technology",
+  "kicker": "Magnets, coils and torque",
+  "accent": "#d88a3a",
+  "accent2": "#5affb0"
+ },
+ {
+  "slug": "solar-panel",
+  "name": "Solar Panel",
+  "tagline": "How much energy a panel collects depends on where it points.",
+  "description": "Three panels track the Sun across your chosen sky: fixed, single-axis and dual-axis. The Sun's path is computed for latitude and date, and the chart compares power through the day.",
+  "category": "Technology",
+  "kicker": "Chasing the Sun",
+  "accent": "#ffe14a",
+  "accent2": "#3ad0ff"
+ },
+ {
+  "slug": "lithium-battery",
+  "name": "Lithium-Ion Battery",
+  "tagline": "Watch lithium shuttle between graphite and cobalt oxide as you charge and discharge.",
+  "description": "A 3D cross-section of a cell: yellow lithium ions slide through the separator while electrons loop through the wire. Charge, discharge and fast-charge, with voltage, state of charge and heat.",
+  "category": "Technology",
+  "kicker": "Ions on the move",
+  "accent": "#ffd23a",
+  "accent2": "#4affe0"
+ },
+ {
+  "slug": "led-bandgap",
+  "name": "LED",
+  "tagline": "Why LEDs glow in one pure colour, and why blue was so hard.",
+  "description": "Electrons in the conduction band meet holes in the valence band and each drop releases a photon. Widen the gap from gallium arsenide to aluminium gallium nitride and watch the glow move from infrared to ultraviolet.",
+  "category": "Technology",
+  "kicker": "Colour from a band gap",
+  "accent": "#4ab0ff",
+  "accent2": "#ff5a3a"
+ },
+ {
+  "slug": "kalman-filter",
+  "name": "Kalman Filter",
+  "tagline": "How GPS, robots and spacecraft blend predictions with messy sensors.",
+  "description": "A car drives a figure-eight while a sensor scatters noisy red readings around it. The Kalman filter's green estimate hugs the true path, with an ellipse showing its own uncertainty.",
+  "category": "Data & AI",
+  "kicker": "Finding truth in noisy data",
+  "accent": "#5affb0",
+  "accent2": "#ff4a6a"
  }
 ]

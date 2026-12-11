@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Printer — Lab</title>
+<meta name="description" content="The interactive lab for 3D Printer: A fused-filament printer traces perimeters and zig-zag infill, layer after layer, until a vase, twisted tower or bowl rises from the bed. Change layer height and infill and see the toolpath length change.">
+<meta name="theme-color" content="#140a06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Printer — Lab">
+<meta property="og:description" content="The interactive lab for 3D Printer: A fused-filament printer traces perimeters and zig-zag infill, layer after layer, until a vase, twisted tower or bowl rises from the bed. Change layer height and infill and see the toolpath length change.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#140a06;--surface:#22130b;--ink:#fff1e6;--muted:#c9a58c;--accent:#ff7a2a;--accent2:#4ab0ff;--line:rgba(255,180,120,.16);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#200a00}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>3D Printer</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A printer frame with a glowing orange head over a rising striped vase — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Slicing and toolpaths</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">3D Printer</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-shape">Model (0–2)<output for="c-shape"></output></label><input type="range" id="c-shape" min="0" max="2" step="1" value="0"></div><div class="ctl"><label for="c-layer">Layer height<output for="c-layer"></output></label><input type="range" id="c-layer" min="0.1" max="0.6" step="0.01" value="0.3"></div><div class="ctl"><label for="c-infill">Infill %<output for="c-infill"></output></label><input type="range" id="c-infill" min="0" max="100" step="1" value="20"></div><div class="ctl"><label for="c-speed">Print speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="5" max="400" step="5" value="40"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="vase">Vase</button><button class="btn btn-ghost" data-action="tower">Twisted tower</button><button class="btn btn-ghost" data-action="bowl">Bowl</button><button class="btn btn-ghost" data-action="fine">Fine layers</button><button class="btn btn-ghost" data-action="draft">Draft layers</button><button class="btn btn-ghost" data-action="solid">Solid infill</button><button class="btn btn-ghost" data-action="fast">Fast</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Halving layer height roughly doubles print time.</p>
+<p class="note">Shapes are sliced into real layer outlines and alternating-direction infill; units are scaled for display.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "3d-printer", "controls": [{"id": "shape", "label": "Model (0\u20132)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "layer", "label": "Layer height", "min": 0.1, "max": 0.6, "step": 0.01, "value": 0.3}, {"id": "infill", "label": "Infill %", "min": 0, "max": 100, "step": 1, "value": 20}, {"id": "speed", "label": "Print speed", "min": 5, "max": 400, "step": 5, "value": 40}], "tour": [{"text": "Print a vase.", "action": "vase"}, {"text": "Twisted tower.", "action": "tower"}, {"text": "Fine layers.", "action": "fine"}, {"text": "Fast forward.", "action": "fast"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

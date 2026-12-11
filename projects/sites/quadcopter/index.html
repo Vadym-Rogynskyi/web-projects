@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadcopter — Four spinning rotors and a feedback loop keep a drone level and on course.</title>
+<meta name="description" content="A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadcopter — Four spinning rotors and a feedback loop keep a drone level and on course.">
+<meta property="og:description" content="A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff3a8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#ff3a8a;--accent2:#ffd23a;--line:rgba(16,34,58,.13);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Quadcopter</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">How drones fly</span>
+<h1>Quadcopter</h1>
+<p class="tagline">Four spinning rotors and a feedback loop keep a drone level and on course.</p>
+<p class="desc">A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Flight controller</span><span class="chip">Technology</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">Pink trail: flight path. Gold rings: waypoints.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A black drone above green grass with gold rings and a pink flight trail" loading="lazy"><figcaption class="chip">A black drone above green grass</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Balancing on air</span><p class="big">Quadcopters <em>only became practical with cheap sensors.</em></p><div class="cols"><p>Early quadrotors flew in the 1920s but were nearly uncontrollable. Tiny gyroscopes and fast microcontrollers changed that in the 2000s.</p><p>To move forward, the drone speeds up its back rotors, tilts, and part of the thrust pushes it along.</p><p>A controller hundreds of times a second compares where it is with where it should be.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Four spinning rotors and a feedback loop keep a drone level and on course.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Physics</h3><p>Thrust, gravity, drag.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>PD control</h3><p>Tunable gains.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Wind</h3><p>Gusts push it.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Waypoints</h3><p>5 rings.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>4</strong><span>rotors</span></div><div class="stat"><strong>2</strong><span>spin each way</span></div><div class="stat"><strong>~400 Hz</strong><span>typical control loop</span></div><div class="stat"><strong>9.81</strong><span>m/s² to beat</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Sense</h3><p>Measure tilt and position.</p></div><div class="step reveal"><h3>Compare</h3><p>Error from the target.</p></div><div class="step reveal"><h3>Correct</h3><p>Change rotor speeds.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Too little damping makes it overshoot each ring.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Quadcopter</a>
+<p style="margin-top:16px;max-width:40ch">A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.</p>
+<p class="note" style="margin-top:18px">Point-mass flight dynamics with tilt-to-accelerate control; rotor speeds are illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Quadcopter" rel="noopener">Wikipedia — Quadcopter</a></li><li><a href="https://en.wikipedia.org/wiki/PID_controller" rel="noopener">Wikipedia — PID controller</a></li><li><a href="https://press.princeton.edu/books/hardcover/9780691149219/small-unmanned-aircraft" rel="noopener">Beard &amp; McLain, Small Unmanned Aircraft</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../robot-arm/">← Robot Arm</a><a class="chip" href="../lidar-scan/">LiDAR Scanner →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "quadcopter", "controls": [{"id": "mass", "label": "Mass (kg)", "min": 0.5, "max": 3, "step": 0.1, "value": 1.2}, {"id": "kp", "label": "Position gain P", "min": 1, "max": 16, "step": 0.5, "value": 6}, {"id": "kd", "label": "Damping gain D", "min": 0.2, "max": 8, "step": 0.1, "value": 3.5}, {"id": "wind", "label": "Wind (N)", "min": 0, "max": 8, "step": 0.5, "value": 0}], "tour": [{"text": "Well tuned.", "action": "tuned"}, {"text": "A gust of wind.", "action": "gust"}, {"text": "Twitchy gains.", "set": {"wind": 0}, "action": "twitchy"}, {"text": "Sluggish gains.", "action": "sluggish"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID Control — Lab</title>
+<meta name="description" content="The interactive lab for PID Control: A cart slides on a rail to keep a pole upright. Set the proportional, integral and derivative gains, kick the pole and watch the angle trace settle, oscillate or collapse.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PID Control — Lab">
+<meta property="og:description" content="The interactive lab for PID Control: A cart slides on a rail to keep a pole upright. Set the proportional, integral and derivative gains, kick the pole and watch the angle trace settle, oscillate or collapse.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff5a7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ff5a7a;--accent2:#3a8aff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>PID Control</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A blue cart on a rail with a yellow pole and a pink trace on a chart — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Cart-pole</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">PID Control</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-kp">P gain<output for="c-kp"></output></label><input type="range" id="c-kp" min="0" max="200" step="1" value="60"></div><div class="ctl"><label for="c-ki">I gain<output for="c-ki"></output></label><input type="range" id="c-ki" min="0" max="20" step="0.5" value="2"></div><div class="ctl"><label for="c-kd">D gain<output for="c-kd"></output></label><input type="range" id="c-kd" min="0" max="40" step="0.5" value="12"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="kick">Kick the pole</button><button class="btn btn-ghost" data-action="tuned">Tuned</button><button class="btn btn-ghost" data-action="ponly">P only</button><button class="btn btn-ghost" data-action="over">Too aggressive</button><button class="btn btn-ghost" data-action="off">Controller off</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">P alone oscillates; adding D calms it.</p>
+<p class="note">Standard cart-pole dynamics (Barto et al.) integrated in small steps; the controller adds a small position term to stay on the rail.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "pid-control", "controls": [{"id": "kp", "label": "P gain", "min": 0, "max": 200, "step": 1, "value": 60}, {"id": "ki", "label": "I gain", "min": 0, "max": 20, "step": 0.5, "value": 2}, {"id": "kd", "label": "D gain", "min": 0, "max": 40, "step": 0.5, "value": 12}], "tour": [{"text": "Tuned controller.", "action": "tuned"}, {"text": "Kick it.", "action": "kick"}, {"text": "P only.", "action": "ponly"}, {"text": "Kick again.", "action": "kick"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

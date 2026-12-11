@@ -4,7 +4,7 @@
 import { stage, sim, THREE, fmt } from '../kit/stage.js';
 export async function create(canvas, { params, mode }) {
   const P = { path: 0, speed: 1, joints: 4, ...params };
-  const st = stage(canvas, mode, { clear: 0x0b0c10, cam: { radius: 22, posterRadius: 18, phi: 1.1, theta: 0.6, target: [1, 3, 0], auto: 0.01 }, hemi: [0xffffff, 0x303040, 1.1], sun: [0xffffff, 1.6, 10, 20, 10] });
+  const st = stage(canvas, mode, { clear: 0x0b0c10, cam: { radius: 16, posterRadius: 13, phi: 1.15, theta: 0.6, target: [0, 3.5, 0], auto: 0.01 }, hemi: [0xffffff, 0x303040, 1.1], sun: [0xffffff, 1.6, 10, 20, 10] });
   const { scene } = st;
   const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.8 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const grid = new THREE.PolarGridHelper(12, 12, 6, 64, 0x2a3040, 0x2a3040); scene.add(grid);

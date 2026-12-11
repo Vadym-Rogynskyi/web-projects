@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalman Filter — How GPS, robots and spacecraft blend predictions with messy sensors.</title>
+<meta name="description" content="A car drives a figure-eight while a sensor scatters noisy red readings around it. The Kalman filter&#x27;s green estimate hugs the true path, with an ellipse showing its own uncertainty.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalman Filter — How GPS, robots and spacecraft blend predictions with messy sensors.">
+<meta property="og:description" content="A car drives a figure-eight while a sensor scatters noisy red readings around it. The Kalman filter&#x27;s green estimate hugs the true path, with an ellipse showing its own uncertainty.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235affb0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5affb0;--accent2:#ff4a6a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kalman Filter</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Finding truth in noisy data</span>
+<h1>Kalman Filter</h1>
+<p class="tagline">How GPS, robots and spacecraft blend predictions with messy sensors.</p>
+<p class="desc">A car drives a figure-eight while a sensor scatters noisy red readings around it. The Kalman filter&#x27;s green estimate hugs the true path, with an ellipse showing its own uncertainty.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Estimation</span><span class="chip">Data &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A grid with a white car, red noisy dots, a white true path and a green estimate" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A grid</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A grid with a white car, red noisy dots, a white true path and a green estimate"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Red: raw readings. White: truth. Green: Kalman estimate.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How GPS, robots and spacecraft blend predictions with messy sensors.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Predict</h3><p>Motion model.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Update</h3><p>Blend measurement.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Uncertainty</h3><p>Ellipse shows it.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Measured</h3><p>Error vs raw.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Apollo&#x27;s navigator</span><p class="big reveal" style="margin-top:18px">The Kalman filter <em>guided astronauts to the Moon.</em></p></div>
+<div class="text reveal"><p>Rudolf Kálmán published the filter in 1960; NASA used it in the Apollo guidance computer.</p><p>It keeps a best guess and a measure of confidence, predicts forward, then corrects with each measurement weighted by its reliability.</p><p>Phones, drones, self-driving cars and stock models all use descendants of it.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1960</strong><span>Kálmán&#x27;s paper</span></div><div class="stat"><strong>Apollo</strong><span>first big use</span></div><div class="stat"><strong>4</strong><span>states: x, y, vx, vy</span></div><div class="stat"><strong>~50%+</strong><span>error reduction here</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Predict</h3><p>Move the estimate.</p></div><div class="step reveal"><h3>Measure</h3><p>Get a noisy reading.</p></div><div class="step reveal"><h3>Blend</h3><p>Weight by uncertainty.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Too little process noise and the filter lags on turns.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Kalman Filter</a>
+<p style="margin-top:16px;max-width:40ch">A car drives a figure-eight while a sensor scatters noisy red readings around it. The Kalman filter&#x27;s green estimate hugs the true path, with an ellipse showing its own uncertainty.</p>
+<p class="note" style="margin-top:18px">A textbook constant-velocity Kalman filter with Gaussian sensor noise; errors are measured against the known true path.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1115/1.3662552" rel="noopener">Kalman (1960), A new approach to linear filtering</a></li><li><a href="https://en.wikipedia.org/wiki/Kalman_filter" rel="noopener">Wikipedia — Kalman filter</a></li><li><a href="https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf" rel="noopener">Welch &amp; Bishop, An introduction to the Kalman filter</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../led-bandgap/">← LED</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "kalman-filter", "controls": [{"id": "noise", "label": "Sensor noise \u03c3 (m)", "min": 0.5, "max": 10, "step": 0.5, "value": 3}, {"id": "q", "label": "Process noise q", "min": 0.01, "max": 30, "step": 0.01, "value": 0.5}, {"id": "rate", "label": "Readings per second", "min": 1, "max": 20, "step": 1, "value": 5}], "tour": [{"text": "Normal sensor.", "set": {"noise": 3, "q": 0.5}}, {"text": "Very noisy sensor.", "action": "noisy"}, {"text": "Trust the model too much.", "action": "stiff"}, {"text": "Trust the sensor.", "action": "nervous"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadcopter — Guide</title>
+<meta name="description" content="Four spinning rotors and a feedback loop keep a drone level and on course.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quadcopter — Guide">
+<meta property="og:description" content="Four spinning rotors and a feedback loop keep a drone level and on course.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff3a8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#ff3a8a;--accent2:#ffd23a;--line:rgba(16,34,58,.13);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Quadcopter</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Quadcopter</h1><p>Four spinning rotors and a feedback loop keep a drone level and on course.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A black drone above green grass with gold rings and a pink flight trail" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Thrust</a><a href="#s1">Attitude control</a><a href="#s2">PD control</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Thrust</h2><p>Each rotor&#x27;s thrust grows with the square of its speed.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Attitude control</h2><p>Differential thrust tilts the frame; opposite spins cancel torque.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">PD control</h2><p>Force = Kp·error − Kd·velocity.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Thrust</dt><dd>Upward force from rotors.</dd></div><div class="surface"><dt>Pitch / roll</dt><dd>Tilt forward / sideways.</dd></div><div class="surface"><dt>Yaw</dt><dd>Turning around the vertical.</dd></div><div class="surface"><dt>IMU</dt><dd>Inertial measurement unit.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why opposite spins?</summary><p>To cancel the rotors&#x27; twisting torque.</p></details><details><summary>Can it fly with three?</summary><p>Only with special control.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Quadcopter" rel="noopener">Wikipedia — Quadcopter</a></li><li><a href="https://en.wikipedia.org/wiki/PID_controller" rel="noopener">Wikipedia — PID controller</a></li><li><a href="https://press.princeton.edu/books/hardcover/9780691149219/small-unmanned-aircraft" rel="noopener">Beard &amp; McLain, Small Unmanned Aircraft</a></li></ul><p class="note">Point-mass flight dynamics with tilt-to-accelerate control; rotor speeds are illustrative.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Quadcopter</a>
+<p style="margin-top:16px;max-width:40ch">A drone flies through gold rings using real rigid-body physics and a PD controller. Add a gust, make it heavy, or mistune the controller and watch it wobble or overshoot.</p>
+<p class="note" style="margin-top:18px">Point-mass flight dynamics with tilt-to-accelerate control; rotor speeds are illustrative.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Quadcopter" rel="noopener">Wikipedia — Quadcopter</a></li><li><a href="https://en.wikipedia.org/wiki/PID_controller" rel="noopener">Wikipedia — PID controller</a></li><li><a href="https://press.princeton.edu/books/hardcover/9780691149219/small-unmanned-aircraft" rel="noopener">Beard &amp; McLain, Small Unmanned Aircraft</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../robot-arm/">← Robot Arm</a><a class="chip" href="../lidar-scan/">LiDAR Scanner →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "quadcopter", "controls": [{"id": "mass", "label": "Mass (kg)", "min": 0.5, "max": 3, "step": 0.1, "value": 1.2}, {"id": "kp", "label": "Position gain P", "min": 1, "max": 16, "step": 0.5, "value": 6}, {"id": "kd", "label": "Damping gain D", "min": 0.2, "max": 8, "step": 0.1, "value": 3.5}, {"id": "wind", "label": "Wind (N)", "min": 0, "max": 8, "step": 0.5, "value": 0}], "tour": [{"text": "Well tuned.", "action": "tuned"}, {"text": "A gust of wind.", "action": "gust"}, {"text": "Twitchy gains.", "set": {"wind": 0}, "action": "twitchy"}, {"text": "Sluggish gains.", "action": "sluggish"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

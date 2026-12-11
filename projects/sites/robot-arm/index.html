@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm — How a robot works out every joint angle to put its hand exactly where it wants.</title>
+<meta name="description" content="An orange industrial arm follows a figure-eight, a circle or a pick-and-place path. The FABRIK solver recalculates every joint each frame; add or remove joints and watch the motion change.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robot Arm — How a robot works out every joint angle to put its hand exactly where it wants.">
+<meta property="og:description" content="An orange industrial arm follows a figure-eight, a circle or a pick-and-place path. The FABRIK solver recalculates every joint each frame; add or remove joints and watch the motion change.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff8a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ff8a2a;--accent2:#4affe0;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Robot Arm</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Inverse kinematics live</span>
+<h1>Robot Arm</h1>
+<p class="tagline">How a robot works out every joint angle to put its hand exactly where it wants.</p>
+<p class="desc">An orange industrial arm follows a figure-eight, a circle or a pick-and-place path. The FABRIK solver recalculates every joint each frame; add or remove joints and watch the motion change.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>FABRIK solver</span><span class="chip">Technology</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="An orange and silver robot arm reaching toward a cyan target with a trail" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">An orange and silver robot arm reaching toward a cyan target</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="An orange and silver robot arm reaching toward a cyan target with a trail"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Cyan ball: the target. Line: the hand&#x27;s path.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>How a robot works out every joint angle to put its hand exactly where it wants.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>IK</h3><p>Angles from position.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>FABRIK</h3><p>Fast and stable.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>3 paths</h3><p>Eight, circle, pick.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>2–6 joints</h3><p>Reconfigure.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">From goal to joints</span><p class="big reveal" style="margin-top:18px">Inverse kinematics <em>drives every robot hand.</em></p></div>
+<div class="text reveal"><p>Forward kinematics is easy: angles give a position. The reverse has many or no solutions.</p><p>FABRIK (Aristidou and Lasenby, 2011) alternately drags the chain from the target and back from the base until it fits.</p><p>Factory robots, prosthetic arms and game characters all solve this problem dozens of times per second.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>2011</strong><span>FABRIK published</span></div><div class="stat"><strong>≤12</strong><span>iterations per frame</span></div><div class="stat"><strong>6</strong><span>joints max here</span></div><div class="stat"><strong>60</strong><span>solves per second</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Target</h3><p>Choose where the hand goes.</p></div><div class="step reveal"><h3>Reach</h3><p>Pull from the tip.</p></div><div class="step reveal"><h3>Anchor</h3><p>Pull back from the base.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>With two joints the arm can&#x27;t reach every point smoothly.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Robot Arm</a>
+<p style="margin-top:16px;max-width:40ch">An orange industrial arm follows a figure-eight, a circle or a pick-and-place path. The FABRIK solver recalculates every joint each frame; add or remove joints and watch the motion change.</p>
+<p class="note" style="margin-top:18px">Real inverse kinematics with the FABRIK algorithm; joints are unconstrained ball joints for clarity.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1016/j.gmod.2011.05.003" rel="noopener">Aristidou &amp; Lasenby (2011), FABRIK</a></li><li><a href="https://en.wikipedia.org/wiki/Inverse_kinematics" rel="noopener">Wikipedia — Inverse kinematics</a></li><li><a href="https://en.wikipedia.org/wiki/Industrial_robot" rel="noopener">Wikipedia — Industrial robot</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../signal-modulation/">← Signal Modulation</a><a class="chip" href="../quadcopter/">Quadcopter →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "robot-arm", "controls": [{"id": "path", "label": "Path (0 eight, 1 circle, 2 pick-and-place)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.1, "max": 3, "step": 0.1, "value": 1}, {"id": "joints", "label": "Joints", "min": 2, "max": 6, "step": 1, "value": 4}], "tour": [{"text": "Figure eight.", "action": "eight"}, {"text": "Pick and place.", "action": "pick"}, {"text": "Six joints.", "action": "more"}, {"text": "Two joints.", "action": "less"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
