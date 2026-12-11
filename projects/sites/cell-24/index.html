@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24-Cell — A shape with no 3D cousin, turning through the fourth dimension.</title>
+<meta name="description" content="Twenty-four vertices, ninety-six edges and twenty-four octahedral cells rotate in 4D. Colour shows depth along w; points closer to the 4D eye look bigger.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="24-Cell — A shape with no 3D cousin, turning through the fourth dimension.">
+<meta property="og:description" content="Twenty-four vertices, ninety-six edges and twenty-four octahedral cells rotate in 4D. Colour shows depth along w; points closer to the 4D eye look bigger.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c78af2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#c78af2;--accent2:#5ac8ff;--line:rgba(200,160,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>24-Cell</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">The polytope only 4D has</span>
+<h1>24-Cell</h1>
+<p class="tagline">A shape with no 3D cousin, turning through the fourth dimension.</p>
+<p class="desc">Twenty-four vertices, ninety-six edges and twenty-four octahedral cells rotate in 4D. Colour shows depth along w; points closer to the 4D eye look bigger.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Regular 4-polytopes</span><span class="chip">Math &amp; Pattern</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A glowing lattice of colored rods and spheres" fetchpriority="high"><figcaption class="chip">A glowing lattice of colored rods and spheres</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A glowing lattice of colored rods and spheres — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>6</strong><span>regular 4-polytopes</span></div><div class="tile t-stat reveal"><strong>24</strong><span>octahedral cells</span></div><div class="tile t-stat reveal"><strong>96</strong><span>edges</span></div><div class="tile t-stat reveal"><strong>1850s</strong><span>Schläfli</span></div>
+<div class="tile t-story reveal"><span class="kicker">Six regular polytopes</span><p class="big">Ludwig Schläfli <em>found all six 4D regular polytopes in the 1850s.</em></p><p>In 3D there are five Platonic solids. In 4D there are six regular polytopes.</p><p>The 24-cell is the odd one out: it has no analogue in any other dimension.</p><p>Its vertices also form the D4 lattice, the densest sphere packing in four dimensions.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Rotate</b><span>In a plane containing w.</span></li><li><b>Project</b><span>4D → 3D.</span></li><li><b>Orbit</b><span>3D → your screen.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>24 vertices</h3><p>(±1,±1,0,0).</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Self-dual</h3><p>Its dual is itself.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Rotations</h3><p>Single, double, tumbling.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Two projections</h3><p>Perspective or stereographic.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>In a double rotation no point stays still.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>24-Cell</a>
+<p style="margin-top:16px;max-width:40ch">Twenty-four vertices, ninety-six edges and twenty-four octahedral cells rotate in 4D. Colour shows depth along w; points closer to the 4D eye look bigger.</p>
+<p class="note" style="margin-top:18px">Exact vertices (all permutations of (±1,±1,0,0)); 4D rotation and perspective or stereographic projection.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/24-cell" rel="noopener">Wikipedia — 24-cell</a></li><li><a href="https://en.wikipedia.org/wiki/Regular_4-polytope" rel="noopener">Wikipedia — Regular 4-polytope</a></li><li><a href="https://store.doverpublications.com/products/9780486614809" rel="noopener">Coxeter, Regular Polytopes (1973)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hypersphere/">← Hypersphere</a><a class="chip" href="../simplex-5cell/">The 5-Cell →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "cell-24", "controls": [{"id": "speed", "label": "Rotation speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.35}, {"id": "planes", "label": "Planes (0 one, 1 double, 2 tumble)", "min": 0, "max": 2, "step": 1, "value": 1}, {"id": "dist", "label": "Eye distance along w", "min": 2, "max": 8, "step": 0.1, "value": 3}, {"id": "proj", "label": "Stereographic (1) or perspective (0)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Double rotation.", "action": "two"}, {"text": "Single plane.", "action": "one"}, {"text": "Tumble.", "action": "all"}, {"text": "Stereographic.", "action": "stereo"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

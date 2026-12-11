@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clifford Torus — A torus with zero curvature that turns inside out as it rotates.</title>
+<meta name="description" content="On the 3-sphere sits a torus that is perfectly flat, like a sheet of paper. Rotate it in 4D and project it stereographically: the donut swells, flips its hole through itself, and comes back.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clifford Torus — A torus with zero curvature that turns inside out as it rotates.">
+<meta property="og:description" content="On the 3-sphere sits a torus that is perfectly flat, like a sheet of paper. Rotate it in 4D and project it stereographically: the donut swells, flips its hole through itself, and comes back.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff7aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#ff7aff;--accent2:#5ad0ff;--line:rgba(200,160,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}.glass{background:color-mix(in srgb,#0d0718 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Clifford Torus</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A flat donut in 4D</span>
+<h1>Clifford Torus</h1>
+<p class="tagline">A torus with zero curvature that turns inside out as it rotates.</p>
+<p class="desc">On the 3-sphere sits a torus that is perfectly flat, like a sheet of paper. Rotate it in 4D and project it stereographically: the donut swells, flips its hole through itself, and comes back.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Flat torus</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">The checkerboard shows the torus is flat.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A checkered rainbow donut turning inside out" loading="lazy"><figcaption class="chip">A checkered rainbow donut turning inside out</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Impossible in 3D</span><p class="big">Every 3D donut <em>is curved somewhere.</em></p><div class="cols"><p>A torus in our space has positive curvature outside and negative inside.</p><p>In 4D, the Clifford torus is completely flat, a square sheet with opposite edges glued.</p><p>It splits the 3-sphere into two identical solid tori.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>A torus with zero curvature that turns inside out as it rotates.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Flat</h3><p>Zero curvature.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Inside out</h3><p>Through 4D.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Checkered</h3><p>See the grid.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Ratio</h3><p>Change the radii.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>0</strong><span>curvature</span></div><div class="stat"><strong>2</strong><span>equal radii 1/√2</span></div><div class="stat"><strong>4π²r₁r₂</strong><span>area</span></div><div class="stat"><strong>1882</strong><span>Clifford</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Build</h3><p>Two circles at once.</p></div><div class="step reveal"><h3>Rotate</h3><p>In 4D.</p></div><div class="step reveal"><h3>Project</h3><p>Stereographically.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Stereographic projection keeps angles, so the squares stay square-ish.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Clifford Torus</a>
+<p style="margin-top:16px;max-width:40ch">On the 3-sphere sits a torus that is perfectly flat, like a sheet of paper. Rotate it in 4D and project it stereographically: the donut swells, flips its hole through itself, and comes back.</p>
+<p class="note" style="margin-top:18px">Exact parametrisation on S³, rotated in 4D and stereographically projected.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Clifford_torus" rel="noopener">Wikipedia — Clifford torus</a></li><li><a href="https://en.wikipedia.org/wiki/Stereographic_projection" rel="noopener">Wikipedia — Stereographic projection</a></li><li><a href="https://en.wikipedia.org/wiki/William_Kingdon_Clifford" rel="noopener">Wikipedia — William Kingdon Clifford</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../simplex-5cell/">← The 5-Cell</a><a class="chip" href="../hopf-fibration/">Hopf Fibration →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "clifford-torus", "controls": [{"id": "speed", "label": "Rotation speed", "min": 0, "max": 1.2, "step": 0.05, "value": 0.3}, {"id": "planes", "label": "Planes (0 xw, 1 double, 2 tumble)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "ratio", "label": "r\u2081\u00b2", "min": 0.1, "max": 0.9, "step": 0.01, "value": 0.5}], "tour": [{"text": "Rotate in xw.", "action": "xw"}, {"text": "Double rotation.", "action": "double"}, {"text": "Thin torus.", "action": "thin"}, {"text": "Square again.", "action": "square"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

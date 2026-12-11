@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5-Cell — Point, segment, triangle, tetrahedron, and the 4D simplex.</title>
+<meta name="description" content="Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 5-Cell — Point, segment, triangle, tetrahedron, and the 4D simplex.">
+<meta property="og:description" content="Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b06aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#b06aff;--accent2:#ffd27a;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>The 5-Cell</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Climbing the simplex ladder</span>
+<h1>The 5-Cell</h1>
+<p class="tagline">Point, segment, triangle, tetrahedron, and the 4D simplex.</p>
+<p class="desc">Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Simplices</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A purple translucent web of triangles and five bright nodes" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A purple translucent web of triangles and five bright nodes</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A purple translucent web of triangles and five bright nodes"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Each new vertex joins every existing one.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Point, segment, triangle, tetrahedron, and the 4D simplex.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Ladder</h3><p>Dimension by dimension.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Binomials</h3><p>Counts from Pascal.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Faces</h3><p>Translucent triangles.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Euler</h3><p>Characteristic shown.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">The simplest building block</span><p class="big reveal" style="margin-top:18px">Every polytope <em>can be cut into simplices.</em></p></div>
+<div class="text reveal"><p>A k-simplex has k+1 vertices, each joined to all others.</p><p>Its faces are counted by binomial coefficients: the 5-cell has C(5,2)=10 edges and C(5,3)=10 triangles.</p><p>Simplices underpin meshes, finite elements and the simplex method of optimisation.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>5</strong><span>vertices</span></div><div class="stat"><strong>10</strong><span>edges</span></div><div class="stat"><strong>10</strong><span>triangles</span></div><div class="stat"><strong>5</strong><span>tetrahedra</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Start</h3><p>Two points.</p></div><div class="step reveal"><h3>Add</h3><p>A point equidistant from all.</p></div><div class="step reveal"><h3>Repeat</h3><p>Up to 4D.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Euler&#x27;s alternating sum is always 1 for a simplex.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>The 5-Cell</a>
+<p style="margin-top:16px;max-width:40ch">Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.</p>
+<p class="note" style="margin-top:18px">Exact regular 4-simplex coordinates, rotated in 4D and projected; counts are binomial coefficients.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/5-cell" rel="noopener">Wikipedia — 5-cell</a></li><li><a href="https://en.wikipedia.org/wiki/Simplex" rel="noopener">Wikipedia — Simplex</a></li><li><a href="https://mathworld.wolfram.com/Simplex.html" rel="noopener">Wolfram MathWorld — Simplex</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cell-24/">← 24-Cell</a><a class="chip" href="../clifford-torus/">Clifford Torus →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "simplex-5cell", "controls": [{"id": "n", "label": "Dimension (1\u20134)", "min": 1, "max": 4, "step": 1, "value": 4}, {"id": "speed", "label": "Rotation speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.4}, {"id": "planes", "label": "Planes (0 one, 1 double, 2 tumble)", "min": 0, "max": 2, "step": 1, "value": 2}, {"id": "faces", "label": "Show triangles (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "The climb.", "action": "climb"}, {"text": "Tetrahedron.", "action": "tet"}, {"text": "The 5-cell.", "action": "five"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

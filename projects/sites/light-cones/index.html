@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Cones — Spacetime in 3D: what can reach you, and what never can.</title>
+<meta name="description" content="Time points up. The gold cone holds every event the origin can influence; the blue one every event that could have influenced it. Change your velocity and the events outside both cones change order.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Light Cones — Spacetime in 3D: what can reach you, and what never can.">
+<meta property="og:description" content="Time points up. The gold cone holds every event the origin can influence; the blue one every event that could have influenced it. Change your velocity and the events outside both cones change order.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd27a;--accent2:#7ab0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Light Cones</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">The shape of cause and effect</span>
+<h1>Light Cones</h1>
+<p class="tagline">Spacetime in 3D: what can reach you, and what never can.</p>
+<p class="desc">Time points up. The gold cone holds every event the origin can influence; the blue one every event that could have influenced it. Change your velocity and the events outside both cones change order.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Special relativity</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Two glowing cones meeting at a point with coloured dots around them" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Two glowing cones meeting at a point</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Two glowing cones meeting at a point with coloured dots around them"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Pink dots happened before &#x27;now&#x27; for this observer.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Spacetime in 3D: what can reach you, and what never can.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Cones</h3><p>Future and past.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Boost</h3><p>Change your speed.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Simultaneity</h3><p>It&#x27;s relative.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Worldlines</h3><p>Moving particles.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Minkowski&#x27;s spacetime</span><p class="big reveal" style="margin-top:18px">Hermann Minkowski <em>merged space and time in 1908.</em></p></div>
+<div class="text reveal"><p>Light moves at 45° in a spacetime diagram; nothing goes faster.</p><p>Inside the cones, the order of events is the same for everyone.</p><p>Outside, in &#x27;elsewhere&#x27;, different observers disagree on what happened first.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1905</strong><span>special relativity</span></div><div class="stat"><strong>1908</strong><span>Minkowski</span></div><div class="stat"><strong>c</strong><span>cone slope</span></div><div class="stat"><strong>γ</strong><span>Lorentz factor</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Plot</h3><p>Events in x, y, t.</p></div><div class="step reveal"><h3>Classify</h3><p>By the interval.</p></div><div class="step reveal"><h3>Boost</h3><p>Change frame.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Gold and blue dots never change colour; grey and pink can swap.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Light Cones</a>
+<p style="margin-top:16px;max-width:40ch">Time points up. The gold cone holds every event the origin can influence; the blue one every event that could have influenced it. Change your velocity and the events outside both cones change order.</p>
+<p class="note" style="margin-top:18px">Exact Lorentz boosts along x with c = 1; 160 random events and four worldlines.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikisource.org/wiki/Translation:Space_and_Time" rel="noopener">Minkowski (1908), Raum und Zeit</a></li><li><a href="https://en.wikipedia.org/wiki/Light_cone" rel="noopener">Wikipedia — Light cone</a></li><li><a href="https://en.wikipedia.org/wiki/Relativity_of_simultaneity" rel="noopener">Wikipedia — Relativity of simultaneity</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../tesseract-net/">← Unfolding the Tesseract</a><a class="chip" href="../cell-600/">600-Cell →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "light-cones", "controls": [{"id": "v", "label": "Observer velocity (c)", "min": -0.9, "max": 0.9, "step": 0.01, "value": 0}, {"id": "auto", "label": "Sweep (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "n", "label": "Events", "min": 10, "max": 160, "step": 1, "value": 70}], "tour": [{"text": "Sweep velocities.", "action": "sweep"}, {"text": "At rest.", "action": "rest"}, {"text": "0.8c.", "action": "fast"}, {"text": "Backwards.", "action": "back"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

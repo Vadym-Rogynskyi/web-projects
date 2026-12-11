@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesseract Slices — Slice a hypercube head-on and get cubes; slice it on the diagonal and get an octahedron.</title>
+<meta name="description" content="A 3D hyperplane sweeps through a 4D cube. Its cross-section is a polyhedron that changes as it moves: cubes, prisms, tetrahedra, truncated tetrahedra and an octahedron at the middle.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tesseract Slices — Slice a hypercube head-on and get cubes; slice it on the diagonal and get an octahedron.">
+<meta property="og:description" content="A 3D hyperplane sweeps through a 4D cube. Its cross-section is a polyhedron that changes as it moves: cubes, prisms, tetrahedra, truncated tetrahedra and an octahedron at the middle.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237a8aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7a8aff;--accent2:#ffd27a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Tesseract Slices</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Cutting a 4D cube</span>
+<h1>Tesseract Slices</h1>
+<p class="tagline">Slice a hypercube head-on and get cubes; slice it on the diagonal and get an octahedron.</p>
+<p class="desc">A 3D hyperplane sweeps through a 4D cube. Its cross-section is a polyhedron that changes as it moves: cubes, prisms, tetrahedra, truncated tetrahedra and an octahedron at the middle.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Cross-sections</span><span class="chip">Math &amp; Pattern</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A blue faceted polyhedron with gold vertices" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A blue faceted polyhedron</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A blue faceted polyhedron with gold vertices"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold points: where tesseract edges cross the slice.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Slice a hypercube head-on and get cubes; slice it on the diagonal and get an octahedron.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Exact</h3><p>Edge intersections.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>4 tilts</h3><p>Choose the normal.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Names</h3><p>Shape identified.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Euler</h3><p>V − E + F = 2.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Cutting a cube first</span><p class="big reveal" style="margin-top:18px">A cube cut on its diagonal <em>gives a hexagon in the middle.</em></p></div>
+<div class="text reveal"><p>Slice a cube corner-first and you see triangles, then a regular hexagon, then triangles again.</p><p>The tesseract does the same one dimension up: tetrahedron, truncated tetrahedron, octahedron.</p><p>Head-on, every slice is just a cube, like slicing a cube parallel to a face gives squares.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>16</strong><span>tesseract vertices</span></div><div class="stat"><strong>32</strong><span>edges</span></div><div class="stat"><strong>24</strong><span>squares</span></div><div class="stat"><strong>8</strong><span>cubic cells</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Tilt</h3><p>Choose a normal.</p></div><div class="step reveal"><h3>Move</h3><p>Slide the hyperplane.</p></div><div class="step reveal"><h3>Cut</h3><p>See the polyhedron.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>The diagonal middle slice is a perfect octahedron.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Tesseract Slices</a>
+<p style="margin-top:16px;max-width:40ch">A 3D hyperplane sweeps through a 4D cube. Its cross-section is a polyhedron that changes as it moves: cubes, prisms, tetrahedra, truncated tetrahedra and an octahedron at the middle.</p>
+<p class="note" style="margin-top:18px">Exact intersection of the hyperplane with the tesseract&#x27;s 32 edges and 24 squares; faces found by convex hull.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Tesseract" rel="noopener">Wikipedia — Tesseract</a></li><li><a href="https://en.wikipedia.org/wiki/Cross_section_(geometry)" rel="noopener">Wikipedia — Cross section (geometry)</a></li><li><a href="https://mathworld.wolfram.com/Hypercube.html" rel="noopener">Wolfram MathWorld — Hypercube</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../cell-600/">← 600-Cell</a><a class="chip" href="../tesseract/">Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "tesseract-slices", "controls": [{"id": "h", "label": "Offset (\u22121 to 1)", "min": -1, "max": 1, "step": 0.01, "value": 0}, {"id": "orient", "label": "Normal (0 w \u2026 3 diagonal)", "min": 0, "max": 3, "step": 1, "value": 3}, {"id": "speed", "label": "Sweep speed", "min": 0, "max": 1, "step": 0.05, "value": 0.35}], "tour": [{"text": "Diagonal sweep.", "action": "diag"}, {"text": "The middle.", "action": "mid"}, {"text": "Head-on.", "set": {"speed": 0.35}, "action": "cube"}, {"text": "Tilted.", "action": "prism"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

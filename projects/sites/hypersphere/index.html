@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypersphere — Watch a 4D sphere pass through our space, one slice at a time.</title>
+<meta name="description" content="A 3-sphere drifts through our 3D world. We only ever see its slice: a sphere that appears from a point, swells, and shrinks away. The panel shows how the volume of a unit ball peaks in 5 dimensions.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hypersphere — Watch a 4D sphere pass through our space, one slice at a time.">
+<meta property="og:description" content="A 3-sphere drifts through our 3D world. We only ever see its slice: a sphere that appears from a point, swells, and shrinks away. The panel shows how the volume of a unit ball peaks in 5 dimensions.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ac8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#5ac8ff;--accent2:#ffd23a;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-immersive home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hypersphere</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="imm-bg" aria-hidden="true"><img src="cover.jpg" alt=""><canvas data-sim="embed"></canvas></div>
+<section class="imm-hero"><div class="wrap"><div class="glass imm-intro"><span class="kicker">A ball from the fourth dimension</span>
+<h1>Hypersphere</h1>
+<p class="tagline">Watch a 4D sphere pass through our space, one slice at a time.</p>
+<p class="desc">A 3-sphere drifts through our 3D world. We only ever see its slice: a sphere that appears from a point, swells, and shrinks away. The panel shows how the volume of a unit ball peaks in 5 dimensions.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Slices of S³</span><span class="chip">Math &amp; Pattern</span></div></div>
+<div class="glass imm-live"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted">The yellow marker shows where the slice sits along w.</p><div class="readouts" data-readouts></div></div></div></section>
+<figure class="imm-cover wrap reveal"><img src="cover.jpg" alt="A glowing blue sphere above a row of rings and a bar chart" loading="lazy"><figcaption class="chip">A glowing blue sphere above a row of rings and a bar chart</figcaption></figure>
+<section class="band"><div class="wrap"><div class="glass imm-story reveal"><span class="kicker">Flatland, one level up</span><p class="big">Edwin Abbott <em>imagined a sphere visiting a square in 1884.</em></p><div class="cols"><p>In Flatland, a sphere passing through a plane appears as a circle that grows and shrinks.</p><p>A 4D hypersphere passing through our space would look exactly like a sphere doing the same.</p><p>Strangely, unit balls have the most volume in 5 dimensions and almost none in high dimensions.</p></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Watch a 4D sphere pass through our space, one slice at a time.</p></div><div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Slices</h3><p>Sphere after sphere.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Flatland</h3><p>The same trick in 2D.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>n-ball</h3><p>Volume across dimensions.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Peak at 5</h3><p>Then it shrinks.</p></article></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="stats glass reveal"><div class="stat"><strong>1884</strong><span>Flatland</span></div><div class="stat"><strong>2π²</strong><span>3-sphere surface</span></div><div class="stat"><strong>π²/2</strong><span>4-ball volume</span></div><div class="stat"><strong>n = 5</strong><span>largest unit ball</span></div></div></div></section>
+<section class="band"><div class="wrap"><div class="glass"><div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div><div class="steps"><div class="step reveal"><h3>Choose w</h3><p>Where the hyperplane cuts.</p></div><div class="step reveal"><h3>Slice</h3><p>A sphere of radius √(1−w²).</p></div><div class="step reveal"><h3>Sweep</h3><p>Watch it come and go.</p></div></div></div></div></section>
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>In 20 dimensions the unit ball&#x27;s volume is only about 0.026.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Hypersphere</a>
+<p style="margin-top:16px;max-width:40ch">A 3-sphere drifts through our 3D world. We only ever see its slice: a sphere that appears from a point, swells, and shrinks away. The panel shows how the volume of a unit ball peaks in 5 dimensions.</p>
+<p class="note" style="margin-top:18px">Exact slice radius √(1−w²) and n-ball volumes from π^{n/2}/Γ(n/2+1).</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/3-sphere" rel="noopener">Wikipedia — 3-sphere</a></li><li><a href="https://en.wikipedia.org/wiki/Volume_of_an_n-ball" rel="noopener">Wikipedia — Volume of an n-ball</a></li><li><a href="https://www.gutenberg.org/ebooks/201" rel="noopener">Abbott, Flatland (1884)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../naive-bayes/">← Naive Bayes</a><a class="chip" href="../cell-24/">24-Cell →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "hypersphere", "controls": [{"id": "h", "label": "Slice position w", "min": -1, "max": 1, "step": 0.01, "value": 0}, {"id": "speed", "label": "Sweep speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.35}, {"id": "dim", "label": "Dimension n for the chart", "min": 1, "max": 15, "step": 1, "value": 4}], "tour": [{"text": "Watch the slices.", "action": "play"}, {"text": "The equator.", "action": "equator"}, {"text": "Volume peak.", "action": "peak"}, {"text": "High dimensions.", "action": "high"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

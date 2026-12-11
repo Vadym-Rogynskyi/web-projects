@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaternions — Guide</title>
+<meta name="description" content="Why games and spacecraft rotate with four numbers, not three angles.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quaternions — Guide">
+<meta property="og:description" content="Why games and spacecraft rotate with four numbers, not three angles.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd27a;--accent2:#5ab0ff;--line:rgba(170,190,215,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Quaternions</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Quaternions</h1><p>Why games and spacecraft rotate with four numbers, not three angles.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Two airplanes, one inside three coloured rings" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Quaternion</a><a href="#s1">Slerp</a><a href="#s2">Gimbal lock</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Quaternion</h2><p>q = cos(θ/2) + sin(θ/2)(xi + yj + zk).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Slerp</h2><p>Constant angular speed along the great arc on S³.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Gimbal lock</h2><p>At pitch ±90° yaw and roll act on the same axis.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Quaternion</dt><dd>Four-component number.</dd></div><div class="surface"><dt>Slerp</dt><dd>Spherical linear interpolation.</dd></div><div class="surface"><dt>Euler angles</dt><dd>Yaw, pitch, roll.</dd></div><div class="surface"><dt>Gimbal</dt><dd>Nested rotating rings.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Why do games use them?</summary><p>Smooth, compact, no lock.</p></details><details><summary>Are they 4D?</summary><p>Unit quaternions live on the 3-sphere.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation" rel="noopener">Wikipedia — Quaternions and spatial rotation</a></li><li><a href="https://en.wikipedia.org/wiki/Gimbal_lock" rel="noopener">Wikipedia — Gimbal lock</a></li><li><a href="https://doi.org/10.1145/325165.325242" rel="noopener">Shoemake (1985), Animating rotation with quaternion curves</a></li></ul><p class="note">Three.js quaternion slerp vs linear Euler-angle interpolation with the same start and end.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Quaternions</a>
+<p style="margin-top:16px;max-width:40ch">Two jets turn between the same orientations. The blue one interpolates yaw, pitch and roll inside a gimbal; the gold one uses quaternion slerp. Their paths differ, and near 90° of pitch the gimbal locks.</p>
+<p class="note" style="margin-top:18px">Three.js quaternion slerp vs linear Euler-angle interpolation with the same start and end.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation" rel="noopener">Wikipedia — Quaternions and spatial rotation</a></li><li><a href="https://en.wikipedia.org/wiki/Gimbal_lock" rel="noopener">Wikipedia — Gimbal lock</a></li><li><a href="https://doi.org/10.1145/325165.325242" rel="noopener">Shoemake (1985), Animating rotation with quaternion curves</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../hopf-fibration/">← Hopf Fibration</a><a class="chip" href="../tesseract-net/">Unfolding the Tesseract →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "quaternion-rotation", "controls": [{"id": "speed", "label": "Speed", "min": 0.05, "max": 1, "step": 0.01, "value": 0.35}, {"id": "pitch", "label": "Target pitch (degrees)", "min": 0, "max": 85, "step": 1, "value": 40}], "tour": [{"text": "New orientations.", "action": "new"}, {"text": "Gimbal lock.", "action": "lock"}, {"text": "Slow motion.", "action": "slow"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

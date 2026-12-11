@@ -2388,5 +2388,105 @@
   "kicker": "The spam filter",
   "accent": "#ff5a6a",
   "accent2": "#5affb0"
+ },
+ {
+  "slug": "hypersphere",
+  "name": "Hypersphere",
+  "tagline": "Watch a 4D sphere pass through our space, one slice at a time.",
+  "description": "A 3-sphere drifts through our 3D world. We only ever see its slice: a sphere that appears from a point, swells, and shrinks away. The panel shows how the volume of a unit ball peaks in 5 dimensions.",
+  "category": "Math & Pattern",
+  "kicker": "A ball from the fourth dimension",
+  "accent": "#5ac8ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "cell-24",
+  "name": "24-Cell",
+  "tagline": "A shape with no 3D cousin, turning through the fourth dimension.",
+  "description": "Twenty-four vertices, ninety-six edges and twenty-four octahedral cells rotate in 4D. Colour shows depth along w; points closer to the 4D eye look bigger.",
+  "category": "Math & Pattern",
+  "kicker": "The polytope only 4D has",
+  "accent": "#c78af2",
+  "accent2": "#5ac8ff"
+ },
+ {
+  "slug": "simplex-5cell",
+  "name": "The 5-Cell",
+  "tagline": "Point, segment, triangle, tetrahedron, and the 4D simplex.",
+  "description": "Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.",
+  "category": "Math & Pattern",
+  "kicker": "Climbing the simplex ladder",
+  "accent": "#b06aff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "clifford-torus",
+  "name": "Clifford Torus",
+  "tagline": "A torus with zero curvature that turns inside out as it rotates.",
+  "description": "On the 3-sphere sits a torus that is perfectly flat, like a sheet of paper. Rotate it in 4D and project it stereographically: the donut swells, flips its hole through itself, and comes back.",
+  "category": "Math & Pattern",
+  "kicker": "A flat donut in 4D",
+  "accent": "#ff7aff",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "hopf-fibration",
+  "name": "Hopf Fibration",
+  "tagline": "A 4D sphere woven from linked circles, one for every point on a globe.",
+  "description": "Pick points on an ordinary sphere. Each has a whole circle sitting above it in the 3-sphere. Projected into our space the circles become rainbow rings, every pair linked exactly once.",
+  "category": "Math & Pattern",
+  "kicker": "Circles that fill space",
+  "accent": "#ff7a5a",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "quaternion-rotation",
+  "name": "Quaternions",
+  "tagline": "Why games and spacecraft rotate with four numbers, not three angles.",
+  "description": "Two jets turn between the same orientations. The blue one interpolates yaw, pitch and roll inside a gimbal; the gold one uses quaternion slerp. Their paths differ, and near 90\u00b0 of pitch the gimbal locks.",
+  "category": "Math & Pattern",
+  "kicker": "Turning without locking",
+  "accent": "#ffd27a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "tesseract-net",
+  "name": "Unfolding the Tesseract",
+  "tagline": "Eight cubes fold through the fourth dimension into a hypercube.",
+  "description": "A cross of eight cubes lies flat in 3D, like the net of a cardboard box. Each cube swings about its shared face into the w direction until they close up into a tesseract.",
+  "category": "Math & Pattern",
+  "kicker": "Dal\u00ed's cross, folded",
+  "accent": "#e8735a",
+  "accent2": "#5ab8e8"
+ },
+ {
+  "slug": "light-cones",
+  "name": "Light Cones",
+  "tagline": "Spacetime in 3D: what can reach you, and what never can.",
+  "description": "Time points up. The gold cone holds every event the origin can influence; the blue one every event that could have influenced it. Change your velocity and the events outside both cones change order.",
+  "category": "Math & Pattern",
+  "kicker": "The shape of cause and effect",
+  "accent": "#ffd27a",
+  "accent2": "#7ab0ff"
+ },
+ {
+  "slug": "cell-600",
+  "name": "600-Cell",
+  "tagline": "One hundred and twenty points and six hundred tetrahedra, turning.",
+  "description": "The most intricate regular shape in four dimensions: 120 vertices and 720 edges. Projected stereographically it fills space with nested golden shells.",
+  "category": "Math & Pattern",
+  "kicker": "The 4D icosahedron",
+  "accent": "#7ad0ff",
+  "accent2": "#ff8a5a"
+ },
+ {
+  "slug": "tesseract-slices",
+  "name": "Tesseract Slices",
+  "tagline": "Slice a hypercube head-on and get cubes; slice it on the diagonal and get an octahedron.",
+  "description": "A 3D hyperplane sweeps through a 4D cube. Its cross-section is a polyhedron that changes as it moves: cubes, prisms, tetrahedra, truncated tetrahedra and an octahedron at the middle.",
+  "category": "Math & Pattern",
+  "kicker": "Cutting a 4D cube",
+  "accent": "#7a8aff",
+  "accent2": "#ffd27a"
  }
 ]

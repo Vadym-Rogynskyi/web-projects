@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5-Cell — Lab</title>
+<meta name="description" content="The interactive lab for The 5-Cell: Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.">
+<meta name="theme-color" content="#0d0718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 5-Cell — Lab">
+<meta property="og:description" content="The interactive lab for The 5-Cell: Each step adds one vertex equally far from all the others. Five points make the 5-cell, the simplest shape in four dimensions, with ten edges, ten triangles and five tetrahedra.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b06aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0d0718;--surface:#1a1030;--ink:#f3ecff;--muted:#b3a3d1;--accent:#b06aff;--accent2:#ffd27a;--line:rgba(200,160,255,.16);--display:'Fraunces', Georgia, serif;--body:'Manrope', system-ui, sans-serif;--display-weight:600;--display-tracking:-.03em;--radius:16px;--on-accent:#140326}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>The 5-Cell</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html" aria-current=page>Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main" class="lab-main">
+<div class="stage"><canvas data-sim="lab" aria-label="A purple translucent web of triangles and five bright nodes — interactive"></canvas>
+<div class="stage-hud"><span class="chip"><span class="dot"></span>Simplices</span><button class="chip" data-fullscreen style="cursor:pointer">⤢ Fullscreen</button></div>
+<div class="tour-cap" aria-live="polite"></div></div>
+<aside class="panel" aria-label="Lab controls">
+<div><span class="kicker">The lab</span><h1 style="margin:10px 0 10px">The 5-Cell</h1><p class="intro">Change the controls and watch it respond. Drag to orbit, scroll to zoom.</p></div>
+<label class="switch">Auto-tour<input type="checkbox" id="tour"></label>
+<div class="ctl"><label for="c-n">Dimension (1–4)<output for="c-n"></output></label><input type="range" id="c-n" min="1" max="4" step="1" value="4"></div><div class="ctl"><label for="c-speed">Rotation speed<output for="c-speed"></output></label><input type="range" id="c-speed" min="0" max="1.5" step="0.05" value="0.4"></div><div class="ctl"><label for="c-planes">Planes (0 one, 1 double, 2 tumble)<output for="c-planes"></output></label><input type="range" id="c-planes" min="0" max="2" step="1" value="2"></div><div class="ctl"><label for="c-faces">Show triangles (0/1)<output for="c-faces"></output></label><input type="range" id="c-faces" min="0" max="1" step="1" value="1"></div>
+<div class="actions"><button class="btn btn-ghost" data-action="seg">Segment</button><button class="btn btn-ghost" data-action="tri">Triangle</button><button class="btn btn-ghost" data-action="tet">Tetrahedron</button><button class="btn btn-ghost" data-action="five">5-cell</button><button class="btn btn-ghost" data-action="climb">Climb</button></div>
+<div><span class="kicker" style="display:block;margin-bottom:10px">Live readouts</span><div class="readouts" data-readouts></div></div>
+<p class="hint">Euler&#x27;s alternating sum is always 1 for a simplex.</p>
+<p class="note">Exact regular 4-simplex coordinates, rotated in 4D and projected; counts are binomial coefficients.</p>
+</aside>
+</main>
+<script type="application/json" id="site-config">{"slug": "simplex-5cell", "controls": [{"id": "n", "label": "Dimension (1\u20134)", "min": 1, "max": 4, "step": 1, "value": 4}, {"id": "speed", "label": "Rotation speed", "min": 0, "max": 1.5, "step": 0.05, "value": 0.4}, {"id": "planes", "label": "Planes (0 one, 1 double, 2 tumble)", "min": 0, "max": 2, "step": 1, "value": 2}, {"id": "faces", "label": "Show triangles (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "The climb.", "action": "climb"}, {"text": "Tetrahedron.", "action": "tet"}, {"text": "The 5-cell.", "action": "five"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
