@@ -1,0 +1,12 @@
+[+script] .script = {
+    display_msg Starting telemetry
+    sensor-hub &
+    waitfor /dev/sensor 5
+    /bin/collector &
+    dashboard &
+}
+
+sensor-hub
+/bin/collector=collector
+dashboard
+/etc/app.cfg=prod.cfg
