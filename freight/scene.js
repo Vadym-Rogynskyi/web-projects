@@ -1,4 +1,4 @@
-const ctx=view.getContext('2d'),white='#f9faf1',navy='#243953',ink='#152e44',orange='#ff632b',gold='#ffc449',mint='#37c4b2',blue='#3982c7',grey='#a5b7c0',red='#e44329',colors=[orange,white,blue,mint,gold,red,navy];
+const ctx=document.getElementById('scene').getContext('2d'),white='#f9faf1',navy='#243953',ink='#152e44',orange='#ff632b',gold='#ffc449',mint='#37c4b2',blue='#3982c7',grey='#a5b7c0',red='#e44329',colors=[orange,white,blue,mint,gold,red,navy];
 let angle=.57,zoom=1,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,queue=[],cache={}
 function shade(c,k){return cache[c+k]??='rgb('+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k)).join(',')+')'}
 function paint(){
