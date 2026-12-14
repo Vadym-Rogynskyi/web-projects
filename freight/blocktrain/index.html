@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocktrain — Rail freight | Freight Lab</title><meta name="description" content="How many departures will move the shipment? Explore the interactive 3D model by Vadym Rogynskyi."><link rel="stylesheet" href="../style.css">
+<body data-id="3"><header><strong>Freight Lab</strong><div><button id="browse">All 11 sites ⌄</button><button id="share" class="primary">Share ↗</button></div></header>
+<main><article><small>04 / Rail freight</small><h1>Blocktrain</h1><p>How many departures will move the shipment?</p>
+<div class="stat" aria-live="polite">Departures<b><span id="r0"></span> <em>trains</em></b><div class="row"><span>Slots per train<i id="r1"></i></span><span>Unused slots<i id="r2"></i></span></div></div>
+<div id="fields"></div><div class="actions"><button id="case" class="primary">Scenario B</button><button id="reset">Reset</button><button id="method">Math & CSV</button></div></article>
+<section><canvas id="scene" aria-label="3D Rail freight illustration"></canvas><aside><span>● &nbsp; 3D illustration</span><span>Drag to rotate</span></aside><nav><div><button id="play"></button><button id="left" aria-label="Turn left">↶</button><button id="right" aria-label="Turn right">↷</button></div><div><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></nav></section></main>
+<footer>Vadym Rogynskyi<a href="../parcelbank/">Next / Parcelbank →</a></footer>
+<dialog id="modal"><div class="row"><strong id="title"></strong><button onclick="this.closest('dialog').close()">Close ×</button></div><div id="content"></div></dialog>
+<script src="../models.js"></script><script src="../scene.js"></script><script src="../ui.js"></script></body></html>

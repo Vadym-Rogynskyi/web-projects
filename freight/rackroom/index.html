@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rackroom — Warehouse storage | Freight Lab</title><meta name="description" content="How many pallet positions remain available? Explore the interactive 3D model by Vadym Rogynskyi."><link rel="stylesheet" href="../style.css">
+<body data-id="9"><header><strong>Freight Lab</strong><div><button id="browse">All 11 sites ⌄</button><button id="share" class="primary">Share ↗</button></div></header>
+<main><article><small>10 / Warehouse storage</small><h1>Rackroom</h1><p>How many pallet positions remain available?</p>
+<div class="stat" aria-live="polite">Free positions<b><span id="r0"></span> <em>slots</em></b><div class="row"><span>Total positions<i id="r1"></i></span><span>Excess pallets<i id="r2"></i></span></div></div>
+<div id="fields"></div><div class="actions"><button id="case" class="primary">Scenario B</button><button id="reset">Reset</button><button id="method">Math & CSV</button></div></article>
+<section><canvas id="scene" aria-label="3D Warehouse storage illustration"></canvas><aside><span>● &nbsp; 3D illustration</span><span>Drag to rotate</span></aside><nav><div><button id="play"></button><button id="left" aria-label="Turn left">↶</button><button id="right" aria-label="Turn right">↷</button></div><div><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></nav></section></main>
+<footer>Vadym Rogynskyi<a href="../tidegate/">Next / Tidegate →</a></footer>
+<dialog id="modal"><div class="row"><strong id="title"></strong><button onclick="this.closest('dialog').close()">Close ×</button></div><div id="content"></div></dialog>
+<script src="../models.js"></script><script src="../scene.js"></script><script src="../ui.js"></script></body></html>
