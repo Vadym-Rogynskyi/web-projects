@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sailing Regatta · Projects</title><link rel="icon" href="../../favicon.svg"><meta name="description" content="Six boats race round the buoys, tacking upwind.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>:root{--bg:#9fd0ee;--fg:#06203a;--a:#ff8a1a}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'DM Serif Display',system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}
+#bar{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;z-index:3;font:500 13px/1 system-ui,sans-serif;pointer-events:none}
+#bar a,#bar button{pointer-events:auto;color:var(--fg);text-decoration:none;opacity:.75;background:none;border:1px solid color-mix(in srgb,var(--fg) 30%,transparent);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer} #bar a:hover,#bar button:hover{opacity:1;border-color:var(--a)}
+#t,#say,#stat{z-index:2;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.35)} #t h1{font-family:'DM Serif Display'} #say{font-family:'DM Serif Display';color:var(--a)} #stat{font:12px/1.6 'JetBrains Mono',ui-monospace,monospace;opacity:.85}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font:12px system-ui;opacity:.55;z-index:2;pointer-events:none;white-space:nowrap}
+#info{position:fixed;right:20px;top:64px;width:min(380px,90vw);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:14px;padding:18px 20px;font:14px/1.55 system-ui,sans-serif;z-index:4;display:none}
+#info.on{display:block} #info h2{font-family:'DM Serif Display';margin:0 0 .4em;font-size:22px} #info a{color:var(--a)} #info small{opacity:.7}
+.poster #bar,.poster #hint,.poster #info{display:none}
+#t{position:fixed;left:4vw;bottom:5vh;max-width:min(640px,80vw)} #t h1{font-size:clamp(44px,8vw,120px);line-height:.9;margin:0} #t p{margin:.8em 0 0;opacity:.8;font-size:15px;max-width:420px}
+ #say{position:fixed;right:4vw;bottom:5vh;text-align:right;max-width:360px} #stat{position:fixed;right:4vw;top:72px;text-align:right}</style>
+<script type="importmap">{"imports":{"three":"../../sites/kit/three.module.min.js"}}</script></head>
+<body><canvas id="c" aria-label="Small sailboats racing on blue water around orange buoys"></canvas>
+<div id="bar"><a href="../../">← Projects</a><button id="ib" aria-expanded="false">About</button></div>
+<div id="t"><h1>Sailing Regatta</h1><p>Six boats race round the buoys, tacking upwind.</p></div><div id="say"></div><div id="stat"></div><div id="hint">Drag ↔ to shift the wind · Tap to restart</div>
+<div id="info"><h2>Sailing Regatta</h2><p>Boats can&#x27;t sail straight into the wind, so they zig-zag upwind and run downwind. Each boat&#x27;s speed comes from a polar diagram, fastest on a beam reach. Drag to shift the wind.</p><p><b>Did you know?</b> A typical racing dinghy cannot point closer than about 40–45° to the true wind.</p><p><small>Simplified polar and steering; illustrative.</small></p><p><small>Read more: <a href="https://en.wikipedia.org/wiki/Point_of_sail" rel="noopener">Point of sail</a> · <a href="https://en.wikipedia.org/wiki/Polar_diagram_(sailing)" rel="noopener">Polar diagram (sailing)</a></small></p></div>
+<script>ib.onclick=()=>{const o=info.classList.toggle('on');ib.setAttribute('aria-expanded',o)};</script>
+<script type="module" src="main.js"></script></body></html>

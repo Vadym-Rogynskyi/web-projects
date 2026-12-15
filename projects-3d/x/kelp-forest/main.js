@@ -1,0 +1,25 @@
+// Under a kelp forest. Sunlight ripples across the sand in caustics, kelp sways in the swell, and a school of 400 fish
+// moves as one using three simple rules (boids: stay close, align, don't collide). Tap to send a predator through the
+// school and watch it split and re-form; drag to look around.
+import { world, THREE, say, stat } from '../kit/imm.js';
+const W = world({ clear: 0x06304a, fov: 55, fog: [0x0a3a55, 0.035], orbit: { radius: 22, phi: 1.45, theta: 0.3, auto: 0.03, min: 8, max: 40, target: [0, 5, 0] } });
+W.scene.add(new THREE.HemisphereLight(0x9ae0ff, 0x0a2030, 1.1)); const sun = new THREE.DirectionalLight(0xbff0ff, 1.2); sun.position.set(3, 20, 2); W.scene.add(sun);
+const floorM = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: 'varying vec2 vP; varying float vD; void main(){ vP=position.xy; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }',
+  fragmentShader: 'uniform float t; varying vec2 vP; varying float vD; float c(vec2 p){ float v=0.; for(int i=0;i<3;i++){ p+=vec2(sin(p.y*.9+t*.7),cos(p.x*.8+t*.6)); v+=abs(sin(p.x+p.y)); p*=1.6; } return v/3.; } void main(){ vec2 p=vP*.35; float k=pow(1.-c(p),5.)*1.8; vec3 sand=vec3(.55,.5,.38); vec3 col=sand*(.45+k); float f=1.-exp(-.0012*vD*vD); col=mix(col, vec3(.04,.23,.33), f); gl_FragColor=vec4(col,1.); }' });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), floorM); floor.rotation.x = -Math.PI / 2; W.scene.add(floor);
+const KELP = 70, SEG = 18; const kelps = []; const kMat = new THREE.MeshLambertMaterial({ color: 0x4a6a1a, side: THREE.DoubleSide });
+for (let i = 0; i < KELP; i++) { const a = Math.random() * 6.28, r = 6 + Math.random() * 30; const base = [Math.cos(a) * r, 0, Math.sin(a) * r]; const h = 10 + Math.random() * 12; const m = new THREE.Mesh(new THREE.BufferGeometry(), kMat); W.scene.add(m); kelps.push({ base, h, ph: Math.random() * 6, m }); }
+const NF = 400; const F = []; for (let i = 0; i < NF; i++) F.push({ p: new THREE.Vector3((Math.random() - 0.5) * 10, 5 + Math.random() * 4, (Math.random() - 0.5) * 10), v: new THREE.Vector3(Math.random() - 0.5, 0, Math.random() - 0.5).normalize().multiplyScalar(3) });
+const fishG = new THREE.ConeGeometry(0.12, 0.6, 5).rotateX(Math.PI / 2); const fish = new THREE.InstancedMesh(fishG, new THREE.MeshLambertMaterial({ color: 0xd8e8f0 }), NF); W.scene.add(fish);
+const shark = new THREE.Mesh(new THREE.ConeGeometry(0.6, 3.2, 8).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x4a5a66 })); shark.visible = false; W.scene.add(shark); let sharkT = -1, sDir = new THREE.Vector3();
+W.on('tap', () => { sharkT = 0; const a = Math.random() * 6.28; shark.position.set(Math.cos(a) * 25, 6, Math.sin(a) * 25); sDir.set(-Math.cos(a), 0, -Math.sin(a)); shark.visible = true; });
+const O = new THREE.Object3D(); const c = new THREE.Vector3(), al = new THREE.Vector3(), se = new THREE.Vector3(), d = new THREE.Vector3();
+const grid = new Map(); const key = (p) => `${Math.floor(p.x / 2)},${Math.floor(p.y / 2)},${Math.floor(p.z / 2)}`;
+W.loop((dt, t) => { floorM.uniforms.t.value = t; grid.clear(); F.forEach((f, i) => { const k = key(f.p); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+  if (sharkT >= 0) { sharkT += dt; shark.position.addScaledVector(sDir, dt * 9); shark.lookAt(shark.position.clone().add(sDir)); if (sharkT > 6) { sharkT = -1; shark.visible = false; } }
+  F.forEach((f, i) => { c.set(0, 0, 0); al.set(0, 0, 0); se.set(0, 0, 0); let n = 0; const gx = Math.floor(f.p.x / 2), gy = Math.floor(f.p.y / 2), gz = Math.floor(f.p.z / 2); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let e = -1; e <= 1; e++) { const L = grid.get(`${gx + a},${gy + b},${gz + e}`); if (!L) continue; for (const j of L) { if (j === i) continue; const o = F[j]; d.subVectors(f.p, o.p); const dd = d.length(); if (dd < 2) { c.add(o.p); al.add(o.v); n++; if (dd < 0.6) se.addScaledVector(d, 1 / (dd * dd + 0.01)); } } }
+    if (n) { c.multiplyScalar(1 / n).sub(f.p); al.multiplyScalar(1 / n).sub(f.v); f.v.addScaledVector(c, dt * 1.2).addScaledVector(al, dt * 1.5).addScaledVector(se, dt * 0.6); }
+    f.v.x -= f.p.x * dt * 0.02; f.v.z -= f.p.z * dt * 0.02; f.v.y += (6 - f.p.y) * dt * 0.3; if (sharkT >= 0) { d.subVectors(f.p, shark.position); const dd = d.length(); if (dd < 7) f.v.addScaledVector(d, dt * 30 / (dd * dd + 0.5)); }
+    const sp = f.v.length(); f.v.multiplyScalar(Math.min(7, Math.max(2.5, sp)) / (sp || 1)); f.p.addScaledVector(f.v, dt); O.position.copy(f.p); O.lookAt(d.copy(f.p).add(f.v)); O.updateMatrix(); fish.setMatrixAt(i, O.matrix); }); fish.instanceMatrix.needsUpdate = true;
+  kelps.forEach((k) => { const pts = []; for (let s = 0; s <= SEG; s++) { const y = s / SEG * k.h; const sw = Math.sin(t * 0.8 + k.ph + s * 0.25) * s * 0.06; pts.push(new THREE.Vector3(k.base[0] + sw, y, k.base[2] + sw * 0.5)); } k.m.geometry.dispose(); k.m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, 0.12, 4, false); });
+  say(sharkT >= 0 ? 'predator! the school splits' : 'the school drifts through the kelp'); stat(`${NF} fish · boids: cohesion, alignment, separation`); }, 4, 1 / 30);

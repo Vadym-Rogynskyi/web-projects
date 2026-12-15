@@ -1,0 +1,23 @@
+// A snow globe. Inside the glass: a little cabin, pines and a lamp post. Drag to shake the globe — it tilts, the
+// water swirls and 1,500 flakes fly up, then sink slowly and settle on the roofs. Tap for a quick shake.
+import { world, THREE, say, stat } from '../kit/imm.js';
+const W = world({ clear: 0x1a1420, fov: 35, cam: [0, 3.2, 14], look: [0, 1.6, 0], exposure: 1.1 });
+W.scene.add(new THREE.HemisphereLight(0xfff0e0, 0x302030, 1.0)); const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 6); W.scene.add(key);
+const globe = new THREE.Group(); W.scene.add(globe);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3, 1.3, 64), new THREE.MeshStandardMaterial({ color: 0x5a2a1a, roughness: 0.35, metalness: 0.2 })); base.position.y = -0.65; W.scene.add(base);
+const band = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.08, 12, 64), new THREE.MeshStandardMaterial({ color: 0xd8b060, metalness: 0.9, roughness: 0.25 })); band.rotation.x = Math.PI / 2; W.scene.add(band);
+const glass = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 48), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, transmission: 0.95, thickness: 0.3, transparent: true, opacity: 0.25, clearcoat: 1, depthWrite: false })); glass.position.y = 2.4; globe.add(glass);
+const inner = new THREE.Group(); inner.position.y = 0; globe.add(inner);
+const snowGround = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.3, 48), new THREE.MeshStandardMaterial({ color: 0xf4f6ff, roughness: 0.9 })); snowGround.position.y = 0.15; inner.add(snowGround);
+const cabin = new THREE.Group(); const walls = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.9), new THREE.MeshStandardMaterial({ color: 0x8a4a2a, roughness: 0.8 })); walls.position.y = 0.7; const roof = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 })); roof.position.y = 1.4; roof.rotation.y = Math.PI / 4; const win = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.25), new THREE.MeshBasicMaterial({ color: 0xffd070 })); win.position.set(0.25, 0.75, 0.451); cabin.add(walls, roof, win); cabin.position.set(-0.4, 0, 0.2); inner.add(cabin);
+const tree = (x, z, s) => { const g = new THREE.Group(); for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.45 - k * 0.1, 0.6, 8), new THREE.MeshStandardMaterial({ color: k === 2 ? 0xe8f0ff : 0x1f5a3a })); c.position.y = 0.6 + k * 0.32; g.add(c); } g.position.set(x, 0, z); g.scale.setScalar(s); inner.add(g); }; tree(1.1, -0.4, 1.2); tree(1.5, 0.6, 0.8); tree(-1.5, -0.6, 1); tree(0.2, -1.3, 0.9);
+const lamp = new THREE.PointLight(0xffc070, 6, 4); lamp.position.set(-0.2, 1, 1); inner.add(lamp);
+const N = 1500, R = 2.85, C = new THREE.Vector3(0, 2.4, 0); const P = [], V = []; for (let i = 0; i < N; i++) { P.push(new THREE.Vector3((Math.random() - 0.5) * 4, 0.35 + Math.random() * 0.1, (Math.random() - 0.5) * 4).clampLength(0, 2.3).setY(0.32)); V.push(new THREE.Vector3()); }
+const flakes = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.025), new THREE.MeshBasicMaterial({ color: 0xffffff }), N); inner.add(flakes);
+let swirl = 0, tilt = new THREE.Vector2(); const m4 = new THREE.Matrix4();
+function shake(k) { swirl = Math.min(3, swirl + k); P.forEach((p, i) => { V[i].set((Math.random() - 0.5) * 3, 2 + Math.random() * 4, (Math.random() - 0.5) * 3).multiplyScalar(k); }); }
+W.on('move', (p) => { if (p.down) { tilt.x += p.dx * 2; tilt.y += p.dy * 2; if (Math.abs(p.dx) + Math.abs(p.dy) > 0.01) shake(0.4); } }); W.on('tap', () => shake(1.2));
+shake(1); let settled = 0;
+W.loop((dt, t) => { tilt.multiplyScalar(Math.exp(-dt * 3)); globe.rotation.z = -tilt.x * 0.3; globe.rotation.x = -tilt.y * 0.3; swirl *= Math.exp(-dt * 0.6); settled = 0;
+  P.forEach((p, i) => { const v = V[i]; const rel = p.clone().sub(C); v.x += (-rel.z * swirl * 0.6 - v.x * 1.5) * dt; v.z += (rel.x * swirl * 0.6 - v.z * 1.5) * dt; v.y += (-0.35 - v.y * 1.5) * dt + Math.sin(t * 3 + i) * 0.02; p.addScaledVector(v, dt); if (rel.length() > R - 0.1) { p.sub(C).setLength(R - 0.12).add(C); v.multiplyScalar(-0.3); } if (p.y < 0.32 + Math.max(0, 0.5 - p.distanceTo(cabin.position.clone().setY(p.y))) * 0) { p.y = 0.32; v.set(0, 0, 0); settled++; } const onRoof = Math.abs(p.x - cabin.position.x) < 0.55 && Math.abs(p.z - cabin.position.z) < 0.45 && p.y < 1.45 && p.y > 1.1; if (onRoof && swirl < 0.2) { v.set(0, 0, 0); settled++; } m4.makeRotationY(i).setPosition(p.x, p.y, p.z); flakes.setMatrixAt(i, m4); }); flakes.instanceMatrix.needsUpdate = true;
+  say(settled > N * 0.9 ? 'all is still. shake it again' : swirl > 0.8 ? 'a blizzard in a bottle' : 'the snow is settling'); stat(`${N} flakes · ${Math.round(settled / N * 100)}% settled`); }, 2.5, 1 / 30);

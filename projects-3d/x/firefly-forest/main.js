@@ -1,0 +1,20 @@
+// A forest at dusk where fireflies learn to flash together. Each firefly has its own clock and nudges it toward the
+// flashes it sees nearby (the Kuramoto model) — so scattered twinkles become waves, then the whole forest blinks as one,
+// like the synchronous fireflies of the Great Smoky Mountains. Tap to scare them out of sync; drag to look around.
+import { world, THREE, say, stat } from '../kit/imm.js';
+const W = world({ clear: 0x0d1a30, fov: 55, fog: [0x10203a, 0.028], orbit: { radius: 3, phi: 1.45, theta: 0, auto: 0.02, min: 1, max: 8, target: [0, 1.8, 0] } });
+W.scene.add(new THREE.HemisphereLight(0x5a7aaa, 0x101010, 1.1)); const moon = new THREE.DirectionalLight(0x8aa8ff, 0.8); moon.position.set(-10, 20, -15); W.scene.add(moon);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshLambertMaterial({ color: 0x15241a })); ground.rotation.x = -Math.PI / 2; W.scene.add(ground);
+const NT = 260; const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.25, 1, 6), new THREE.MeshLambertMaterial({ color: 0x3a2a20 }), NT); const crown = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), new THREE.MeshLambertMaterial({ color: 0x1c3a2a }), NT * 3); const m4 = new THREE.Matrix4();
+let ci = 0; for (let i = 0; i < NT; i++) { const a = Math.random() * 6.28, r = 9 + Math.random() * 45, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 6 + Math.random() * 7; m4.makeScale(1, h, 1).setPosition(x, h / 2, z); trunk.setMatrixAt(i, m4); for (let k = 0; k < 3; k++) { const s = (3 - k) * 0.9 + Math.random() * 0.4; m4.makeScale(s, s * 1.6, s).setPosition(x, h * 0.45 + k * 1.6, z); crown.setMatrixAt(ci++, m4); } } W.scene.add(trunk, crown);
+const N = 500; const P = [], th = new Float32Array(N), om = new Float32Array(N); for (let i = 0; i < N; i++) { const a = Math.random() * 6.28, r = 5 + Math.random() * 25; P.push([Math.cos(a) * r, 0.4 + Math.random() * 3.5, Math.sin(a) * r, Math.random() * 6.28]); th[i] = Math.random() * 6.28; om[i] = 2 * Math.PI / (1.8 + (Math.random() - 0.5) * 0.3); }
+const geo = new THREE.BufferGeometry(); const pos = new Float32Array(N * 3), col = new Float32Array(N * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(0.2, 'rgba(220,255,120,.9)'); r.addColorStop(1, 'rgba(180,255,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+W.scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.32, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+const glowL = new THREE.PointLight(0xc8ff60, 0, 40); glowL.position.set(0, 2, 0); W.scene.add(glowL);
+W.on('tap', () => { for (let i = 0; i < N; i++) th[i] = Math.random() * 6.28; });
+let K = 0.9; let R = 0;
+W.loop((dt, t) => { let cr = 0, sr = 0; for (let i = 0; i < N; i++) { cr += Math.cos(th[i]); sr += Math.sin(th[i]); } R = Math.hypot(cr, sr) / N; const psi = Math.atan2(sr, cr);
+  let bright = 0; for (let i = 0; i < N; i++) { th[i] += (om[i] + K * R * Math.sin(psi - th[i])) * dt; const p = P[i]; p[3] += dt * 0.3; const x = p[0] + Math.sin(p[3] + i) * 0.6, y = p[1] + Math.sin(p[3] * 1.3 + i * 2) * 0.3, z = p[2] + Math.cos(p[3] * 0.8 + i) * 0.6; pos.set([x, y, z], i * 3); const ph = ((th[i] % 6.283) + 6.283) % 6.283; const f = Math.max(0.05, ph < 0.5 ? Math.sin(ph / 0.5 * Math.PI) : 0); bright += f; col.set([f * 0.85, f, f * 0.35], i * 3); }
+  geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true; glowL.intensity = bright / N * 60;
+  say(R > 0.85 ? 'the whole forest flashes as one' : R > 0.4 ? 'waves of light are forming' : 'scattered twinkles'); stat(`${N} fireflies · sync ${(R * 100).toFixed(0)}%<br>Kuramoto coupling K = ${K}`); }, 14, 1 / 30);

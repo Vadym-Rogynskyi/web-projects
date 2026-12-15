@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaternion Julia · Projects</title><link rel="icon" href="../../favicon.svg"><meta name="description" content="A 4D fractal, sliced and ray-marched live.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+<style>:root{--bg:#000000;--fg:#eef0ff;--a:#9affd8}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Major Mono Display',system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:crosshair}
+#bar{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;z-index:3;font:500 13px/1 system-ui,sans-serif;pointer-events:none}
+#bar a,#bar button{pointer-events:auto;color:var(--fg);text-decoration:none;opacity:.75;background:none;border:1px solid color-mix(in srgb,var(--fg) 30%,transparent);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer} #bar a:hover,#bar button:hover{opacity:1;border-color:var(--a)}
+#t,#say,#stat{z-index:2;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.35)} #t h1{font-family:'Major Mono Display'} #say{font-family:'Major Mono Display';color:var(--a)} #stat{font:12px/1.6 'JetBrains Mono',ui-monospace,monospace;opacity:.85}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font:12px system-ui;opacity:.55;z-index:2;pointer-events:none;white-space:nowrap}
+#info{position:fixed;right:20px;top:64px;width:min(380px,90vw);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:14px;padding:18px 20px;font:14px/1.55 system-ui,sans-serif;z-index:4;display:none}
+#info.on{display:block} #info h2{font-family:'Major Mono Display';margin:0 0 .4em;font-size:22px} #info a{color:var(--a)} #info small{opacity:.7}
+.poster #bar,.poster #hint,.poster #info{display:none}
+#t{position:fixed;left:24px;top:64px;max-width:460px} #t h1{font-size:15px;margin:0;font-weight:700} #t h1:before{content:'> '} #t p{font-size:12px;opacity:.7;margin:.5em 0 0}
+ #say{position:fixed;left:24px;bottom:24px;font-size:13px} #stat{position:fixed;right:24px;bottom:24px;text-align:right;font-size:12px}</style>
+<script type="importmap">{"imports":{"three":"../../sites/kit/three.module.min.js"}}</script></head>
+<body><canvas id="c" aria-label="An iridescent organic fractal on black"></canvas>
+<div id="bar"><a href="../../">← Projects</a><button id="ib" aria-expanded="false">About</button></div>
+<div id="t"><h1>Quaternion Julia</h1><p>A 4D fractal, sliced and ray-marched live.</p></div><div id="say"></div><div id="stat"></div><div id="hint">Drag: steer c · Tap: change colour mood</div>
+<div id="info"><h2>Quaternion Julia</h2><p>The Julia set rule z → z² + c, run with quaternions (4D numbers). Every pixel marches a ray into a 3D slice of the 4D fractal while c drifts and the shape melts.</p><p><b>Did you know?</b> Quaternions were carved into Dublin&#x27;s Broom Bridge by William Rowan Hamilton in 1843.</p><p><small>Distance-estimated ray marching on the GPU, 11 iterations.</small></p><p><small>Read more: <a href="https://en.wikipedia.org/wiki/Quaternion" rel="noopener">Quaternion</a> · <a href="https://iquilezles.org/articles/juliasets3d/" rel="noopener">Inigo Quilez — Quaternion Julia fractals</a></small></p></div>
+<script>ib.onclick=()=>{const o=info.classList.toggle('on');ib.setAttribute('aria-expanded',o)};</script>
+<script type="module" src="main.js"></script></body></html>

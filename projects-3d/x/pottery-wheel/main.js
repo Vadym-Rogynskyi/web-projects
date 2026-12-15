@@ -1,0 +1,19 @@
+// A pottery wheel. Wet clay spins; drag your finger across it to push the wall in or pull it out, and shape a pot,
+// vase or bowl. Throwing rings appear as the clay spins. Tap to glaze (cycles: raw clay, celadon, cobalt, tenmoku, white).
+import { world, THREE, say, stat, POSTER } from '../kit/imm.js';
+const W = world({ clear: 0x2a211b, fov: 35, cam: [0, 7, 15], look: [0, 3, 0], exposure: 1.1 });
+W.scene.add(new THREE.HemisphereLight(0xfff0dd, 0x3a2a20, 1.0)); const key = new THREE.SpotLight(0xffe2c0, 300, 40, 0.6, 0.5); key.position.set(6, 12, 8); W.scene.add(key); const rim = new THREE.DirectionalLight(0xa0c0ff, 0.8); rim.position.set(-6, 4, -6); W.scene.add(rim);
+const wheel = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.7, 0.5, 64), new THREE.MeshStandardMaterial({ color: 0x6a6a70, metalness: 0.7, roughness: 0.35 })); wheel.position.y = -0.25; W.scene.add(wheel);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 6, 2, 48), new THREE.MeshStandardMaterial({ color: 0x3a3a40, roughness: 0.8 })); base.position.y = -1.6; W.scene.add(base);
+const NP = 60, H = 7; const R = new Float32Array(NP); for (let i = 0; i < NP; i++) R[i] = 2.0 + 0.2 * Math.sin(i * 0.3);
+const ringTex = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 512; const g = c.getContext('2d'); for (let y = 0; y < 512; y++) { const v = 128 + 40 * Math.sin(y * 0.55) + 20 * Math.sin(y * 0.13); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, 8, 1); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+const GLAZE = [{ n: 'raw wet clay', c: 0x9a6a4a, r: 0.55, m: 0, b: 0.06 }, { n: 'celadon glaze', c: 0x9ec9b0, r: 0.08, m: 0, b: 0.01 }, { n: 'cobalt blue', c: 0x1f3f9a, r: 0.06, m: 0, b: 0.01 }, { n: 'tenmoku', c: 0x3a1a0c, r: 0.12, m: 0.2, b: 0.01 }, { n: 'shino white', c: 0xeae0d0, r: 0.2, m: 0, b: 0.02 }]; let gi = 0;
+const mat = new THREE.MeshPhysicalMaterial({ color: GLAZE[0].c, roughness: GLAZE[0].r, bumpMap: ringTex, bumpScale: 0.06, clearcoat: 0, side: THREE.DoubleSide }); let pot = null;
+function rebuild() { const pts = []; pts.push(new THREE.Vector2(0.01, 0)); for (let i = 0; i < NP; i++) pts.push(new THREE.Vector2(Math.max(0.25, R[i]), (i / (NP - 1)) * H)); const top = R[NP - 1]; for (let i = NP - 1; i >= 0; i--) pts.push(new THREE.Vector2(Math.max(0.05, R[i] - 0.35), (i / (NP - 1)) * H - (i === NP - 1 ? 0.05 : 0))); pts.push(new THREE.Vector2(0.01, 0.4)); if (pot) { pot.geometry.dispose(); pot.geometry = new THREE.LatheGeometry(pts, 96); } else { pot = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), mat); W.scene.add(pot); } }
+rebuild(); let spin = 0, shaped = 0; const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+W.on('move', (p) => { if (!p.down) return; const hit = W.rayPlane(plane); if (!hit) return; const yi = Math.round(hit.y / H * (NP - 1)); const target = Math.abs(hit.x); for (let i = 0; i < NP; i++) { const d = Math.abs(i - yi); if (d > 6) continue; const w = Math.exp(-d * d / 8) * 0.25; R[i] += (Math.min(4.2, Math.max(0.5, target)) - R[i]) * w; } shaped++; });
+W.on('tap', () => { gi = (gi + 1) % GLAZE.length; const g = GLAZE[gi]; mat.color.setHex(g.c); mat.roughness = g.r; mat.metalness = g.m; mat.clearcoat = gi ? 1 : 0; mat.bumpScale = g.b; });
+let auto = 0;
+W.loop((dt, t) => { spin += dt * 9; if (pot) pot.rotation.y = spin; wheel.rotation.y = spin; ringTex.offset.y = 0; if (!W.ptr.down && (shaped === 0 || POSTER)) { auto += dt; for (let i = 0; i < NP; i++) { const y = i / (NP - 1); const tgt = 1.6 + 1.5 * Math.sin(y * Math.PI * 1.05 + 0.2) - (y > 0.8 ? (y - 0.8) * 4 : 0) + 0.5 * Math.sin(auto * 0.25) * y; R[i] += (tgt - R[i]) * Math.min(1, dt * 0.6); } }
+  smooth(); rebuild(); say(GLAZE[gi].n); stat(`height ${H * 2.5} cm · widest ${(Math.max(...R) * 5).toFixed(0)} cm<br>wheel 240 rpm`); }, 8, 1 / 30);
+function smooth() { for (let i = 1; i < NP - 1; i++) R[i] = R[i] * 0.9 + (R[i - 1] + R[i + 1]) * 0.05; }
