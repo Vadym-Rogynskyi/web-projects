@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember Fan · Pelagic by Vadym Rogynskyi</title><meta name="description" content="Fine branches open in a current. Each new fork repeats the shape of the one before it. Explore an interactive 3D sculpture from Pelagic, a collection of imaginary marine life.">
+<link rel="stylesheet" href="../main.css"></head>
+<body data-id="4" style="--accent:#ff9980">
+<header><a class="logo" href="../silk-medusa/"><svg width="36" height="36" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><ellipse rx="7" ry="18" transform="rotate(0)"/><ellipse rx="7" ry="18" transform="rotate(20)"/><ellipse rx="7" ry="18" transform="rotate(40)"/><ellipse rx="7" ry="18" transform="rotate(60)"/><ellipse rx="7" ry="18" transform="rotate(80)"/><ellipse rx="7" ry="18" transform="rotate(100)"/><ellipse rx="7" ry="18" transform="rotate(120)"/><ellipse rx="7" ry="18" transform="rotate(140)"/><ellipse rx="7" ry="18" transform="rotate(160)"/></svg>PELAGIC</a><div class="right"><button id="about">Field notes</button><button id="browse" class="pill"><span>⊞</span> Gallery (11)</button></div></header>
+<main><figure><canvas id="stage" tabindex="0" aria-label="Ember Fan sculpture. Drag or use arrow keys to rotate."></canvas></figure>
+<article><small>Imaginary marine life</small><h1>Ember <em>Fan</em></h1><p>Fine branches open in a current. Each new fork repeats the shape of the one before it.</p>
+<div class="links"><a class="circle" aria-label="Previous creature" href="../pearl-chain/">←</a><a class="circle" aria-label="Next creature" href="../crown-comb/">→</a><span class="num">05 / 11</span></div></article>
+<div class="tools"><span class="hint">Drag to rotate</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset" aria-label="Reset sculpture">↺</button></div></main>
+<div class="controls"><button id="play" class="play">Ⅱ</button>
+<div class="field"><label for="shape">Fork angle<output id="shapeVal"></output></label><input id="shape" type="range" min="0" max="100" value="50"></div><div class="field"><label for="count">Main stems<output id="countVal"></output></label><input id="count" type="range" min="3" max="13" value="7"></div><div class="field"><label for="speed">Sway<output id="speedVal"></output></label><input id="speed" type="range" min="15" max="200" value="100"></div>
+<div class="field"><select id="preset" aria-label="Motion preset"><option>Original</option><option>Still water</option><option>Surge</option><option>Evolve</option><option disabled>Custom</option></select></div>
+<button class="pill" id="save">Save PNG ↓</button></div>
+<footer>By Vadym Rogynskyi<button id="share">Copy settings link ↗</button></footer>
+<dialog id="gallery"><div class="flex"><h2>The collection</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><div id="grid" class="grid"></div></dialog>
+<dialog id="notes"><div class="flex"><h2>Ember Fan</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p>A recursive tree splits into two smaller branches at each fork. Depth offsets give the fan its volume.</p><small>Try it</small><p>Drag to rotate or use the arrow keys. Choose Evolve to vary fork angle and main stems automatically. Save PNG captures the current form on a square canvas.</p><p>Pelagic is a collection of fictional creatures built from mathematical curves. All motion and anatomy are artistic interpretations.</p></dialog>
+<script src="../forms.js"></script><script src="../art.js"></script><script src="../app.js"></script></body></html>

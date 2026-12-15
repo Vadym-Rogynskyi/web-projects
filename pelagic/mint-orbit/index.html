@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mint Orbit · Pelagic by Vadym Rogynskyi</title><meta name="description" content="Interlocking rings turn around a quiet center. Change the tilt to pull the loops apart. Explore an interactive 3D sculpture from Pelagic, a collection of imaginary marine life.">
+<link rel="stylesheet" href="../main.css"></head>
+<body data-id="8" style="--accent:#bbffbf">
+<header><a class="logo" href="../silk-medusa/"><svg width="36" height="36" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><ellipse rx="7" ry="18" transform="rotate(0)"/><ellipse rx="7" ry="18" transform="rotate(20)"/><ellipse rx="7" ry="18" transform="rotate(40)"/><ellipse rx="7" ry="18" transform="rotate(60)"/><ellipse rx="7" ry="18" transform="rotate(80)"/><ellipse rx="7" ry="18" transform="rotate(100)"/><ellipse rx="7" ry="18" transform="rotate(120)"/><ellipse rx="7" ry="18" transform="rotate(140)"/><ellipse rx="7" ry="18" transform="rotate(160)"/></svg>PELAGIC</a><div class="right"><button id="about">Field notes</button><button id="browse" class="pill"><span>⊞</span> Gallery (11)</button></div></header>
+<main><figure><canvas id="stage" tabindex="0" aria-label="Mint Orbit sculpture. Drag or use arrow keys to rotate."></canvas></figure>
+<article><small>Imaginary marine life</small><h1>Mint <em>Orbit</em></h1><p>Interlocking rings turn around a quiet center. Change the tilt to pull the loops apart.</p>
+<div class="links"><a class="circle" aria-label="Previous creature" href="../gilded-coil/">←</a><a class="circle" aria-label="Next creature" href="../ghost-veil/">→</a><span class="num">09 / 11</span></div></article>
+<div class="tools"><span class="hint">Drag to rotate</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset" aria-label="Reset sculpture">↺</button></div></main>
+<div class="controls"><button id="play" class="play">Ⅱ</button>
+<div class="field"><label for="shape">Ring tilt<output id="shapeVal"></output></label><input id="shape" type="range" min="0" max="100" value="50"></div><div class="field"><label for="count">Rings<output id="countVal"></output></label><input id="count" type="range" min="3" max="18" value="8"></div><div class="field"><label for="speed">Precession<output id="speedVal"></output></label><input id="speed" type="range" min="15" max="200" value="100"></div>
+<div class="field"><select id="preset" aria-label="Motion preset"><option>Original</option><option>Still water</option><option>Surge</option><option>Evolve</option><option disabled>Custom</option></select></div>
+<button class="pill" id="save">Save PNG ↓</button></div>
+<footer>By Vadym Rogynskyi<button id="share">Copy settings link ↗</button></footer>
+<dialog id="gallery"><div class="flex"><h2>The collection</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><div id="grid" class="grid"></div></dialog>
+<dialog id="notes"><div class="flex"><h2>Mint Orbit</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p>Circular paths rotate about different axes. A varying inclination separates their orbital planes.</p><small>Try it</small><p>Drag to rotate or use the arrow keys. Choose Evolve to vary ring tilt and rings automatically. Save PNG captures the current form on a square canvas.</p><p>Pelagic is a collection of fictional creatures built from mathematical curves. All motion and anatomy are artistic interpretations.</p></dialog>
+<script src="../forms.js"></script><script src="../art.js"></script><script src="../app.js"></script></body></html>
