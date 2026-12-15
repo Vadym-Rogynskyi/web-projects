@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cooling Rack · Field Editions</title><meta name="description" content="Scale dough, compare yields and plan a bakery shift.">
+<meta name="theme-color" content="#542e28"><link rel="stylesheet" href="../style.css"></head>
+<body class="folio-grain" data-study="14" style="--accent:#ffce84;--ink:#542e28"><div class="wrap">
+<header><a class="brand" href="../"><i></i>Crumb Ledger</a><a href="../#studies">All 15 studies</a></header>
+<section class="spread"><div class="lead"><div class="subject">Bakery</div><h1>Cooling Rack</h1><p>Size the rack space for production.</p></div>
+    <div class="artboard"><canvas id="model" tabindex="0" aria-label="Rotatable illustrative wire model. Drag or press left and right arrows."></canvas><button class="motion" id="motion">Pause rotation</button></div></section><main class="data"><section class="panel"><h2>Set the inputs</h2><label for="a">Loaves per hour <output id="value-0">54</output></label><input type="range" id="a" min="4" max="160" step="1" value="54"><label for="b">Cooling time (min) <output id="value-1">50</output></label><input type="range" id="b" min="10" max="120" step="1" value="50">
+        <div class="tools"><button class="secondary" id="pin">Save reference</button><button class="secondary" id="reset">Reset</button></div></section>
+        <section class="panel"><h2>Spaces needed</h2><div class="result" id="result" aria-live="polite"></div><p id="change"></p><p class="ref" id="baseline"></p></section>
+        <section class="panel chart"><div class="row"><h2>Explore the range</h2><label>Vary <select id="axis"><option value="0">Loaves per hour</option><option value="1">Cooling time (min)</option></select></label></div><canvas id="plot" aria-label="Sensitivity plot of the selected output"></canvas><div class="reading sm"><span id="plot-label"></span><small id="plot-span"></small></div></section></main>
+        <section class="chapter"><details><summary>Model notes</summary><p>Assumes steady throughput and one rack space per loaf.</p><p class="sm">The chart varies one input and holds the other at its selected value. Save a reference to compare scenarios. The wire illustration rotates independently.</p></details></section>
+        <a class="primary" href="../hydration-bench/">Next · Hydration Bench →</a>
+<footer><span>Vadym Rogynskyi</span><a href="https://vadym-rogynskyi.github.io/web-projects/">Web Projects ↗</a></footer>
+</div><script type="module" src="../site.js"></script></body></html>

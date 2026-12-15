@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aspect Crop · Field Editions</title><meta name="description" content="A darkroom of lens geometry, exposure and image arithmetic.">
+<meta name="theme-color" content="#48291f"><link rel="stylesheet" href="../style.css"></head>
+<body class="folio-iris" data-study="13" style="--accent:#ffbd84;--ink:#48291f"><div class="wrap">
+<header><a class="brand" href="../"><i></i>Silver Halide</a><a href="../#studies">All 15 studies</a></header>
+<section class="spread"><div class="lead"><div class="subject">Photography</div><h1>Aspect Crop</h1><p>Find the retained height for a widescreen crop.</p></div>
+    <div class="artboard"><canvas id="model" tabindex="0" aria-label="Rotatable illustrative wire model. Drag or press left and right arrows."></canvas><button class="motion" id="motion">Pause rotation</button></div></section><main class="data"><section class="panel"><h2>Set the inputs</h2><label for="a">Image width (px) <output id="value-0">6000</output></label><input type="range" id="a" min="1000" max="12000" step="1" value="6000"><label for="b">Target width-to-height ratio <output id="value-1">1.8</output></label><input type="range" id="b" min="1" max="3" step="0.1" value="1.8">
+        <div class="tools"><button class="secondary" id="pin">Save reference</button><button class="secondary" id="reset">Reset</button></div></section>
+        <section class="panel"><h2>Crop height</h2><div class="result" id="result" aria-live="polite"></div><p id="change"></p><p class="ref" id="baseline"></p></section>
+        <section class="panel chart"><div class="row"><h2>Explore the range</h2><label>Vary <select id="axis"><option value="0">Image width (px)</option><option value="1">Target width-to-height ratio</option></select></label></div><canvas id="plot" aria-label="Sensitivity plot of the selected output"></canvas><div class="reading sm"><span id="plot-label"></span><small id="plot-span"></small></div></section></main>
+        <section class="chapter"><details><summary>Model notes</summary><p>The crop retains the full width of the original file.</p><p class="sm">The chart varies one input and holds the other at its selected value. Save a reference to compare scenarios. The wire illustration rotates independently.</p></details></section>
+        <a class="primary" href="../copy-stand/">Next · Copy Stand →</a>
+<footer><span>Vadym Rogynskyi</span><a href="https://vadym-rogynskyi.github.io/web-projects/">Web Projects ↗</a></footer>
+</div><script type="module" src="../site.js"></script></body></html>

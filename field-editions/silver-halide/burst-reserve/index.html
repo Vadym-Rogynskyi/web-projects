@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burst Reserve · Field Editions</title><meta name="description" content="A darkroom of lens geometry, exposure and image arithmetic.">
+<meta name="theme-color" content="#48291f"><link rel="stylesheet" href="../style.css"></head>
+<body class="folio-iris" data-study="12" style="--accent:#ffbd84;--ink:#48291f"><div class="wrap">
+<header><a class="brand" href="../"><i></i>Silver Halide</a><a href="../#studies">All 15 studies</a></header>
+<section class="spread"><div class="lead"><div class="subject">Photography</div><h1>Burst Reserve</h1><p>Estimate the time before a camera buffer fills.</p></div>
+    <div class="artboard"><canvas id="model" tabindex="0" aria-label="Rotatable illustrative wire model. Drag or press left and right arrows."></canvas><button class="motion" id="motion">Pause rotation</button></div></section><main class="data"><section class="panel"><h2>Set the inputs</h2><label for="a">Burst rate (fps) <output id="value-0">12</output></label><input type="range" id="a" min="4" max="30" step="1" value="12"><label for="b">File size (MB) <output id="value-1">32</output></label><input type="range" id="b" min="5" max="100" step="1" value="32">
+        <div class="tools"><button class="secondary" id="pin">Save reference</button><button class="secondary" id="reset">Reset</button></div></section>
+        <section class="panel"><h2>Buffer duration</h2><div class="result" id="result" aria-live="polite"></div><p id="change"></p><p class="ref" id="baseline"></p></section>
+        <section class="panel chart"><div class="row"><h2>Explore the range</h2><label>Vary <select id="axis"><option value="0">Burst rate (fps)</option><option value="1">File size (MB)</option></select></label></div><canvas id="plot" aria-label="Sensitivity plot of the selected output"></canvas><div class="reading sm"><span id="plot-label"></span><small id="plot-span"></small></div></section></main>
+        <section class="chapter"><details><summary>Model notes</summary><p>Assumes 2,000 MB of empty buffer and no card writes during capture.</p><p class="sm">The chart varies one input and holds the other at its selected value. Save a reference to compare scenarios. The wire illustration rotates independently.</p></details></section>
+        <a class="primary" href="../aspect-crop/">Next · Aspect Crop →</a>
+<footer><span>Vadym Rogynskyi</span><a href="https://vadym-rogynskyi.github.io/web-projects/">Web Projects ↗</a></footer>
+</div><script type="module" src="../site.js"></script></body></html>
