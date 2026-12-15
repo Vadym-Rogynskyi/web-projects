@@ -85,6 +85,7 @@ function draw(canvas,id,t,a,n,yaw,pitch,zoom,mini=false){
  }
 }
 
+window.pelagicPreview=id=>{let target=document.querySelector('[data-creature="'+id+'"]');draw(target,id,.6,.5,ranges[id][2],.26,-.13,1,true);return target.toDataURL()}
 let observer=new IntersectionObserver(entries=>{
  for(let {target,isIntersecting} of entries)if(isIntersecting){
  let id=+target.dataset.creature;draw(target,id,.6,.5,ranges[id][2],.26,-.13,1,true);observer.unobserve(target)
