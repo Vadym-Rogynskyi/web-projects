@@ -46,7 +46,16 @@ stage.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=(e.key
 $('save').onclick=()=>{
  let image=document.createElement('canvas');image.width=image.height=2160
  let [a,n]=values();draw(image,id,time,a/100,n,yaw,pitch,zoom)
- image.toBlob(blob=>{let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=form[0].replace(' ','-')+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)})
+ const preview=document.createElement('dialog')
+ preview.style.width='min(540px,94vw)'
+ preview.innerHTML='<div class="flex"><h2>Save artwork</h2><button>Close ×</button></div><img style="display:block;width:100%;max-height:52svh;object-fit:contain;margin:18px auto" alt="Artwork preview"><a class="pill" style="display:inline-block">Download PNG ↓</a><p>2160 × 2160 pixels. On mobile, you can also press and hold the image to save it.</p>'
+ const link=preview.querySelector('a')
+ link.href=preview.querySelector('img').src=image.toDataURL('image/png')
+ link.download=form[0].replace(' ','-')+'.png'
+ preview.querySelector('button').onclick=()=>preview.close()
+ preview.onclose=()=>preview.remove()
+ document.body.append(preview)
+ preview.showModal()
 }
 $('share').onclick=async()=>{
  const url=new URL(location.href)
