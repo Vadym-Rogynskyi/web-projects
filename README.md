@@ -2,6 +2,8 @@
 
 Interactive websites by Vadym Rogynskyi.
 
+[Projects — 60 interactive 3D & 4D experiences: dreamscapes, self-playing games, physics, space, Earth, AI and math](https://vadym-rogynskyi.github.io/web-projects/projects-3d/).
+
 [Open Studio — browse 92 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
 
 | Site | What it is |

@@ -1,0 +1,602 @@
+[
+ {
+  "slug": "particle-galaxy",
+  "name": "Particle Galaxy",
+  "tagline": "Spin, bar, collapse and collide a galaxy of glowing stars.",
+  "description": "Every star is a point whose orbit is computed on the graphics card each frame. Watch spiral arms wind up, morph into a barred spiral and an elliptical ball, then get torn by a passing companion.",
+  "category": "Dreamscapes",
+  "kicker": "80,000 suns on your GPU",
+  "accent": "#ffb0e0",
+  "accent2": "#7ab0ff"
+ },
+ {
+  "slug": "mandelbulb",
+  "name": "Mandelbulb",
+  "tagline": "The Mandelbrot set's three-dimensional cousin, ray-marched live.",
+  "description": "Every pixel fires a ray into a fractal defined by z \u2190 z\u207f + c in spherical coordinates. Orbit it, change the power and watch alien architecture bloom.",
+  "category": "Dreamscapes",
+  "kicker": "A fractal you can fly around",
+  "accent": "#ff7aff",
+  "accent2": "#5ad0ff"
+ },
+ {
+  "slug": "liquid-chrome",
+  "name": "Liquid Chrome",
+  "tagline": "Blobs of liquid metal that melt into each other.",
+  "description": "Seven ray-marched blobs drift and merge through a smooth minimum, reflecting a studio sky like quicksilver. Slide from mirror chrome to soft candy.",
+  "category": "Dreamscapes",
+  "kicker": "Mercury in motion",
+  "accent": "#c8d8ff",
+  "accent2": "#ff9a5a"
+ },
+ {
+  "slug": "nebula-flight",
+  "name": "Nebula Flight",
+  "tagline": "Glide through glowing clouds of gas, one light-year at a time.",
+  "description": "Volumetric ray marching fills each pixel with dozens of samples of glowing, absorbing cloud. Fly forward through rose, teal or golden nebulae with stars peeking through dark lanes.",
+  "category": "Dreamscapes",
+  "kicker": "Swim through stardust",
+  "accent": "#ff8ad8",
+  "accent2": "#7ad0ff"
+ },
+ {
+  "slug": "hyperspace",
+  "name": "Hyperspace",
+  "tagline": "Stars stretch into streaks as you jump to light speed.",
+  "description": "Thousands of stars race past. Throttle up and they smear into blue-white streaks with red tails, the tunnel glows and the cockpit shakes. Then drop back to cruise.",
+  "category": "Dreamscapes",
+  "kicker": "Punch it",
+  "accent": "#9ac8ff",
+  "accent2": "#ff7a9a"
+ },
+ {
+  "slug": "kaleidoscope",
+  "name": "Kaleidoscope",
+  "tagline": "Flowing colour folded into snowflakes and mandalas.",
+  "description": "Noise that never repeats is folded into N mirrored wedges. Change the mirror count and the pattern snaps between four-fold stained glass, six-fold snowflakes and twenty-four-fold rose windows.",
+  "category": "Dreamscapes",
+  "kicker": "Mirrors all the way down",
+  "accent": "#ff7aa8",
+  "accent2": "#7ad0ff"
+ },
+ {
+  "slug": "silk-flow",
+  "name": "Silk Flow",
+  "tagline": "Two thousand glowing threads braid through a curl-noise current.",
+  "description": "Every thread follows a 3D flow field built as the curl of noise, so it never bunches or tears. The result looks like silk in water: folding, braiding, never repeating.",
+  "category": "Dreamscapes",
+  "kicker": "Threads in an invisible wind",
+  "accent": "#5ad0ff",
+  "accent2": "#ff8a5a"
+ },
+ {
+  "slug": "crystal-bloom",
+  "name": "Crystal Bloom",
+  "tagline": "Wandering particles stick and grow a branching 3D crystal.",
+  "description": "Particles wander at random until they touch the cluster, then freeze. Tips catch more walkers than hollows, so arms reach out and branch: diffusion-limited aggregation, the physics of frost, coral and lightning.",
+  "category": "Dreamscapes",
+  "kicker": "Random walks that build coral",
+  "accent": "#7ad0ff",
+  "accent2": "#c78af2"
+ },
+ {
+  "slug": "neon-city",
+  "name": "Neon City",
+  "tagline": "Glide between 1,600 glowing towers under a pink moon.",
+  "description": "A procedural city rises from a grid: tower heights, window lights and neon rooftop rims are all generated. The camera flies a looping path through the skyline; change the height, neon colour and haze.",
+  "category": "Dreamscapes",
+  "kicker": "A night flight",
+  "accent": "#ff3ad8",
+  "accent2": "#3ad8ff"
+ },
+ {
+  "slug": "ocean-sunset",
+  "name": "Ocean Sunset",
+  "tagline": "Waves, glitter and a sinking sun, all computed per pixel.",
+  "description": "A sea that never ends: each pixel traces a ray to the wave surface, reflects the sky with Fresnel and catches the sun's glitter. Calm it to glass or whip up a storm.",
+  "category": "Dreamscapes",
+  "kicker": "An endless sea, in one shader",
+  "accent": "#ffa05a",
+  "accent2": "#5a7aff"
+ },
+ {
+  "slug": "snake-3d",
+  "name": "Snake 3D",
+  "tagline": "Eat, grow, don't bite yourself \u2014 now in three dimensions.",
+  "description": "A snake slithers through a 12\u00d712\u00d712 cube chasing apples. An autopilot plans each move with breadth-first search and checks it can still reach its tail; grab the arrow keys to take over.",
+  "category": "Games & Toys",
+  "kicker": "The classic, in a cube",
+  "accent": "#6aff7a",
+  "accent2": "#ff3a4a"
+ },
+ {
+  "slug": "rubiks-cube",
+  "name": "Rubik's Cube",
+  "tagline": "A fully working cube that scrambles and unscrambles itself.",
+  "description": "Every face turn is a real 90\u00b0 rotation of nine cubies. The cube scrambles, pauses, then retraces its moves to come back solved. Press U, D, L, R, F, B to twist it yourself.",
+  "category": "Games & Toys",
+  "kicker": "Scramble, then solve",
+  "accent": "#ff8a1a",
+  "accent2": "#1a5ad9"
+ },
+ {
+  "slug": "block-drop",
+  "name": "Block Drop",
+  "tagline": "Watch an AI stack tetrominoes, or take the controls.",
+  "description": "Seven shapes fall into a 10\u00d720 well. The autopilot tries every rotation and column, scores each result by height, holes, bumpiness and cleared lines, and plays the best. Press any arrow key to play yourself.",
+  "category": "Games & Toys",
+  "kicker": "Falling blocks with a brain",
+  "accent": "#3ad8ff",
+  "accent2": "#ff5a6a"
+ },
+ {
+  "slug": "breakout-3d",
+  "name": "Breakout 3D",
+  "tagline": "A glowing ball, a paddle and a wall of neon bricks.",
+  "description": "Bounce the ball off your paddle to break every brick. Move the mouse over the board or use \u2190 \u2192; stop moving and the autopilot predicts each bounce off the walls and aims for the fullest column.",
+  "category": "Games & Toys",
+  "kicker": "Smash the wall",
+  "accent": "#5a4aff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "qubic",
+  "name": "Qubic",
+  "tagline": "Four in a row on a 4\u00d74\u00d74 board, with 76 ways to win.",
+  "description": "Two AIs battle on four stacked boards: blue against red. Each plays the winning move if there is one, blocks the opponent's, and otherwise builds threats. Click a sphere to play blue yourself.",
+  "category": "Games & Toys",
+  "kicker": "Tic-tac-toe in a cube",
+  "accent": "#3a9aff",
+  "accent2": "#ff4a5a"
+ },
+ {
+  "slug": "falling-sand",
+  "name": "Falling Sand",
+  "tagline": "Pour sand, water and fire, and watch simple rules create a world.",
+  "description": "Each grain obeys a few rules: sand falls and piles, water spreads, fire rises and burns wood, plants grow into water. Drag on the slab to paint; leave it alone and the auto-brush keeps pouring.",
+  "category": "Games & Toys",
+  "kicker": "A tiny world of grains",
+  "accent": "#e6be6e",
+  "accent2": "#3c82e6"
+ },
+ {
+  "slug": "domino-run",
+  "name": "Domino Run",
+  "tagline": "A chain reaction racing along spirals and figure-eights.",
+  "description": "Hundreds of dominoes stand along a curving path. Push the first and each one tips into the next. Change the spacing to speed or slow the wave, and switch between a spiral, a figure-eight and a flower.",
+  "category": "Games & Toys",
+  "kicker": "One push, three hundred falls",
+  "accent": "#e8735a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "maze-runner",
+  "name": "Maze Runner",
+  "tagline": "Watch a maze grow and two search algorithms race through it.",
+  "description": "A random depth-first search carves a perfect maze. Then A*, guided by distance to the gold goal, explores it \u2014 followed by plain breadth-first search on the same maze \u2014 lighting up every cell it checks.",
+  "category": "Games & Toys",
+  "kicker": "Carve it, then solve it",
+  "accent": "#ffd23a",
+  "accent2": "#3a4a7a"
+ },
+ {
+  "slug": "orbit-golf",
+  "name": "Orbit Golf",
+  "tagline": "Bend your shots around planets to sink a cosmic hole-in-one.",
+  "description": "Launch from the tee and let gravity curve your ball. Each hole adds planets that pull with Newton's inverse-square law. Drag back from the ball to aim, or let the caddie simulate hundreds of shots and pick the best.",
+  "category": "Games & Toys",
+  "kicker": "Gravity is the course",
+  "accent": "#6aff9a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "marble-maze",
+  "name": "Marble Maze",
+  "tagline": "A wooden labyrinth, a steel marble and holes to avoid.",
+  "description": "Tilt the board with the arrow keys or by moving the mouse, and the marble rolls downhill with real rolling physics. Avoid the holes and reach the green goal; leave it alone and the autopilot steers along the shortest safe route.",
+  "category": "Games & Toys",
+  "kicker": "Tilt to roll",
+  "accent": "#c89a5a",
+  "accent2": "#6aff9a"
+ },
+ {
+  "slug": "polarization",
+  "name": "Polarisation",
+  "tagline": "Two crossed filters block everything; a third one lets light back in.",
+  "description": "A light wave's electric field wiggles in a plane. Polarisers pass only the part along their axis, following Malus's law. Cross two and the screen goes dark; slip a third between them at 45\u00b0 and light reappears.",
+  "category": "Physics",
+  "kicker": "Light that picks a side",
+  "accent": "#ffd23a",
+  "accent2": "#8ab0ff"
+ },
+ {
+  "slug": "photoelectric-effect",
+  "name": "Photoelectric Effect",
+  "tagline": "Why red light can't free electrons, however bright.",
+  "description": "Photons stream onto a metal plate. Only if each photon's energy hf beats the metal's work function do electrons fly off. Brighten red light all you like and nothing happens; switch to blue or UV and electrons stream across.",
+  "category": "Physics",
+  "kicker": "Light comes in lumps",
+  "accent": "#9affff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "blackbody-radiation",
+  "name": "Blackbody Radiation",
+  "tagline": "Why hot things glow red, then white, then blue.",
+  "description": "A glowing sphere and Planck's spectrum side by side. Raise the temperature and the peak slides from infrared into the visible band while total brightness climbs as T\u2074. Compare an ember, a light bulb, the Sun and a blue star.",
+  "category": "Physics",
+  "kicker": "The colour of heat",
+  "accent": "#ff8a3a",
+  "accent2": "#7ab0ff"
+ },
+ {
+  "slug": "rutherford-scattering",
+  "name": "Rutherford Scattering",
+  "tagline": "Fire alpha particles at gold and watch a few bounce straight back.",
+  "description": "Alpha particles stream toward a gold nucleus and curve away along hyperbolas. Most barely deflect; a rare few rebound. The detector ring counts every angle on a log scale.",
+  "category": "Physics",
+  "kicker": "The atom's tiny heart",
+  "accent": "#ff7a5a",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "ising-model",
+  "name": "Ising Magnet",
+  "tagline": "Four thousand spins decide together whether to be a magnet.",
+  "description": "A 16\u00b3 cube of tiny magnets, each up (red) or down (blue). Neighbours like to agree; heat makes them flip at random. Cool below the critical temperature and giant domains form; heat it and order dissolves.",
+  "category": "Physics",
+  "kicker": "Order out of chaos",
+  "accent": "#ff5a4a",
+  "accent2": "#3a7aff"
+ },
+ {
+  "slug": "bernoulli-venturi",
+  "name": "Bernoulli & Venturi",
+  "tagline": "Squeeze a pipe and watch speed rise and pressure fall.",
+  "description": "Tracer particles race through a glass Venturi tube; the pipe glows warmer where the flow is faster. Pressure gauges along the top drop at the throat and recover downstream.",
+  "category": "Physics",
+  "kicker": "Faster flow, lower pressure",
+  "accent": "#5ab0ff",
+  "accent2": "#ff8a5a"
+ },
+ {
+  "slug": "ripple-tank",
+  "name": "Ripple Tank",
+  "tagline": "Two sources, a slit or two, and the patterns of interference.",
+  "description": "The wave equation runs live on a water surface. Two dippers make rings that reinforce and cancel in fan-shaped bands; switch to a barrier with one or two slits to see diffraction and Young's fringes.",
+  "category": "Physics",
+  "kicker": "Waves that cross",
+  "accent": "#5ad0ff",
+  "accent2": "#ffd27a"
+ },
+ {
+  "slug": "magnetic-pendulum",
+  "name": "Magnetic Pendulum",
+  "tagline": "Three magnets, one bob and a fractal map of fate.",
+  "description": "An iron bob swings above three magnets and finally stops over one. The floor is painted, row by row, with which magnet wins from every starting point \u2014 a fractal of swirling colour boundaries.",
+  "category": "Physics",
+  "kicker": "Chaos you can see",
+  "accent": "#ff5a66",
+  "accent2": "#5ac0ff"
+ },
+ {
+  "slug": "roche-limit",
+  "name": "Roche Limit",
+  "tagline": "Fly a moon too close and tides tear it apart.",
+  "description": "A rubble moon orbits a giant planet. Outside the red ring it holds together; drift inside the Roche limit and tides stretch it until it shatters into an arc, then a ring.",
+  "category": "Space",
+  "kicker": "Where moons become rings",
+  "accent": "#d8b878",
+  "accent2": "#ff5a6a"
+ },
+ {
+  "slug": "gravity-assist",
+  "name": "Gravity Assist",
+  "tagline": "Swing behind a moving planet and leave faster than you came.",
+  "description": "A spacecraft passes a planet that is itself racing around the Sun. In the planet's frame the craft just turns; in the Sun's frame it gains speed when passing behind and loses it in front. The chart tracks its speed.",
+  "category": "Space",
+  "kicker": "Stealing speed from planets",
+  "accent": "#7ad0ff",
+  "accent2": "#d89a5a"
+ },
+ {
+  "slug": "star-life-cycle",
+  "name": "Life of a Star",
+  "tagline": "Follow a star across the H\u2013R diagram, then watch it die.",
+  "description": "Choose a star's mass and watch it age: steady main sequence, swelling giant, then a quiet white dwarf or a supernova leaving a neutron star or black hole. The star itself grows and changes colour beside its track.",
+  "category": "Space",
+  "kicker": "From birth to black hole",
+  "accent": "#ffd27a",
+  "accent2": "#9ab8ff"
+ },
+ {
+  "slug": "binary-stars",
+  "name": "Binary Stars",
+  "tagline": "Two suns orbit, eclipse and Doppler-shift.",
+  "description": "A blue star and an orange star orbit their shared centre of mass. Panels show what astronomers measure: the radial-velocity curves and the brightness dips when one passes in front of the other.",
+  "category": "Space",
+  "kicker": "Weighing stars by their dance",
+  "accent": "#9ab8ff",
+  "accent2": "#ffb070"
+ },
+ {
+  "slug": "kirkwood-gaps",
+  "name": "Kirkwood Gaps",
+  "tagline": "Why the asteroid belt has gaps in it.",
+  "description": "Thousands of asteroids circle the Sun between Mars and Jupiter. Where an orbit would line up repeatedly with Jupiter's, the tugs add up and asteroids are kicked out, carving gaps that the histogram reveals.",
+  "category": "Space",
+  "kicker": "Jupiter's empty lanes",
+  "accent": "#c8c8d0",
+  "accent2": "#ff5a6a"
+ },
+ {
+  "slug": "gravitational-waves",
+  "name": "Gravitational Waves",
+  "tagline": "Two black holes spiral together and shake the universe.",
+  "description": "A rubber-sheet grid ripples outward as two black holes inspiral, plunge and merge. A ring of particles stretches and squeezes as the wave passes, and the chirp in the panel climbs to the merger.",
+  "category": "Space",
+  "kicker": "Ripples in spacetime",
+  "accent": "#7affd0",
+  "accent2": "#ffa050"
+ },
+ {
+  "slug": "solar-sail",
+  "name": "Solar Sail",
+  "tagline": "A mirror that never runs out of fuel.",
+  "description": "Photons push on a vast, thin mirror. Tilt the sail forward and the gentle push adds orbital energy: the craft spirals out past Mars. Tilt it back and it spirals inward toward the Sun.",
+  "category": "Space",
+  "kicker": "Sailing on sunlight",
+  "accent": "#ffe08a",
+  "accent2": "#9ad0ff"
+ },
+ {
+  "slug": "tidal-locking",
+  "name": "Tidal Locking",
+  "tagline": "Tides brake a spinning moon until day equals month.",
+  "description": "A spinning moon orbits a blue planet. The planet stretches it into a bulge, but the spin drags the bulge ahead; the planet pulls it back and slows the spin, until the red marker always faces home.",
+  "category": "Space",
+  "kicker": "Why we see one face of the Moon",
+  "accent": "#9ad0ff",
+  "accent2": "#ff5a6a"
+ },
+ {
+  "slug": "atp-synthase",
+  "name": "ATP Synthase",
+  "tagline": "A molecular turbine that makes your body's fuel.",
+  "description": "Protons (yellow) flow through the membrane, spinning a ring of ten blue subunits. The red stalk turns inside the head, whose three sites cycle shapes and release ATP (pink) \u2014 about three per turn.",
+  "category": "Life & Earth",
+  "kicker": "The cell's rotary engine",
+  "accent": "#6aff9a",
+  "accent2": "#ff5ad8"
+ },
+ {
+  "slug": "protein-folding",
+  "name": "Protein Folding",
+  "tagline": "Oily beads hide inside, and a string becomes a molecule.",
+  "description": "A 48-bead chain of water-hating (orange) and water-loving (blue) units jiggles with heat. As it cools, orange beads cluster into a core wrapped in blue: a compact folded protein, the HP model of folding.",
+  "category": "Life & Earth",
+  "kicker": "A chain finds its shape",
+  "accent": "#ff9a3a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "immune-response",
+  "name": "Immune Response",
+  "tagline": "Watch infection and immunity race \u2014 with and without a vaccine.",
+  "description": "Viruses multiply; white cells hunt them; after a delay antibodies flood in. Switch on vaccination and memory cells start antibodies almost at once, clearing the infection before it spreads.",
+  "category": "Life & Earth",
+  "kicker": "How your body fights back",
+  "accent": "#ff4a5a",
+  "accent2": "#7affd0"
+ },
+ {
+  "slug": "enzyme-kinetics",
+  "name": "Enzyme Kinetics",
+  "tagline": "Why reactions speed up, then hit a ceiling.",
+  "description": "Purple enzymes wander, grab yellow substrates, hold them briefly and release green products. More substrate means faster work, until every enzyme is busy. Red inhibitors jam the works; the panel tracks the Michaelis\u2013Menten curve.",
+  "category": "Life & Earth",
+  "kicker": "Molecular assembly lines",
+  "accent": "#b07aff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "avalanche",
+  "name": "Avalanche",
+  "tagline": "Watch a snowpack load, slip and let go.",
+  "description": "Snow falls on a 3D mountain slope. Where the pack outweighs the cell below by more than the weak layer can hold, it slides, loading the next cell. Most slides are tiny, a few are huge, and the histogram reveals the power law.",
+  "category": "Life & Earth",
+  "kicker": "Snow on the edge",
+  "accent": "#9ad0ff",
+  "accent2": "#ff6a5a"
+ },
+ {
+  "slug": "groundwater",
+  "name": "Groundwater",
+  "tagline": "Rain soaks in, flows underground, and wells draw it down.",
+  "description": "A cutaway aquifer: the blue surface is the water table, sloping toward the river. Particles flow by Darcy's law. Switch on the well and a cone of depression forms; pump hard and the river starts losing water to the ground.",
+  "category": "Life & Earth",
+  "kicker": "The hidden river",
+  "accent": "#5ab8ff",
+  "accent2": "#9ae07a"
+ },
+ {
+  "slug": "ozone-layer",
+  "name": "The Ozone Hole",
+  "tagline": "Watch the hole open over Antarctica, and close again.",
+  "description": "A globe seen from below, wrapped in an ozone shell coloured by Dobson units. Chlorine from CFCs builds through the 1980s and each southern spring the hole opens. The Montreal Protocol bends the curve; switch it off to see the world we avoided.",
+  "category": "Life & Earth",
+  "kicker": "A treaty that worked",
+  "accent": "#c07aff",
+  "accent2": "#ff8a5a"
+ },
+ {
+  "slug": "sea-ice",
+  "name": "Arctic Sea Ice",
+  "tagline": "Ice grows each winter, melts each summer, and shrinks with warming.",
+  "description": "A globe from above the North Pole. Sea ice freezes in the dark months and melts in summer. White ice reflects sunlight; open ocean absorbs it, so melt feeds more melt. The chart stacks each year's seasonal curve.",
+  "category": "Life & Earth",
+  "kicker": "The white cap that breathes",
+  "accent": "#e8f4ff",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "autoencoder",
+  "name": "Autoencoder",
+  "tagline": "Watch a neural net compress pictures into three numbers.",
+  "description": "A real neural network trains live in your browser: 8\u00d78 shapes squeeze through a 3-neuron bottleneck and get rebuilt. Without labels, the latent space on the right sorts the shapes into separate glowing clouds.",
+  "category": "Tech & AI",
+  "kicker": "A network invents its own coordinates",
+  "accent": "#ffb84a",
+  "accent2": "#c07aff"
+ },
+ {
+  "slug": "rsa-encryption",
+  "name": "RSA Encryption",
+  "tagline": "Send a secret across a clock of numbers.",
+  "description": "Alice encrypts each letter with Bob's public key: the value hops around a modular clock by repeated squaring. Only Bob's private key reverses it. Eve sees every ciphertext; press Crack to factor n \u2014 easy here, impossible at real sizes.",
+  "category": "Tech & AI",
+  "kicker": "Locks made of primes",
+  "accent": "#ffa040",
+  "accent2": "#40c8ff"
+ },
+ {
+  "slug": "a-star-pathfinding",
+  "name": "A* Pathfinding",
+  "tagline": "Dijkstra floods, A* aims, greedy guesses.",
+  "description": "A 3D grid with walls and costly hills. Explored cells rise and glow by distance travelled; the gold tube is the route. The demo cycles Dijkstra, A* and greedy best-first on each new map.",
+  "category": "Tech & AI",
+  "kicker": "How maps find the way",
+  "accent": "#ffd23a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "b-tree",
+  "name": "B-Tree",
+  "tagline": "Keys pour in, nodes split, the tree stays flat.",
+  "description": "Watch a B-tree grow key by key. Nodes hold several sorted keys; when one overflows it splits and promotes its middle key. Growth happens only at the root, so every leaf stays at the same depth.",
+  "category": "Tech & AI",
+  "kicker": "Inside every database",
+  "accent": "#7ad0ff",
+  "accent2": "#ffd23a"
+ },
+ {
+  "slug": "load-balancer",
+  "name": "Load Balancer",
+  "tagline": "Five servers, one dispatcher, many requests.",
+  "description": "Requests stream in, the balancer picks a server, queues stack up above slow ones, and answers fly back. Compare round-robin, random, least-connections and speed-aware routing; spike traffic or kill a server.",
+  "category": "Tech & AI",
+  "kicker": "Traffic control for the web",
+  "accent": "#ffd23a",
+  "accent2": "#6aff9a"
+ },
+ {
+  "slug": "dns-lookup",
+  "name": "DNS Lookup",
+  "tagline": "Follow one web address from name to number.",
+  "description": "Type a name and your request hops from resolver to root, to the top-level domain, to the site's own server, and back with an IP address. Cached answers make the next visit nearly instant.",
+  "category": "Tech & AI",
+  "kicker": "The internet's phone book",
+  "accent": "#ffd23a",
+  "accent2": "#6aff9a"
+ },
+ {
+  "slug": "logistic-map",
+  "name": "The Logistic Map",
+  "tagline": "Watch order split into chaos as one number grows.",
+  "description": "A cobweb plot bounces a population year to year, while a 3D bifurcation diagram builds beside it: one stable value splits into 2, 4, 8, then chaos, with windows of order like period 3 hidden inside.",
+  "category": "Math & Mind",
+  "kicker": "One equation, endless chaos",
+  "accent": "#ffd23a",
+  "accent2": "#7ad0ff"
+ },
+ {
+  "slug": "langtons-ant",
+  "name": "Langton's Ant",
+  "tagline": "A one-line rule that builds chaos, then order.",
+  "description": "An ant turns right on dark cells, left on light ones, flips the colour and steps. After about 10,000 steps of chaos it suddenly builds an endless highway. Other rule strings grow symmetric or fractal cities.",
+  "category": "Math & Mind",
+  "kicker": "Simple rules, surprise highways",
+  "accent": "#ff3a5a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "lissajous-3d",
+  "name": "Lissajous Knots",
+  "tagline": "Rainbow curves that tumble through shapes.",
+  "description": "Each axis follows its own sine wave; whole-number frequency ratios close the curve into a loop. As the phase drifts, the rainbow tube tumbles through shapes, and coprime frequencies tie genuine knots.",
+  "category": "Math & Mind",
+  "kicker": "Three sine waves tie a knot",
+  "accent": "#ff7ad8",
+  "accent2": "#7ad0ff"
+ },
+ {
+  "slug": "catenary",
+  "name": "The Catenary",
+  "tagline": "A real chain settles into a curve that isn't a parabola.",
+  "description": "Sixty metal links hang between two posts under simulated gravity. The gold line is the exact catenary, the blue a parabola through the same ends and sag; the chain follows gold. Flip gravity for the strongest arch.",
+  "category": "Math & Mind",
+  "kicker": "Galileo was wrong",
+  "accent": "#ffd23a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "chaotic-billiards",
+  "name": "Chaotic Billiards",
+  "tagline": "Fifty balls, one shape change, total chaos.",
+  "description": "Fifty balls start a billionth of a radian apart. On a circle they stay bunched forever; on a stadium table they spread until they fill it. The log chart tracks the spread: exponential growth is the signature of chaos.",
+  "category": "Math & Mind",
+  "kicker": "A billionth makes all the difference",
+  "accent": "#ffd23a",
+  "accent2": "#6aff9a"
+ },
+ {
+  "slug": "prisoners-dilemma",
+  "name": "Prisoner's Dilemma",
+  "tagline": "Defection pays, yet cooperators build cities.",
+  "description": "Each cell plays its neighbours, cooperating (blue) or defecting (red), then copies the best scorer nearby. Starting from one defector, the grid grows kaleidoscopic waves where cooperation survives in clusters.",
+  "category": "Math & Mind",
+  "kicker": "Cooperation on a grid",
+  "accent": "#3a7aff",
+  "accent2": "#ff3a4a"
+ },
+ {
+  "slug": "strange-attractors",
+  "name": "Strange Attractors",
+  "tagline": "Lorenz, Aizawa, Thomas and more, in glowing 3D.",
+  "description": "Tens of thousands of particles flow through classic chaotic systems. Each follows the same three equations yet the swarm never repeats, settling onto a fractal shape. Colour shows speed.",
+  "category": "Math & Mind",
+  "kicker": "Forty thousand particles, six equations",
+  "accent": "#ff7a3a",
+  "accent2": "#5ab0ff"
+ },
+ {
+  "slug": "brachistochrone",
+  "name": "Brachistochrone",
+  "tagline": "Four beads race; the cycloid wins.",
+  "description": "Beads slide without friction on four tracks from the same start to the same finish. The straight line is shortest but not fastest; the cycloid, the curve of a point on a rolling wheel, wins every time.",
+  "category": "Math & Mind",
+  "kicker": "The fastest slide",
+  "accent": "#ffd23a",
+  "accent2": "#ff5ad8"
+ },
+ {
+  "slug": "garbage-collection",
+  "name": "Garbage Collection",
+  "tagline": "Watch mark-and-sweep free unreachable memory.",
+  "description": "A program keeps creating objects and rewiring pointers. When the heap fills, the collector marks everything reachable from the gold roots green, then sweeps the red garbage away.",
+  "category": "Tech & AI",
+  "kicker": "How programs clean up",
+  "accent": "#ffd23a",
+  "accent2": "#4aff8a"
+ },
+ {
+  "slug": "quantum-teleportation",
+  "name": "Quantum Teleportation",
+  "tagline": "Three qubits, one entangled pair, two classical bits.",
+  "description": "An exact three-qubit simulation. Alice's random qubit state vanishes from her side and reappears on Bob's after she measures and sends two ordinary bits. Bloch spheres show each qubit's state step by step.",
+  "category": "Tech & AI",
+  "kicker": "Moving a state, not a thing",
+  "accent": "#ffd23a",
+  "accent2": "#5ad0ff"
+ }
+]

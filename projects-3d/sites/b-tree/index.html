@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-Tree — Keys pour in, nodes split, the tree stays flat.</title>
+<meta name="description" content="Watch a B-tree grow key by key. Nodes hold several sorted keys; when one overflows it splits and promotes its middle key. Growth happens only at the root, so every leaf stays at the same depth.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="B-Tree — Keys pour in, nodes split, the tree stays flat.">
+<meta property="og:description" content="Watch a B-tree grow key by key. Nodes hold several sorted keys; when one overflows it splits and promotes its middle key. Growth happens only at the root, so every leaf stays at the same depth.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7ad0ff;--accent2:#ffd23a;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>B-Tree</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Inside every database</span>
+<h1>B-Tree</h1>
+<p class="tagline">Keys pour in, nodes split, the tree stays flat.</p>
+<p class="desc">Watch a B-tree grow key by key. Nodes hold several sorted keys; when one overflows it splits and promotes its middle key. Growth happens only at the root, so every leaf stays at the same depth.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Data structures</span><span class="chip">Tech &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="Blue node boxes with keys arranged as a wide tree" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">Blue node boxes</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="Blue node boxes with keys arranged as a wide tree"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold: the path of the last insert or search.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Keys pour in, nodes split, the tree stays flat.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Splits</h3><p>Live.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Balanced</h3><p>Equal depth.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Search</h3><p>Count reads.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Degree</h3><p>2–4.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Boeing&#x27;s labs</span><p class="big reveal" style="margin-top:18px">Rudolf Bayer and Edward McCreight <em>invented B-trees at Boeing in 1970.</em></p></div>
+<div class="text reveal"><p>Nobody is sure what the B stands for: Boeing, balanced, broad or Bayer.</p><p>Disk reads are slow, so wide nodes keep trees shallow.</p><p>SQLite, PostgreSQL and most file systems use them.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1970</strong><span>invented</span></div><div class="stat"><strong>3–4</strong><span>levels for a billion keys</span></div><div class="stat"><strong>2t−1</strong><span>max keys</span></div><div class="stat"><strong>90</strong><span>keys per demo</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Descend</h3><p>Find the leaf.</p></div><div class="step reveal"><h3>Split</h3><p>Full nodes.</p></div><div class="step reveal"><h3>Insert</h3><p>Sorted.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Sorted input still gives a balanced tree.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>B-Tree</a>
+<p style="margin-top:16px;max-width:40ch">Watch a B-tree grow key by key. Nodes hold several sorted keys; when one overflows it splits and promotes its middle key. Growth happens only at the root, so every leaf stays at the same depth.</p>
+<p class="note" style="margin-top:18px">Real CLRS B-tree insertion with proactive splits.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1007/BF00288683" rel="noopener">Bayer &amp; McCreight (1972)</a></li><li><a href="https://en.wikipedia.org/wiki/B-tree" rel="noopener">Wikipedia — B-tree</a></li><li><a href="https://www.sqlite.org/fileformat2.html" rel="noopener">SQLite — Database file format</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../a-star-pathfinding/">← A* Pathfinding</a><a class="chip" href="../load-balancer/">Load Balancer →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "b-tree", "controls": [{"id": "degree", "label": "Minimum degree t", "min": 2, "max": 4, "step": 1, "value": 2}, {"id": "pattern", "label": "Keys (0 rand, 1 up, 2 down)", "min": 0, "max": 2, "step": 1, "value": 0}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 4, "step": 0.05, "value": 1}], "tour": [{"text": "Random.", "action": "random"}, {"text": "Search.", "action": "search"}, {"text": "Wide.", "action": "wide"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

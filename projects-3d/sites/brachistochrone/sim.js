@@ -1,0 +1,22 @@
+// The brachistochrone: which slide gets a bead from A to B fastest? A straight ramp is shortest, but a curve that drops
+// steeply first gains speed early. The winner is the cycloid — the curve traced by a point on a rolling wheel — solved
+// by Johann and Jakob Bernoulli, Newton, Leibniz and L'Hôpital in 1697. Beads race on four tracks, frictionless.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+import { tube, label } from '../kit/chart.js';
+export async function create(canvas, { params, mode }) {
+  const P = { drop: 6, width: 14, speed: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x0b0a12, cam: { radius: 30, posterRadius: 25, phi: 1.35, theta: 0.35, auto: 0.0, target: [0, 1, 0] }, hemi: [0xffffff, 0x223, 1.2], sun: [0xffffff, 1.3, 6, 14, 10] });
+  const { scene } = st; const COLS = [0x9aa4c8, 0x5ab0ff, 0xffd23a, 0xff5ad8]; const NAMES = ['Straight line', 'Circular arc', 'Cycloid', 'Steep dip']; let tracks = [], meshes = [], beads = [], labels = [];
+  const g0 = 9.8; let T = 0, times = [], finished = [];
+  function cycloid(W, H) { let lo = 0.01, hi = 2 * Math.PI - 0.01; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; ((m - Math.sin(m)) / (1 - Math.cos(m))) < W / H ? (lo = m) : (hi = m); } const th = (lo + hi) / 2, r = H / (1 - Math.cos(th)); return (u) => { const t = u * th; return [r * (t - Math.sin(t)), -r * (1 - Math.cos(t))]; }; }
+  function build() { meshes.forEach((m) => scene.remove(m)); labels.forEach((m) => scene.remove(m)); beads.forEach((m) => scene.remove(m)); meshes = []; beads = []; labels = []; const W = P.width, H = P.drop; const cyc = cycloid(W, H);
+    const F = [(u) => [u * W, -u * H], (u) => { const R = (W * W + H * H) / (2 * H); const a0 = Math.atan2(W, R - H); const a = u * a0; return [R * Math.sin(a), -(R - R * Math.cos(a))]; }, cyc, (u) => [u * W, -H * Math.pow(Math.sin(u * Math.PI / 2), 0.35) * (1 + 0.35 * Math.sin(u * Math.PI)) ]];
+    tracks = F.map((f, k) => { const pts = []; for (let i = 0; i <= 400; i++) { const [x, y] = f(i / 400); pts.push([x - W / 2, y + H / 2 + 1, (k - 1.5) * 1.6]); } let s = 0; const arc = [0]; for (let i = 1; i < pts.length; i++) { s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); arc.push(s); } const m = tube(pts.map((p) => new THREE.Vector3(...p)), COLS[k], 0.09, { glow: 0.3 }); scene.add(m); meshes.push(m); const b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 14), new THREE.MeshStandardMaterial({ color: COLS[k], emissive: COLS[k], emissiveIntensity: 0.5 })); scene.add(b); beads.push(b); const l = label(NAMES[k], { size: 0.55, color: '#dfe6ff' }); l.position.set(-W / 2 - 3, H / 2 + 1 - k * 0.9, 0); scene.add(l); labels.push(l); return { pts, arc, s: 0, v: 0 }; }); T = 0; times = tracks.map(() => null); }
+  function yAt(tr, s) { let i = 1; while (i < tr.arc.length - 1 && tr.arc[i] < s) i++; const u = (s - tr.arc[i - 1]) / (tr.arc[i] - tr.arc[i - 1] || 1); const a = tr.pts[i - 1], b = tr.pts[i]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2]]; }
+  function step(dt) { T += dt; tracks.forEach((tr, k) => { if (times[k] !== null) return; const top = tr.pts[0][1]; for (let sub = 0; sub < 10; sub++) { const p = yAt(tr, tr.s); const v = Math.sqrt(Math.max(1e-4, 2 * g0 * (top - p[1]))); tr.s += v * dt / 10; } if (tr.s >= tr.arc[tr.arc.length - 1]) { tr.s = tr.arc[tr.arc.length - 1]; times[k] = T; } }); }
+  function draw() { tracks.forEach((tr, k) => beads[k].position.set(...yAt(tr, tr.s)).setY(yAt(tr, tr.s)[1] + 0.35)); }
+  build(); if (mode === 'poster') { while (T < 0.75) step(0.01); } draw(); let key = '', hold = 0;
+  return sim({ st, P, step(dt) { const k = [P.drop, P.width].join(); if (k !== key) { key = k; build(); } if (mode === 'poster') return; if (times.every((t) => t !== null)) { hold += dt; if (hold > 2.5) { hold = 0; build(); } } else step(Math.min(dt, 0.05) * 0.5 * P.speed); draw(); },
+    action(a) { if (a === 'race') build(); if (a === 'deep') P.drop = 10; if (a === 'shallow') P.drop = 3; if (a === 'long') P.width = 22; if (a === 'slow') P.speed = 0.3; },
+    readouts: () => { const order = times.map((t, k) => [t, k]).filter((x) => x[0] !== null).sort((a, b) => a[0] - b[0]); return [['Race time', fmt(T, 2) + ' s'], ['Leader', order.length ? NAMES[order[0][1]] : '…'], ['Cycloid time', times[2] !== null ? fmt(times[2], 3) + ' s' : 'racing'], ['Straight time', times[0] !== null ? fmt(times[0], 3) + ' s' : 'racing'], ['Drop / width', fmt(P.drop, 1) + ' / ' + fmt(P.width, 1) + ' m'], ['Physics', 'v = √(2gh), no friction']]; } });
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05040b" />
+    <title>Projects — living 3D worlds, games and labs by Vadym Rogynskyi</title>
+    <meta name="description" content="A collection of interactive 3D and 4D websites: ray-marched dreamscapes, playable games with autopilots, and science labs you can poke." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Projects — living 3D worlds" />
+    <meta property="og:description" content="Dreamscapes, games and science labs that run themselves in your browser." />
+    <meta property="og:image" content="sites/mandelbulb/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%237cf3ff' stroke-width='2'/%3E%3Cpath d='M12 12h8v8h-8zM8 8l4 4M24 8l-4 4M8 24l4-4M24 24l-4-4' fill='none' stroke='%23ff6bd6' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/hub-D8hzysUo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/hub-DwGIs3dq.css">
+  </head>
+  <body>
+    <a class="skip" href="#index">Skip to the project index</a>
+    <header class="top">
+      <a class="logo" href="./" aria-label="Projects home"><span class="logo-mark" aria-hidden="true"></span>Projects</a>
+      <nav aria-label="Main">
+        <a href="#index">Index</a>
+        <a href="#categories">Categories</a>
+        <a href="#how">How they're built</a>
+        <a href="autopilot.html">Autopilot ▶</a>
+        <button class="cmd" type="button" data-open-search aria-label="Search projects">Search <kbd>/</kbd></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <canvas class="orrery" aria-label="A 4D Clifford torus carrying every project as a glowing bubble, rotating around a tesseract"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span>Dreamscapes · games · labs · 3D &amp; 4D</p>
+          <h1><span class="h-line">Projects</span><span class="h-sub"><em>sixty</em> worlds that run themselves</span></h1>
+          <p class="lede">A fractal you can fly around. A Rubik's cube that solves itself. A sea at sunset computed one pixel at a time. Every world here is alive: open one and it's already running, and every game plays itself until you take the controls.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#index">Explore the index</a>
+            <a class="btn ghost" href="autopilot.html">Autopilot: watch them all ▶</a>
+            <button class="btn ghost" type="button" data-surprise>Warp to a random world ↯</button>
+          </div>
+        </div>
+        <aside class="hero-card" aria-live="polite" hidden>
+          <img alt="" />
+          <div><span class="hc-cat"></span><strong class="hc-name"></strong><span class="hc-tag"></span></div>
+        </aside>
+        <div class="hero-meta" aria-hidden="true">
+          <span><b data-count="60">60</b> websites</span><span><b>7</b> categories</span><span><b>60</b> full sites</span><span class="hint">Hover a bubble · click to enter</span>
+        </div>
+        <div class="tour-state"><span class="pulse"></span><span class="tour-text">Auto-tour</span></div>
+      </section>
+
+      <section class="marquee" aria-hidden="true"><div class="marquee-track"></div></section>
+
+      <section id="index" class="index">
+        <div class="wrap">
+          <div class="index-head">
+            <div>
+              <p class="eyebrow">The index</p>
+              <h2>Every world, <em>one click away</em></h2>
+            </div>
+            <div class="tools">
+              <label class="search"><span class="visually-hidden">Search projects</span><input type="search" placeholder="Search: fractal, snake, galaxy, 4D…" autocomplete="off" /></label>
+              <div class="chips" role="group" aria-label="Filter by category"></div>
+            </div>
+          </div>
+          <p class="result-count" aria-live="polite"></p>
+          <div class="grid"></div>
+        </div>
+      </section>
+
+      <section id="categories" class="cats">
+        <div class="wrap"><p class="eyebrow">Seven neighbourhoods</p><h2>Reorganised by <em>what they're about</em></h2><div class="cat-grid"></div></div>
+      </section>
+
+      <section id="how" class="how">
+        <div class="wrap">
+          <p class="eyebrow">How they're built</p>
+          <h2>Everything <em>running live</em></h2>
+          <div class="how-grid">
+            <article><span>01</span><h3>Simulations, not videos</h3><p>Every animation is computed in your browser as you watch: orbital formulas, ray tracing, reaction–diffusion, cellular automata, numerical integration and GPU shaders.</p></article>
+            <article><span>02</span><h3>Automated by design</h3><p>Each site runs by itself with auto-tours, live clocks and self-restarting experiments. Take the controls whenever you like, and they wait for you.</p></article>
+            <article><span>03</span><h3>Honest and sourced</h3><p>Every full site has a Guide with chapters, a glossary, an FAQ and its sources, and says clearly what is computed, what is simulated and what is illustrative.</p></article>
+            <article><span>04</span><h3>Games that play themselves</h3><p>Every game has an autopilot: path-finding snakes, a stacking AI, a gravity caddie. Touch the keys or mouse and it hands you the controls.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div><a class="logo" href="./"><span class="logo-mark"></span>Projects</a><p>A collection of interactive 3D worlds, games and labs by Vadym Rogynskyi.</p></div>
+        <p class="small">Simulated displays are labelled on every site. Nothing here is a live sensor feed unless it says it's computed from your clock.</p>
+      </div>
+    </footer>
+
+    <dialog class="palette" aria-label="Search projects">
+      <input type="search" placeholder="Jump to a project…" />
+      <ul></ul>
+    </dialog>
+
+    <div class="warp-flash" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakout 3D — Guide</title>
+<meta name="description" content="A glowing ball, a paddle and a wall of neon bricks.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Breakout 3D — Guide">
+<meta property="og:description" content="A glowing ball, a paddle and a wall of neon bricks.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235a4aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#5a4aff;--accent2:#ffd27a;--line:rgba(255,255,255,.12);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}.glass{background:color-mix(in srgb,#050507 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Breakout 3D</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Breakout 3D</h1><p>A glowing ball, a paddle and a wall of neon bricks.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A neon brick wall with a glowing ball and paddle" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Reflection</a><a href="#s1">Paddle</a><a href="#s2">Prediction</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Reflection</h2><p>Walls flip the horizontal velocity.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Paddle</h2><p>Exit angle ∝ offset from centre.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Prediction</h2><p>Unfold the walls like mirrors.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Reflection</dt><dd>Bounce off a surface.</dd></div><div class="surface"><dt>Mirror method</dt><dd>Unfold bounces into a straight line.</dd></div><div class="surface"><dt>Velocity</dt><dd>Speed with direction.</dd></div><div class="surface"><dt>Collision</dt><dd>Overlap test.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Can the AI miss?</summary><p>Fast balls sometimes beat it.</p></details><details><summary>Mouse or keys?</summary><p>Both work.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Breakout_(video_game)" rel="noopener">Wikipedia — Breakout (video game)</a></li><li><a href="https://en.wikipedia.org/wiki/Specular_reflection" rel="noopener">Wikipedia — Specular reflection</a></li><li><a href="https://atari.com/pages/atari-history" rel="noopener">Atari — Breakout history</a></li></ul><p class="note">Real ball physics with wall reflections; autopilot solves the bounce geometry.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Breakout 3D</a>
+<p style="margin-top:16px;max-width:40ch">Bounce the ball off your paddle to break every brick. Move the mouse over the board or use ← →; stop moving and the autopilot predicts each bounce off the walls and aims for the fullest column.</p>
+<p class="note" style="margin-top:18px">Real ball physics with wall reflections; autopilot solves the bounce geometry.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Breakout_(video_game)" rel="noopener">Wikipedia — Breakout (video game)</a></li><li><a href="https://en.wikipedia.org/wiki/Specular_reflection" rel="noopener">Wikipedia — Specular reflection</a></li><li><a href="https://atari.com/pages/atari-history" rel="noopener">Atari — Breakout history</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../block-drop/">← Block Drop</a><a class="chip" href="../qubic/">Qubic →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "breakout-3d", "controls": [{"id": "speed", "label": "Ball speed", "min": 0.5, "max": 2, "step": 0.05, "value": 1}, {"id": "rows", "label": "Brick rows", "min": 2, "max": 10, "step": 1, "value": 6}, {"id": "auto", "label": "Autopilot (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Play.", "action": "restart"}, {"text": "Fast ball.", "action": "fast"}, {"text": "Tall wall.", "action": "tall"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

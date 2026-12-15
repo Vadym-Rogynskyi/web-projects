@@ -1,0 +1,25 @@
+// The ozone hole. Earth seen from below the South Pole, wrapped in a shell coloured by ozone thickness (Dobson units).
+// Chlorine from CFCs builds up from the 1960s; each southern spring, polar clouds unlock it and ozone over Antarctica
+// collapses. The Montreal Protocol (1987) turns the chlorine curve around, and the hole slowly heals toward ~2066.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+import { mapTexture } from '../kit/geo.js';
+import { panel } from '../kit/chart.js';
+export async function create(canvas, { params, mode }) {
+  const P = { year: 1960, speed: 1, montreal: 1, auto: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x03050b, starsN: 1500, cam: { radius: 3.4, posterRadius: 2.9, phi: 2.75, theta: 0.3, auto: 0.03 }, hemi: [0xffffff, 0x223, 1.4], sun: [0xffffff, 1.2, 4, -3, 4] });
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({ map: mapTexture({ w: 2048, h: 1024, ocean: '#0a2a52', land: '#c8d4de' }), roughness: 0.8 })); st.scene.add(earth);
+  const W = 256, H = 128, oc = document.createElement('canvas'); oc.width = W; oc.height = H; const og = oc.getContext('2d'); const img = og.createImageData(W, H); const otex = new THREE.CanvasTexture(oc); otex.colorSpace = THREE.SRGBColorSpace;
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1.07, 96, 64), new THREE.MeshBasicMaterial({ map: otex, transparent: true, depthWrite: false })); st.scene.add(shell);
+  const pn = panel(2.2, 1.15, 512); st.scene.add(st.cam); st.cam.add(pn); pn.position.set(2.7, 1.65, -7.5);
+  const cl = (y) => { const rise = 1 / (1 + Math.exp(-(y - 1980) / 6)); if (y < 1990 || !P.montreal) return 3.6 * rise + (P.montreal ? 0 : Math.max(0, y - 1990) * 0.06); return 3.6 * (1 / (1 + Math.exp(-(1990 - 1980) / 6))) * Math.exp(-(y - 1997) / 55) + 0.1 * Math.max(0, 1997 - y); };
+  const peak = () => { let m = 0; for (let y = 1960; y <= 2100; y++) m = Math.max(m, cl(y)); return m; };
+  let month = 0, minDU = 300, hole = 0;
+  function ozone(lat, y, mo) { let du = 290 + 60 * Math.sin(Math.abs(lat) * Math.PI / 180) - 40 * Math.cos(lat * Math.PI / 90); const spring = Math.exp(-((mo - 9.3) ** 2) / 1.6); const polar = 1 / (1 + Math.exp((lat + 63) / 3)); const dep = Math.max(0, cl(y) - 2.0) * 95 * spring * polar; return Math.max(90, du - dep); }
+  function col(du) { const t = Math.max(0, Math.min(1, (du - 100) / 350)); const c = new THREE.Color().setHSL(0.82 - t * 0.62, 0.9, 0.45 + 0.1 * t); return c; }
+  function paint() { minDU = 999; let area = 0; for (let y = 0; y < H; y++) { const lat = 90 - (y + 0.5) / H * 180; const du = ozone(lat, P.year, month); if (du < minDU) minDU = du; if (du < 220) area += Math.cos(lat * Math.PI / 180); const c = col(du); for (let x = 0; x < W; x++) { const o = (y * W + x) * 4; const w = 1 + 0.03 * Math.sin(x / 9 + y / 5 + month); img.data[o] = c.r * 255 * w; img.data[o + 1] = c.g * 255 * w; img.data[o + 2] = c.b * 255 * w; img.data[o + 3] = du < 220 ? 210 : 90; } } og.putImageData(img, 0, 0); otex.needsUpdate = true; hole = area / (H / Math.PI) * 4 * Math.PI * 6371 ** 2 / (2 * W) * W / 1e6 * 0.5; }
+  function chart() { const g = pn.ctx, Wc = pn.cw, Hc = pn.ch; g.clearRect(0, 0, Wc, Hc); g.fillStyle = 'rgba(8,10,22,0.85)'; g.fillRect(0, 0, Wc, Hc); const X = (y) => 10 + (y - 1960) / 140 * (Wc - 20), pk = peak(); g.strokeStyle = '#ff7a5a'; g.lineWidth = 3; g.beginPath(); for (let y = 1960; y <= 2100; y++) { const Y = Hc - 14 - cl(y) / Math.max(4, pk) * (Hc - 50); y > 1960 ? g.lineTo(X(y), Y) : g.moveTo(X(y), Y); } g.stroke(); g.strokeStyle = '#7ad0ff'; g.beginPath(); for (let y = 1960; y <= 2100; y++) { const Y = Hc - 14 - (ozone(-85, y, 9.3) - 80) / 260 * (Hc - 50); y > 1960 ? g.lineTo(X(y), Y) : g.moveTo(X(y), Y); } g.stroke(); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(X(P.year), 34); g.lineTo(X(P.year), Hc - 10); g.stroke(); g.fillStyle = '#e6ecff'; g.font = '600 20px Inter, sans-serif'; g.fillText('Chlorine (orange) vs October ozone at the Pole (blue)', 10, 24); pn.refresh(); }
+  if (mode === 'poster') { P.year = 2000; month = 9.3; } paint(); chart(); let ct = 0;
+  return sim({ st, P, set(k) { if (k === 'montreal') chart(); }, step(dt) { if (mode === 'poster') return; month = (month + dt * 2.4 * P.speed) % 12; if (P.auto) { P.year += dt * 1.1 * P.speed; if (P.year > 2100) P.year = 1960; } paint(); ct += dt; if (ct > 0.4) { ct = 0; chart(); } },
+    action(a) { if (a === 'y1980') { P.year = 1980; P.auto = 0; } if (a === 'y2000') { P.year = 2000; P.auto = 0; month = 9.3; } if (a === 'y2070') { P.year = 2070; P.auto = 0; month = 9.3; } if (a === 'play') P.auto = 1; if (a === 'noprotocol') { P.montreal = 0; chart(); } if (a === 'protocol') { P.montreal = 1; chart(); } },
+    readouts: () => [['Year', String(Math.floor(P.year))], ['Month', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Math.floor(month)]], ['Lowest ozone', Math.round(minDU) + ' DU'], ['Hole (<220 DU)', minDU < 220 ? 'open' : 'none'], ['Montreal Protocol', P.montreal ? 'in force from 1987' : 'never signed (what-if)'], ['Chlorine index', fmt(cl(P.year), 2)]] });
+}

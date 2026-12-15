@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Bloom — Wandering particles stick and grow a branching 3D crystal.</title>
+<meta name="description" content="Particles wander at random until they touch the cluster, then freeze. Tips catch more walkers than hollows, so arms reach out and branch: diffusion-limited aggregation, the physics of frost, coral and lightning.">
+<meta name="theme-color" content="#eef5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crystal Bloom — Wandering particles stick and grow a branching 3D crystal.">
+<meta property="og:description" content="Particles wander at random until they touch the cluster, then freeze. Tips catch more walkers than hollows, so arms reach out and branch: diffusion-limited aggregation, the physics of frost, coral and lightning.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#eef5fb;--surface:#ffffff;--ink:#10223a;--muted:#5d7088;--accent:#7ad0ff;--accent2:#c78af2;--line:rgba(16,34,58,.13);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Crystal Bloom</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Random walks that build coral</span>
+<h1>Crystal Bloom</h1>
+<p class="tagline">Wandering particles stick and grow a branching 3D crystal.</p>
+<p class="desc">Particles wander at random until they touch the cluster, then freeze. Tips catch more walkers than hollows, so arms reach out and branch: diffusion-limited aggregation, the physics of frost, coral and lightning.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Diffusion-limited aggregation</span><span class="chip">Dreamscapes</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A glowing blue-purple branching crystal" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A glowing blue-purple branching crystal</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A glowing blue-purple branching crystal"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Colour runs from first to last particle.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Wandering particles stick and grow a branching 3D crystal.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>DLA</h3><p>Real random walks.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Fractal</h3><p>Dimension ~2.5.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Sticky</h3><p>Branchy vs dense.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Ice or ember</h3><p>Palettes.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Frost on a window</span><p class="big reveal" style="margin-top:18px">Witten and Sander <em>described DLA in 1981.</em></p></div>
+<div class="text reveal"><p>Tips stick out into the random walkers and grow fastest.</p><p>DLA patterns appear in mineral dendrites, electrodeposits and bacterial colonies.</p><p>In 3D the cluster&#x27;s fractal dimension is about 2.5.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1981</strong><span>Witten &amp; Sander</span></div><div class="stat"><strong>≈2.5</strong><span>3D dimension</span></div><div class="stat"><strong>≈1.71</strong><span>2D dimension</span></div><div class="stat"><strong>5,000</strong><span>particles</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Release</h3><p>A walker.</p></div><div class="step reveal"><h3>Wander</h3><p>Random steps.</p></div><div class="step reveal"><h3>Stick</h3><p>On contact.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Low stickiness lets walkers fill gaps: denser crystals.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Crystal Bloom</a>
+<p style="margin-top:16px;max-width:40ch">Particles wander at random until they touch the cluster, then freeze. Tips catch more walkers than hollows, so arms reach out and branch: diffusion-limited aggregation, the physics of frost, coral and lightning.</p>
+<p class="note" style="margin-top:18px">Real on-lattice 3D DLA with adjustable sticking probability.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1103/PhysRevLett.47.1400" rel="noopener">Witten &amp; Sander (1981)</a></li><li><a href="https://en.wikipedia.org/wiki/Diffusion-limited_aggregation" rel="noopener">Wikipedia — Diffusion-limited aggregation</a></li><li><a href="https://paulbourke.net/fractals/dla/" rel="noopener">Paul Bourke — DLA</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../silk-flow/">← Silk Flow</a><a class="chip" href="../neon-city/">Neon City →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "crystal-bloom", "controls": [{"id": "rate", "label": "Walkers per second", "min": 5, "max": 400, "step": 5, "value": 40}, {"id": "sticky", "label": "Sticking chance", "min": 0.05, "max": 1, "step": 0.01, "value": 1}, {"id": "max", "label": "Max particles", "min": 500, "max": 8000, "step": 100, "value": 5000}, {"id": "palette", "label": "Palette (0 ice, 1 ember)", "min": 0, "max": 1, "step": 1, "value": 0}], "tour": [{"text": "Grow.", "action": "restart"}, {"text": "Faster.", "action": "fast"}, {"text": "Dense.", "action": "dense"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

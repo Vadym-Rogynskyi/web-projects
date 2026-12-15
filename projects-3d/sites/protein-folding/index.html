@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein Folding — Oily beads hide inside, and a string becomes a molecule.</title>
+<meta name="description" content="A 48-bead chain of water-hating (orange) and water-loving (blue) units jiggles with heat. As it cools, orange beads cluster into a core wrapped in blue: a compact folded protein, the HP model of folding.">
+<meta name="theme-color" content="#0b130d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Protein Folding — Oily beads hide inside, and a string becomes a molecule.">
+<meta property="og:description" content="A 48-bead chain of water-hating (orange) and water-loving (blue) units jiggles with heat. As it cools, orange beads cluster into a core wrapped in blue: a compact folded protein, the HP model of folding.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff9a3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b130d;--surface:#142219;--ink:#ecf5ea;--muted:#9db89f;--accent:#ff9a3a;--accent2:#5ab0ff;--line:rgba(170,230,170,.15);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#0c1a04}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Protein Folding</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">A chain finds its shape</span>
+<h1>Protein Folding</h1>
+<p class="tagline">Oily beads hide inside, and a string becomes a molecule.</p>
+<p class="desc">A 48-bead chain of water-hating (orange) and water-loving (blue) units jiggles with heat. As it cools, orange beads cluster into a core wrapped in blue: a compact folded protein, the HP model of folding.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Coarse-grained biophysics</span><span class="chip">Life &amp; Earth</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A folded chain of orange and blue beads" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A folded chain of orange and blue beads</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A folded chain of orange and blue beads"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Folding repeats: melt, cool, fold.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Oily beads hide inside, and a string becomes a molecule.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>HP model</h3><p>48 beads.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Annealing</h3><p>Cool slowly.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Core</h3><p>Oily inside.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Melt</h3><p>Heat it.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Levinthal&#x27;s paradox</span><p class="big reveal" style="margin-top:18px">A protein <em>can&#x27;t try every shape, yet folds in milliseconds.</em></p></div>
+<div class="text reveal"><p>Cyrus Levinthal noted in 1969 there are astronomically many shapes to search.</p><p>Energy landscapes funnel the chain toward the folded state.</p><p>In 2020 AlphaFold predicted structures at near-experimental accuracy; it won the 2024 Nobel Prize.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1969</strong><span>Levinthal</span></div><div class="stat"><strong>48</strong><span>beads</span></div><div class="stat"><strong>2020</strong><span>AlphaFold 2</span></div><div class="stat"><strong>2024</strong><span>Nobel Prize</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Shake</h3><p>Thermal noise.</p></div><div class="step reveal"><h3>Attract</h3><p>H with H.</p></div><div class="step reveal"><h3>Cool</h3><p>Settle into a fold.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Quench fast and the chain gets stuck in a messier shape.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Protein Folding</a>
+<p style="margin-top:16px;max-width:40ch">A 48-bead chain of water-hating (orange) and water-loving (blue) units jiggles with heat. As it cools, orange beads cluster into a core wrapped in blue: a compact folded protein, the HP model of folding.</p>
+<p class="note" style="margin-top:18px">Langevin dynamics of an off-lattice HP model with simulated annealing.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Protein_folding" rel="noopener">Wikipedia — Protein folding</a></li><li><a href="https://en.wikipedia.org/wiki/Levinthal%27s_paradox" rel="noopener">Wikipedia — Levinthal&#x27;s paradox</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/" rel="noopener">Nobel Prize in Chemistry 2024</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../atp-synthase/">← ATP Synthase</a><a class="chip" href="../immune-response/">Immune Response →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "protein-folding", "controls": [{"id": "temp", "label": "Temperature", "min": 0.02, "max": 2, "step": 0.01, "value": 1}, {"id": "cycle", "label": "Auto-anneal (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Fold.", "action": "anneal"}, {"text": "Melt.", "action": "melt"}, {"text": "Quench.", "action": "cool"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

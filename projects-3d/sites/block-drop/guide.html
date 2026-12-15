@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Drop — Guide</title>
+<meta name="description" content="Watch an AI stack tetrominoes, or take the controls.">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Block Drop — Guide">
+<meta property="og:description" content="Watch an AI stack tetrominoes, or take the controls.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%233ad8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#050507;--surface:#101016;--ink:#f4f4f6;--muted:#a0a0ab;--accent:#3ad8ff;--accent2:#ff5a6a;--line:rgba(255,255,255,.12);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a0b}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Block Drop</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Block Drop</h1><p>Watch an AI stack tetrominoes, or take the controls.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Colourful 3D tetromino blocks stacked in a well" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Evaluation</a><a href="#s1">Bag</a><a href="#s2">Lines</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Evaluation</h2><p>−0.51·height + 0.76·lines − 0.36·holes − 0.18·bumpiness.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Bag</h2><p>Each 7 pieces contain one of every shape.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Lines</h2><p>Full rows vanish; rows above fall.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Tetromino</dt><dd>Shape of 4 squares.</dd></div><div class="surface"><dt>Heuristic</dt><dd>Rule-of-thumb score.</dd></div><div class="surface"><dt>Hole</dt><dd>Empty cell under a block.</dd></div><div class="surface"><dt>Bumpiness</dt><dd>Height differences.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Can the AI lose?</summary><p>Rarely, if the randomiser is unkind.</p></details><details><summary>Can I play?</summary><p>Yes, press an arrow key.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Tetromino" rel="noopener">Wikipedia — Tetromino</a></li><li><a href="https://codemyroad.wordpress.com/2013/04/14/tetris-ai-the-near-perfect-player/" rel="noopener">Yiyuan Lee — Tetris AI</a></li><li><a href="https://arxiv.org/abs/cs/0210020" rel="noopener">Demaine et al. (2002), Tetris is hard</a></li></ul><p class="note">Real game rules; heuristic AI with well-known evaluation weights.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Block Drop</a>
+<p style="margin-top:16px;max-width:40ch">Seven shapes fall into a 10×20 well. The autopilot tries every rotation and column, scores each result by height, holes, bumpiness and cleared lines, and plays the best. Press any arrow key to play yourself.</p>
+<p class="note" style="margin-top:18px">Real game rules; heuristic AI with well-known evaluation weights.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://en.wikipedia.org/wiki/Tetromino" rel="noopener">Wikipedia — Tetromino</a></li><li><a href="https://codemyroad.wordpress.com/2013/04/14/tetris-ai-the-near-perfect-player/" rel="noopener">Yiyuan Lee — Tetris AI</a></li><li><a href="https://arxiv.org/abs/cs/0210020" rel="noopener">Demaine et al. (2002), Tetris is hard</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../rubiks-cube/">← Rubik&#x27;s Cube</a><a class="chip" href="../breakout-3d/">Breakout 3D →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "block-drop", "controls": [{"id": "speed", "label": "Speed", "min": 1, "max": 60, "step": 1, "value": 6}, {"id": "auto", "label": "Autopilot (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}], "tour": [{"text": "Watch.", "action": "restart"}, {"text": "Turbo.", "action": "turbo"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

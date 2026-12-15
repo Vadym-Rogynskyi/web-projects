@@ -1,0 +1,20 @@
+// The Roche limit: a moon held together only by its own gravity is torn apart if it strays too close to its planet,
+// because the planet pulls its near side harder than its far side. Inside d ≈ 2.44 R(ρ_planet/ρ_moon)^(1/3) the tidal
+// stretch beats self-gravity and the rubble spreads into a ring — likely how Saturn's rings formed.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+export async function create(canvas, { params, mode }) {
+  const P = { orbit: 3.2, density: 1, auto: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x05050a, starsN: 1500, starsR: 300, cam: { radius: 26, posterRadius: 21, phi: 0.9, theta: 0.4, auto: 0.02 }, hemi: [0xffffff, 0x222, 0.6], sun: [0xfff4e0, 2, 30, 10, 10] });
+  const { scene } = st; const R = 3; const planet = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40), new THREE.MeshStandardMaterial({ color: 0xd8b878, roughness: 0.8 })); scene.add(planet);
+  const lim = () => 2.44 * R * Math.cbrt(1.6 / P.density); const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.03, 128).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff5a6a, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })); scene.add(ring);
+  const N = 900, rubble = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.16, 0), new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.9, flatShading: true }), N); rubble.frustumCulled = false; scene.add(rubble);
+  let parts, T = 0, broken = false, a = 0; const m4 = new THREE.Matrix4();
+  function reset() { parts = []; for (let i = 0; i < N; i++) { let p; do { p = [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1]; } while (p[0] ** 2 + p[1] ** 2 + p[2] ** 2 > 1); parts.push({ o: p.map((c) => c * 0.8), x: null, v: null }); } broken = false; a = 0; }
+  function step(dt) { const d = P.orbit * R, w = Math.sqrt(30 / Math.pow(d, 3)); if (!broken) { a += w * dt; const cx = Math.cos(a) * d, cz = Math.sin(a) * d; const inside = d < lim(); const stretch = inside ? 1 + Math.min(2, T * 0.0) : 1; parts.forEach((q, i) => { const rx = Math.cos(a), rz = Math.sin(a); const along = q.o[0] * rx + q.o[2] * rz; const k = 1 + 0.3 * Math.pow(lim() / d, 3) * 0.3; const px = cx + q.o[0] * k, pz = cz + q.o[2] * k; q.x = [px, q.o[1] / k, pz]; q.v = [-Math.sin(a) * w * Math.hypot(px, pz), 0, Math.cos(a) * w * Math.hypot(px, pz)]; }); if (inside) { T += dt; if (T > 1.2) { broken = true; } } else T = 0; }
+    else { parts.forEach((q) => { for (let s = 0; s < 2; s++) { const h = dt / 2, r = Math.hypot(q.x[0], q.x[1], q.x[2]), f = -30 / (r * r * r); q.v[0] += f * q.x[0] * h; q.v[1] += f * q.x[1] * h - q.x[1] * 0.5 * h; q.v[2] += f * q.x[2] * h; q.x[0] += q.v[0] * h; q.x[1] += q.v[1] * h; q.x[2] += q.v[2] * h; } }); }
+    parts.forEach((q, i) => { m4.makeTranslation(...q.x); rubble.setMatrixAt(i, m4); }); rubble.instanceMatrix.needsUpdate = true; ring.scale.setScalar(lim()); }
+  reset(); if (mode === 'poster') { P.orbit = 2.2; for (let k = 0; k < 600; k++) step(1 / 30); } else step(0.01); let cyc = 0;
+  return sim({ st, P, set(k) { if (k === 'orbit') { P.auto = 0; if (!broken) T = 0; } if (k === 'density') reset(); }, step(dt) { if (mode === 'poster') return; step(Math.min(dt, 0.04)); if (P.auto) { cyc += dt; if (!broken) P.orbit = Math.max(1.8, 4.2 - cyc * 0.12); if (broken && cyc > 40) { cyc = 0; reset(); P.orbit = 4.2; } } },
+    action(a) { if (a === 'safe') { P.auto = 0; reset(); P.orbit = 4; } if (a === 'close') { P.auto = 0; reset(); P.orbit = 2; } if (a === 'icy') { P.density = 0.6; reset(); } if (a === 'rocky') { P.density = 3; reset(); } if (a === 'cycle') { P.auto = 1; cyc = 0; reset(); } },
+    readouts: () => [['Moon distance', fmt(P.orbit, 2) + ' planet radii'], ['Roche limit (red ring)', fmt(lim() / R, 2) + ' planet radii'], ['Moon density', fmt(P.density, 2) + ' g/cm³ (planet 1.6)'], ['State', broken ? 'torn apart → ring' : P.orbit * R < lim() ? 'inside the limit — stretching' : 'intact'], ['Formula', 'd = 2.44 R (ρ_P / ρ_m)^(1/3)']] });
+}

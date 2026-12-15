@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze Runner — Watch a maze grow and two search algorithms race through it.</title>
+<meta name="description" content="A random depth-first search carves a perfect maze. Then A*, guided by distance to the gold goal, explores it — followed by plain breadth-first search on the same maze — lighting up every cell it checks.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maze Runner — Watch a maze grow and two search algorithms race through it.">
+<meta property="og:description" content="A random depth-first search carves a perfect maze. Then A*, guided by distance to the gold goal, explores it — followed by plain breadth-first search on the same maze — lighting up every cell it checks.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#ffd23a;--accent2:#3a4a7a;--line:rgba(170,190,215,.15);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Maze Runner</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Carve it, then solve it</span>
+<h1>Maze Runner</h1>
+<p class="tagline">Watch a maze grow and two search algorithms race through it.</p>
+<p class="desc">A random depth-first search carves a perfect maze. Then A*, guided by distance to the gold goal, explores it — followed by plain breadth-first search on the same maze — lighting up every cell it checks.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Search algorithms</span><span class="chip">Games &amp; Toys</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A blue maze with glowing explored tiles and a gold path" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A blue maze</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A blue maze with glowing explored tiles and a gold path"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Gold tiles: the final path.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Watch a maze grow and two search algorithms race through it.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Carving</h3><p>Recursive backtracker.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>A*</h3><p>Heuristic search.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>BFS</h3><p>Uninformed search.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Compare</h3><p>Cells explored.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Mazes and maps</span><p class="big reveal" style="margin-top:18px">A<em> </em>was invented for a robot named Shakey in 1968.*</p></div>
+<div class="text reveal"><p>Hart, Nilsson and Raphael designed A* to plan robot paths.</p><p>It is still at the heart of game AI and satnav route-finding.</p><p>A perfect maze has exactly one path between any two cells.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1968</strong><span>A*</span></div><div class="stat"><strong>1</strong><span>path between any two cells</span></div><div class="stat"><strong>15 × 15</strong><span>default maze</span></div><div class="stat"><strong>2</strong><span>solvers</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Carve</h3><p>Random depth-first.</p></div><div class="step reveal"><h3>Search</h3><p>A* or BFS.</p></div><div class="step reveal"><h3>Trace</h3><p>Back from the goal.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>A* explores far fewer cells than BFS on open mazes.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Maze Runner</a>
+<p style="margin-top:16px;max-width:40ch">A random depth-first search carves a perfect maze. Then A*, guided by distance to the gold goal, explores it — followed by plain breadth-first search on the same maze — lighting up every cell it checks.</p>
+<p class="note" style="margin-top:18px">Real maze generation and real A* / BFS searches.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1109/TSSC.1968.300136" rel="noopener">Hart, Nilsson &amp; Raphael (1968)</a></li><li><a href="https://en.wikipedia.org/wiki/Maze_generation_algorithm" rel="noopener">Wikipedia — Maze generation algorithm</a></li><li><a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html" rel="noopener">Red Blob Games — A*</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../domino-run/">← Domino Run</a><a class="chip" href="../orbit-golf/">Orbit Golf →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "maze-runner", "controls": [{"id": "size", "label": "Maze size", "min": 7, "max": 31, "step": 2, "value": 15}, {"id": "algo", "label": "Solver (0 A*, 1 BFS)", "min": 0, "max": 1, "step": 1, "value": 0}, {"id": "speed", "label": "Steps per second", "min": 5, "max": 500, "step": 5, "value": 30}], "tour": [{"text": "Solve with A*.", "action": "astar"}, {"text": "Then BFS.", "action": "bfs"}, {"text": "Big maze.", "action": "big"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

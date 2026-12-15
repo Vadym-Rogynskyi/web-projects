@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Assist — Swing behind a moving planet and leave faster than you came.</title>
+<meta name="description" content="A spacecraft passes a planet that is itself racing around the Sun. In the planet&#x27;s frame the craft just turns; in the Sun&#x27;s frame it gains speed when passing behind and loses it in front. The chart tracks its speed.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gravity Assist — Swing behind a moving planet and leave faster than you came.">
+<meta property="og:description" content="A spacecraft passes a planet that is itself racing around the Sun. In the planet&#x27;s frame the craft just turns; in the Sun&#x27;s frame it gains speed when passing behind and loses it in front. The chart tracks its speed.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%237ad0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#7ad0ff;--accent2:#d89a5a;--line:rgba(170,180,255,.16);--display:'Unbounded', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Gravity Assist</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Stealing speed from planets</span>
+<h1>Gravity Assist</h1>
+<p class="tagline">Swing behind a moving planet and leave faster than you came.</p>
+<p class="desc">A spacecraft passes a planet that is itself racing around the Sun. In the planet&#x27;s frame the craft just turns; in the Sun&#x27;s frame it gains speed when passing behind and loses it in front. The chart tracks its speed.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Orbital mechanics</span><span class="chip">Space</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A blue trajectory bending around an orange planet" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A blue trajectory bending around an orange planet</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A blue trajectory bending around an orange planet"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">The planet&#x27;s path is shown faint orange.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Swing behind a moving planet and leave faster than you came.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Slingshot</h3><p>Gain speed.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Brake</h3><p>Pass in front.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Distance</h3><p>Closer = stronger.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Speed chart</h3><p>Live.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">The Grand Tour</span><p class="big reveal" style="margin-top:18px">Voyager 2 <em>used gravity assists to visit all four giant planets.</em></p></div>
+<div class="text reveal"><p>Michael Minovitch worked out gravity assists in 1961.</p><p>A rare 1970s alignment let one craft visit Jupiter, Saturn, Uranus and Neptune.</p><p>Parker Solar Probe uses Venus flybys to slow down and fall toward the Sun.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1961</strong><span>Minovitch</span></div><div class="stat"><strong>1977</strong><span>Voyager launches</span></div><div class="stat"><strong>4</strong><span>giant planets visited</span></div><div class="stat"><strong>2×</strong><span>max speed gain</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Approach</h3><p>Near the planet.</p></div><div class="step reveal"><h3>Turn</h3><p>Gravity bends the path.</p></div><div class="step reveal"><h3>Exit</h3><p>With planet&#x27;s motion added.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>A closer pass turns the craft more and gains more speed.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Gravity Assist</a>
+<p style="margin-top:16px;max-width:40ch">A spacecraft passes a planet that is itself racing around the Sun. In the planet&#x27;s frame the craft just turns; in the Sun&#x27;s frame it gains speed when passing behind and loses it in front. The chart tracks its speed.</p>
+<p class="note" style="margin-top:18px">Real Newtonian gravity in 2D with a moving planet; scaled units.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/" rel="noopener">NASA — Basics of space flight: gravity assists</a></li><li><a href="https://en.wikipedia.org/wiki/Gravity_assist" rel="noopener">Wikipedia — Gravity assist</a></li><li><a href="https://en.wikipedia.org/wiki/Voyager_2" rel="noopener">Wikipedia — Voyager 2</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../roche-limit/">← Roche Limit</a><a class="chip" href="../star-life-cycle/">Life of a Star →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "gravity-assist", "controls": [{"id": "offset", "label": "Closest approach", "min": 1.8, "max": 5, "step": 0.05, "value": 2.2}, {"id": "behind", "label": "Pass behind (1) or ahead (0)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "mass", "label": "Planet mass", "min": 0.5, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Speed up.", "action": "behind"}, {"text": "Slow down.", "action": "ahead"}, {"text": "Close pass.", "action": "close"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

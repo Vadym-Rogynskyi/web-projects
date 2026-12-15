@@ -1,0 +1,29 @@
+// Snake inside a cube. The snake moves on a 12×12×12 grid, eating apples to grow. An autopilot plans with
+// breadth-first search to the apple and checks it can still reach its own tail afterwards; press arrow keys / W S to
+// take over (arrows turn in the horizontal plane, W/S go up/down), and press P to hand back to the autopilot.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+export async function create(canvas, { params, mode }) {
+  const P = { speed: 8, size: 12, auto: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x07080d, cam: { radius: 26, posterRadius: 21, phi: 1.0, theta: 0.6, auto: 0.03 }, hemi: [0xffffff, 0x223, 1.1], sun: [0xffffff, 1.5, 10, 20, 8] });
+  const { scene } = st; let N = 12; const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0x3a4a6a })); scene.add(box);
+  const segs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), new THREE.MeshStandardMaterial({ roughness: 0.35 }), 1728); segs.frustumCulled = false; scene.add(segs);
+  const apple = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 14), new THREE.MeshStandardMaterial({ color: 0xff3a4a, emissive: 0x551111 })); scene.add(apple);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff3a4a, transparent: true, opacity: 0.25 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+  let snake, dir, food, score, best = 0, dead = 0, acc = 0, user = false; const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  const key = (p) => (p[0] * N + p[1]) * N + p[2], inside = (p) => p.every((c) => c >= 0 && c < N);
+  function place() { const occ = new Set(snake.map(key)); let p; do { p = [0, 0, 0].map(() => Math.floor(Math.random() * N)); } while (occ.has(key(p))); food = p; }
+  function reset() { N = Math.round(P.size); box.scale.setScalar(N); const c = Math.floor(N / 2); snake = [[c, c, c], [c - 1, c, c], [c - 2, c, c]]; dir = [1, 0, 0]; score = 0; place(); }
+  function bfs(start, goal, body) { const occ = new Set(body.map(key)), prev = new Map([[key(start), null]]), q = [start]; while (q.length) { const p = q.shift(); if (key(p) === key(goal)) { const path = []; let k = key(p), cur = p; while (prev.get(k)) { path.unshift(cur); cur = prev.get(k); k = key(cur); } return path; } for (const d of DIRS) { const n = [p[0] + d[0], p[1] + d[1], p[2] + d[2]]; const kk = key(n); if (!inside(n) || occ.has(kk) || prev.has(kk)) continue; prev.set(kk, p); q.push(n); } } return null; }
+  function think() { const head = snake[0], body = snake.slice(0, -1); const path = bfs(head, food, body); if (path && path.length) { const sim2 = [...path.slice().reverse(), ...snake].slice(0, snake.length + 1); const tail = sim2[sim2.length - 1]; if (bfs(sim2[0], tail, sim2.slice(0, -1)) || snake.length < 6) { const n = path[0]; dir = [n[0] - head[0], n[1] - head[1], n[2] - head[2]]; return; } } // fallback: chase tail / any safe move with most space
+    let bestD = null, bestS = -1; for (const d of DIRS) { const n = [head[0] + d[0], head[1] + d[1], head[2] + d[2]]; if (!inside(n) || body.some((b) => key(b) === key(n))) continue; const s = flood(n, body); if (s > bestS) { bestS = s; bestD = d; } } if (bestD) dir = bestD; }
+  function flood(start, body) { const occ = new Set(body.map(key)), seen = new Set([key(start)]), q = [start]; while (q.length && seen.size < 400) { const p = q.pop(); for (const d of DIRS) { const n = [p[0] + d[0], p[1] + d[1], p[2] + d[2]]; const k = key(n); if (inside(n) && !occ.has(k) && !seen.has(k)) { seen.add(k); q.push(n); } } } return seen.size; }
+  function tick() { if (dead > 0) return; if (P.auto && !user) think(); const h = snake[0], n = [h[0] + dir[0], h[1] + dir[1], h[2] + dir[2]]; if (!inside(n) || snake.slice(0, -1).some((b) => key(b) === key(n))) { dead = 1.5; best = Math.max(best, score); return; } snake.unshift(n); if (key(n) === key(food)) { score++; place(); } else snake.pop(); }
+  const m4 = new THREE.Matrix4(), col = new THREE.Color(), off = () => -N / 2 + 0.5;
+  function draw() { const o = off(); snake.forEach((s, i) => { m4.makeTranslation(s[0] + o, s[1] + o, s[2] + o); segs.setMatrixAt(i, m4); segs.setColorAt(i, col.setHSL(0.33 - i / snake.length * 0.2, 0.85, i === 0 ? 0.65 : 0.45)); }); segs.count = snake.length; segs.instanceMatrix.needsUpdate = true; if (segs.instanceColor) segs.instanceColor.needsUpdate = true; apple.position.set(food[0] + o, food[1] + o, food[2] + o); shadow.position.set(food[0] + o, -N / 2 + 0.02, food[2] + o); }
+  const onKey = (e) => { const m = { ArrowLeft: [-1, 0, 0], ArrowRight: [1, 0, 0], ArrowUp: [0, 0, -1], ArrowDown: [0, 0, 1], KeyW: [0, 1, 0], KeyS: [0, -1, 0] }[e.code]; if (m) { user = true; if (m[0] !== -dir[0] || m[1] !== -dir[1] || m[2] !== -dir[2]) dir = m; e.preventDefault(); } if (e.code === 'KeyP') user = false; };
+  if (mode !== 'poster') window.addEventListener('keydown', onKey);
+  reset(); if (mode === 'poster') { for (let k = 0; k < 400; k++) { tick(); if (dead) break; } } draw();
+  return sim({ st, P, step(dt) { if (Math.round(P.size) !== N) reset(); if (mode === 'poster') return; if (dead > 0) { dead -= dt; if (dead <= 0) { dead = 0; reset(); user = false; } } acc += dt * P.speed; let c = 0; while (acc > 1 && c++ < 10) { acc--; tick(); } draw(); },
+    action(a) { if (a === 'restart') { reset(); dead = 0; } if (a === 'fast') P.speed = 30; if (a === 'slow') P.speed = 4; if (a === 'auto') { user = false; P.auto = 1; } if (a === 'small') P.size = 8; },
+    readouts: () => [['Length', String(snake.length)], ['Score', String(score) + ' (best ' + Math.max(best, score) + ')'], ['Pilot', user ? 'you (P to hand back)' : 'autopilot (BFS + tail check)'], ['Board', N + '³ = ' + N ** 3 + ' cells'], ['Controls', 'arrows, W/S up/down']] });
+}

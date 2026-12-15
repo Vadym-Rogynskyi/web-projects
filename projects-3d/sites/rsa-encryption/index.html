@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA Encryption — Send a secret across a clock of numbers.</title>
+<meta name="description" content="Alice encrypts each letter with Bob&#x27;s public key: the value hops around a modular clock by repeated squaring. Only Bob&#x27;s private key reverses it. Eve sees every ciphertext; press Crack to factor n — easy here, impossible at real sizes.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RSA Encryption — Send a secret across a clock of numbers.">
+<meta property="og:description" content="Alice encrypts each letter with Bob&#x27;s public key: the value hops around a modular clock by repeated squaring. Only Bob&#x27;s private key reverses it. Eve sees every ciphertext; press Crack to factor n — easy here, impossible at real sizes.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffa040'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffa040;--accent2:#40c8ff;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-split home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>RSA Encryption</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kicker">Locks made of primes</span>
+<h1>RSA Encryption</h1>
+<p class="tagline">Send a secret across a clock of numbers.</p>
+<p class="desc">Alice encrypts each letter with Bob&#x27;s public key: the value hops around a modular clock by repeated squaring. Only Bob&#x27;s private key reverses it. Eve sees every ciphertext; press Crack to factor n — easy here, impossible at real sizes.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Cryptography</span><span class="chip">Tech &amp; AI</span></div>
+</div>
+<figure class="hero-picture"><img src="cover.jpg" alt="A ring of dots with orange arcs between Alice and Bob pillars" width="1600" height="1000" fetchpriority="high"><figcaption><span class="chip">A ring of dots</span></figcaption></figure>
+</div></section>
+
+<section class="band-tight"><div class="wrap live reveal">
+<div class="live-canvas"><canvas data-sim="embed" aria-label="A ring of dots with orange arcs between Alice and Bob pillars"></canvas><span class="chip"><span class="dot"></span>Running now</span></div>
+<div class="live-panel surface"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><p class="muted" style="margin:0">Orange arcs: encryption; blue: decryption.</p>
+<div class="readouts" data-readouts></div><a class="btn btn-ghost" href="lab.html" style="align-self:flex-start">Take the controls →</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">What's inside</span><h2>What you can explore</h2></div><p>Send a secret across a clock of numbers.</p></div>
+<div class="features"><article class="feature surface reveal"><span class="num">01</span><h3>Real RSA</h3><p>Toy primes.</p></article><article class="feature surface reveal"><span class="num">02</span><h3>Square &amp; multiply</h3><p>Arcs.</p></article><article class="feature surface reveal"><span class="num">03</span><h3>Keys</h3><p>Public/private.</p></article><article class="feature surface reveal"><span class="num">04</span><h3>Crack</h3><p>Factor n.</p></article></div></div></section>
+
+<section class="band"><div class="wrap story">
+<div><span class="kicker">Three initials</span><p class="big reveal" style="margin-top:18px">Rivest, Shamir and Adleman <em>published RSA in 1977.</em></p></div>
+<div class="text reveal"><p>Clifford Cocks at GCHQ found it in 1973, kept secret until 1997.</p><p>Security rests on how hard factoring large numbers is.</p><p>Quantum computers running Shor&#x27;s algorithm could break it.</p></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="stats reveal"><div class="stat"><strong>1977</strong><span>RSA published</span></div><div class="stat"><strong>1973</strong><span>Cocks, secretly</span></div><div class="stat"><strong>2048</strong><span>bits typical</span></div><div class="stat"><strong>617</strong><span>decimal digits</span></div></div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">How it works</span><h2>How the model works</h2></div><p>A few rules, run many times a second.</p></div>
+<div class="steps"><div class="step reveal"><h3>Pick primes</h3><p>p and q.</p></div><div class="step reveal"><h3>Publish</h3><p>e and n.</p></div><div class="step reveal"><h3>Encrypt</h3><p>c = mᵉ mod n.</p></div></div></div></section>
+
+<section class="band-tight"><div class="wrap"><div class="cta surface reveal">
+<div><h2>Open the lab</h2><p>Crack shows why real keys use 300-digit primes.</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Enter the lab →</a><a class="btn btn-ghost" href="guide.html">Guide</a></div>
+</div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>RSA Encryption</a>
+<p style="margin-top:16px;max-width:40ch">Alice encrypts each letter with Bob&#x27;s public key: the value hops around a modular clock by repeated squaring. Only Bob&#x27;s private key reverses it. Eve sees every ciphertext; press Crack to factor n — easy here, impossible at real sizes.</p>
+<p class="note" style="margin-top:18px">Exact RSA arithmetic with toy-sized primes.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1145/359340.359342" rel="noopener">Rivest, Shamir &amp; Adleman (1978)</a></li><li><a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)" rel="noopener">Wikipedia — RSA (cryptosystem)</a></li><li><a href="https://en.wikipedia.org/wiki/Modular_exponentiation" rel="noopener">Wikipedia — Modular exponentiation</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../autoencoder/">← Autoencoder</a><a class="chip" href="../a-star-pathfinding/">A* Pathfinding →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "rsa-encryption", "controls": [{"id": "keys", "label": "Key set", "min": 0, "max": 4, "step": 1, "value": 2}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Encrypt.", "action": "message"}, {"text": "Crack.", "action": "crack"}, {"text": "New keys.", "action": "newkeys"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

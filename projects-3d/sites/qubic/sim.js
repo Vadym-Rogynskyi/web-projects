@@ -1,0 +1,26 @@
+// Qubic: 3D tic-tac-toe on a 4×4×4 cube, where 76 different lines win. Two AIs play each other with a threat-aware
+// heuristic (win now, block, build forks); click a cell's sphere to play blue yourself against the red AI.
+import { stage, sim, THREE, fmt } from '../kit/stage.js';
+export async function create(canvas, { params, mode }) {
+  const P = { speed: 1.5, depth: 1, ...params };
+  const st = stage(canvas, mode, { clear: 0x08090f, cam: { radius: 14, posterRadius: 11, phi: 1.0, theta: 0.7, auto: 0.04 }, hemi: [0xffffff, 0x223, 1.2], sun: [0xffffff, 1.3, 6, 12, 8] });
+  const { scene } = st; const N = 4, S = 1.6; const LINES = [];
+  const idx = (x, y, z) => x * 16 + y * 4 + z; const dirs = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) if (dx || dy || dz) dirs.push([dx, dy, dz]);
+  const seen = new Set(); for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 4; z++) for (const [dx, dy, dz] of dirs) { const L = []; for (let k = 0; k < 4; k++) { const X = x + dx * k, Y = y + dy * k, Z = z + dz * k; if (X < 0 || X > 3 || Y < 0 || Y > 3 || Z < 0 || Z > 3) break; L.push(idx(X, Y, Z)); } if (L.length === 4) { const key = L.slice().sort((a, b) => a - b).join(); if (!seen.has(key)) { seen.add(key); LINES.push(L); } } }
+  const plates = []; for (let y = 0; y < 4; y++) { const p = new THREE.Mesh(new THREE.BoxGeometry(4 * S, 0.04, 4 * S), new THREE.MeshStandardMaterial({ color: 0x5a7aff, transparent: true, opacity: 0.08, depthWrite: false })); p.position.y = (y - 1.5) * S * 1.3; scene.add(p); plates.push(p); }
+  const pos = (i) => new THREE.Vector3((Math.floor(i / 16) - 1.5) * S, ((Math.floor(i / 4) % 4) - 1.5) * S * 1.3, ((i % 4) - 1.5) * S);
+  const cells = []; for (let i = 0; i < 64; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshStandardMaterial({ color: 0x3a4058, roughness: 0.4 })); m.position.copy(pos(i)); m.userData.i = i; scene.add(m); cells.push(m); }
+  const winLine = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1, 12), new THREE.MeshBasicMaterial({ color: 0xffd23a })); winLine.visible = false; scene.add(winLine);
+  let B, turn, over, wins = [0, 0, 0], acc = 0, human = false, hold = 0;
+  function reset() { B = new Array(64).fill(0); turn = 1; over = 0; winLine.visible = false; draw(); }
+  function winner(b) { for (const L of LINES) { const s = b[L[0]]; if (s && L.every((i) => b[i] === s)) return { s, L }; } return null; }
+  function score(b, me) { let s = 0; for (const L of LINES) { let a = 0, o = 0; for (const i of L) { if (b[i] === me) a++; else if (b[i]) o++; } if (!o) s += [0, 1, 6, 40, 10000][a]; if (!a) s -= [0, 1, 7, 50, 10000][o]; } return s; }
+  function choose(me) { const free = B.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0); for (const i of free) { B[i] = me; const w = winner(B); B[i] = 0; if (w) return i; } for (const i of free) { B[i] = -me; const w = winner(B); B[i] = 0; if (w) return i; } let best = -1e9, bi = free[0]; for (const i of free) { B[i] = me; let s = score(B, me); if (P.depth > 1) { let worst = 1e9; for (const j of free) { if (j === i) continue; B[j] = -me; worst = Math.min(worst, score(B, me)); B[j] = 0; } s = worst; } s += Math.random() * 2; B[i] = 0; if (s > best) { best = s; bi = i; } } return bi; }
+  function play(i) { B[i] = turn; const w = winner(B); if (w) { over = w.s; wins[w.s > 0 ? 0 : 1]++; const a = pos(w.L[0]), b = pos(w.L[3]); winLine.position.copy(a).add(b).multiplyScalar(0.5); winLine.scale.set(1, a.distanceTo(b) + 0.6, 1); winLine.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); winLine.visible = true; } else if (B.every((v) => v)) { over = 2; wins[2]++; } turn = -turn; draw(); }
+  function draw() { cells.forEach((m, i) => { const v = B[i]; m.material.color.setHex(v > 0 ? 0x3a9aff : v < 0 ? 0xff4a5a : 0x3a4058); m.scale.setScalar(v ? 2.2 : 1); m.material.emissive.setHex(v ? (v > 0 ? 0x0a2a55 : 0x551018) : 0); }); }
+  const ray = new THREE.Raycaster(); canvas.addEventListener('click', (e) => { if (over || mode === 'poster') return; const r = canvas.getBoundingClientRect(); ray.setFromCamera({ x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 }, st.cam); const h = ray.intersectObjects(cells)[0]; if (h && !B[h.object.userData.i] && turn === 1) { human = true; play(h.object.userData.i); acc = 0; } });
+  reset(); if (mode === 'poster') { for (let k = 0; k < 20 && !over; k++) play(choose(turn)); }
+  return sim({ st, P, step(dt) { if (mode === 'poster') return; if (over) { hold += dt; if (hold > 3) { hold = 0; reset(); } return; } acc += dt * P.speed; if (acc > 1) { acc = 0; if (!human || turn === -1) play(choose(turn)); } },
+    action(a) { if (a === 'restart') { reset(); human = false; } if (a === 'me') { reset(); human = true; } if (a === 'smart') P.depth = 2; if (a === 'quick') P.depth = 1; if (a === 'fast') P.speed = 6; },
+    readouts: () => [['Turn', over ? (over === 2 ? 'draw' : (over > 0 ? 'blue' : 'red') + ' wins!') : turn > 0 ? 'blue' : 'red'], ['Blue · red · draws', wins.join(' · ')], ['Winning lines', String(LINES.length)], ['Mode', human ? 'you (blue) vs AI' : 'AI vs AI'], ['AI look-ahead', P.depth > 1 ? '2 plies' : '1 ply'], ['Fact', 'first player can force a win (Patashnik, 1980)']] });
+}

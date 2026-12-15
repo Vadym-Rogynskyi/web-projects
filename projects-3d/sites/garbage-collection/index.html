@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garbage Collection — Watch mark-and-sweep free unreachable memory.</title>
+<meta name="description" content="A program keeps creating objects and rewiring pointers. When the heap fills, the collector marks everything reachable from the gold roots green, then sweeps the red garbage away.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garbage Collection — Watch mark-and-sweep free unreachable memory.">
+<meta property="og:description" content="A program keeps creating objects and rewiring pointers. When the heap fills, the collector marks everything reachable from the gold roots green, then sweeps the red garbage away.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#4aff8a;--line:rgba(170,180,255,.16);--display:'Archivo Black', system-ui, sans-serif;--body:'Archivo', system-ui, sans-serif;--display-weight:400;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="layout-bento home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Garbage Collection</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html" aria-current=page>Home</a><a href="lab.html">Lab</a><a href="guide.html">Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="bento-wrap"><div class="wrap bento">
+<div class="tile t-title"><span class="kicker">How programs clean up</span>
+<h1>Garbage Collection</h1>
+<p class="tagline">Watch mark-and-sweep free unreachable memory.</p>
+<p class="desc">A program keeps creating objects and rewiring pointers. When the heap fills, the collector marks everything reachable from the gold roots green, then sweeps the red garbage away.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open the lab →</a><a class="btn btn-ghost" href="guide.html">Read the guide</a></div>
+<div class="hero-meta"><span class="chip"><span class="dot"></span>Memory management</span><span class="chip">Tech &amp; AI</span></div></div>
+<figure class="tile t-cover"><img src="cover.jpg" alt="A glowing graph of blue nodes with gold roots" fetchpriority="high"><figcaption class="chip">A glowing graph of blue nodes</figcaption></figure>
+<div class="tile t-live"><canvas data-sim="embed" aria-label="A glowing graph of blue nodes with gold roots — live"></canvas><span class="chip"><span class="dot"></span>Live</span></div>
+<div class="tile t-read"><span class="kicker">Live</span><h3>It&#x27;s running right now</h3><div class="readouts" data-readouts></div></div>
+<div class="tile t-stat reveal"><strong>1960</strong><span>invented</span></div><div class="tile t-stat reveal"><strong>2</strong><span>phases</span></div><div class="tile t-stat reveal"><strong>4</strong><span>roots</span></div><div class="tile t-stat reveal"><strong>260</strong><span>max objects</span></div>
+<div class="tile t-story reveal"><span class="kicker">Lisp, 1960</span><p class="big">John McCarthy <em>invented garbage collection for Lisp in 1960.</em></p><p>Before that, programmers freed memory by hand.</p><p>Java, Python, JavaScript and Go all collect garbage.</p><p>Modern collectors run concurrently and in generations.</p></div>
+<div class="tile t-steps reveal"><span class="kicker">How it works</span><h3>How the model works</h3><ol><li><b>Allocate</b><span>New objects.</span></li><li><b>Mark</b><span>Reachable.</span></li><li><b>Sweep</b><span>The rest.</span></li></ol></div>
+<article class="tile t-feat reveal"><span class="num">01</span><h3>Live heap</h3><p>Object graph.</p></article><article class="tile t-feat reveal"><span class="num">02</span><h3>Mark</h3><p>Trace from roots.</p></article><article class="tile t-feat reveal"><span class="num">03</span><h3>Sweep</h3><p>Free garbage.</p></article><article class="tile t-feat reveal"><span class="num">04</span><h3>Heap size</h3><p>Dial it.</p></article>
+<a class="tile t-go reveal" href="lab.html"><span class="kicker">The lab</span><h3>Open the lab</h3><p>A small heap means frequent collections.</p><b>Enter the lab →</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Garbage Collection</a>
+<p style="margin-top:16px;max-width:40ch">A program keeps creating objects and rewiring pointers. When the heap fills, the collector marks everything reachable from the gold roots green, then sweeps the red garbage away.</p>
+<p class="note" style="margin-top:18px">Mark-and-sweep on a live object graph; layout by force simulation.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1145/367177.367199" rel="noopener">McCarthy (1960), Recursive functions of symbolic expressions</a></li><li><a href="https://en.wikipedia.org/wiki/Tracing_garbage_collection" rel="noopener">Wikipedia — Tracing garbage collection</a></li><li><a href="https://v8.dev/blog/trash-talk" rel="noopener">V8 blog — Trash talk: the Orinoco garbage collector</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../brachistochrone/">← Brachistochrone</a><a class="chip" href="../quantum-teleportation/">Quantum Teleportation →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "garbage-collection", "controls": [{"id": "alloc", "label": "Allocation rate", "min": 0.2, "max": 2, "step": 0.05, "value": 1}, {"id": "heap", "label": "Heap size", "min": 60, "max": 250, "step": 5, "value": 160}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Collect now.", "action": "collect"}, {"text": "Small heap.", "action": "small"}, {"text": "Busy.", "action": "busy"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

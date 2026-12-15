@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Chrome — Guide</title>
+<meta name="description" content="Blobs of liquid metal that melt into each other.">
+<meta name="theme-color" content="#0f1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liquid Chrome — Guide">
+<meta property="og:description" content="Blobs of liquid metal that melt into each other.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23c8d8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0f1216;--surface:#181d24;--ink:#e9eef4;--muted:#97a3b2;--accent:#c8d8ff;--accent2:#ff9a5a;--line:rgba(170,190,215,.15);--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Figtree', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#001a30}.glass{background:color-mix(in srgb,#0f1216 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Liquid Chrome</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>Liquid Chrome</h1><p>Blobs of liquid metal that melt into each other.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="Shiny chrome blobs merging" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Smooth min</a><a href="#s1">Reflection</a><a href="#s2">Fresnel</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Smooth min</h2><p>smin(a,b,k) blends two distances over width k.</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Reflection</h2><p>Mirror the ray about the normal.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Fresnel</h2><p>More reflection at grazing angles.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>SDF</dt><dd>Signed distance field.</dd></div><div class="surface"><dt>Metaball</dt><dd>Blobby implicit surface.</dd></div><div class="surface"><dt>Fresnel</dt><dd>Angle-dependent reflection.</dd></div><div class="surface"><dt>Sphere tracing</dt><dd>Ray marching by distance.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is it real mercury physics?</summary><p>No, it&#x27;s a visual effect.</p></details><details><summary>Why no polygons?</summary><p>Shape lives entirely in maths.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://iquilezles.org/articles/smin/" rel="noopener">Inigo Quilez — Smooth minimum</a></li><li><a href="https://en.wikipedia.org/wiki/Metaballs" rel="noopener">Wikipedia — Metaballs</a></li><li><a href="https://doi.org/10.1145/357306.357310" rel="noopener">Blinn (1982)</a></li></ul><p class="note">Ray-marched metaballs with reflections, computed per pixel.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>Liquid Chrome</a>
+<p style="margin-top:16px;max-width:40ch">Seven ray-marched blobs drift and merge through a smooth minimum, reflecting a studio sky like quicksilver. Slide from mirror chrome to soft candy.</p>
+<p class="note" style="margin-top:18px">Ray-marched metaballs with reflections, computed per pixel.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://iquilezles.org/articles/smin/" rel="noopener">Inigo Quilez — Smooth minimum</a></li><li><a href="https://en.wikipedia.org/wiki/Metaballs" rel="noopener">Wikipedia — Metaballs</a></li><li><a href="https://doi.org/10.1145/357306.357310" rel="noopener">Blinn (1982)</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../mandelbulb/">← Mandelbulb</a><a class="chip" href="../nebula-flight/">Nebula Flight →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "liquid-chrome", "controls": [{"id": "blend", "label": "Merge radius", "min": 0.02, "max": 1.5, "step": 0.01, "value": 0.6}, {"id": "speed", "label": "Speed", "min": 0, "max": 3, "step": 0.05, "value": 1}, {"id": "gloss", "label": "Chrome (1) to candy (0)", "min": 0, "max": 1, "step": 0.01, "value": 1}, {"id": "blobs", "label": "Blobs", "min": 2, "max": 9, "step": 1, "value": 7}], "tour": [{"text": "Chrome.", "action": "chrome"}, {"text": "Merge.", "action": "merge"}, {"text": "Candy.", "action": "candy"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

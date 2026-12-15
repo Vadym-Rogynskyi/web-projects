@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA Encryption — Guide</title>
+<meta name="description" content="Send a secret across a clock of numbers.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RSA Encryption — Guide">
+<meta property="og:description" content="Send a secret across a clock of numbers.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffa040'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffa040;--accent2:#40c8ff;--line:rgba(170,180,255,.16);--display:'Syne', system-ui, sans-serif;--body:'Work Sans', system-ui, sans-serif;--display-weight:800;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>RSA Encryption</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>RSA Encryption</h1><p>Send a secret across a clock of numbers.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A ring of dots with orange arcs between Alice and Bob pillars" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Keys</a><a href="#s1">Encrypt</a><a href="#s2">Decrypt</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Keys</h2><p>n = pq, e·d ≡ 1 mod φ(n).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Encrypt</h2><p>c = mᵉ mod n.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Decrypt</h2><p>m = cᵈ mod n.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Modulus</dt><dd>n = p × q.</dd></div><div class="surface"><dt>Public key</dt><dd>(e, n).</dd></div><div class="surface"><dt>Private key</dt><dd>d.</dd></div><div class="surface"><dt>Euler&#x27;s totient</dt><dd>φ(n) = (p−1)(q−1).</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is this real RSA?</summary><p>Yes, with tiny numbers.</p></details><details><summary>Why letter by letter?</summary><p>Simplicity; real systems pad blocks.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1145/359340.359342" rel="noopener">Rivest, Shamir &amp; Adleman (1978)</a></li><li><a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)" rel="noopener">Wikipedia — RSA (cryptosystem)</a></li><li><a href="https://en.wikipedia.org/wiki/Modular_exponentiation" rel="noopener">Wikipedia — Modular exponentiation</a></li></ul><p class="note">Exact RSA arithmetic with toy-sized primes.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>RSA Encryption</a>
+<p style="margin-top:16px;max-width:40ch">Alice encrypts each letter with Bob&#x27;s public key: the value hops around a modular clock by repeated squaring. Only Bob&#x27;s private key reverses it. Eve sees every ciphertext; press Crack to factor n — easy here, impossible at real sizes.</p>
+<p class="note" style="margin-top:18px">Exact RSA arithmetic with toy-sized primes.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1145/359340.359342" rel="noopener">Rivest, Shamir &amp; Adleman (1978)</a></li><li><a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)" rel="noopener">Wikipedia — RSA (cryptosystem)</a></li><li><a href="https://en.wikipedia.org/wiki/Modular_exponentiation" rel="noopener">Wikipedia — Modular exponentiation</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../autoencoder/">← Autoencoder</a><a class="chip" href="../a-star-pathfinding/">A* Pathfinding →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "rsa-encryption", "controls": [{"id": "keys", "label": "Key set", "min": 0, "max": 4, "step": 1, "value": 2}, {"id": "speed", "label": "Speed", "min": 0.3, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Encrypt.", "action": "message"}, {"text": "Crack.", "action": "crack"}, {"text": "New keys.", "action": "newkeys"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>

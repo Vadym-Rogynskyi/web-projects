@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Logistic Map — Guide</title>
+<meta name="description" content="Watch order split into chaos as one number grows.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Logistic Map — Guide">
+<meta property="og:description" content="Watch order split into chaos as one number grows.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#05060f;--surface:#0d1022;--ink:#eef0ff;--muted:#9aa0c4;--accent:#ffd23a;--accent2:#7ad0ff;--line:rgba(170,180,255,.16);--display:'Space Grotesk', system-ui, sans-serif;--body:'IBM Plex Sans', system-ui, sans-serif;--display-weight:700;--display-tracking:-.03em;--radius:16px;--on-accent:#1a1000}.glass{background:color-mix(in srgb,#05060f 78%,transparent)}</style>
+<script type="importmap">{"imports":{"three":"../kit/three.module.min.js"}}</script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>The Logistic Map</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="index.html">Home</a><a href="lab.html">Lab</a><a href="guide.html" aria-current=page>Guide</a><a href="guide.html#sources">Sources</a><a class="home-all" href="../../">All projects ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="guide-hero"><div class="wrap"><span class="kicker">The guide · 3 chapters</span><h1>The Logistic Map</h1><p>Watch order split into chaos as one number grows.</p>
+<div class="guide-strip"><img src="cover.jpg" alt="A glowing bifurcation diagram beside a gold cobweb plot" loading="lazy"></div></div></section>
+<div class="wrap guide"><nav class="toc" aria-label="Contents"><a href="#s0">Map</a><a href="#s1">Fixed point</a><a href="#s2">Lyapunov</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
+<article class="article"><section id="s0"><span class="kicker">Chapter 1</span><h2 style="margin-top:12px">Map</h2><p>x&#x27; = r x (1 − x).</p></section><section id="s1"><span class="kicker">Chapter 2</span><h2 style="margin-top:12px">Fixed point</h2><p>x* = 1 − 1/r, stable for r &lt; 3.</p></section><section id="s2"><span class="kicker">Chapter 3</span><h2 style="margin-top:12px">Lyapunov</h2><p>λ &gt; 0 means chaos.</p></section>
+<section id="glossary"><span class="kicker">Words to know</span><h2 style="margin-top:12px">Glossary</h2><dl class="glossary"><div class="surface"><dt>Bifurcation</dt><dd>Sudden change in behaviour.</dd></div><div class="surface"><dt>Attractor</dt><dd>Where orbits settle.</dd></div><div class="surface"><dt>Period doubling</dt><dd>Cycle length doubles.</dd></div><div class="surface"><dt>Lyapunov exponent</dt><dd>Rate of divergence.</dd></div></dl></section>
+<section id="faq" class="faq"><span class="kicker">Questions</span><h2 style="margin-top:12px">FAQ</h2><details><summary>Is it random?</summary><p>No, fully deterministic.</p></details><details><summary>Why population?</summary><p>x is a fraction of maximum population.</p></details></section>
+<section id="sources" class="sources"><span class="kicker">Read further</span><h2 style="margin-top:12px">Sources</h2><ul><li><a href="https://doi.org/10.1038/261459a0" rel="noopener">May (1976), Simple mathematical models</a></li><li><a href="https://en.wikipedia.org/wiki/Logistic_map" rel="noopener">Wikipedia — Logistic map</a></li><li><a href="https://en.wikipedia.org/wiki/Feigenbaum_constants" rel="noopener">Wikipedia — Feigenbaum constants</a></li></ul><p class="note">Exact iteration of x → r x (1 − x); Lyapunov exponent computed live.</p></section>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-mark"></span>The Logistic Map</a>
+<p style="margin-top:16px;max-width:40ch">A cobweb plot bounces a population year to year, while a 3D bifurcation diagram builds beside it: one stable value splits into 2, 4, 8, then chaos, with windows of order like period 3 hidden inside.</p>
+<p class="note" style="margin-top:18px">Exact iteration of x → r x (1 − x); Lyapunov exponent computed live.</p></div>
+<div><h4>This site</h4><ul><li><a href="index.html">Home</a></li><li><a href="lab.html">Lab</a></li><li><a href="guide.html">Guide</a></li><li><a href="guide.html#faq">FAQ</a></li></ul></div>
+<div><h4>Sources</h4><ul><li><a href="https://doi.org/10.1038/261459a0" rel="noopener">May (1976), Simple mathematical models</a></li><li><a href="https://en.wikipedia.org/wiki/Logistic_map" rel="noopener">Wikipedia — Logistic map</a></li><li><a href="https://en.wikipedia.org/wiki/Feigenbaum_constants" rel="noopener">Wikipedia — Feigenbaum constants</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>Part of <a href="../../">Projects</a> — a collection by Vadym Rogynskyi.</span>
+<span class="pn"><a class="chip" href="../dns-lookup/">← DNS Lookup</a><a class="chip" href="../langtons-ant/">Langton&#x27;s Ant →</a></span></div>
+</div></footer>
+<script type="application/json" id="site-config">{"slug": "logistic-map", "controls": [{"id": "r", "label": "Growth rate r", "min": 2.6, "max": 4, "step": 0.001, "value": 3.2}, {"id": "sweep", "label": "Auto-sweep (0/1)", "min": 0, "max": 1, "step": 1, "value": 1}, {"id": "x0", "label": "Starting value", "min": 0.01, "max": 0.99, "step": 0.01, "value": 0.2}, {"id": "speed", "label": "Speed", "min": 0.2, "max": 3, "step": 0.05, "value": 1}], "tour": [{"text": "Period 2.", "action": "two"}, {"text": "Chaos.", "action": "chaos"}, {"text": "Period 3.", "action": "three"}]}</script>
+<script type="module" src="../kit/kit.js"></script>
+</body></html>
