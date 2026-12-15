@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Hill · After Hours</title>
+    <meta
+      name="description"
+      content="Turn text into Morse code. Watch the beacon, listen to the pulses or decode a message."
+    />
+    <meta property="og:title" content="Signal Hill · After Hours" />
+    <meta
+      property="og:description"
+      content="Turn text into Morse code. Watch the beacon, listen to the pulses or decode a message."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/signal-hill/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r12" data-place="12" style="--tone: #ff9661; --alt: #94d6ff">
+    <header>
+      <a class="brand" href="../#signal-hill">After Hours</a>
+      <nav>
+        <a href="../#signal-hill">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../sky-ballet/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">13 / 15 &nbsp; · &nbsp; Sound</div>
+          <h1>Signal Hill</h1>
+        </div>
+        <p>Turn text into Morse code. Watch the beacon, listen to the pulses or decode a message.</p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../sky-ballet/">Next &nbsp; · &nbsp; Sky Ballet →</a>
+    </footer>
+    <script type="module" src="../audio.js"></script>
+  </body>
+</html>

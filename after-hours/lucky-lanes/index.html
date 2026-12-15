@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucky Lanes · After Hours</title>
+    <meta
+      name="description"
+      content="Line up a shot, add spin and send the ball down the lane. See how many pins fall in five frames."
+    />
+    <meta property="og:title" content="Lucky Lanes · After Hours" />
+    <meta
+      property="og:description"
+      content="Line up a shot, add spin and send the ball down the lane. See how many pins fall in five frames."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/lucky-lanes/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r14" data-place="14" style="--tone: #ffd65e; --alt: #f081c7">
+    <header>
+      <a class="brand" href="../#lucky-lanes">After Hours</a>
+      <nav>
+        <a href="../#lucky-lanes">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../neon-works/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">15 / 15 &nbsp; · &nbsp; Games</div>
+          <h1>Lucky Lanes</h1>
+        </div>
+        <p>
+          Line up a shot, add spin and send the ball down the lane. See how many pins fall in five frames.
+        </p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../neon-works/">Next &nbsp; · &nbsp; Neon Works →</a>
+    </footer>
+    <script type="module" src="../games.js"></script>
+  </body>
+</html>

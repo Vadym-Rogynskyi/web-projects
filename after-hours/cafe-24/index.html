@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Café 24 · After Hours</title>
+    <meta
+      name="description"
+      content="Run the numbers for a late-night coffee shop. Set prices and costs to see when a shift turns a profit."
+    />
+    <meta property="og:title" content="Café 24 · After Hours" />
+    <meta
+      property="og:description"
+      content="Run the numbers for a late-night coffee shop. Set prices and costs to see when a shift turns a profit."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/cafe-24/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r9" data-place="9" style="--tone: #ffc169; --alt: #ff6e56">
+    <header>
+      <a class="brand" href="../#cafe-24">After Hours</a>
+      <nav>
+        <a href="../#cafe-24">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../pixel-park/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">10 / 15 &nbsp; · &nbsp; City</div>
+          <h1>Café 24</h1>
+        </div>
+        <p>
+          Run the numbers for a late-night coffee shop. Set prices and costs to see when a shift turns a
+          profit.
+        </p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../pixel-park/">Next &nbsp; · &nbsp; Pixel Park →</a>
+    </footer>
+    <script type="module" src="../citylife.js"></script>
+  </body>
+</html>

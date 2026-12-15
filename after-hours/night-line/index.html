@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Night Line · After Hours</title>
+    <meta
+      name="description"
+      content="Choose two stations and find the fastest trip across a fictional transit network, including transfers."
+    />
+    <meta property="og:title" content="Night Line · After Hours" />
+    <meta
+      property="og:description"
+      content="Choose two stations and find the fastest trip across a fictional transit network, including transfers."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/night-line/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r4" data-place="4" style="--tone: #58e9ba; --alt: #58bcff">
+    <header>
+      <a class="brand" href="../#night-line">After Hours</a>
+      <nav>
+        <a href="../#night-line">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../ghost-run/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">05 / 15 &nbsp; · &nbsp; City</div>
+          <h1>Night Line</h1>
+        </div>
+        <p>
+          Choose two stations and find the fastest trip across a fictional transit network, including
+          transfers.
+        </p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../ghost-run/">Next &nbsp; · &nbsp; Ghost Run →</a>
+    </footer>
+    <script type="module" src="../citylife.js"></script>
+  </body>
+</html>

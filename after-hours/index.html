@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>After Hours — 15 interactive places by Vadym Rogynskyi</title>
+    <meta
+      name="description"
+      content="Explore fifteen little websites in a city after dark. Design a neon sign, play a rooftop game or make a drum loop."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/cover.jpg"
+    />
+    <meta property="og:title" content="After Hours — 15 interactive places" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <div class="sky"></div>
+    <div class="layout">
+      <header id="top"></header>
+      <main>
+        <section class="copy">
+          <div class="eyeline">
+            <span id="counter"></span><span class="track"><i id="progress"></i></span
+            ><span id="category"></span>
+          </div>
+          <h1 id="place">After Hours</h1>
+          <p id="tag">Explore a city of fifteen interactive places.</p>
+          <div class="row">
+            <a class="action" id="enter" href="neon-works/">Enter</a
+            ><button class="circle" id="bookmark" aria-label="Save place"></button>
+          </div>
+        </section>
+        <div class="stage"><canvas id="art" tabindex="0"></canvas><span id="hint"></span></div>
+      </main>
+      <section class="rail" aria-label="Choose a place">
+        <div class="railhead">
+          <div class="row">
+            <button id="back" aria-label="Previous place" class="circle"></button
+            ><button id="next" aria-label="Next place" class="circle"></button><span>Explore the city</span>
+          </div>
+          <button id="play"></button>
+        </div>
+        <div id="strip"></div>
+      </section>
+      <footer>By Vadym Rogynskyi</footer>
+    </div>
+    <dialog id="directory">
+      <section>
+        <div class="row">
+          <h2>All places</h2>
+          <button class="circle" id="close" aria-label="Close"></button>
+        </div>
+        <input id="search" type="search" placeholder="Search places…" aria-label="Search places" />
+        <div id="filters"></div>
+        <div id="all"></div>
+      </section>
+    </dialog>
+    <script type="module" src="gallery.js"></script>
+  </body>
+</html>

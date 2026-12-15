@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel Park · After Hours</title>
+    <meta
+      name="description"
+      content="Draw a tiny character on a pixel grid. Try mirror mode, undo a stroke and export your sprite."
+    />
+    <meta property="og:title" content="Pixel Park · After Hours" />
+    <meta
+      property="og:description"
+      content="Draw a tiny character on a pixel grid. Try mirror mode, undo a stroke and export your sprite."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/pixel-park/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r10" data-place="10" style="--tone: #a7ef66; --alt: #54e3fb">
+    <header>
+      <a class="brand" href="../#pixel-park">After Hours</a>
+      <nav>
+        <a href="../#pixel-park">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../twin-cinema/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">11 / 15 &nbsp; · &nbsp; Design</div>
+          <h1>Pixel Park</h1>
+        </div>
+        <p>Draw a tiny character on a pixel grid. Try mirror mode, undo a stroke and export your sprite.</p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../twin-cinema/">Next &nbsp; · &nbsp; Twin Cinema →</a>
+    </footer>
+    <script type="module" src="../studios.js"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rain Radio · After Hours</title>
+    <meta
+      name="description"
+      content="Blend rain, low wind and soft chimes into a soundscape with its own sleep timer."
+    />
+    <meta property="og:title" content="Rain Radio · After Hours" />
+    <meta
+      property="og:description"
+      content="Blend rain, low wind and soft chimes into a soundscape with its own sleep timer."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/rain-radio/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r8" data-place="8" style="--tone: #70baff; --alt: #b8b0ff">
+    <header>
+      <a class="brand" href="../#rain-radio">After Hours</a>
+      <nav>
+        <a href="../#rain-radio">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../cafe-24/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">09 / 15 &nbsp; · &nbsp; Sound</div>
+          <h1>Rain Radio</h1>
+        </div>
+        <p>Blend rain, low wind and soft chimes into a soundscape with its own sleep timer.</p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../cafe-24/">Next &nbsp; · &nbsp; Café 24 →</a>
+    </footer>
+    <script type="module" src="../audio.js"></script>
+  </body>
+</html>

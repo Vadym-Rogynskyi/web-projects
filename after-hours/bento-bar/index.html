@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bento Bar · After Hours</title>
+    <meta
+      name="description"
+      content="Keep the dinner rush moving. Assemble each order in sequence before the kitchen closes."
+    />
+    <meta property="og:title" content="Bento Bar · After Hours" />
+    <meta
+      property="og:description"
+      content="Keep the dinner rush moving. Assemble each order in sequence before the kitchen closes."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/after-hours/bento-bar/preview.jpg"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../room.css" />
+  </head>
+  <body class="room r3" data-place="3" style="--tone: #ff694e; --alt: #ffde74">
+    <header>
+      <a class="brand" href="../#bento-bar">After Hours</a>
+      <nav>
+        <a href="../#bento-bar">All places</a><button id="share" class="pill">Share</button
+        ><a class="circle" href="../night-line/" id="next" aria-label="Next place"></a>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <div class="kicker">04 / 15 &nbsp; · &nbsp; Games</div>
+          <h1>Bento Bar</h1>
+        </div>
+        <p>Keep the dinner rush moving. Assemble each order in sequence before the kitchen closes.</p>
+      </section>
+      <section id="app"></section>
+      <p id="message" role="status"></p>
+    </main>
+    <footer>
+      <span>After Hours &nbsp; / &nbsp; Vadym Rogynskyi</span
+      ><a href="../night-line/">Next &nbsp; · &nbsp; Night Line →</a>
+    </footer>
+    <script type="module" src="../games.js"></script>
+  </body>
+</html>
