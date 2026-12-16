@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121714" />
+    <title>Mallet Rail · Pin &amp; Pulse</title>
+    <meta
+      name="description"
+      content="Suspended beaters dip onto a staircase of wooden bars."
+    />
+    <meta property="og:title" content="Mallet Rail · Pin &amp; Pulse" />
+    <meta
+      property="og:description"
+      content="Suspended beaters dip onto a staircase of wooden bars."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/pin-studio/mallet-rail/cover.jpg"
+    />
+    <link
+      rel="canonical"
+      href="https://vadym-rogynskyi.github.io/web-projects/pin-studio/mallet-rail/"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body style="--accent: #efa18b">
+    <header>
+      <a href="../" class="brand"><b>≋</b> Pin &amp; Pulse</a
+      ><a href="#collection">Instrument index ↘</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="label">Mechanical music studio</div>
+          <h1>Mallet Rail</h1>
+          <p>Suspended beaters dip onto a staircase of wooden bars.</p>
+          <div class="actions">
+            <button id="audio">Enable sound</button
+            ><button id="play" class="secondary">Pause</button>
+          </div>
+        </div>
+        <figure>
+          <canvas
+            aria-label="Animated 3D study of Mallet Rail"
+            tabindex="0"
+          ></canvas>
+          <figcaption>
+            <span>FIG. 05 / Automatic xylophone</span
+            ><span>Drag or use ← → to orbit</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="console">
+        <div>
+          <div class="label">Score editor</div>
+          <h2>Compose the loop.</h2>
+          <p>Tap a cell to move a note. Tap it again for a rest.</p>
+          <label
+            >Tempo <output id="tempo"></output
+            ><input
+              id="speed"
+              type="range"
+              min="50"
+              max="160"
+              step="1"
+              value="96"
+          /></label>
+          <div class="actions">
+            <button class="secondary" id="vary">New variation</button
+            ><button class="secondary" id="reset">Reset score</button>
+          </div>
+        </div>
+        <div id="score"></div>
+      </section>
+      <section class="note">
+        <div class="label">Listening notes</div>
+        <p>
+          Watch the striking heads return to their resting height after each
+          note. The motion is illustrative and the audio is synthesized in your
+          browser.
+        </p>
+      </section>
+      <section id="collection">
+        <div class="label">Explore all eleven instruments</div>
+        <h2>The collection</h2>
+        <nav>
+          <a href="../"><small>01</small> The Pin Cylinder</a
+          ><a href="../paper-piano/"><small>02</small> Paper Piano</a
+          ><a href="../tower-chimes/"><small>03</small> Tower Chimes</a
+          ><a href="../pipe-cabinet/"><small>04</small> The Pipe Cabinet</a
+          ><a href="../mallet-rail/" aria-current="page"
+            ><small>05</small> Mallet Rail</a
+          ><a href="../steel-tines/"><small>06</small> Steel Tines</a
+          ><a href="../reed-carousel/"><small>07</small> Reed Carousel</a
+          ><a href="../drum-bank/"><small>08</small> Drum Bank</a
+          ><a href="../glass-rims/"><small>09</small> Glass Rims</a
+          ><a href="../string-gantry/"><small>10</small> String Gantry</a
+          ><a href="../plate-halo/"><small>11</small> Plate Halo</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      Pin &amp; Pulse <span>Designed for the browser · Vadym Rogynskyi</span>
+    </footer>
+    <script>
+      const instrument = {
+        id: 4,
+        slug: "mallet-rail",
+        pat: [0, 1, 2, 3, 4, 5, 6, 7],
+        color: "#efa18b",
+        wave: "sine",
+        name: "Mallet Rail",
+      };
+    </script>
+    <script src="../studio.js"></script>
+  </body>
+</html>

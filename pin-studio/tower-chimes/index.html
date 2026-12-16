@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121714" />
+    <title>Tower Chimes · Pin &amp; Pulse</title>
+    <meta
+      name="description"
+      content="A rack of hanging bells tilts in sequence as the score moves through eight pitches."
+    />
+    <meta property="og:title" content="Tower Chimes · Pin &amp; Pulse" />
+    <meta
+      property="og:description"
+      content="A rack of hanging bells tilts in sequence as the score moves through eight pitches."
+    />
+    <meta
+      property="og:image"
+      content="https://vadym-rogynskyi.github.io/web-projects/pin-studio/tower-chimes/cover.jpg"
+    />
+    <link
+      rel="canonical"
+      href="https://vadym-rogynskyi.github.io/web-projects/pin-studio/tower-chimes/"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body style="--accent: #9fcfbd">
+    <header>
+      <a href="../" class="brand"><b>≋</b> Pin &amp; Pulse</a
+      ><a href="#collection">Instrument index ↘</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="label">Mechanical music studio</div>
+          <h1>Tower Chimes</h1>
+          <p>
+            A rack of hanging bells tilts in sequence as the score moves through
+            eight pitches.
+          </p>
+          <div class="actions">
+            <button id="audio">Enable sound</button
+            ><button id="play" class="secondary">Pause</button>
+          </div>
+        </div>
+        <figure>
+          <canvas
+            aria-label="Animated 3D study of Tower Chimes"
+            tabindex="0"
+          ></canvas>
+          <figcaption>
+            <span>FIG. 03 / Bell tower</span
+            ><span>Drag or use ← → to orbit</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="console">
+        <div>
+          <div class="label">Score editor</div>
+          <h2>Compose the loop.</h2>
+          <p>Tap a cell to move a note. Tap it again for a rest.</p>
+          <label
+            >Tempo <output id="tempo"></output
+            ><input
+              id="speed"
+              type="range"
+              min="50"
+              max="160"
+              step="1"
+              value="96"
+          /></label>
+          <div class="actions">
+            <button class="secondary" id="vary">New variation</button
+            ><button class="secondary" id="reset">Reset score</button>
+          </div>
+        </div>
+        <div id="score"></div>
+      </section>
+      <section class="note">
+        <div class="label">Listening notes</div>
+        <p>
+          The bell body swings at its cue. Each tone has a short metallic
+          overtone. The motion is illustrative and the audio is synthesized in
+          your browser.
+        </p>
+      </section>
+      <section id="collection">
+        <div class="label">Explore all eleven instruments</div>
+        <h2>The collection</h2>
+        <nav>
+          <a href="../"><small>01</small> The Pin Cylinder</a
+          ><a href="../paper-piano/"><small>02</small> Paper Piano</a
+          ><a href="../tower-chimes/" aria-current="page"
+            ><small>03</small> Tower Chimes</a
+          ><a href="../pipe-cabinet/"><small>04</small> The Pipe Cabinet</a
+          ><a href="../mallet-rail/"><small>05</small> Mallet Rail</a
+          ><a href="../steel-tines/"><small>06</small> Steel Tines</a
+          ><a href="../reed-carousel/"><small>07</small> Reed Carousel</a
+          ><a href="../drum-bank/"><small>08</small> Drum Bank</a
+          ><a href="../glass-rims/"><small>09</small> Glass Rims</a
+          ><a href="../string-gantry/"><small>10</small> String Gantry</a
+          ><a href="../plate-halo/"><small>11</small> Plate Halo</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      Pin &amp; Pulse <span>Designed for the browser · Vadym Rogynskyi</span>
+    </footer>
+    <script>
+      const instrument = {
+        id: 2,
+        slug: "tower-chimes",
+        pat: [7, 4, 2, 0, 5, 3, 1, 0],
+        color: "#9fcfbd",
+        wave: "sine",
+        name: "Tower Chimes",
+      };
+    </script>
+    <script src="../studio.js"></script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #121714;
+  color: #f5f2e8;
+  font:
+    16px/1.5 "Inter",
+    Arial,
+    sans-serif;
+}
+header,
+main,
+footer {
+  width: min(94%, 1500px);
+  margin: auto;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 20px 0;
+  border-bottom: 1px solid #445048;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header > a:last-child,
+footer {
+  font-size: 13px;
+  color: #ccd3ca;
+}
+.brand {
+  font:
+    bold 24px Georgia,
+    serif;
+}
+.brand b {
+  background: var(--accent);
+  color: #18211c;
+  border-radius: 7px;
+  padding: 0 6px;
+  margin-right: 6px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 3vw;
+  padding: 34px 0;
+}
+.intro {
+  padding: 1.7vw;
+}
+.label,
+figcaption,
+small,
+output {
+  font:
+    600 11px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.label {
+  color: var(--accent);
+}
+h1,
+h2 {
+  font:
+    normal clamp(52px, 7.7vw, 125px) / 0.93 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  margin: 22px 0;
+}
+h2 {
+  font-size: clamp(36px, 4vw, 66px);
+}
+p {
+  color: #c2ccc4;
+  max-width: 48ch;
+}
+.intro p {
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+figure {
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 40%, #394b40, #1c2722 78%);
+  border: 1px solid #536358;
+  border-radius: 12px;
+}
+canvas {
+  width: 100%;
+  height: clamp(300px, 36vw, 550px);
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 16px;
+  color: #d4ded1;
+  background: #202b25;
+  border-top: 1px solid #49594e;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+button {
+  background: var(--accent);
+  color: #162019;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: 600 14px/1.2 inherit;
+  font-family: inherit;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+.secondary {
+  color: #e7ece4;
+  background: #263129;
+  border-color: #526056;
+}
+button:hover,
+nav a:hover {
+  filter: brightness(1.18);
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.console {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5vw;
+  background: #1d2721;
+  border: 1px solid #414f44;
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 48px);
+}
+label {
+  display: block;
+  max-width: 290px;
+}
+output {
+  float: right;
+  color: var(--accent);
+}
+input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+#score {
+  display: grid;
+  grid-template-columns: 30px repeat(8, 1fr);
+  gap: 4px;
+  align-content: center;
+}
+.cell {
+  min-height: 23px;
+  padding: 0;
+  background: #344337;
+  border: 1px solid #455448;
+}
+.cell.on {
+  background: var(--accent);
+}
+.cell.now {
+  box-shadow: inset 0 0 0 2px #d9e2d3;
+}
+.axis {
+  font: 12px monospace;
+  text-align: center;
+  color: #b8c7ba;
+  align-self: center;
+}
+.note,
+#collection {
+  padding: 38px 1.7vw;
+  border-bottom: 1px solid #434f45;
+}
+.note p {
+  font:
+    24px/1.4 Georgia,
+    serif;
+  max-width: 60ch;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+nav a {
+  border: 1px solid #414e43;
+  padding: 13px 12px;
+  border-radius: 4px;
+}
+nav small {
+  color: var(--accent);
+  margin-right: 6px;
+}
+nav [aria-current] {
+  background: #334439;
+}
+footer {
+  border: 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .hero,
+  .console {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    gap: 18px;
+    padding-top: 24px;
+  }
+  h1 {
+    margin: 12px 0;
+  }
+  .intro p {
+    margin: 10px 0;
+  }
+  .actions {
+    margin-top: 14px;
+  }
+  canvas {
+    height: 300px;
+  }
+  .console {
+    margin-top: 0;
+  }
+  .cell {
+    min-height: 24px;
+  }
+  header {
+    padding: 14px 0;
+  }
+  .note,
+  #collection {
+    padding: 28px 0;
+  }
+}
