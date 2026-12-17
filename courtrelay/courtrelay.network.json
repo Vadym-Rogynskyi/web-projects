@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "description": "Coordinate a doubles practice when rain changes court availability. Compare costs and player windows using a simulated schedule.",
+    "sample_queries": [
+      "Where can all four players practice within budget?",
+      "Why was the outdoor court excluded?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "mock-1"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "captain",
+      "function": {
+        "description": "Coordinate a doubles practice when rain changes court availability. Compare costs and player windows using a simulated schedule.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "First consult surface and calendar, then call website_rank_options to combine their results. Explain the earliest feasible option, total price and any binding constraint. If none works, explain the closest alternative. Use only returned facts. This is a simulation, never claim a reservation or external message. Do not request personal details.",
+      "tools": [
+        "surface",
+        "calendar",
+        "website_rank_options"
+      ]
+    },
+    {
+      "name": "surface",
+      "function": {
+        "description": "Assess rain closures for each venue.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_check_surface and report playable courts. Use only returned facts. This is a simulation, never claim a reservation or external message. Do not request personal details.",
+      "tools": [
+        "website_check_surface"
+      ]
+    },
+    {
+      "name": "calendar",
+      "function": {
+        "description": "Find overlapping availability.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_check_calendar and summarize the common window and venue slots. Use only returned facts. This is a simulation, never claim a reservation or external message. Do not request personal details.",
+      "tools": [
+        "website_check_calendar"
+      ]
+    },
+    {
+      "name": "website_check_surface",
+      "toolbox": "website_check_surface"
+    },
+    {
+      "name": "website_check_calendar",
+      "toolbox": "website_check_calendar"
+    },
+    {
+      "name": "website_rank_options",
+      "toolbox": "website_rank_options"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CourtRelay · Doubles planner</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap row"><div class="brand"><svg viewBox="0 0 36 36" width="34" fill="#d8fb5c"><circle cx="18" cy="18" r="17"/><path d="M3 12Q24 14 23 34M13 2Q12 22 33 24" fill="none" stroke="#092f28" stroke-width="2.5"/></svg>CourtRelay</div><nav><button id="network">Agent network ↗︎</button><button id="model">Model settings</button></nav></div></header>
+<main class="wrap">
+<section class="row title"><div><small>DOUBLES &nbsp; / &nbsp; PRACTICE PLANNER</small><h1>Find a court for four.</h1></div><span class="tag" id="mode">● &nbsp; Local simulation</span></section>
+<section class="row held" id="held" hidden><div><b id="prior"></b><em id="condition"></em></div><button id="release">Release hold</button></section><div class="grid">
+<section id="hero"><div class="row"><small id="label">RECOMMENDED COURT</small><span id="type"></span></div><h2 id="name">Checking courts…</h2><div id="date"></div><div id="art"></div><div class="row foot"><div><small>TEAM COST</small><strong id="cost"></strong></div><button id="review">Review plan &nbsp; ↗︎</button></div></section>
+<section class="controls"><div class="row"><h3>Practice setup</h3><button id="reset">↺ &nbsp; Reset</button></div>
+<form id="setup">
+<fieldset><legend>Conditions</legend><div class="segment"><button type="button" data-k="rain" data-v="0">☼ &nbsp; Dry</button><button type="button" data-k="rain" data-v="1">☂︎ &nbsp; Rain</button></div></fieldset>
+<fieldset><legend>Session length</legend><div class="segment"><button type="button" data-k="duration" data-v="60">60 min</button><button type="button" data-k="duration" data-v="90">90 min</button><button type="button" data-k="duration" data-v="120">120 min</button></div></fieldset>
+<label class="row" for="budget">Team budget <b id="dollars"></b></label><input type="range" id="budget" min="0" max="60" step="2" value="30"><div class="row limits"><span>$0</span><span>$60</span></div>
+<label class="row late"><span><b>Late arrival</b><em>Jules can only start at 5:30 PM</em></span><input type="checkbox" id="late"></label>
+<label class="row preference">Prioritize <select id="priority"><option>Earliest start</option><option>Lowest price</option></select></label>
+</form></section></div>
+<section class="trace"><div class="row"><h3>Agent activity</h3><span id="status" role="status">Loading network</span></div><div id="steps"></div></section>
+<section class="last"><h3>Court comparison</h3><div id="list"></div></section>
+<footer>All players, times and venues are simulated. No bookings or messages are sent. <a href="agent-manifest.json">Manifest ↗︎</a></footer></main>
+<dialog id="modal"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script src="app.js" type="module"></script></body></html>

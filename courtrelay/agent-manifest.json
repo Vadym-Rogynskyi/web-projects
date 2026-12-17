@@ -1,0 +1,48 @@
+{
+  "brand": "CourtRelay",
+  "networks": [
+    {
+      "name": "courtrelay",
+      "front_man": "captain",
+      "hocon": "./courtrelay.network.json",
+      "description": "Coordinate a doubles practice when rain changes court availability. Compare costs and player windows using a simulated schedule.",
+      "sample_queries": [
+        "Where can all four players practice within budget?",
+        "Why was the outdoor court excluded?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "courtrelay",
+        "front_man": "captain",
+        "aliases": [
+          "courtrelay"
+        ],
+        "url": "courtrelay"
+      }
+    ],
+    "imports": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "check_surface",
+      "check_calendar",
+      "rank_options"
+    ]
+  }
+}
