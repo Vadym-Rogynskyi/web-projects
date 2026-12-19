@@ -29,7 +29,7 @@ export default {
     { key: 'aero', label: 'Aero share of front power', unit: '%', dp: 1 },
   ],
   chart: { key: 'lead', label: 'Power on the front' },
-  camera: { pos: [0, 13, 21], target: [0, 0, 0] },
+  camera: { pos: [0, 19, 27], target: [0, 0, 0] },
   notes: [
     ['Power', 'Aero power = ½ρ × CdA × v³ and grows with the cube of speed. Rolling power = Crr × m × g × v with Crr = 0.003 on a track.'],
     ['Drafting', 'Riders behind feel a fraction of the leader’s drag: about 64% in second place and around 50–55% further back here. These shares are illustrative; wind tunnel studies vary.'],
@@ -40,7 +40,13 @@ export default {
     const pts = []; for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2; pts.push([Math.cos(a) * 14, 0.02, Math.sin(a) * 8]); }
     track = ctx.line(pts, '#3a4864');
     const inner = pts.map(([x, y, z]) => [x * 0.8, y, z * 0.75]); ctx.line(inner, '#2a3248');
-    for (let i = 0; i < MAXR; i++) { riders.push(ctx.mesh(new ctx.THREE.CapsuleGeometry(0.35, 0.9, 6, 12), '#ffffff')); lbls.push(ctx.label('', '#e9edf5', 0.55)); }
+    const wheel = new ctx.THREE.TorusGeometry(0.34, 0.04, 8, 24);
+    for (let i = 0; i < MAXR; i++) {
+      const g = ctx.group(), m = ctx.person('#ffffff', g, '#1b2433'); m.rotation.x = 0.75; m.position.set(0, 0.15, -0.35); g.userData.m = m;
+      for (const z of [-0.55, 0.55]) { const w = ctx.mesh(wheel, '#c9ced9', {}, g); w.rotation.y = Math.PI / 2; w.position.set(0, 0.34, z); }
+      ctx.mesh(new ctx.THREE.BoxGeometry(0.05, 0.05, 1.1), '#8d97ab', {}, g).position.set(0, 0.62, 0);
+      riders.push(g); lbls.push(ctx.label('', '#e9edf5', 0.55));
+    }
     order = [...Array(MAXR).keys()];
   },
   rebuild() {},
@@ -55,8 +61,8 @@ export default {
       if (pos < 0) { r.visible = false; lbls[i].visible = false; continue; }
       r.visible = lbls[i].visible = true;
       const a = phase * Math.PI * 2 - pos * 0.16, x = Math.cos(a) * 14.6, z = Math.sin(a) * 8.6;
-      r.position.set(x, 0.8, z); r.rotation.set(Math.PI / 2, 0, a);
-      const p = pw(SHARE[pos]); r.material.color.copy(ctx.ramp(p / pw(1)));
+      r.position.set(x, 0, z); r.rotation.set(0, Math.atan2(-Math.sin(a) * 14.6, Math.cos(a) * 8.6), 0);
+      const p = pw(SHARE[pos]); r.userData.m.material.color.copy(ctx.ramp(p / pw(1)));
       ctx.setLabel(lbls[i], Math.round(p) + ' W'); lbls[i].position.set(x * 1.12, 2.2, z * 1.12);
     }
     const avg = live.reduce((s, _, k) => s + pw(SHARE[k]), 0) / n;

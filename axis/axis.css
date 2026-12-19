@@ -86,6 +86,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .card .cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--c,var(--acc));font-weight:700}
 .card h3{font-size:1.15rem}
 .card p{margin:0;color:var(--mute);font-size:.9rem}
+.card .thumb{display:block;width:calc(100% + 2rem);height:auto;aspect-ratio:640/336;object-fit:cover;margin:-1rem -1rem .3rem;background:#0e1320;border-bottom:1px solid var(--line)}
 .card .glyph{position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%;border:1px solid var(--c);opacity:.35}
 .card .glyph::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed var(--c)}
 .gal footer{margin:2.5rem 0 1rem;color:var(--mute);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--line);padding-top:1rem}

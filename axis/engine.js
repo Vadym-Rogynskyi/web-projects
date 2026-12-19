@@ -94,6 +94,61 @@ function orbit(camera, dom, target, state) {
   return { spin(d) { if (!drag) { sph.theta += d; apply(); } }, apply };
 }
 
+function skyTexture([top, bottom]) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// Merge simple geometries (with a transform each) into one, for instancing props.
+export function merge(parts) {
+  const pos = [], nor = [], col = [];
+  for (const [g0, m, color] of parts) {
+    const g = (g0.index ? g0.toNonIndexed() : g0.clone()); if (m) g.applyMatrix4(m);
+    pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array);
+    const c = new THREE.Color(color || '#ffffff'); for (let i = 0; i < g.attributes.position.count; i++) col.push(c.r, c.g, c.b);
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return out;
+}
+const M4 = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(s, s, s));
+// A standing person about 1.75 units tall, feet at y = 0, facing +z. Colours: shirt, trousers, skin.
+export function personGeometry(shirt = '#4d7cff', pants = '#2a3142', skin = '#e0b48f') {
+  return merge([
+    [new THREE.CapsuleGeometry(0.075, 0.72, 4, 8), M4(-0.1, 0.43), pants], [new THREE.CapsuleGeometry(0.075, 0.72, 4, 8), M4(0.1, 0.43), pants],
+    [new THREE.CapsuleGeometry(0.17, 0.42, 4, 10), M4(0, 1.12), shirt],
+    [new THREE.CapsuleGeometry(0.06, 0.55, 4, 8), M4(-0.26, 1.08, 0, 0, 0, 0.12), shirt], [new THREE.CapsuleGeometry(0.06, 0.55, 4, 8), M4(0.26, 1.08, 0, 0, 0, -0.12), shirt],
+    [new THREE.SphereGeometry(0.12, 14, 10), M4(0, 1.6), skin],
+  ]);
+}
+// A small car about 4.2 long (x), 1.8 wide, 1.45 tall, wheels on y = 0.
+export function carGeometry(body = '#d84a4a') {
+  const w = new THREE.CylinderGeometry(0.33, 0.33, 0.22, 14);
+  return merge([
+    [new THREE.BoxGeometry(4.2, 0.65, 1.75), M4(0, 0.6), body], [new THREE.BoxGeometry(2.2, 0.55, 1.55), M4(-0.2, 1.2), body],
+    [new THREE.BoxGeometry(2.25, 0.42, 1.5), M4(-0.2, 1.22), '#1b2433'],
+    [w, M4(1.35, 0.33, 0.85, Math.PI / 2), '#111418'], [w, M4(-1.35, 0.33, 0.85, Math.PI / 2), '#111418'], [w, M4(1.35, 0.33, -0.85, Math.PI / 2), '#111418'], [w, M4(-1.35, 0.33, -0.85, Math.PI / 2), '#111418'],
+    [new THREE.BoxGeometry(0.06, 0.18, 0.4), M4(2.11, 0.7, 0.55), '#fff3c4'], [new THREE.BoxGeometry(0.06, 0.18, 0.4), M4(2.11, 0.7, -0.55), '#fff3c4'],
+  ]);
+}
+export function treeGeometry() {
+  return merge([[new THREE.CylinderGeometry(0.12, 0.16, 1.2, 8), M4(0, 0.6), '#6b4a31'], [new THREE.ConeGeometry(0.8, 1.6, 10), M4(0, 1.6), '#2f7a4a'], [new THREE.ConeGeometry(0.6, 1.2, 10), M4(0, 2.3), '#3c9058']]);
+}
+export function rocketGeometry() {
+  const fin = new THREE.BoxGeometry(0.04, 0.5, 0.35);
+  return merge([
+    [new THREE.CylinderGeometry(0.22, 0.22, 2.4, 20), M4(0, 1.2), '#eef1f6'], [new THREE.ConeGeometry(0.22, 0.6, 20), M4(0, 2.7), '#d84a4a'],
+    [new THREE.CylinderGeometry(0.225, 0.225, 0.08, 20), M4(0, 1.4), '#1b2433'], [new THREE.CylinderGeometry(0.14, 0.2, 0.25, 16), M4(0, -0.1), '#5b6477'],
+    [fin, M4(0.25, 0.2), '#d84a4a'], [fin, M4(-0.25, 0.2), '#d84a4a'], [fin, M4(0, 0.2, 0.25, 0, Math.PI / 2), '#d84a4a'], [fin, M4(0, 0.2, -0.25, 0, Math.PI / 2), '#d84a4a'],
+  ]);
+}
+function windowTexture(floors, cols, lit = 0.55, seed = 3) {
+  const c = document.createElement('canvas'); c.width = cols * 16; c.height = floors * 16; const g = c.getContext('2d'); let s = seed;
+  g.fillStyle = '#2a3142'; g.fillRect(0, 0, c.width, c.height);
+  for (let y = 0; y < floors; y++) for (let x = 0; x < cols; x++) { s = (s * 9301 + 49297) % 233280; g.fillStyle = s / 233280 < lit ? '#ffd98a' : '#3a465e'; g.fillRect(x * 16 + 3, y * 16 + 4, 10, 9); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; return t;
+}
+
 export function run(def) {
   const idx = SITES.findIndex(s => s.id === def.id);
   const meta = SITES[idx] || { title: def.title, cat: 'math' };
@@ -128,12 +183,13 @@ export function run(def) {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false });
     renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   } catch (e) {
     stage.insertAdjacentHTML('beforeend', '<div class="nogl">This browser could not start WebGL, so the 3D view is hidden. The model, readout and chart below still run.</div>');
   }
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(def.bg || '#080a10');
-  scene.fog = def.fog === false ? null : new THREE.Fog(def.bg || '#080a10', 40, 120);
+  scene.background = skyTexture(def.sky || ['#16203a', '#080a10']);
+  scene.fog = def.fog === false ? null : new THREE.Fog((def.sky || [])[1] || def.bg || '#080a10', 40, 120);
   const camera = new THREE.PerspectiveCamera(def.fov || 45, 1, 0.05, 500);
   const cam = def.camera || { pos: [12, 9, 14], target: [0, 1, 0] };
   camera.position.set(...cam.pos);
@@ -183,6 +239,22 @@ export function run(def) {
       m.userData = { nx, nz, w, d }; parent.add(m); return m;
     },
     // fn(u,v) with u,v in [0,1] returns [height, colourT]
+    // parametric surface: fn(u, v) → [x, y, z, t] with u, v in 0..1; t as in setSurface
+    param(nu, nv, fn, parent = scene, o = {}) {
+      const g = new THREE.PlaneGeometry(1, 1, nu, nv);
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: o.roughness ?? 0.45, metalness: o.metalness ?? 0.05, transparent: o.opacity != null, opacity: o.opacity ?? 1, wireframe: !!o.wire, flatShading: !!o.flat }));
+      m.userData = { nx: nu, nz: nv, param: true }; parent.add(m); if (fn) ctx.setParam(m, fn); return m;
+    },
+    setParam(m, fn) {
+      const { nx, nz } = m.userData, pos = m.geometry.attributes.position, col = m.geometry.attributes.color;
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+        const k = j * (nx + 1) + i, r = fn(i / nx, j / nz), t = r[3];
+        pos.setXYZ(k, Number.isFinite(r[0]) ? r[0] : 0, Number.isFinite(r[1]) ? r[1] : 0, Number.isFinite(r[2]) ? r[2] : 0);
+        const c = t === null ? BGC : t?.isColor ? t : ramp(t ?? 0.5); col.setXYZ(k, c.r, c.g, c.b);
+      }
+      pos.needsUpdate = col.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingSphere();
+    },
     setSurface(m, fn) {
       const { nx, nz } = m.userData, pos = m.geometry.attributes.position, col = m.geometry.attributes.color;
       for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
@@ -217,6 +289,17 @@ export function run(def) {
     floor(size = 20, div = 20, y = 0) { const g = new THREE.GridHelper(size, div, '#2c3650', '#1a2133'); g.position.y = y; scene.add(g); return g; },
     group(parent = scene) { const g = new THREE.Group(); parent.add(g); return g; },
     clear(g) { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose?.(); } },
+    vmat: (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, ...o }),
+    person(shirt, parent = scene, pants, skin) { const m = new THREE.Mesh(personGeometry(shirt, pants, skin), ctx.vmat()); parent.add(m); return m; },
+    car(color, parent = scene) { const m = new THREE.Mesh(carGeometry(color), ctx.vmat({ metalness: 0.3, roughness: 0.4 })); parent.add(m); return m; },
+    tree(parent = scene) { const m = new THREE.Mesh(treeGeometry(), ctx.vmat()); parent.add(m); return m; },
+    rocket(parent = scene) { const m = new THREE.Mesh(rocketGeometry(), ctx.vmat({ metalness: 0.2, roughness: 0.35 })); parent.add(m); return m; },
+    building(w, h, d, parent = scene, seed = 3) {
+      const tex = windowTexture(Math.max(2, Math.round(h * 1.2)), Math.max(2, Math.round(w * 1.5)), 0.5, seed), side = new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.35, roughness: 0.8 });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, new THREE.MeshStandardMaterial({ color: '#30384a' }), side, side, side]); m.position.y = h / 2; parent.add(m); return m;
+    },
+    instProps(geom, n, parent = scene) { const m = new THREE.InstancedMesh(geom, ctx.vmat(), n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(m); return m; },
+    personGeometry, carGeometry, treeGeometry, rocketGeometry, merge, M4,
     tube(pts, r, color, parent = scene) {
       const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
       return ctx.mesh(new THREE.TubeGeometry(curve, Math.max(8, pts.length * 2), r, 8, false), color, {}, parent);
@@ -300,8 +383,12 @@ export function run(def) {
 
   // ------- start -------
   def.setup(ctx);
-  go(0, false);
-  setAuto(true);
+  const qs = new URLSearchParams(location.search), shot = qs.has('shot');
+  go(+qs.get('scn') || 0, false);
+  setAuto(!shot);
+  if (shot) { app.querySelector('.hud').style.display = 'none'; app.querySelector('.status').style.display = 'none'; }
+  const warm = Math.min(3000, +qs.get('warm') || 0);
+  if (warm) { def.rebuild?.(ctx); dirty = false; for (let i = 0; i < warm; i++) { ctx.t += 1 / 30; def.update(ctx, 1 / 30); } }
   const ob = orbit(camera, canvas, target, { touched });
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -350,5 +437,5 @@ export function run(def) {
     const iv = setInterval(() => { if (!on) return clearInterval(iv); left--; chip.innerHTML = `Tour · next: <b>${esc(next.title)}</b> in ${left}s`; if (left <= 0) location.href = `../${next.id}/?tour=1`; }, 1000);
   }
   requestAnimationFrame(frame);
-  window.__axis = { ctx, P, get metrics() { return metrics; }, def };
+  window.__axis = { ready: true, ctx, P, get metrics() { return metrics; }, def };
 }

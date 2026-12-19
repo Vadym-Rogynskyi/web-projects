@@ -29,7 +29,7 @@ export default {
     { key: 'n', label: 'Cars completed', dp: 0 },
   ],
   chart: { key: 'delay', label: 'Average delay per car' },
-  camera: { pos: [0, 16, 22], target: [0, 0, 0] },
+  camera: { pos: [2, 12, 10], target: [0, 0, 0.5] },
   notes: [
     ['Signal timing', 'Every light runs the same cycle. Light k turns green k × offset seconds after the first, so a car driving at spacing ÷ offset meets green after green.'],
     ['Cars', 'Each car accelerates toward the speed limit, keeps at least an 8 m gap plus a 1.2 s headway behind the car ahead, and stops at a red stop line if it cannot clear it.'],
@@ -40,7 +40,9 @@ export default {
     const road = ctx.mesh(new THREE.PlaneGeometry(22, 1.6), '#262c38'); road.rotation.x = -Math.PI / 2;
     poles = ctx.inst(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 6), NS, '#8d97ab');
     for (let i = 0; i < NS; i++) { const x = ((i + 1) * 250 - ROAD / 2) * K; ctx.setInst(poles, i, x, 0.8, -1.1); lights.push(ctx.ball(0.18, '#ff5a6e')); lights[i].position.set(x, 1.7, -1.1); }
-    carsM = ctx.inst(new THREE.BoxGeometry(0.22, 0.14, 0.12), MAXC, '#ffffff');
+    carsM = ctx.instProps(ctx.carGeometry('#ffffff'), MAXC);
+    const rr = ctx.rng(4); for (let x = -10; x <= 10; x += 1.6) for (const z of [-2.6, 2.6]) { const b = ctx.building(1.2, 0.5 + rr() * 1.3, 1.2, ctx.scene, Math.floor(rr() * 99)); b.position.x = x; b.position.z = z * 1.1; }
+    for (let x = -9.2; x <= 10; x += 1.6) for (const z of [-1.4, 1.4]) { const t = ctx.tree(); t.scale.setScalar(0.22); t.position.set(x, 0, z); }
     lbl = ctx.label('', '#ffffff', 0.55); lbl.position.set(0, 4, 0);
     this.reset(ctx);
   },
@@ -62,7 +64,7 @@ export default {
     }
     while (cars.length && cars[0].x > ROAD) { const c = cars.shift(); stats.n++; stats.delay += t - c.t0 - ROAD / vmax; stats.stops += c.stops; }
     for (let i = 0; i < NS; i++) lights[i].material.color.set(isGreen(i, t) ? '#5ae07a' : '#ff5a6e');
-    for (let k = 0; k < MAXC; k++) { const c = cars[k]; if (c) ctx.setInst(carsM, k, (c.x - ROAD / 2) * K, 0.1, 0.3, 1, 1, 1, c.v < 1 ? '#ff5a6e' : ctx.ramp(c.v / vmax)); else ctx.setInst(carsM, k, 0, -9, 0, 0, 0, 0); }
+    for (let k = 0; k < MAXC; k++) { const c = cars[k]; if (c) ctx.setInst(carsM, k, (c.x - ROAD / 2) * K, 0, 0.3, 0.06, 0.06, 0.06, c.v < 1 ? '#ff5a6e' : ctx.ramp(c.v / vmax)); else ctx.setInst(carsM, k, 0, -9, 0, 0, 0, 0); }
     const q = cars.filter(c => c.v < 1).length, n = Math.max(1, stats.n);
     ctx.setLabel(lbl, `${q} cars stopped · ${(stats.stops / n).toFixed(2)} stops per car`);
     return { delay: stats.delay / n, stops: stats.stops / n, tput: stats.n / Math.max(stats.t, 1) * 3600, prog: P.offset > 0 ? 250 / P.offset * 3.6 : Infinity, queue: q, n: stats.n };

@@ -35,6 +35,7 @@ export default {
   ],
   chart: { key: 'cover', label: 'Share of court covered' },
   camera: { pos: [10, 12, -22], target: [0, 0, -5] },
+  sky: ['#16324f', '#0b1422'],
   notes: [
     ['Time window', 'Average horizontal ball speed is taken as 72% of the shot speed (drag and the bounce slow it). Time = distance ÷ that speed + the time the player has after the bounce.'],
     ['Reach', 'Reach = sprint speed × (time − reaction time) + 1.5 m of racquet and stretch. Very fast sprint speeds are discounted 15% for acceleration from a split step.'],
@@ -52,7 +53,7 @@ export default {
     ctx.line(lines, '#ffffff', ctx.scene, { segments: true });
     ctx.box(12.8, 0.914, 0.05, '#d9dde6').position.set(0, 0.457, 0);
     disk = ctx.mesh(new THREE.CircleGeometry(1, 48), ctx.acc, { transparent: true, opacity: 0.25, depthWrite: false }); disk.rotation.x = -Math.PI / 2;
-    player = ctx.mesh(new THREE.CapsuleGeometry(0.3, 1.1, 6, 12), '#ffffff');
+    player = ctx.group(); ctx.person('#ffffff', player, '#1b2433').position.y = -0.85; const opp = ctx.person('#ff8c5a', ctx.scene); opp.position.set(0, 0, L / 2 + 1); opp.rotation.y = Math.PI;
     ball = ctx.ball(0.12, '#e6ff5c'); arc = ctx.line([], '#e6ff5c');
     marks = ctx.inst(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 16), 60, '#ffd166');
     lbl = ctx.label('', '#ffffff', 0.6); lbl.position.set(0, 5, 0);

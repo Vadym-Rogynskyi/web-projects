@@ -47,7 +47,8 @@ export default {
     ctx.line(shafts, '#3a4864', ctx.scene, { segments: true });
     const fl = []; for (let f = 0; f <= F; f++) fl.push([-3, f * FH, 0.6], [5, f * FH, 0.6]); floorL = ctx.line(fl, '#232b3d', ctx.scene, { segments: true });
     carsM = ctx.inst(new THREE.BoxGeometry(0.9, FH * 0.85, 0.9), NC, ctx.acc);
-    peopleM = ctx.inst(new THREE.BoxGeometry(0.16, 0.24, 0.16), 300, '#ffffff');
+    peopleM = ctx.instProps(ctx.personGeometry('#ffffff'), 300);
+    ctx.mesh(new THREE.BoxGeometry(8.5, F * FH, 2.4), '#8fb4ff', { transparent: true, opacity: 0.07, depthWrite: false }).position.set(1, F * FH / 2, -0.2);
     for (let i = 0; i < NC; i++) lbls.push(ctx.label('', '#e9edf5', 0.4));
     for (const f of [0, 5, 10, 15]) { const l = ctx.label(f ? 'Floor ' + f : 'Lobby', '#8d97ab', 0.38); l.position.set(-3.8, f * FH + 0.3, 0.6); }
     this.reset(ctx);
@@ -80,7 +81,7 @@ export default {
       } else c.pos += Math.sign(tgt - c.pos) * step;
     });
     cars.forEach((c, i) => { ctx.setInst(carsM, i, (i - 1) * 1.6, c.pos * FH + FH * 0.45, 0, 1, 1, 1, ctx.ramp(0.2 + c.load / CAP * 0.8)); ctx.setLabel(lbls[i], c.load + ' aboard'); lbls[i].position.set((i - 1) * 1.6, c.pos * FH + FH + 0.25, 0); });
-    const per = {}; for (let k = 0; k < 300; k++) { const w = waiting[k]; if (!w) { ctx.setInst(peopleM, k, 0, -9, 0, 0, 0, 0); continue; } const j = per[w.from] = (per[w.from] || 0) + 1; ctx.setInst(peopleM, k, 2 + j * 0.22, w.from * FH + 0.12, 0.3, 1, 1, 1, ctx.ramp(Math.min(1, (clock - w.t) / 90))); }
+    const per = {}; for (let k = 0; k < 300; k++) { const w = waiting[k]; if (!w) { ctx.setInst(peopleM, k, 0, -9, 0, 0, 0, 0); continue; } const j = per[w.from] = (per[w.from] || 0) + 1; ctx.setInst(peopleM, k, 2 + j * 0.22, w.from * FH, 0.3, 0.14, 0.14, 0.14, ctx.ramp(Math.min(1, (clock - w.t) / 90))); }
     const n = Math.max(1, done.n), maxw = waiting.reduce((m, w) => Math.max(m, clock - w.t), 0);
     return { wait: done.wait / n, trip: done.trip / n, maxw, q: waiting.length, n: done.n, rule: ['Nearest car', 'Zoned', 'Load-balanced'][Math.round(P.rule)] };
   },

@@ -2,7 +2,7 @@
 // First-price equilibrium bid = value × (n−1)/n; second-price bid = value.
 // Revenue equivalence: both expect (n−1)/(n+1) × 100 for the seller.
 const MAXB = 12;
-let cols, bids, crown, lbls = [], rand, round, acc = 0, sum;
+let bidders = [], cols, bids, crown, lbls = [], rand, round, acc = 0, sum;
 
 export default {
   id: 'auction-room',
@@ -39,6 +39,7 @@ export default {
     bids = ctx.inst(new THREE.BoxGeometry(0.95, 0.18, 0.95), MAXB, '#7cf0c5');
     crown = ctx.mesh(new THREE.TorusGeometry(0.7, 0.08, 10, 40), '#ffd166'); crown.rotation.x = Math.PI / 2;
     for (let i = 0; i < 2; i++) lbls.push(ctx.label('', '#e9edf5', 0.55));
+    for (let i = 0; i < MAXB; i++) bidders.push(ctx.person(['#8fb4ff', '#ff8fb1', '#7cf0c5', '#ffd166'][i % 4]));
     ctx.floor(20, 20);
     this.reset(ctx);
   },
@@ -58,6 +59,7 @@ export default {
     }
     const sp = 1.4, x0 = -(n - 1) * sp / 2;
     for (let i = 0; i < MAXB; i++) {
+      bidders[i].visible = i < n; bidders[i].position.set(x0 + i * sp, 0, -1.3);
       if (i >= n) { ctx.setInst(cols, i, 0, -9, 0, 0, 0, 0); ctx.setInst(bids, i, 0, -9, 0, 0, 0, 0); continue; }
       const h = round.v[i] / 12, bh = round.b[i] / 12;
       ctx.setInst(cols, i, x0 + i * sp, h / 2, 0, 1, h, 1);

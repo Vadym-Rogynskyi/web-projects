@@ -6,7 +6,7 @@ Interactive websites by Vadym Rogynskyi.
 
 [Open Studio — browse 92 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
 
-[Axis — 50 automated 3D and 4D websites: markets, data & AI, sport, science, engineering and 4D geometry, each with an autopilot, live readouts and CSV export](https://vadym-rogynskyi.github.io/web-projects/axis/).
+[Axis — 100 automated 3D and 4D websites: markets, data & AI, sport, science, engineering and 4D geometry, each with an autopilot, live readouts and CSV export](https://vadym-rogynskyi.github.io/web-projects/axis/).
 
 | Site | What it is |
 |---|---|

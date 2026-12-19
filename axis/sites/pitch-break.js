@@ -10,7 +10,7 @@ function fly(P, spinOn = true) {
   const sAxis = [Math.cos(ax), 0, 0], omegaDir = [Math.cos(ax), 0, -0], dir = [Math.sin(ax), Math.cos(ax)];
   let p = [0, 1.8, 0], v = [0, -v0 * Math.sin(P.drop * Math.PI / 180), v0 * Math.cos(P.drop * Math.PI / 180)], t = 0; const pts = [[...p]];
   while (p[2] < DIST && t < 1.5) {
-    const sp = Math.hypot(...v), S = R * w / sp, cl = S < 0.1 ? 1.5 * S : 0.09 + 0.6 * S, k = 0.5 * RHO * A / M;
+    const sp = Math.hypot(...v), S = R * w / sp, cl = 0.78 * (S < 0.1 ? 1.5 * S : 0.09 + 0.6 * S), k = 0.5 * RHO * A / M;
     const lift = k * cl * sp * sp, drag = k * 0.35 * sp;
     const a = [lift * dir[0] - drag * v[0], -9.81 + lift * dir[1] - drag * v[1], -drag * v[2]];
     for (let i = 0; i < 3; i++) { v[i] += a[i] * 0.002; p[i] += v[i] * 0.002; }
@@ -44,7 +44,7 @@ export default {
   chart: { key: 'vb', label: 'Vertical break' },
   camera: { pos: [-19, 3, 8.4], target: [0, 1.2, 8.4] },
   notes: [
-    ['Magnus lift', 'A spinning ball drags air around with it and is pushed toward the side spinning away from the airflow. Lift coefficient: 1.5S for spin factor S = rω/v below 0.1, then 0.09 + 0.6S.'],
+    ['Magnus lift', 'A spinning ball is pushed sideways to its motion by the air it drags around. The lift coefficient follows the Sawicki form (1.5S below S = 0.1, then 0.09 + 0.6S, with S = rω/v), scaled by 0.78 so a 95 mph, 2,350 rpm four-seamer shows about 40 cm of induced vertical break, in line with Statcast averages.'],
     ['Break', 'Break is measured against the same pitch thrown with no spin, so it shows only what spin adds. Gravity alone drops a 94 mph pitch about a metre on its way to the plate.'],
     ['Time', 'A 95 mph fastball reaches the plate in roughly 0.4 s, about the time a batter needs just to swing.'],
   ],
@@ -58,6 +58,9 @@ export default {
     zone = ctx.line([[-0.22, 0.5, DIST], [0.22, 0.5, DIST], [0.22, 1.05, DIST], [-0.22, 1.05, DIST], [-0.22, 0.5, DIST]], '#ffffff');
     ctx.mesh(new THREE.CylinderGeometry(2.7, 2.9, 0.25, 32), '#6b4a31').position.set(0, 0.12, 0);
     lbl = ctx.label('', '#ffffff', 0.35); lbl.position.set(0, 1.55, DIST);
+    const pitcher = ctx.person('#e9edf5', ctx.scene, '#e9edf5'); pitcher.position.set(-0.3, 0.25, -0.6);
+    const batter = ctx.person('#1b3a78', ctx.scene, '#e9edf5'); batter.position.set(-0.75, 0, DIST + 0.2); batter.rotation.y = Math.PI / 2;
+    const catcher = ctx.person('#2a3142', ctx.scene); catcher.position.set(0, -0.45, DIST + 1.2); catcher.rotation.y = Math.PI;
   },
   rebuild(ctx) { this._f = fly(ctx.P); this._g = fly(ctx.P, false); },
   update(ctx) {

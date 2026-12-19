@@ -45,6 +45,7 @@ export default {
   ],
   chart: { key: 'goals', label: 'Conversion rate' },
   camera: { pos: [-6, 3.5, -5], target: [0, 1.2, 9] },
+  sky: ['#0b1a33', '#1d3b5c'],
   notes: [
     ['Forces', 'Drag = ½ρ C_d A v² against the motion. Magnus force from sidespin pushes the ball sideways. The model steps the flight every 4 ms.'],
     ['The keeper', 'After the reaction time the keeper moves toward where the ball will cross the line at the dive speed, reaching 1 m beyond the body. A ball outside that reach scores.'],
@@ -57,7 +58,11 @@ export default {
     gl = ctx.line([[-GW / 2, 0, DIST], [-GW / 2, GH, DIST], [GW / 2, GH, DIST], [GW / 2, 0, DIST]], '#ffffff');
     ctx.line([[-GW / 2, 0.01, DIST - 5.5], [GW / 2, 0.01, DIST - 5.5]], '#ffffff', ctx.scene, { opacity: 0.6 });
     ball = ctx.ball(R * 1.3, '#ffffff'); path = ctx.line([], '#e6ff5c');
-    keeper = ctx.mesh(new THREE.CapsuleGeometry(0.28, 1.3, 6, 12), '#ff8c5a');
+    keeper = ctx.group(); const kp = ctx.person('#ff8c5a', keeper, '#1b2433'); kp.scale.setScalar(1.08); kp.position.y = -1; kp.rotation.y = Math.PI;
+    const kicker = ctx.person('#3a7bff', ctx.scene, '#ffffff'); kicker.position.set(-0.6, 0, -1.4);
+    const net = []; for (let i = 0; i <= 16; i++) { const x = -GW / 2 + i * GW / 16; net.push([x, GH, DIST], [x, GH * 0.6, DIST + 1.6], [x, GH * 0.6, DIST + 1.6], [x, 0, DIST + 1.8]); }
+    for (let j = 0; j <= 6; j++) { const y = j / 6 * GH; net.push([-GW / 2, y, DIST + 1.8 * (1 - y / GH * 0.4)], [GW / 2, y, DIST + 1.8 * (1 - y / GH * 0.4)]); }
+    ctx.line(net, '#d9dde6', ctx.scene, { segments: true, opacity: 0.35 });
     lbl = ctx.label('', '#ffffff', 0.6); lbl.position.set(0, 3.5, DIST);
     this.reset(ctx);
   },

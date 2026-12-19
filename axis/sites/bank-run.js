@@ -37,8 +37,8 @@ export default {
   ],
   setup(ctx) {
     const { THREE } = ctx;
-    dep = ctx.inst(new THREE.BoxGeometry(0.35, 0.35, 0.35), N, '#7cf0c5');
-    ctx.box(3, 3, 3, '#2a3248').position.y = 1.5;
+    dep = ctx.instProps(ctx.personGeometry('#ffffff', '#5b6477'), N);
+    ctx.building(4, 3, 4, ctx.scene, 7); for (const x of [-1.5, -0.5, 0.5, 1.5]) ctx.mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.6, 10), '#d9dde6').position.set(x, 1.3, 2.15);
     vault = ctx.box(1.2, 1, 1.2, '#7cf0c5'); vaultIn = ctx.label('', '#e9edf5', 0.55);
     sign = ctx.label('', '#ffffff', 0.7); sign.position.set(0, 9, 0);
     ctx.floor(26, 26);
@@ -64,7 +64,7 @@ export default {
       const a = i / N * Math.PI * 2 * 7.3, r = 5 + (i % 7) * 0.9 + Math.floor(i / 120);
       const lift = out[i] ? Math.min(3, (state.t - out[i]) * 1.5) : 0;
       const rr = out[i] ? r + lift * 2 : r;
-      ctx.setInst(dep, i, Math.cos(a) * rr, 0.2 + (out[i] ? 0 : 0.05 * Math.sin(ctx.t * 3 + i)), Math.sin(a) * rr, 1, 1, 1, out[i] ? '#ff5a6e' : ctx.acc);
+      const px = Math.cos(a) * rr, pz = Math.sin(a) * rr; ctx.setInst(dep, i, px, 0, pz, 0.6, 0.6, 0.6, out[i] ? '#ff5a6e' : ctx.acc, new ctx.THREE.Quaternion().setFromAxisAngle(new ctx.THREE.Vector3(0, 1, 0), Math.atan2(-px, -pz) + (out[i] ? Math.PI : 0)));
     }
     const left = Math.max(0, P.reserve - share * 100), h = left / 5 + 0.05;
     vault.scale.y = h; vault.position.set(0, 3 + h / 2, 0); vault.material.color.set(state.failed ? '#ff5a6e' : ctx.acc);

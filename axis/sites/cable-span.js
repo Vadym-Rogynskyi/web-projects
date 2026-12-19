@@ -41,7 +41,7 @@ export default {
     hangers = ctx.inst(new THREE.CylinderGeometry(0.03, 0.03, 1, 6), NH * 2, '#ffffff');
     for (let i = 0; i < 4; i++) towers.push(ctx.box(0.6, 1, 0.6, '#c9ced9'));
     deck = ctx.box(1, 0.3, 2.4, '#3a4864');
-    cars = ctx.inst(new THREE.BoxGeometry(0.5, 0.25, 0.3), 60, '#ffd166');
+    cars = ctx.instProps(ctx.carGeometry('#ffffff'), 60);
     lbls = [ctx.label('', '#ffffff', 0.6), ctx.label('', '#ff8fb1', 0.5)];
     const water = ctx.mesh(new THREE.PlaneGeometry(80, 40), '#10263d'); water.rotation.x = -Math.PI / 2; water.position.y = -2;
     rand = ctx.rng(61); traffic = Array.from({ length: 60 }, () => ({ x: rand(), lane: rand() < 0.5 ? -0.5 : 0.5, v: 0.03 + rand() * 0.02 }));
@@ -60,7 +60,7 @@ export default {
     [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz], i) => { towers[i].scale.set(1, topY + 2, 1); towers[i].position.set(sx * span / 2, (topY + 2) / 2 - 2, sz * 1.1); });
     deck.scale.set(span * 1.5, 1, 1); deck.position.y = deckY - 0.15;
     const ncar = Math.round(20 + 40 * rush);
-    traffic.forEach((c, i) => { c.x = (c.x + c.v * dt * (c.lane > 0 ? 1 : -1) + 1) % 1; if (i < ncar) ctx.setInst(cars, i, (c.x - 0.5) * span * 1.5, deckY + 0.15, c.lane, 1, 1, 1); else ctx.setInst(cars, i, 0, -9, 0, 0, 0, 0); });
+    traffic.forEach((c, i) => { c.x = (c.x + c.v * dt * (c.lane > 0 ? 1 : -1) + 1) % 1; if (i < ncar) ctx.setInst(cars, i, (c.x - 0.5) * span * 1.5, deckY, c.lane, 0.12, 0.12, 0.12, ['#ffd166', '#ff8fb1', '#8fb4ff', '#e9edf5'][i % 4], c.lane > 0 ? null : new ctx.THREE.Quaternion().setFromAxisAngle(new ctx.THREE.Vector3(0, 1, 0), Math.PI)); else ctx.setInst(cars, i, 0, -9, 0, 0, 0, 0); });
     ctx.setLabel(lbls[0], `Tower tension ${T.toFixed(0)} MN per cable`); lbls[0].position.set(0, topY + 2.5, 0);
     ctx.setLabel(lbls[1], `sag ${f.toFixed(0)} m`); lbls[1].position.set(0, deckY + 0.9, 2.2);
     const area = T * 1e6 / (P.fy * 1e6);

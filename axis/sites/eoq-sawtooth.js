@@ -45,7 +45,7 @@ export default {
   setup(ctx) {
     const { THREE } = ctx;
     ribbon = ctx.line([], ctx.acc); rop = ctx.line([], '#ff8c5a'); eoqL = ctx.label('Reorder point', '#ff8c5a', 0.45);
-    stack = ctx.box(2, 1, 2, '#3a4864'); truck = ctx.box(1.6, 1, 1, '#ffd166'); lbl = ctx.label('', '#e9edf5', 0.5);
+    stack = ctx.box(2, 1, 2, '#3a4864'); truck = ctx.car('#ffd166'); truck.scale.setScalar(0.5); lbl = ctx.label('', '#e9edf5', 0.5);
     ctx.floor(30, 30);
     this.reset(ctx);
   },
@@ -68,7 +68,7 @@ export default {
     ctx.setLine(rop, [[-8, p.R * ky, 0], [8, p.R * ky, 0]]); eoqL.position.set(9.6, p.R * ky, 0);
     const h = Math.max(0.05, sim.inv * ky); stack.scale.y = h; stack.position.set(11, h / 2, 3);
     const o = sim.pipe[0]; truck.visible = !!o;
-    if (o) { const k = 1 - (o.due - sim.day - acc) / P.L; truck.position.set(11 + (1 - k) * 10, 0.5, 6); }
+    if (o) { const k = 1 - (o.due - sim.day - acc) / P.L; truck.position.set(11 + (1 - k) * 10, 0, 6); truck.rotation.y = Math.PI; }
     ctx.setLabel(lbl, Math.round(sim.inv) + ' on hand'); lbl.position.set(11, h + 0.8, 3);
     return { Q: p.Q, R: p.R, ss: p.ss, orders: p.D / p.Q, cost: p.cost, fill: sim.inStock / Math.max(1, sim.day) * 100, inv: sim.inv };
   },
