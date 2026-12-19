@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis — 50 automated 3D and 4D websites by Vadym Rogynskyi</title>
+<meta name="description" content="Fifty self-running 3D and 4D models of markets, data science, sport, physics, engineering and four-dimensional geometry. Each one has an autopilot, live readouts, a chart and a CSV export.">
+<meta property="og:title" content="Axis — 50 automated 3D and 4D websites">
+<meta property="og:description" content="Markets, AI, sport, science, engineering and 4D geometry: fifty interactive models that run themselves.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vadym-rogynskyi.github.io/web-projects/axis/">
+<meta name="author" content="Vadym Rogynskyi"><meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="axis.css">
+</head><body>
+<div class="gal">
+ <header><a class="home" href="./"><img src="mark.svg" alt="">Axis</a><span class="sp"></span>
+  <a class="btn" href="../">All web projects ↗</a><a class="btn on" id="tour" href="efficient-frontier/?tour=1">▶ Play tour</a></header>
+ <section class="hero">
+  <div>
+   <h1>Fifty models that <em>run themselves.</em></h1>
+   <p>Markets, machine learning, sport, physics, engineering and the fourth dimension, each built as a live 3D model. Every site starts on autopilot and cycles through three scenarios, with real formulas behind the readouts, a chart over time and a CSV download.</p>
+   <p class="fine">Built by Vadym Rogynskyi with AI (Claude). Everything runs in your browser; nothing is sent anywhere. Models are simplified for teaching and are not advice.</p>
+  </div>
+  <canvas id="hero" aria-label="A rotating 6,4-duoprism, a four-dimensional shape"></canvas>
+ </section>
+ <div class="tools" role="toolbar" aria-label="Filter by category"><div class="row" id="filters"></div><input id="q" type="search" placeholder="Search 50 sites…" aria-label="Search sites"></div>
+ <p class="fine" id="count"></p>
+ <div class="cards" id="cards"></div>
+ <footer><span>Axis · Vadym Rogynskyi · three.js</span><a href="#">Back to top ↑</a></footer>
+</div>
+<script type="module">
+import { SITES, CATS } from './catalog.js';
+import * as THREE from './lib/three.module.min.js';
+const cards = document.getElementById('cards'), filters = document.getElementById('filters'), q = document.getElementById('q'), count = document.getElementById('count');
+let cat = 'all';
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const list = SITES.map((s, i) => ({ ...s, n: i + 1 })).filter(s => (cat === 'all' || s.cat === cat) && (!term || (s.title + ' ' + s.blurb + ' ' + CATS[s.cat].name).toLowerCase().includes(term)));
+  cards.innerHTML = list.map(s => `<a class="card" href="${s.id}/" style="--c:${CATS[s.cat].color}"><span class="glyph"></span><span class="n">${String(s.n).padStart(2, '0')}</span><span class="cat">${esc(CATS[s.cat].name)}</span><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p></a>`).join('');
+  count.textContent = list.length === 50 ? 'Showing all 50 sites' : `Showing ${list.length} of 50 sites`;
+}
+const mk = (id, name, color) => { const b = document.createElement('button'); b.className = 'btn' + (id === cat ? ' on' : ''); b.textContent = name; if (color) b.style.setProperty('--acc', color); b.onclick = () => { cat = id; [...filters.children].forEach(x => x.classList.toggle('on', x === b)); render(); }; filters.append(b); };
+mk('all', 'All 50');
+for (const [id, c] of Object.entries(CATS)) mk(id, `${c.name} · ${SITES.filter(s => s.cat === id).length}`, c.color);
+q.addEventListener('input', render); render();
+
+// hero: a 6,4-duoprism turning in 4D
+const cv = document.getElementById('hero');
+try {
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 4 / 3, 0.1, 50); cam.position.set(0, 1.5, 7); cam.lookAt(0, 0, 0);
+  const m = 6, n = 4, V = []; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) V.push([Math.cos(2 * Math.PI * i / m), Math.sin(2 * Math.PI * i / m), Math.cos(2 * Math.PI * j / n), Math.sin(2 * Math.PI * j / n)]);
+  const E = []; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { E.push([i * n + j, ((i + 1) % m) * n + j]); E.push([i * n + j, i * n + (j + 1) % n]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(E.length * 6), 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(E.length * 6), 3));
+  scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true })));
+  const cols = Object.values(CATS).map(c => new THREE.Color(c.color));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick = t => {
+    const a = reduce ? 0.6 : t / 2400, b = reduce ? 0.3 : t / 3900, P = V.map(([x, y, z, w]) => { let X = x * Math.cos(a) - w * Math.sin(a), W = x * Math.sin(a) + w * Math.cos(a); let Y = y * Math.cos(b) - z * Math.sin(b), Z = y * Math.sin(b) + z * Math.cos(b); const k = 2.6 / (2.6 - W); return [X * k, Y * k, Z * k]; });
+    const pa = g.attributes.position.array, ca = g.attributes.color.array;
+    E.forEach(([i, j], e) => { pa.set(P[i], e * 6); pa.set(P[j], e * 6 + 3); const c = cols[e % cols.length]; ca.set([c.r, c.g, c.b, c.r, c.g, c.b], e * 6); });
+    g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true;
+    const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    r.render(scene, cam); if (!reduce) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+} catch (e) { cv.replaceWith(Object.assign(document.createElement('p'), { className: 'fine', textContent: 'WebGL is unavailable, so the preview is hidden.' })); }
+</script>
+</body></html>
