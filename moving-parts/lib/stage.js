@@ -80,7 +80,7 @@ export function createStage(o = {}) {
   const view = $('#view'), small = () => innerWidth < 860;
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-  catch (e) { view.innerHTML = '<p class="nogl">This machine needs WebGL to run in 3D. Try a current version of Chrome, Safari, Edge or Firefox. The full explanation is below.</p>'; throw e; }
+  catch (e) { document.documentElement.classList.add('flat'); view.innerHTML = '<p class="nogl">This machine needs WebGL to run in 3D. Try a current version of Chrome, Safari, Edge or Firefox. The full explanation is below.</p>'; throw e; }
   let dpr = Math.min(devicePixelRatio || 1, small() ? 1.75 : 2);
   renderer.setPixelRatio(dpr); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = o.tone ?? THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = o.exposure ?? 1;
