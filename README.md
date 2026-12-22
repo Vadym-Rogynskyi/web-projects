@@ -2,6 +2,8 @@
 
 Interactive websites by Vadym Rogynskyi.
 
+[Moving Parts — 11 working machines in 3D: a watch that keeps your time, the Antikythera mechanism, Babbage's calculator, a V8, a steam locomotive and more, each driven by its real gears and geometry](https://vadym-rogynskyi.github.io/web-projects/moving-parts/).
+
 [Projects — 100 interactive 3D & 4D experiences: 40 full-screen immersives (4D, art & music, worlds, sport) plus 60 labs](https://vadym-rogynskyi.github.io/web-projects/projects-3d/).
 
 [Open Studio — browse 92 interactive finance labs, science exhibits, and puzzle games](https://vadym-rogynskyi.github.io/web-projects/open-studio/).
