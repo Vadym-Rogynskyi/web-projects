@@ -121,8 +121,9 @@ export function createStage(o = {}) {
   cv.addEventListener('wheel', ev => { if (!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault(); setZoom(zoom * Math.exp(ev.deltaY * .01)); }, { passive: false });
 
   const side = document.body.classList.contains('lay-right') ? -1 : document.body.classList.contains('lay-center') ? 0 : 1; let vw = 1, vh = 1; const off = { x: 0, y: 0, k: 0 };
+  const stacked = matchMedia('(min-width:860px) and (max-aspect-ratio:3/2)'); // panels sit below the machine
   function shift(k) { // on wide screens, slide the machine out from under the text
-    const g = small() ? [0, 0] : document.body.classList.contains('first') ? (o.offset0 || [side * .13, side ? .01 : .06]) : (o.offset || [0, -.05]); off.x += (g[0] - off.x) * k; off.y += (g[1] - off.y) * k; camera.setViewOffset(vw, vh, -off.x * vw, -off.y * vh, vw, vh);
+    const g = small() ? [0, 0] : document.body.classList.contains('first') ? (o.offset0 || [side * .13, side ? .01 : .06]) : (o.offset || [0, -.05]); const gy = stacked.matches ? .035 : g[1]; off.x += (g[0] - off.x) * k; off.y += (gy - off.y) * k; camera.setViewOffset(vw, vh, -off.x * vw, -off.y * vh, vw, vh);
   }
   function size() {
     const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h;

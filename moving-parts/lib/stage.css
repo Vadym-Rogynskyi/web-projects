@@ -79,4 +79,12 @@ html.flat :is(#cap,#side){display:none}
 html.cover :is(#cap,#side,.home,.doc,.foot,#tags){display:none}
 @media (max-width:1100px) and (min-width:860px){#cap .txt{font-size:15px}#side{width:27vw}}
 @media (max-height:760px) and (min-width:860px){h1{font-size:clamp(40px,5.4vw,76px)}.lede{font-size:15px}.rd dd{font-size:17px}#side{gap:12px}#cap .txt{font-size:15px;min-height:5.4em}}
+/* squarer windows and tablets held sideways: machine on top, panels side by side below */
+@media (min-width:860px) and (max-aspect-ratio:3/2){
+ .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:62svh auto;column-gap:16px;padding:0 clamp(18px,3.2vw,48px) 28px}
+ #view{position:relative;inset:auto;grid-area:1/1/2/3;margin:0 calc(-1*clamp(18px,3.2vw,48px))}
+ #cap,.lay-right #cap,#side,.lay-right #side{position:static;width:auto;margin:0;grid-row:2;align-self:start}
+ #cap,.lay-right #side{grid-column:1}#side,.lay-right #cap{grid-column:2}
+ #cap .txt{min-height:4.6em}.first h1{font-size:clamp(44px,6vw,84px)}.plot canvas{max-width:340px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
