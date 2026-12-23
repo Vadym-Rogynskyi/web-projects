@@ -15,6 +15,7 @@ const FN = {
   log: { label: 'Logarithms', f: n => { let s = 3n * S45, x = BigInt(n); for (let k = 1n; k <= 7n; k++) s += (k % 2n ? 1n : -1n) * rdiv(LOGE * x ** k, k * 1000n ** k); return rdiv(s, S45 / S27); }, start: 1, rows: 70, show: v => dec(v, 27, 9), arg: n => 'log ' + (1000 + n), truth: n => Math.log10(1000 + n).toFixed(9) },
   sine: { label: 'Sines', f: n => { const x = rdiv(PI * BigInt(n), 1800n); let t = x, s = x; for (const k of [6n, 20n, 42n]) { t = -rdiv(rdiv(t * x, S45) * x, S45 * k); s += t; } return rdiv(s, S45 / S27); }, start: 1, rows: 160, show: v => dec(v, 27, 9), arg: n => 'sin ' + (n / 10).toFixed(1) + '°', truth: n => Math.sin(n * Math.PI / 1800).toFixed(9) },
 };
+FN.own = { label: 'Yours', f: n => BigInt(n) ** 3n, start: 0, rows: 200, show: v => { const neg = v > MOD / 2n; return (neg ? '−' : '') + (neg ? MOD - v : v); }, arg: n => 'x = ' + n, truth: n => FN.own.show(wrap(FN.own.f(n))) };
 const dec = (v, p, k) => { const neg = v > MOD / 2n; if (neg) v = MOD - v; v = rdiv(v, 10n ** BigInt(p - k)); const s = v.toString().padStart(k + 1, '0'); return (neg ? '−' : '') + s.slice(0, -k) + '.' + s.slice(-k); };
 const wrap = v => ((v % MOD) + MOD) % MOD;
 const setup = fn => { const g = FN[fn], n0 = g.start, diff = (k, n) => { let s = 0n, c = 1n; for (let i = 0; i <= k; i++) { s += ((k - i) % 2 ? -1n : 1n) * c * g.f(n + i); c = c * BigInt(k - i) / BigInt(i + 1); } return s; }; return Array.from({ length: COLS }, (_, k) => wrap(diff(k, n0 - Math.floor(k / 2)))); };
@@ -45,12 +46,14 @@ function drawPaper() { const g = paperTex.ctx; g.fillStyle = '#f5ecd7'; g.fillRe
 
 let fn = 'prime', R, n, half, t = 0, plan = [], speed = .25;
 const rA = ui.read('a', 'Now calculating'), rV = ui.read('v', 'Engine says'), rT = ui.read('t', 'Calculated directly'), rC = ui.read('c', 'Rows without a mistake'); let okRows = 0;
-const fs = ui.seg('Table to print', Object.entries(FN).map(([k, v]) => [k, v.label]), 'prime', v => load(v));
+const fs = ui.seg('Table to print', Object.entries(FN).filter(([k]) => k !== 'own').map(([k, v]) => [k, v.label]), 'prime', v => load(v));
 const sp = ui.slider('Turns of the handle', 0, 120, 1, 15, v => v + ' a minute', v => { speed = v / 60; }); const snd = makeSound(st, 'Machine sound');
 function report() { const a = FN[fn].show(R[0]), b = FN[fn].truth(n); rA(FN[fn].arg(n)); rV(a); rT(b); lines.push([FN[fn].arg(n), a]); if (a === b) okRows++; else okRows = 0; rC(okRows + ''); drawPaper(); }
 function load(f) { fn = f; R = setup(f); n = FN[f].start; half = 0; t = 0; plan = []; lines.length = 0; okRows = 0; for (let c = 0; c < COLS; c++) digits(R[c]).forEach((d, i) => setWheel(c, i, d)); wheels.instanceMatrix.needsUpdate = true; report(); }
 /* one half-turn: the add happens on every wheel at once, then carries ripple upward */
 function planHalf() { const src = half ? [1, 3, 5] : [0, 2, 4, 6]; plan = src.map(c => { const a = digits(R[c]), b = digits(R[c + 1]), carry = []; let k = 0; for (let i = 0; i < D; i++) { carry[i] = k; k = a[i] + b[i] + k > 9 ? 1 : 0; } return { c, a, b, carry }; }); for (let i = 0; i < D * COLS; i++) { const c = Math.floor(i / D); wheels.setColorAt(i, src.includes(c) ? white : src.includes(c - 1) ? hot : dim); } wheels.instanceColor.needsUpdate = true; }
+st.state.runOwn = (c, label) => { FN.own.f = n => { let v = 0n; const x = BigInt(n); for (let i = 7; i >= 0; i--) v = v * x + BigInt(c[i]); return v; }; FN.own.label = label.length > 20 ? 'Your formula' : label; tour.pause(); fs.set('own', false); load('own'); sp.set(40); st.setShot([-14, 6, 74, [-3, -.5, 0]]); };
+st.state.slip = c => { tour.pause(); R[c] = wrap(R[c] + 1n); digits(R[c]).forEach((d, i) => setWheel(c, i, d)); plan = []; okRows = 0; st.setShot([-14, 6, 74, [-3, -.5, 0]]); };
 load('prime'); let tot = 0;
 st.onUpdate((dt) => {
   const d = Math.min(.45, dt * speed * 2); t += d; tot += d / 2; if (!plan.length) planHalf();
@@ -70,3 +73,4 @@ tour.set([
   { t: 'Two turns of the handle a second', p: 'The engine changes nothing in its method when it goes faster. Set the speed yourself, or switch to the sine table.', shot: [28, 14, 76, [0, -1.5, 0]], dur: 12, on: T('sine', 120) },
 ]);
 st.start();
+import('./lab.js').then(m => m.default(st));

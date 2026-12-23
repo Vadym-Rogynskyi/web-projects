@@ -66,3 +66,4 @@ tour.set([
   { t: 'And it comes alive', p: 'The shutter is back and the speed is 24. Twelve small drawings become one bouncing ball. Nothing on the screen ever moved. Your brain did the rest.', shot: [66, 7, 50, [-26, 3, 0]], tags: [], dur: 13, on: S(24) },
 ]);
 st.start();
+import('./lab.js').then(m => m.default(st));
