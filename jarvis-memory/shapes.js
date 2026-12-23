@@ -1,0 +1,85 @@
+/* Jarvis Memory: the first thirteen ways to place every memory in space. Each returns positions, a camera and labels. */
+(function (root) {
+  'use strict';
+  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), TAU = Math.PI * 2, smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function context(R, C) {
+    const n = R.length, t0 = R[0].t, t1 = Math.max(R[n - 1].t, t0 + 86400), r = C.rng(5), x = { R, n, t0, t1, C, K: 8, cat: Uint8Array.from(R, o => o.c), u: new Float32Array(n), a: new Float32Array(n), b: new Float32Array(n), g: new Float32Array(n), hour: new Float32Array(n), day: new Int32Array(n), wd: new Uint8Array(n), mon: new Int32Array(n) };
+    const d0 = new Date(t0 * 1e3); x.m0 = d0.getFullYear() * 12 + d0.getMonth();
+    R.forEach((o, i) => { const d = new Date(o.t * 1e3); x.u[i] = (o.t - t0) / (t1 - t0); x.a[i] = r(); x.b[i] = r(); x.g[i] = (r() + r() + r() + r() - 2) * 0.9; x.hour[i] = d.getHours() + d.getMinutes() / 60; x.wd[i] = (d.getDay() + 6) % 7; x.day[i] = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); x.mon[i] = d.getFullYear() * 12 + d.getMonth() - x.m0; });
+    x.M = x.mon.reduce((m, v) => Math.max(m, v), 0) + 1; x.count = C.CATS.map((_, c) => x.cat.reduce((s, v) => s + (v === c), 0));
+    /* smoothed volume per category along time, shared by the curve and stream shapes */
+    x.B = 96; x.flow = C.CATS.map(() => new Float32Array(x.B)); for (let i = 0; i < n; i++) x.flow[x.cat[i]][Math.min(x.B - 1, x.u[i] * x.B | 0)]++;
+    x.flow = x.flow.map(a => { let b = a; for (let k = 0; k < 4; k++) b = b.map((v, i) => (b[Math.max(0, i - 1)] + 2 * v + b[Math.min(x.B - 1, i + 1)]) / 4); return b; });
+    x.at = (c, u) => { const p = Math.max(0, Math.min(x.B - 1.001, u * x.B - 0.5)), i = Math.floor(p), f = p - i; return x.flow[c][i] * (1 - f) + x.flow[c][Math.min(x.B - 1, i + 1)] * f; };
+    /* topics: named groups when they are common enough, otherwise frequent words */
+    const by = new Map(); R.forEach((o, i) => { if (o.g) (by.get(o.g) || by.set(o.g, []).get(o.g)).push(i); });
+    const big = [...by].sort((p, q) => q[1].length - p[1].length).slice(0, 18), cover = big.reduce((s, g) => s + g[1].length, 0) / n;
+    x.top = new Int16Array(n).fill(-1); if (cover > 0.3) { x.names = big.map(g => g[0]); big.forEach((g, k) => g[1].forEach(i => x.top[i] = k)); } else { const T = C.topics(R); x.names = T.names; T.of.forEach((k, i) => x.top[i] = k); }
+    x.group = by; return x;
+  }
+  /* date ticks along an axis */
+  function ticks(x, put) { const out = [], span = (x.t1 - x.t0) / 86400, step = span > 1600 ? 12 : span > 500 ? 6 : span > 200 ? 3 : 1, d = new Date(x.t0 * 1e3); let y = d.getFullYear(), m = d.getMonth() + 1; for (; ;) { if (m > 11) { m = 0; y++; } const t = new Date(y, m, 1) / 1e3; if (t > x.t1) break; if (m % step === 0) out.push({ html: step === 12 ? '' + y : MON[m] + ' ' + String(y).slice(2), p: put((t - x.t0) / (x.t1 - x.t0)), cls: 'mid dim' }); m++; } return out; }
+  const make = (x, f) => { const p = new Float32Array(x.n * 3); for (let i = 0; i < x.n; i++) { const v = f(i); p[i * 3] = v[0]; p[i * 3 + 1] = v[1]; p[i * 3 + 2] = v[2]; } return p; };
+  const names = (x, at, cls = '') => x.C.CATS.map((c, k) => x.count[k] ? { html: c[0], p: at(k), cls } : 0).filter(Boolean);
+  const seeds = Array.from({ length: 8 }, (_, i) => { const y = 0.8 - 1.45 * (i + 0.5) / 8, a = i * 2.39996 + 0.5, r = Math.sqrt(1 - y * y); return [Math.cos(a) * r, y, Math.sin(a) * r]; });
+
+  /* the folded surface of the brain: a direction from its centre becomes a point on (or inside) it */
+  function skull([a, b, c], depth) { const fold = Math.abs(Math.sin(7.5 * a + 2.6 * Math.sin(5 * b) + 1.9 * Math.sin(6 * c)) * Math.cos(5.5 * c + 2 * Math.sin(6 * a + 3 * b))), k = depth * (0.9 + 0.1 * Math.pow(fold, 0.5)); let X = a * 0.74 * k, Y = b * 0.72 * k + 0.12; X += Math.sign(X || 1) * 0.045 * smooth(-0.2, 0.5, b); if (Y < -0.28) Y = -0.28 + (Y + 0.28) * 0.45; return [X, Y, c * 0.98 * k]; }
+
+  const SHAPES = {
+    brain: { name: 'Brain', say: 'Every memory in one mind. Each region is a part of your life, and threads join memories that belong together.', links: true, make(x) {
+      const r = x.C.rng(9);
+      return { half: [1.2, 1.12], yaw: 0.7, pitch: 0.16, spin: 0.16, labels: [], pos: make(x, i => {
+        if (x.a[i] < 0.055) { const q = x.b[i], a = r() * TAU, w = 0.12 - 0.05 * q; return [Math.cos(a) * w * Math.sqrt(r()), -0.5 - 0.62 * q, -0.12 - 0.16 * q + Math.sin(a) * w]; }
+        if (x.a[i] < 0.13) { const a = r() * TAU, z = 2 * r() - 1, s = Math.sqrt(1 - z * z), side = r() < 0.5 ? -1 : 1, k = 0.9 + 0.1 * Math.sin(z * 34); return [side * 0.2 + Math.cos(a) * s * 0.27 * k, -0.52 + z * 0.2, -0.62 + Math.sin(a) * s * 0.27 * k]; }
+        const s = seeds[x.cat[i]]; let best = -9, d = null; for (let k = 0; k < 7; k++) { const z = 2 * r() - 1, a = r() * TAU, q = Math.sqrt(1 - z * z), v = [Math.cos(a) * q, z, Math.sin(a) * q], m = v[0] * s[0] + v[1] * s[1] + v[2] * s[2]; if (m > best) { best = m; d = v; } }
+        return skull(d, x.a[i] > 0.9 ? 0.5 + 0.35 * x.b[i] : 1);
+      }) }; } },
+    galaxy: { name: 'Galaxy', say: 'Your oldest memories sit at the core. Each arm is a part of your life, winding out to today.', make(x) {
+      const p = (c, u, w = 0) => { const r = 0.1 + 1.35 * Math.sqrt(u), a = c / 8 * TAU + r * 3.1 + w; return [Math.cos(a) * r, 0, Math.sin(a) * r]; };
+      return { half: [1.75, 1.3], yaw: 0.3, pitch: 0.62, spin: 0.09, labels: names(x, c => { const v = p(c, 1.12); return v; }, 'mid'), pos: make(x, i => { const v = p(x.cat[i], x.u[i], x.g[i] * 0.2), h = 0.13 * Math.exp(-2.2 * x.u[i]) + 0.018; return [v[0] + (x.a[i] - 0.5) * 0.08, (x.b[i] - 0.5) * 2 * h * (1 + Math.abs(x.g[i])), v[2] + (x.b[i] - 0.5) * 0.08]; }) }; } },
+    months: { name: 'Months', say: 'One column per month. Taller columns are months when more was on your mind.', make(x) {
+      const seen = new Int32Array(x.M), tot = new Int32Array(x.M); for (let i = 0; i < x.n; i++) tot[x.mon[i]]++; const top = Math.max(...tot), W = 3.4 / x.M, across = Math.max(2, Math.round(Math.sqrt(top * W * 0.75 / 1.9))), rows = Math.ceil(top / across), h = 1.9 / rows;
+      const order = Array.from({ length: x.n }, (_, i) => i).sort((p, q) => x.cat[p] - x.cat[q]), slot = new Int32Array(x.n); for (const i of order) slot[i] = seen[x.mon[i]]++;
+      return { half: [1.8, 1.2], yaw: -0.12, pitch: 0.08, labels: ticks(x, u => [-1.7 + 3.4 * u, -1.12, 0]), pos: make(x, i => [-1.7 + (x.mon[i] + 0.12 + 0.76 * ((slot[i] % across) + 0.5) / across) * W, -0.98 + Math.floor(slot[i] / across) * h, 0]) }; } },
+    lanes: { name: 'Lanes', say: 'One lane for each part of your life, in date order. Gaps are quiet times, bright knots are busy ones.', make(x) {
+      return { half: [2.05, 1.2], yaw: -0.2, pitch: 0.12, labels: [...names(x, c => [-1.72, 0.98 - c * 0.27, 0], 'left'), ...ticks(x, u => [-1.6 + 3.3 * u, -1.13, 0])], pos: make(x, i => [-1.6 + 3.3 * x.u[i], 0.98 - x.cat[i] * 0.27 + x.g[i] * 0.055, (x.a[i] - 0.5) * 0.12]) }; } },
+    trends: { name: 'Trends', say: 'How much each part of your life filled your mind over time.', make(x) {
+      const top = Math.max(...x.flow.flatMap(a => [...a])), y = (c, u) => -0.85 + 1.75 * x.at(c, u) / top, z = c => (c - 3.5) * 0.2;
+      return { half: [2.05, 1.4], yaw: -0.42, pitch: 0.2, labels: [...names(x, c => [1.68, y(c, 0.985), z(c)], '='), ...ticks(x, u => [-1.6 + 3.2 * u, -1.0, 0.75])], pos: make(x, i => [-1.6 + 3.2 * x.u[i], y(x.cat[i], x.u[i]) + x.g[i] * 0.008, z(x.cat[i]) + (x.b[i] - 0.5) * 0.02]) }; } },
+    topics: { name: 'Topics', say: 'Memories pulled together by what they are about. Tap a dot to see its neighbours.', make(x) {
+      const size = x.names.map((_, k) => 0), at = new Int32Array(x.n); let loose = 0; for (let i = 0; i < x.n; i++) at[i] = x.top[i] < 0 ? loose++ : size[x.top[i]]++;
+      const all = size.reduce((a, b) => a + b, 1), rad = size.map(s => 0.09 + 0.92 * Math.sqrt(s / all) * 0.62), put = []; rad.map((r, k) => k).sort((a, b) => rad[b] - rad[a]).forEach(k => { for (let s = 0; s < 4000; s++) { const a = s * 0.21, d = s * 0.0011, X = Math.cos(a) * d * 1.55, Y = Math.sin(a) * d; if (put.every(q => Math.hypot(q.X - X, q.Y - Y) > q.r + rad[k] + 0.07)) { put.push({ k, X, Y, r: rad[k] }); return; } } put.push({ k, X: 0, Y: 0, r: rad[k] }); });
+      const P = []; put.forEach(q => P[q.k] = q); const ext = put.reduce((m, q) => [Math.max(m[0], Math.abs(q.X) + q.r), Math.max(m[1], Math.abs(q.Y) + q.r)], [0.6, 0.6]);
+      return { half: [ext[0] + 0.25, ext[1] + 0.2], yaw: 0.12, pitch: 0.06, labels: x.names.map((n, k) => ({ html: n + ' <span>' + size[k].toLocaleString('en-US') + '</span>', p: [P[k].X, P[k].Y - P[k].r - 0.04, 0], cls: 'mid', esc: n })), pos: make(x, i => { const k = x.top[i]; if (k < 0) { const a = x.a[i] * TAU, z = 2 * x.b[i] - 1, s = Math.sqrt(1 - z * z), r = 2.3 + 0.5 * x.g[i]; return [Math.cos(a) * s * r, z * r, Math.sin(a) * s * r - 1]; } const f = (at[i] + 0.5) / size[k], q = P[k], z = 1 - 2 * f, s = Math.sqrt(1 - z * z), a = at[i] * 2.39996, r = q.r * Math.cbrt(0.25 + 0.75 * x.a[i]); return [q.X + Math.cos(a) * s * r, q.Y + z * r, Math.sin(a) * s * r]; }) }; } },
+    clock: { name: 'Clock', say: 'A day seen from above, midnight at the top. The outer edge is today, so you can see when you think and how that changed.', make(x) {
+      const p = (h, r) => { const a = h / 24 * TAU; return [Math.sin(a) * r, Math.cos(a) * r, 0]; }, lines = []; for (const r of [0.28, 0.6, 0.92, 1.24]) for (let k = 0; k < 96; k++) lines.push(...p(k / 4, r), ...p((k + 1) / 4, r));
+      return { half: [1.5, 1.42], yaw: 0.22, pitch: 0.12, lines, labels: [['Midnight', 0], ['6 am', 6], ['Noon', 12], ['6 pm', 18]].map(q => ({ html: q[0], p: p(q[1], 1.38), cls: 'mid' })), pos: make(x, i => { const v = p(x.hour[i], 0.28 + 0.96 * Math.sqrt(x.u[i]) + x.g[i] * 0.012); v[2] = (x.a[i] - 0.5) * 0.05; return v; }) }; } },
+    calendar: { name: 'Calendar', say: 'Every day you have lived here, Monday at the top. Busy days stack toward you.', make(x) {
+      const Y = d => new Date(d * 864e5).getUTCFullYear(), last = Y(x.day[x.n - 1]), first = Math.max(Y(x.day[0]), last - 5), ny = last - first + 1, h = Math.min(0.62, 2.1 / ny), cell = Math.min(3.3 / 53, h * 0.8 / 7), stack = new Map(), lab = [];
+      for (let y = first; y <= last; y++) lab.push({ html: '' + y, p: [-26.5 * cell - 0.08, (ny / 2 - (y - first) - 0.5) * h, 0], cls: 'left' });
+      return { half: [Math.max(1.3, 27 * cell + 0.3), Math.max(0.7, ny * h / 2 + 0.15)], yaw: -0.5, pitch: 0.42, labels: lab, pos: make(x, i => { const d = x.day[i], y = Y(d), s = stack.get(d) || 0; stack.set(d, s + 1); const jan = Date.UTC(y, 0, 1) / 864e5, off = (new Date(jan * 864e5).getUTCDay() + 6) % 7, w = Math.floor((d - jan + off) / 7), top = (ny / 2 - (Math.max(first, y) - first) - 0.5) * h + 3 * cell; return [(w - 26.5) * cell + ((s % 2) - 0.5) * cell * 0.42, top - x.wd[i] * cell + ((s >> 1) % 2 - 0.5) * cell * 0.42, (s >> 2) * cell * 0.55]; }) }; } },
+    city: { name: 'City', say: 'Months run left to right, parts of your life run front to back. Each tower is one month of one thing.', make(x) {
+      const q = Math.max(1, Math.ceil(x.M / 30)), N = Math.ceil(x.M / q), W = 3.3 / N, seen = new Map(); let top = 0; const s = new Int32Array(x.n); for (let i = 0; i < x.n; i++) { const k = (x.mon[i] / q | 0) * 8 + x.cat[i], v = seen.get(k) || 0; s[i] = v; seen.set(k, v + 1); top = Math.max(top, v + 1); }
+      const h = 1.35 / Math.ceil(top / 9), g = Math.min(W, 0.27) * 0.24, lines = []; for (let c = 0; c <= 8; c++) lines.push(-1.65, -0.62, (c - 4) * 0.27, 1.65, -0.62, (c - 4) * 0.27); for (let m = 0; m <= N; m++) lines.push(-1.65 + m * W, -0.62, -1.08, -1.65 + m * W, -0.62, 1.08);
+      return { half: [2.3, 1.65], yaw: -0.62, pitch: 0.5, lines, labels: [...names(x, c => [-1.74, -0.62, (c - 3.5) * 0.27], '=left'), ...ticks(x, u => [-1.65 + 3.3 * u, -0.68, 1.26])], pos: make(x, i => [-1.65 + ((x.mon[i] / q | 0) + 0.5) * W + ((s[i] % 3) - 1) * g, -0.6 + Math.floor(s[i] / 9) * h, (x.cat[i] - 3.5) * 0.27 + ((s[i] / 3 | 0) % 3 - 1) * g]) }; } },
+    stream: { name: 'Stream', say: 'One river of attention. A band widens when that part of your life takes over.', make(x) {
+      const sum = u => { let s = 0; for (let c = 0; c < 8; c++) s += x.at(c, u); return s; }; let top = 0; for (let k = 0; k < 96; k++) top = Math.max(top, sum((k + 0.5) / 96)); const base = (c, u) => { let y = -sum(u) / 2; for (let k = 0; k < c; k++) y += x.at(k, u); return y / top * 2; };
+      return { half: [1.95, 1.12], yaw: -0.22, pitch: 0.12, labels: [...names(x, c => [1.66, base(c, 0.985) + x.at(c, 0.985) / top, 0], '='), ...ticks(x, u => [-1.6 + 3.2 * u, -1.16, 0])], pos: make(x, i => { const c = x.cat[i], u = x.u[i]; return [-1.6 + 3.2 * u, base(c, u) + x.a[i] * x.at(c, u) / top * 2 * 0.94, Math.sin(u * 9 + c * 0.7) * 0.12 + (x.b[i] - 0.5) * 0.06]; }) }; } },
+    tree: { name: 'Tree', say: 'Time grows upward. The trunk is where it all began, and each branch is a part of your life reaching out.', make(x) {
+      const p = (c, u) => { const s = Math.pow(smooth(0.08, 1.05, u), 1.15), a = c / 8 * TAU + 0.35 * Math.sin(u * 5 + c); return [Math.cos(a) * s * 1.12, -1.2 + 2.15 * Math.pow(u, 0.86) - 0.16 * s * s + 0.1 * Math.sin(c * 2.4) * s, Math.sin(a) * s * 1.12]; };
+      return { half: [1.45, 1.35], yaw: 0.2, pitch: 0.08, spin: 0.14, labels: names(x, c => { const v = p(c, 1); return [v[0] * 1.16, v[1] + 0.12, v[2] * 1.16]; }, 'mid'), pos: make(x, i => { const u = x.u[i], v = p(x.cat[i], u), z = 2 * x.b[i] - 1, a = x.a[i] * TAU, s = Math.sqrt(1 - z * z), w = 0.045 + 0.26 * smooth(0.45, 1, u) * Math.cbrt(Math.abs(x.g[i]) / 1.8); return [v[0] + Math.cos(a) * s * w, v[1] + z * w * 0.8, v[2] + Math.sin(a) * s * w]; }) }; } },
+    orbits: { name: 'Orbits', say: 'Each part of your life on its own orbit. One full turn is your whole history.', make(x) {
+      const p = (c, a, r) => { const X = Math.cos(a) * r, Z = Math.sin(a) * r, k = 0.16 + c * 0.34, y = c * 0.7, sy = X * Math.sin(k), sx = X * Math.cos(k); return [sx * Math.cos(y) + Z * Math.sin(y), sy, Z * Math.cos(y) - sx * Math.sin(y)]; };
+      return { half: [1.45, 1.35], yaw: 0.5, pitch: 0.28, spin: 0.2, labels: names(x, c => p(c, 0.1, 0.52 + c * 0.115), 'mid'), pos: make(x, i => { const c = x.cat[i]; return p(c, x.u[i] * TAU * 0.985, 0.46 + c * 0.115 + x.g[i] * 0.016).map((v, k) => v + ((k === 1 ? x.a[i] : x.b[i]) - 0.5) * 0.02); }) }; } },
+    meaning: { name: 'Meaning', say: 'Memories that use similar words drift together, whatever their date or label.', links: true, make(x) {
+      const D = 96, F = x.R.map(o => { const s = new Map(); for (const w of x.C.words(o.title + ' ' + (o.g || '')).slice(0, 14)) { let h = 2166136261; for (let k = 0; k < w.length; k++) h = Math.imul(h ^ w.charCodeAt(k), 16777619); h >>>= 0; const j = h % D; s.set(j, (s.get(j) || 0) + (h & 4096 ? 1 : -1)); } const l = Math.sqrt([...s.values()].reduce((a, v) => a + v * v, 0)) || 1; return [...s].map(([j, v]) => [j, v / l]); });
+      const cov = new Float64Array(D * D), mean = new Float64Array(D), step = Math.max(1, Math.floor(x.n / 5000)); let m = 0; for (let i = 0; i < x.n; i += step) { m++; for (const [a, v] of F[i]) { mean[a] += v; for (const [b, w] of F[i]) cov[a * D + b] += v * w; } } for (let a = 0; a < D; a++) mean[a] /= m; for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a * D + b] = cov[a * D + b] / m - mean[a] * mean[b];
+      const axes = [], r = x.C.rng(3); for (let k = 0; k < 6; k++) { let v = Float64Array.from({ length: D }, () => r() - 0.5), l = 0; for (let it = 0; it < 60; it++) { const w = new Float64Array(D); for (let a = 0; a < D; a++) { let s = 0; for (let b = 0; b < D; b++) s += cov[a * D + b] * v[b]; w[a] = s; } l = Math.hypot(...w) || 1; v = w.map(q => q / l); } for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a * D + b] -= l * v[a] * v[b]; axes.push(v); }
+      const Q = F.map(f => axes.map(v => f.reduce((s, [j, w]) => s + w * v[j], 0))), sd = axes.map((_, k) => Math.sqrt(Q.reduce((s, q) => s + q[k] * q[k], 0) / x.n) || 1), P = Q.map(q => { const v = [0, 1, 2].map(k => q[k] / sd[k] + 0.55 * q[k + 3] / sd[k + 3]); return v.map(z => Math.tanh(z * 0.55) * 1.12); });
+      const pos = make(x, i => { const a = x.a[i] * TAU, z = 2 * x.b[i] - 1, s = Math.sqrt(1 - z * z), w = 0.05 + 0.07 * Math.abs(x.g[i]); return [P[i][0] * 1.15 + Math.cos(a) * s * w, P[i][1] * 0.95 + z * w, P[i][2] + Math.sin(a) * s * w]; });
+      const S = x.names.map(() => [0, 0, 0, 0]); for (let i = 0; i < x.n; i++) if (x.top[i] >= 0) { const q = S[x.top[i]]; for (let k = 0; k < 3; k++) q[k] += pos[i * 3 + k]; q[3]++; }
+      return { half: [1.5, 1.3], yaw: 0.4, pitch: 0.2, spin: 0.1, labels: x.names.slice(0, 9).map((n, k) => ({ html: n, esc: n, p: S[k].slice(0, 3).map(v => v / (S[k][3] || 1)), cls: 'mid' })), pos }; } }
+  };
+  root.Shapes = { SHAPES, context, MON, skull };
+})(typeof window === 'undefined' ? globalThis : window);

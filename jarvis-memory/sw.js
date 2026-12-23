@@ -1,0 +1,5 @@
+/* offline copy: newest from the network when there is one, the saved copy when there is not */
+const V='jm-7b68246fd1',F=["./", "index.html", "manifest.webmanifest", "vendor/three.min.js", "vendor/instrument-sans.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "stage.js", "corpus.js", "shapes.js", "shapes4.js", "shapes5.js", "shapes6.js", "find.js", "ask.js", "app.js"];
+addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting()))});
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jm-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&!u.search){const c=r.clone();caches.open(V).then(q=>q.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./'))))});

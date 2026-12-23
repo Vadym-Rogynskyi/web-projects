@@ -12,6 +12,7 @@ Interactive websites by Vadym Rogynskyi.
 
 | Site | What it is |
 |---|---|
+| [Jarvis Memory](jarvis-memory/) | Your chats, notes and days as a universe you can fly through: 26 shapes up to 6D, wormholes, questions answered on your device, installable and offline. |
 | [The World Table](world-table/) | An interactive cookbook with 203 recipes, a 3D globe, meal planning and grocery lists. |
 | [Road to the 10K](road-to-the-10k/) | A 7-week 10K training plan with a race countdown, pace calculator, weekly checklists and race-day pacing. |
 | [Pace Gap Planner](pace-gap-planner/) | An interactive model showing how much pace to cut each week to hit a goal time. |

@@ -1,0 +1,20 @@
+/* Jarvis Memory: six dimensions. Every memory gets six true coordinates, unfolded one at a time, turned in 6D and projected down to three. */
+(function (root) {
+  'use strict';
+  const { SHAPES } = root.Shapes, S = 0.6, D = 2.7, PLANES = [[0, 3], [1, 4], [2, 5], [0, 4], [1, 5]], RATE = [0.21, 0.15, 0.18, 0.09, 0.07];
+  const WHAT = ['Date', 'Hour', 'Weekday', 'Part of life', 'Season', 'Topic'], SHAPE = ['a line', 'a square', 'a cube', 'a 4D cube', 'a 5D cube', 'a 6D cube'];
+  const hash = s => { let h = 2166136261; for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 16777619); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); return (h ^ h >>> 12) >>> 0; };
+  function turn(ang) { let R = Array.from({ length: 36 }, (_, i) => i % 7 ? 0 : 1); PLANES.forEach(([a, b], k) => { const c = Math.cos(ang[k]), s = Math.sin(ang[k]); for (let j = 0; j < 6; j++) { const p = R[a * 6 + j], q = R[b * 6 + j]; R[a * 6 + j] = c * p - s * q; R[b * 6 + j] = s * p + c * q; } }); return R; }
+  /* 6D point to 3D: turn it, then step down one dimension at a time with perspective */
+  const down = (R, v) => { const o = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) o[i] += R[i * 6 + j] * v[j]; const s = D / (D - o[3]) * D / (D - o[4]) * D / (D - o[5]); return [o[0] * s, o[1] * s, o[2] * s]; };
+  SHAPES.dims = { name: 'Six dimensions', six: true, say: '', make(x) {
+    const n = x.n, lo = new Float32Array(n * 3), hi = new Float32Array(n * 4), j = i => (x.g[i] || 0) * 0.012; for (let i = 0; i < n; i++) { const d = new Date(x.R[i].t * 1e3), m = (d.getMonth() + d.getDate() / 31) / 12, v = [2 * x.u[i] - 1, x.hour[i] / 12 - 1, (x.wd[i] + 0.5 + (x.a[i] - 0.5) * 0.3) / 3.5 - 1, (x.cat[i] + 0.5 + (x.b[i] - 0.5) * 0.25) / 4 - 1, 2 * m - 1, 2 * (hash(x.R[i].g || x.R[i].title) % 997) / 996 - 1]; for (let k = 0; k < 3; k++) { lo[i * 3 + k] = v[k] * S; hi[i * 4 + k] = v[k + 3] * S; } }
+    const E = []; for (let i = 0; i < 64; i++) for (let k = 0; k < 6; k++) if (!(i >> k & 1)) E.push(i, i | 1 << k);
+    const six = { n: 1, auto: true, t: 0, grow: [0, 0, 0, 0, 0, 0], ang: [0, 0, 0, 0, 0], R: turn([0, 0, 0, 0, 0]), edges: E, idle: 9,
+      step(dt, still, held) { if (six.auto && !still) { six.t += dt; six.n = Math.min(6, 1 + Math.floor(six.t / 1.9)); if (six.n === 6) six.auto = false; } else if (six.auto) { six.n = 6; six.auto = false; six.ang = [0.5, 0.35, 0.4, 0.2, 0.15]; } six.grow = six.grow.map((g, k) => { const to = k < six.n ? 1 : 0; return still ? to : g + (to - g) * Math.min(1, dt * 3.2); }); six.idle += dt; six.ang = six.ang.map((a, k) => { const live = PLANES[k][1] < six.n; if (!live) { const r = Math.round(a / (Math.PI * 2)) * Math.PI * 2; return a + (r - a) * Math.min(1, dt * 3); } return held || still || six.idle < 1.5 ? a : a + RATE[k] * dt; }); six.R = turn(six.ang); },
+      drag(dx, dy) { six.idle = 0; six.ang[0] += dx * 0.008; six.ang[2] += dx * 0.005; six.ang[1] += dy * 0.008; six.ang[3] += dy * 0.004; },
+      corners() { const g = six.grow, V = []; for (let i = 0; i < 64; i++) V.push(down(six.R, g.map((q, k) => (i >> k & 1 ? S : -S) * q))); return V; },
+      say() { return SHAPE[six.n - 1][0].toUpperCase() + SHAPE[six.n - 1].slice(1) + ': ' + WHAT.slice(0, six.n).join(', ').toLowerCase() + '. ' + (six.n < 4 ? 'You can still picture this one.' : six.n === 4 ? 'From here on, it only fits by turning.' : six.n === 5 ? 'Five questions about every memory, answered at once.' : 'Drag to turn it. No two of the six directions are the same.'); } };
+    const f = { pos: lo, hi, six, D6: D, half: [1.3, 1.22], yaw: 0.5, pitch: 0.28, sway: 0.4, labels: [] }; f.at = i => { const g = six.grow; return down(six.R, [lo[i * 3] * g[0], lo[i * 3 + 1] * g[1], lo[i * 3 + 2] * g[2], hi[i * 4] * g[3], hi[i * 4 + 1] * g[4], hi[i * 4 + 2] * g[5]]); }; return f; } };
+  const all = { ...SHAPES }, keys = Object.keys(all).filter(k => k !== 'dims'); keys.splice(1, 0, 'dims'); for (const k of Object.keys(SHAPES)) delete SHAPES[k]; for (const k of keys) SHAPES[k] = all[k]; root.Shapes.six = { turn, down, S };
+})(typeof window === 'undefined' ? globalThis : window);

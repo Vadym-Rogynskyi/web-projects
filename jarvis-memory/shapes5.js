@@ -1,0 +1,43 @@
+/* Jarvis Memory: the 120-cell, a black hole that bends light, a living solar system and a 4D fractal grown from your numbers. */
+(function (root) {
+  'use strict';
+  const { SHAPES } = root.Shapes, TAU = Math.PI * 2, PHI = (1 + Math.sqrt(5)) / 2, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+
+  /* The 120-cell, built from its twin: 120 points on the 4D sphere, their 600 tetrahedra, and the centre of each tetrahedron as a corner. */
+  let built = null;
+  function cell120() {
+    if (built) return built; const P = []; for (let k = 0; k < 4; k++) for (const s of [1, -1]) { const v = [0, 0, 0, 0]; v[k] = s; P.push(v); } for (let i = 0; i < 16; i++) P.push([0, 1, 2, 3].map(k => i >> k & 1 ? 0.5 : -0.5));
+    const perms = []; const go = (a, r) => r.length ? r.forEach((x, i) => go([...a, x], r.filter((_, j) => j !== i))) : perms.push(a); go([], [0, 1, 2, 3]); const even = p => { let n = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (p[i] > p[j]) n++; return n % 2 === 0; };
+    for (const p of perms.filter(even)) for (let s = 0; s < 8; s++) { const b = [PHI / 2 * (s & 1 ? 1 : -1), 0.5 * (s & 2 ? 1 : -1), 0.5 / PHI * (s & 4 ? 1 : -1), 0]; P.push(p.map(i => b[i])); }
+    const near = P.map((a, i) => P.map((b, j) => j).filter(j => j !== i && Math.abs(dot(a, P[j]) - PHI / 2) < 1e-6)), has = near.map(l => new Set(l)), T = []; for (let a = 0; a < 120; a++) for (const b of near[a]) if (b > a) for (const c of near[a]) if (c > b && has[b].has(c)) for (const d of near[a]) if (d > c && has[b].has(d) && has[c].has(d)) T.push([a, b, c, d]);
+    const V = T.map(t => { const v = [0, 1, 2, 3].map(k => t.reduce((s, i) => s + P[i][k], 0)), l = Math.sqrt(dot(v, v)); return v.map(c => c / l); }), face = new Map(), E = [], room = P.map(() => []); T.forEach((t, i) => { t.forEach(a => room[a].push(i)); for (let k = 0; k < 4; k++) { const f = t.filter((_, j) => j !== k).join(); if (face.has(f)) E.push([face.get(f), i]); else face.set(f, i); } });
+    /* a walk that enters every room once, always through a shared wall */
+    const path = [0], used = new Set(path); let steps = 0; const walk = () => { if (path.length === 120) return true; if (++steps > 200000) return false; const at = path[path.length - 1], free = j => near[j].reduce((s, q) => s + (used.has(q) ? 0 : 1), 0); for (const j of near[at].filter(j => !used.has(j)).sort((a, b) => free(a) - free(b))) { used.add(j); path.push(j); if (walk()) return true; path.pop(); used.delete(j); } return false; }; walk();
+    return built = { P, V, E, room, near, path };
+  }
+
+  const flat = (x, f) => { const p = new Float32Array(x.n * 3); for (let i = 0; i < x.n; i++) p.set(f(i), i * 3); return p; };
+  const NEW = {
+    hole: { name: 'Black hole', say: 'Your oldest memories circle closest to the edge. Gravity bends their light, so the far side of the ring rises over the top.', make(x) {
+      return { pos: flat(x, i => { const r = 0.4 + 1.28 * Math.pow(x.u[i], 0.9) + x.g[i] * 0.012, a = (x.cat[i] + x.a[i]) / 8 * TAU; return [Math.cos(a) * r, (x.b[i] - 0.5) * 0.03 * r, Math.sin(a) * r]; }), kepler: 0.2, hole: 0.286, bend: 0.22, half: [1.72, 1.05], yaw: 0.3, pitch: 0.13, sway: 0.5, labels: [] }; } },
+    rooms: { name: '120 rooms', four: true, say: '', make(x) {
+      const C = cell120(), s = 0.82, days = x.day[x.n - 1] - x.day[0] + 1, per = Math.max(1, Math.ceil(days / 7 / 120)), lines = [], r = x.C.rng(31), pos = new Float32Array(x.n * 3), w = new Float32Array(x.n); for (const [a, b] of C.E) lines.push(...C.V[a].map(c => c * s), ...C.V[b].map(c => c * s));
+      for (let i = 0; i < x.n; i++) { const a = C.path[Math.min(119, Math.floor((x.day[i] - x.day[0]) / 7 / per))], m = C.P[a], k = C.room[a], q = C.V[k[Math.floor(r() * 20)]], z = C.V[k[Math.floor(r() * 20)]], f = Math.cbrt(r()) * 0.6, g = r(); for (let j = 0; j < 4; j++) { const v = (m[j] * (1 - f) + (q[j] * g + z[j] * (1 - g)) * f) * s; if (j < 3) pos[i * 3 + j] = v; else w[i] = v; } }
+      return { pos, w, D: 1.2, wide: 0.82, turn: [0.13, 0.09], half: [1.24, 1.2], yaw: 0.4, pitch: 0.3, spin: 0.06, lines4: lines, dim: 0.75, labels: [], say: 'The 120-cell, the largest regular shape in 4D. Each of its 120 rooms holds ' + (per === 1 ? 'one week' : per + ' weeks') + ' of your life, in order, wall to wall.' }; } },
+    system: { name: 'Solar system', say: 'You are the sun. Parts of your life are planets, their main topics are moons, and every memory rides along.', make(x) {
+      const n = x.n, A = new Float32Array(n * 4), B = new Float32Array(n * 2), big = Math.max(...x.count), rank = Array.from({ length: 8 }, () => new Map()); for (const [g, m] of x.group) { const by = new Map(); for (const i of m) by.set(x.cat[i], (by.get(x.cat[i]) || 0) + 1); for (const [c, k] of by) rank[c].set(g, k); }
+      const moon = rank.map(m => new Map([...m].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([g], k) => [g, k]))), order = x.count.map((c, i) => i).sort((a, b) => x.count[a] - x.count[b]), slot = []; order.forEach((c, k) => slot[c] = k); const R1 = c => 0.4 + slot[c] * 0.185, P1 = c => c * 2.4;
+      for (let i = 0; i < n; i++) { const c = x.cat[i], k = moon[c].get(x.R[i].g), s = 0.045 + 0.05 * Math.sqrt(x.count[c] / big); A[i * 4] = R1(c); A[i * 4 + 1] = P1(c); if (k !== undefined && x.a[i] < 0.6) { A[i * 4 + 2] = s + 0.03 + k * 0.021; A[i * 4 + 3] = k * 2.1 + c; B[i * 2] = 0.004 + 0.012 * Math.abs(x.g[i]); B[i * 2 + 1] = x.b[i] * TAU; } else { A[i * 4 + 2] = 0; B[i * 2] = s * Math.cbrt(0.3 + 0.7 * x.a[i]); B[i * 2 + 1] = i * 2.39996; } }
+      const lines = []; for (let c = 0; c < 8; c++) if (x.count[c]) for (let k = 0; k < 90; k++) for (const q of [k, k + 1]) { const a = q / 90 * TAU; lines.push(Math.cos(a) * R1(c), 0.1 * Math.sin(a + c) * R1(c), Math.sin(a) * R1(c)); }
+      const f = { oa: A, ob: B, lines, sun: 0.13, half: [1.85, 1.15], yaw: 0.4, pitch: 0.5, sway: 0.35 }; f.at = (i, t) => orbit(A[i * 4], A[i * 4 + 1], A[i * 4 + 2], A[i * 4 + 3], B[i * 2], B[i * 2 + 1], x.a[i], t); f.pos = flat(x, i => f.at(i, 0));
+      f.labels = [{ html: 'You', p: [0, 0.2, 0], cls: 'mid' }, ...x.C.CATS.map((c, k) => x.count[k] ? { html: c[0], move: t => { const p = orbit(R1(k), P1(k), 0, 0, 0, 0, 0, t); p[1] += 0.17; return p; }, p: [0, 0, 0], cls: 'mid' } : 0).filter(Boolean)]; return f; } },
+    print: { name: 'Fingerprint', four: true, say: 'A solid 4D fractal grown from the mix of your life. Different memories grow a different shape. You see one slice of it at a time.', make(x) {
+      /* eight seeds that grow well; your biggest part of life picks one, and your exact mix bends it */
+      const K = [[-0.2, 0.6, 0.2, 0.2], [-0.291, -0.399, 0.339, 0.437], [-0.125, -0.256, 0.847, 0.0895], [-0.213, -0.041, -0.563, -0.56], [-0.162, 0.163, 0.56, -0.599], [-0.445, 0.339, -0.0889, -0.562], [-0.2, 0.4, -0.4, -0.4], [-0.45, -0.447, 0.181, 0.306]], share = x.count.map(c => c / x.n), top = share.indexOf(Math.max(...share)), k = K[top].map((v, i) => v + 0.22 * (share[i * 2] - share[i * 2 + 1])), tint = share.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(q => rgb(x.C.CATS[q[1]][1]));
+      return { pos: flat(x, i => { const c = x.cat[i], a = x.u[i] * TAU + c * 0.8, r = 1.28 + c * 0.035 + x.g[i] * 0.006, t = 0.32 + c * 0.05, X = Math.cos(a) * r, Z = Math.sin(a) * r; return [X, Z * Math.sin(t) + (x.b[i] - 0.5) * 0.02, Z * Math.cos(t)]; }), julia: { k, tint }, turn: [0.14, 0.1], wide: 0.6, half: [1.6, 1.12], yaw: 0.4, pitch: 0.16, spin: 0.12, labels: [] }; } }
+  };
+  /* one orbit inside another: planet around you, moon around planet, memory around moon. The page and the graphics card use the same formula. */
+  function orbit(r1, p1, r2, p2, r3, p3, s, t) { const a = p1 + t * 0.09 * Math.pow(r1, -1.5), b = p2 + (r2 > 0 ? t * 0.012 * Math.pow(r2, -1.5) : 0), c = p3 + t * 0.5, k = r2 > 0 ? 0 : 2 * s - 1, q = Math.sqrt(1 - k * k), i = Math.round(p1 / 2.4); return [Math.cos(a) * r1 + Math.cos(b) * r2 + Math.cos(c) * r3 * q, 0.1 * Math.sin(a + i) * r1 + Math.sin(b) * r2 * 0.35 + (r2 > 0 ? Math.sin(c) * 0.5 * r3 : k * r3), Math.sin(a) * r1 + Math.sin(b) * r2 + Math.sin(c) * r3 * q]; }
+  const all = { ...SHAPES, ...NEW }, order = ['brain', 'hole', 'rooms', 'print', 'tesseract', 'system', 'tunnel', 'galaxy', 'loops', 'land', 'hours', 'helix', 'rhythm', 'city', 'klein', 'tree', 'orbits', 'meaning', 'topics', 'stream', 'trends', 'months', 'lanes', 'clock', 'calendar']; for (const k of Object.keys(SHAPES)) delete SHAPES[k]; for (const k of order) SHAPES[k] = all[k];
+  Object.assign(root.Shapes, { cell120, orbit });
+})(typeof window === 'undefined' ? globalThis : window);
