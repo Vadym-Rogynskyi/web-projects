@@ -1,0 +1,45 @@
+// The day's most traded names as a living cloud that can fold into tiles.
+import { $, esc, C, F, num, sg, px, chg, api, seg, oops, ctx, calm, store, toast } from './core.js';
+import { tiles } from './engine.js'; import { learn, watch, setWatch } from './live.js';
+let g = 'active', view = store.get('mv', 'b'), N = [], sel, raf = 0, last = 0, ptr, W = 0, H = 0, tm;
+const money = v => v >= 1e12 ? `$${num(v / 1e12, 2)} trillion` : v >= 1e9 ? `$${num(v / 1e9, 1)} billion` : `$${num(v / 1e6, 0)} million`;
+export const html = `
+<div class="top"><h1 id="mp-h">Market map</h1><div class="seg" id="mp-v"></div></div>
+<div class="top"><div class="seg" id="mp-g"></div><p class="m" id="mp-m"></p></div>
+<div class="brd" id="mp-b"></div>
+<div class="pan mpp"><canvas id="mp-c" role="img" aria-label="Markets sized by money traded and coloured by today's move. The lists below hold the same names."></canvas><div id="mp-x"></div></div>
+<div class="pan" id="mp-d"></div>
+<div class="grid two"><div class="pan"><h2>Up the most</h2><div class="rows" id="mp-u"></div></div><div class="pan"><h2>Down the most</h2><div class="rows" id="mp-l"></div></div></div>`;
+const tint = c => { const t = Math.min(1, Math.abs(c) / 5) ** .7, a = [43, 48, 58], b = c < 0 ? [205, 82, 58] : [40, 150, 120]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t))})`; };
+async function load() {
+  const k = g; try { const j = await api('map?g=' + g, 4e4); if (k !== g) return; const old = new Map(N.map(n => [n.s, n])), a = j.m.filter(x => !(g === 'crypto' && Math.abs(x.p - 1) < .03 && x.hi < 1.1)).slice(0, innerWidth < 600 ? 60 : 100).sort((x, y) => y.vol - x.vol);
+    N = a.map((x, i) => { const o = old.get(x.s), ch = (x.p / x.prev - 1) * 100; return Object.assign(o || { x: W / 2 + Math.cos(i * 2.4) * (30 + i * 5), y: H / 2 + Math.sin(i * 2.4) * (20 + i * 4), vx: 0, vy: 0, cw: 0, ch_: 0, rr: 0, ph: i * 1.7 }, x, { pulse: o && o.p !== x.p ? 1 : o?.pulse || 0, ch }); }); $('mp-x').innerHTML = ''; fit(); words(j.at); go();
+  } catch (e) { if (k === g) oops('mp-x', e, load); } }
+function fit() { const c = $('mp-c'); W = c.clientWidth; H = c.clientHeight; if (W < 40 || !N.length) return; const v = N.map(n => Math.max(n.vol, 1) ** .55), t = v.reduce((a, b) => a + b, 0), T = tiles(v, W, H); N.forEach((n, i) => { n.r = Math.max(9, Math.sqrt(v[i] / t * W * H * .66 / Math.PI)); n.t = T[i]; }); if (calm) { for (let i = 0; i < 260; i++) push(0); for (const n of N) ease(n, 1); draw(); } }
+function push(t) {
+  const asp = W / H; for (const n of N) { n.vx = (n.vx + (W / 2 - n.x) * .0016 / Math.max(1, asp * .8) + Math.sin(t / 1700 + n.ph) * .012) * .9; n.vy = (n.vy + (H / 2 - n.y) * .0016 * Math.max(1, asp * .9) + Math.cos(t / 1900 + n.ph) * .012) * .9; if (ptr) { const dx = n.x - ptr[0], dy = n.y - ptr[1], d = Math.hypot(dx, dy) || 1; if (d < n.r + 46 && d > n.r) { n.vx += dx / d * .5; n.vy += dy / d * .5; } } n.x += n.vx; n.y += n.vy; }
+  for (let k = 0; k < 3; k++) for (let i = 0; i < N.length; i++) { const a = N[i]; for (let j = i + 1; j < N.length; j++) { const b = N[j], dx = b.x - a.x, dy = b.y - a.y, m = a.r + b.r + 2; if (Math.abs(dx) > m || Math.abs(dy) > m) continue; const d = Math.hypot(dx, dy) || .01; if (d < m) { const q = (m - d) / d * .5, w = b.r * b.r / (a.r * a.r + b.r * b.r); a.x -= dx * q * w * 1.6; a.y -= dy * q * w * 1.6; b.x += dx * q * (1 - w) * 1.6; b.y += dy * q * (1 - w) * 1.6; } } a.x = Math.max(a.r, Math.min(W - a.r, a.x)); a.y = Math.max(a.r, Math.min(H - a.r, a.y)); }
+}
+function ease(n, k) { const b = view === 'b', T = b ? [n.x, n.y, n.r * 2, n.r * 2, n.r] : [n.t.x + n.t.w / 2, n.t.y + n.t.h / 2, Math.max(1, n.t.w - 2), Math.max(1, n.t.h - 2), 3]; n.cx = (n.cx ?? n.x) + (T[0] - (n.cx ?? n.x)) * k; n.cy = (n.cy ?? n.y) + (T[1] - (n.cy ?? n.y)) * k; n.cw += (T[2] - n.cw) * k; n.ch_ += (T[3] - n.ch_) * k; n.rr += (T[4] - n.rr) * k; n.pulse *= .94; }
+function draw() {
+  const g2 = ctx($('mp-c'), W, H); g2.textAlign = 'center'; for (const n of N) { const gr = 1 + n.pulse * .08, w = n.cw * gr, h = n.ch_ * gr, x = n.cx - w / 2, y = n.cy - h / 2; g2.beginPath(); g2.roundRect(x, y, w, h, Math.min(n.rr * gr, w / 2, h / 2)); g2.fillStyle = tint(n.ch); g2.fill(); if (n.s === sel || n.pulse > .3) { g2.strokeStyle = '#fff'; g2.lineWidth = n.s === sel ? 2.5 : 1; g2.stroke(); }
+    const lab = n.s.replace('-USD', ''); if (w < 34 || h < 22) continue; const f = Math.max(13, Math.min(30, w / 4.2, h / 2.4)); g2.font = `600 ${f}px ${F}`; if (g2.measureText(lab).width > w - 5) continue; const two = h > f * 2.5 && w > 48; g2.fillStyle = '#fff'; g2.fillText(lab, n.cx, n.cy + (two ? 0 : f * .35)); if (two) { g2.font = `${Math.max(13, f * .62)}px ${F}`; const t = sg(n.ch, 1, '%'); if (g2.measureText(t).width < w - 5) g2.fillText(t, n.cx, n.cy + Math.max(14, f * .85)); } }
+}
+function loop(t) { if ($('v-map').hidden) { raf = 0; return; } raf = requestAnimationFrame(loop); if (t - last < 15) return; last = t; if (view === 'b') push(t); for (const n of N) ease(n, view === 'b' ? .35 : .13); draw(); }
+const go = () => { if (calm) draw(); else if (!raf) raf = requestAnimationFrame(loop); };
+function words(at) {
+  const up = N.filter(n => n.ch > 0).length, dn = N.filter(n => n.ch < 0).length, w = { active: `most traded US stocks`, up: 'of today\'s biggest risers', down: 'of today\'s biggest fallers', crypto: 'of the largest coins' }[g], top = N[0];
+  $('mp-h').textContent = g === 'active' || g === 'crypto' ? `${up} of the ${N.length} ${g === 'crypto' ? 'largest coins' : w} are up` : `${N.reduce((a, b) => (g === 'up' ? b.ch > a.ch : b.ch < a.ch) ? b : a).n} ${g === 'up' ? 'leads the risers' : 'fell the furthest'}`; $('mp-m').textContent = `Bigger means more money traded today. ${top.s.replace('-USD', '')} leads with ${money(top.vol)}.`;
+  $('mp-b').innerHTML = `<i style="flex:${up || .01};background:${C.up}"></i><i style="flex:${N.length - up - dn || .01};background:#4a505c"></i><i style="flex:${dn || .01};background:${C.dn}"></i>`; $('mp-b').dataset.t = `${up} up, ${dn} down`;
+  const S = [...N].sort((a, b) => b.ch - a.ch), row = n => `<button data-s="${esc(n.s)}"><span><b>${esc(n.s.replace('-USD', ''))}</b> <span class="m">${esc(n.n)}</span></span><span>${px(n.s, n.p)}</span><span class="r">${chg(n.ch, 1)}</span></button>`; $('mp-u').innerHTML = S.filter(n => n.ch > 0).slice(0, 7).map(row).join('') || '<p class="m">Nothing is up.</p>'; $('mp-l').innerHTML = S.reverse().filter(n => n.ch < 0).slice(0, 7).map(row).join('') || '<p class="m">Nothing is down.</p>'; card();
+}
+function card() { const n = N.find(x => x.s === sel) || N[0], el = $('mp-d'); if (!n) return; const on = watch.includes(n.s); el.innerHTML = `<div class="top"><div><h2>${esc(n.n)}</h2><p class="m">${esc(n.s)}. ${n.cap ? `Worth ${money(n.cap)}, ` : ''}${money(n.vol)} traded${g === 'crypto' ? ' in 24 hours' : ' today'}.</p></div><div class="big"><b>${px(n.s, n.p)}</b> ${chg(n.ch)}</div></div>${n.hi > n.lo ? `<div class="pb"><span class="m">Year low ${px(n.s, n.lo)}</span><u><i style="left:${Math.max(0, Math.min(100, (n.p - n.lo) / (n.hi - n.lo) * 100))}%"></i></u><span class="m">High ${px(n.s, n.hi)}</span></div>` : ''}<div class="act"><button class="btn go" data-a="sym">Open chart</button><button class="btn" data-a="ticket">Paper trade</button><button class="btn" data-a="bot">Put a bot on it</button><button class="btn" data-a="w">${on ? 'Remove from watchlist' : 'Add to watchlist'}</button></div>`; el.dataset.s = n.s; el.dataset.n = n.n; }
+const pickS = s => { sel = s; card(); if (calm) draw(); };
+export function init() {
+  seg('mp-g', { active: 'Most traded', up: 'Risers', down: 'Fallers', crypto: 'Crypto' }, g, k => { g = k; sel = null; load(); }); seg('mp-v', { b: 'Bubbles', t: 'Tiles' }, view, k => { if (k === 'b') for (const n of N) { n.x = n.cx ?? n.x; n.y = n.cy ?? n.y; n.vx = n.vy = 0; } view = k; store.set('mv', k); if (calm) { for (const n of N) ease(n, 1); draw(); } });
+  const c = $('mp-c'), at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }; c.onpointermove = e => { if (e.pointerType === 'mouse') ptr = at(e); }; c.onpointerleave = () => ptr = null; c.onclick = e => { const [x, y] = at(e), n = N.find(n => Math.abs(n.cx - x) < n.cw / 2 && Math.abs(n.cy - y) < n.ch_ / 2 && (view === 't' || Math.hypot(n.cx - x, n.cy - y) < n.r)); if (n) pickS(n.s); };
+  for (const i of ['mp-u', 'mp-l']) $(i).onclick = e => { const b = e.target.closest('button'); if (b) pickS(b.dataset.s); };
+  $('mp-d').onclick = e => { const a = e.target.dataset.a, { s, n } = $('mp-d').dataset; if (!a) return; learn(s, n.length > 26 ? s : n); if (a === 'w') { setWatch(w => { const i = w.indexOf(s); i < 0 ? w.push(s) : w.splice(i, 1); }); card(); toast(watch.includes(s) ? `${n} is on your watchlist` : `${n} removed`); } else dispatchEvent(new CustomEvent(a, { detail: s })); };
+  tm = setInterval(() => { if (!document.hidden && !$('v-map').hidden) load(); }, 45000);
+}
+export function show() { fit(); load(); go(); } export const tour = () => $('mp-h').textContent;

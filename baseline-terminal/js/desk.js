@@ -1,6 +1,6 @@
 import { $, esc, C, num, sg, mv as move, px, ud, list, ago, clock, api, on, spark, roll, seg, oops, calm, store, toast } from './core.js';
 import { Q, D, live, name, watch, setWatch, asof, status } from './live.js';
-import { SECT, mood, scan, rsi } from './engine.js';
+import { SECT, mood, scan, rsi } from './engine.js'; import { summary } from './bots.js';
 const go = s => { location.hash = 'chart'; dispatchEvent(new CustomEvent('sym', { detail: s })); };
 let said = '', ev = [], M;
 export const html = `
@@ -30,6 +30,7 @@ function brief() {
   const t = Q['^TNX'], v = Q['^VIX']; if (t && v) { const bp = (t.p - t.prev) * 100; a.push(`The 10-year yield is ${num(t.p, 2)}%, ${Math.abs(bp) < .5 ? 'unchanged' : `${bp > 0 ? 'up' : 'down'} ${num(Math.abs(bp), 0)} basis point${Math.abs(bp) < 1.5 ? '' : 's'}`}. The VIX is ${num(v.p, 1)}, ${mv(m('^VIX'), 'higher', 'lower', 'unchanged')} on the day.`); }
   const o = m('CL=F'), g = m('GC=F'), d = m('DX-Y.NYB'), b = m('BTC-USD'); a.push(`Crude ${mv(o, 'gains', 'drops')} ${Math.abs(o) < .1 ? '' : num(Math.abs(o), 1) + '%'}, gold ${mv(g, 'adds', 'slips')} ${Math.abs(g) < .1 ? '' : num(Math.abs(g), 1) + '%'}, the dollar ${mv(d, 'firms', 'eases')} and bitcoin trades at $${num(Q['BTC-USD'].p)}, ${sg(b, 1, '%')} since midnight UTC.`.replace(/ ,/g, ','));
   const s = signals()[0]; if (s) a.push(`Strongest signal: ${s.n}, ${s.k.toLowerCase()}. ${s.t[0].toUpperCase() + s.t.slice(1)}.`);
+  const bt = summary(); if (bt) a.push(`Your ${bt.n === 1 ? 'bot is' : bt.n + ' bots are'} ${Math.abs(bt.v) < .005 ? 'level' : `${bt.v > 0 ? 'up' : 'down'} ${num(Math.abs(bt.v), 2)}%`}, with ${bt.w || 'none'} in a trade.`);
   const n = ev.find(e => e.t > Date.now() && e.i === 'High'); if (n) a.push(`Next big release: ${n.c} ${n.n}, ${new Date(n.t).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' })}.`);
   const h = `${Math.abs(sp) < .1 ? 'Stocks are flat' : `Stocks ${shut ? (sp > 0 ? 'rose' : 'fell') : (sp > 0 ? 'rise' : 'fall')} ${num(Math.abs(sp), 1)}%`}, ${best && best[1] > 0 ? `led by ${best[0].toLowerCase()}` : 'with every sector lower'}`;
   return { h, a };

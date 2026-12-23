@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baseline Terminal</title>
-<meta name="description" content="A live personal markets terminal: streaming order flow, any-ticker charts, a 3D globe, options surfaces, a strategy lab and paper trading.">
+<meta name="description" content="A live personal markets terminal: trading bots, a market map, streaming order flow, any-ticker charts, portfolio risk, a 3D globe and a strategy lab.">
 <meta name="theme-color" content="#0f1115">
 <meta property="og:title" content="Baseline Terminal"><meta property="og:description" content="A live personal markets terminal with streaming order flow, 3D surfaces and a strategy lab."><meta property="og:image" content="https://baseline-terminal.vercel.app/icons/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/192.png"><link rel="apple-touch-icon" href="/icons/192.png">
@@ -15,19 +15,23 @@
 <body>
 <div id="boot" aria-hidden="true"><svg viewBox="0 0 320 120"><path pathLength="1" d="M0 84H60l14-30 18 46 22-78 20 62 16-26 14 26H320"/><text x="160" y="112" text-anchor="middle">Baseline</text></svg></div>
 <header><div class="bar"><a class="logo" href="#desk"><i></i>Baseline</a><div class="rb" id="rbw"><div id="rb" class="rbt">Loading prices…</div></div><button id="find" aria-label="Find a market or screen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Find</span></button><button id="inst" class="btn" hidden>Install</button><span id="lamp"><i></i><span>Live</span></span></div>
-<div id="ap" hidden><span id="ap-t"></span><button id="ap-x">Stop</button><i id="ap-b"></i></div></header>
+<div id="ap" hidden><span id="ap-t"></span><button id="ap-v"></button><button id="ap-x">Stop</button><i id="ap-b"></i></div></header>
 <nav aria-label="Screens">
 <a href="#desk"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0116 0M12 13l4-4M3 19h18"/></svg>Desk</a>
-<a href="#globe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Globe</a>
+<a href="#map"><svg viewBox="0 0 24 24"><path d="M14 10a5 5 0 11-10 0 5 5 0 0110 0zM21 17a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0zM20 6a2 2 0 11-4 0 2 2 0 014 0z"/></svg>Map</a>
 <a href="#chart"><svg viewBox="0 0 24 24"><path d="M6 3v4m0 8v6M4 7h4v8H4zM17 3v7m0 7v4M15 10h4v7h-4z"/></svg>Charts</a>
-<a href="#flow"><svg viewBox="0 0 24 24"><path d="M3 7h11M3 12h18M3 17h7M17 4l4 3-4 3M13 14l-3 3 3 3"/></svg>Flow</a>
+<a href="#bots"><svg viewBox="0 0 24 24"><path d="M5 9h14v10H5zM12 5v4M9 13v2M15 13v2M2 13v3M22 13v3"/></svg>Bots</a>
+<a href="#flow" class="x"><svg viewBox="0 0 24 24"><path d="M3 7h11M3 12h18M3 17h7M17 4l4 3-4 3M13 14l-3 3 3 3"/></svg>Flow</a>
+<a href="#globe" class="x"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Globe</a>
+<a href="#port" class="x"><svg viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 0012 3zM9 5a9 9 0 1010 10H9z"/></svg>Portfolio</a>
+<a href="#trades" class="x"><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 3v18M10 8h5M10 12h5"/></svg>Trades</a>
 <a href="#lab" class="x"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001 2h14a1.5 1.5 0 001-2L14 9V3M7 15h10"/></svg>Lab</a>
 <a href="#quant" class="x"><svg viewBox="0 0 24 24"><path d="M3 20c5 0 5-15 9-15s4 15 9 15"/></svg>Quant</a>
 <a href="#seasons" class="x"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Seasons</a>
-<a href="#trades" class="x"><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 3v18M10 8h5M10 12h5"/></svg>Trades</a>
+<a href="#play" class="x"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>Practice</a>
 <button id="more"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button>
 </nav>
-<div id="sheet" hidden><a href="#lab"><b>Lab</b><span>Test a trading rule on ten years of prices</span></a><a href="#quant"><b>Quant</b><span>Surfaces, returns, positioning, correlations</span></a><a href="#seasons"><b>Seasons</b><span>Average moves by month and weekday</span></a><a href="#trades"><b>Trades</b><span>Paper account, stops and price alerts</span></a></div>
+<div id="sheet" hidden><a href="#flow"><svg viewBox="0 0 24 24"><path d="M3 7h11M3 12h18M3 17h7M17 4l4 3-4 3M13 14l-3 3 3 3"/></svg><b>Flow</b><span>Live crypto trades and the order book in 3D</span></a><a href="#globe"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><b>Globe</b><span>24 economies and world trading hours</span></a><a href="#port"><svg viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 0012 3zM9 5a9 9 0 1010 10H9z"/></svg><b>Portfolio</b><span>What you own and what it risks</span></a><a href="#trades"><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 3v18M10 8h5M10 12h5"/></svg><b>Trades</b><span>Paper account, stops, alerts and backup</span></a><a href="#lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001 2h14a1.5 1.5 0 001-2L14 9V3M7 15h10"/></svg><b>Lab</b><span>Test a rule on ten years of prices</span></a><a href="#quant"><svg viewBox="0 0 24 24"><path d="M3 20c5 0 5-15 9-15s4 15 9 15"/></svg><b>Quant</b><span>Surfaces, positioning and correlations</span></a><a href="#seasons"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><b>Seasons</b><span>Average moves by month and weekday</span></a><a href="#play"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg><b>Practice</b><span>Trade a hidden chart as a game</span></a></div>
 <main id="main"></main>
 <dialog id="pal" aria-label="Find"><input id="pal-i" placeholder="Company, ticker or screen" autocomplete="off" spellcheck="false" aria-label="Search"><div id="pal-r"></div></dialog>
 <footer><p class="m">Prices come from Yahoo Finance and may be delayed. Crypto streams from Coinbase, options from Deribit, yields from the US Treasury, positioning from the CFTC, volatility from Cboe, country data from the World Bank and headlines from Google News. For learning, not advice.</p></footer>
