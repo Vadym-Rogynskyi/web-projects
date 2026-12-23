@@ -2,9 +2,9 @@
 export const B = { floors: 20, cars: 4, cap: 13, h: 3.6, vmax: 3.5, acc: 1.1, dwell: 2.0, board: .8, door: 1.6 };
 export const rng = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const PATTERNS = { morning: { name: 'Morning', rate: 23, up: .88, down: .06 }, lunch: { name: 'Lunch', rate: 22, up: .42, down: .44 }, evening: { name: 'Evening', rate: 25, up: .05, down: .9 } };
-export function passengers(pattern, seed, minutes) { // rate: people a minute, random (Poisson) arrivals
+export function passengers(pattern, seed, minutes, rate) { // rate: people a minute, random (Poisson) arrivals
   const p = PATTERNS[pattern], r = rng(seed), out = []; let t = 0; const top = () => 1 + Math.floor(r() * (B.floors - 1));
-  while (t < minutes * 60) { t += -Math.log(1 - r()) * 60 / p.rate; const k = r(); let from, to; if (k < p.up) { from = 0; to = top(); } else if (k < p.up + p.down) { from = top(); to = 0; } else { from = top(); do to = top(); while (to === from); } out.push({ id: out.length, t, from, to, car: -1, on: -1, off: -1 }); } return out;
+  while (t < minutes * 60) { t += -Math.log(1 - r()) * 60 / (rate || p.rate); const k = r(); let from, to; if (k < p.up) { from = 0; to = top(); } else if (k < p.up + p.down) { from = top(); to = 0; } else { from = top(); do to = top(); while (to === from); } out.push({ id: out.length, t, from, to, car: -1, on: -1, off: -1 }); } return out;
 }
 export class Sim {
   constructor(mode, list) { this.mode = mode; this.list = list; this.t = 0; this.next = 0; this.wait = Array.from({ length: B.floors }, () => []); this.done = []; this.stops = 0; this.cars = Array.from({ length: B.cars }, (_, i) => ({ i, y: 0, v: 0, dir: 0, state: 'idle', timer: 0, door: 0, load: [], floor: 0, target: null })); }
@@ -38,3 +38,9 @@ export class Sim {
 Sim.W = [15, 30, 2, 2];
 const clampF = f => Math.max(0, Math.min(B.floors - 1, f));
 export function compare(pattern, seeds = 6, minutes = 30) { const out = {}; for (const m of ['nearest', 'zones', 'grouped']) { const acc = { wait: 0, total: 0, p90: 0, stops: 0, n: 0 }; for (let s = 0; s < seeds; s++) { const sim = new Sim(m, passengers(pattern, 100 + s, minutes)); const end = minutes * 60 + 1500; while (sim.t < end && (sim.done.length < sim.list.length)) sim.step(.1); const r = sim.stats(); r.left = sim.list.length - sim.done.length; for (const k of Object.keys(acc)) acc[k] += r[k] / seeds; acc.left = (acc.left || 0) + r.left; } out[m] = acc; } return out; }
+
+export const RULES = ['nearest', 'zones', 'grouped'];
+/* One experiment: one rule, one crowd, run until everybody has arrived (two hours at most). Used by the lab. */
+export function trial(mode, pattern, seed, rate, cars = 4, minutes = 30, dt = .1) { const keep = B.cars; B.cars = cars; const sim = new Sim(mode, passengers(pattern, seed, minutes, rate)); while (sim.t < 7200 && sim.done.length < sim.list.length) sim.step(dt); B.cars = keep; const trips = sim.done.map(p => p.off - p.t); return { total: trips.reduce((a, b) => a + b, 0) / trips.length, wait: sim.done.reduce((a, p) => a + p.on - p.t, 0) / trips.length, trips, left: sim.list.length - sim.done.length, stops: sim.stops }; }
+const T95 = [0, 12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23, 2.2, 2.18, 2.16, 2.14, 2.13];
+export function interval(v) { const n = v.length, m = v.reduce((a, b) => a + b, 0) / n; if (n < 2) return { m, h: 0, n }; const s = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1)); return { m, h: (T95[n - 1] || 1.96) * s / Math.sqrt(n), n }; }

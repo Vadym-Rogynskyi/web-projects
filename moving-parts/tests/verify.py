@@ -12,11 +12,16 @@ T={
 'split-flap':"""()=>{const s=__mp.state;return [s.N===48&&new Set(s.CH).size===48,['characters '+s.N]]}""",
 'next-car':"""()=>{const s=__mp.state;let ok=true,o=[];for(const m of ['nearest','zones','grouped']){const l=s.passengers('lunch',9,20),q=new s.Sim(m,l);let maxL=0,maxV=0;while(q.t<3000&&q.done.length<l.length){q.step(.1);q.cars.forEach(c=>{maxL=Math.max(maxL,c.load.length);maxV=Math.max(maxV,c.v)})}const bad=q.done.filter(p=>p.on<p.t||p.off<=p.on).length;o.push(m+' delivered '+q.done.length+'/'+l.length+' max load '+maxL+' vmax '+maxV.toFixed(2)+' bad '+bad);if(q.done.length<l.length||maxL>13||bad)ok=false}return [ok,o]}""",
 'twenty-four':"""()=>{const s=__mp.state;let j=0,lit=0,mono=true,last=0;for(let a=-180;a<180;a+=.1){const v=s.star(a);if(v<last-1e-9)mono=false;last=v;if(v>0&&v<90&&s.open(a))lit++}let on=0;for(let a=0;a<360;a+=.01)on+=s.open(a);return [mono&&lit===0&&Math.abs(s.star(0)-45)<1e-6&&s.star(-44.999)<.01,['light while film moves: '+lit+' steps','screen lit '+(on/360).toFixed(1)+'%']]}"""}
+LAB={
+'caliber':"(()=>{const a=__labstate.audit();let e=0;for(const [k,A,p] of [[.0003,285,0],[.0003,180,0],[.0003,150,180],[.0006,250,60]]){const r=Math.PI/180;e=Math.max(e,Math.abs(__labstate.poise(k,A*r,p*r)-__labstate.swing(k,A*r,p*r)))}return [a.bad==='2100-03-01'&&e<.03,['calendar right for '+a.n+' days, first wrong '+a.bad,'rate formula vs simulated swing, worst gap '+e.toFixed(3)+' s/day']]})()",
+'antikythera':"(()=>{const g=__labstate.grade(),R=__mp.state.RATE;return [g.hit===22&&g.made===22&&Math.abs(R.games-.25)<1e-12&&Math.abs(R.callippic-1/76)<1e-12,['NASA eclipses 2031-2040 predicted '+g.hit+' of '+g.real+', worst '+g.worst.toFixed(2)+' d','games dial '+R.games+' turn a year']]})()",
+}
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--ignore-gpu-blocklist']); pg=await b.new_page(viewport={'width':900,'height':600})
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox','--ignore-gpu-blocklist']); pg=await b.new_page(viewport={'width':900,'height':600})
         for k,v in T.items():
             await pg.goto(f'http://localhost:8000/{k}/?test=1'); await pg.wait_for_function('window.__mp',timeout=60000)
             r=await pg.evaluate(v); print('PASS' if r[0] else 'FAIL',k,'|',' ; '.join(r[1]))
+            if k in LAB: await pg.wait_for_function('window.__labstate',timeout=30000); r=await pg.evaluate(LAB[k]); print('PASS' if r[0] else 'FAIL',k,'lab |',' ; '.join(r[1]))
         await b.close()
 asyncio.run(main())

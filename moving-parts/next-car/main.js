@@ -49,3 +49,4 @@ tour.set([
   { t: 'Half the weight is already lifted', p: 'Behind each car hangs a counterweight that goes down when the car goes up. The motor only has to move the difference, so four cars can run all day on surprisingly little power.', shot: [158, 8, 92, [0, 60, -6]], tags: ['cw', 'mo'], dur: 13, on: S('zones', 'evening', 5) },
 ]);
 st.start();
+import('./lab.js');

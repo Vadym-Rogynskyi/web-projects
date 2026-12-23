@@ -1,4 +1,5 @@
 import { THREE, createStage, makeSound, gear, gearShape, extrude, meshAngle, cylZ, cast, metal, mat, glass, link, tube, canvasTex, clamp, lerp, smooth, TAU, D2R } from '../lib/stage.js';
+import { buildCalendar, buildRepeater, calendar, midnight, moonAge, strikes, LEN, MONTHS, WEEK, MOON, DAY0 } from './calendar.js';
 
 await Promise.all([document.fonts.load('600 60px "Josefin Sans"'), document.fonts.load('400 34px "Josefin Sans"')]).catch(() => { });
 const st = createStage({ alt: 'A mechanical watch movement running in real time', span: 22, floor: null, offset: [0, -.05], fov: 26, exposure: 1.02, drift: .8, fitAspect: 1.25,
@@ -86,18 +87,20 @@ const gMin = add(gear(Z.minute, .2, .22, M.brass, { spokes: 4 }), pm2, -.95, -3.
 const gHour = add(gear(Z.hour, .192, .22, M.gold, { hole: 1.1, spokes: 0 }), P.center, -1.35, -4.4);
 const dialTex = canvasTex(2048, 2048, (g, w) => { const c = w / 2, R = c * .985; g.fillStyle = '#f7f8f8'; g.fillRect(0, 0, w, w); g.translate(c, c);
   for (let i = 0; i < 360; i++) { g.save(); g.rotate(i * D2R); g.fillStyle = `rgba(110,125,135,${.03 + .05 * Math.abs(Math.sin(i * 7.3))})`; g.fillRect(0, 0, R, 6); g.restore(); }
-  g.strokeStyle = g.fillStyle = '#17202a'; for (let i = 0; i < 60; i++) { g.save(); g.rotate(i * 6 * D2R); g.fillRect(-(i % 5 ? 2 : 5), -R * .95, i % 5 ? 4 : 10, R * (i % 5 ? .035 : .06)); if (i % 5 === 0 && i !== 30) { g.fillStyle = '#2347c4'; g.beginPath(); g.moveTo(-13, -R * .84); g.lineTo(13, -R * .84); g.lineTo(7, -R * .62); g.lineTo(-7, -R * .62); g.fill(); g.fillStyle = '#17202a'; } g.restore(); }
-  g.textAlign = 'center'; g.font = '600 62px "Josefin Sans"'; g.fillText('CALIBER', 0, -R * .34); g.font = '400 34px "Josefin Sans"'; g.fillText('18,000 beats an hour', 0, -R * .28);
+  g.strokeStyle = g.fillStyle = '#17202a'; for (let i = 0; i < 60; i++) { g.save(); g.rotate(i * 6 * D2R); g.fillRect(-(i % 5 ? 2 : 5), -R * .95, i % 5 ? 4 : 10, R * (i % 5 ? .035 : .06)); if ([20, 25, 35, 40].includes(i)) { g.fillStyle = '#2347c4'; g.beginPath(); g.moveTo(-13, -R * .84); g.lineTo(13, -R * .84); g.lineTo(7, -R * .62); g.lineTo(-7, -R * .62); g.fill(); g.fillStyle = '#17202a'; } g.restore(); }
+  g.textAlign = 'center'; g.font = '600 62px "Josefin Sans"'; g.fillText('Caliber', R * .32, R * .44); g.font = '400 34px "Josefin Sans"'; g.fillText('Perpetual calendar', R * .32, R * .5); g.fillText('Minute repeater', R * .32, R * .545);
   });
-const dialDisc = new THREE.Mesh(new THREE.CircleGeometry(15, 128), mat('#ffffff', { map: dialTex, roughness: .5 })); dialDisc.rotation.y = Math.PI; const gDial = add(new THREE.Group(), P.center, -2.0, -8); gDial.children[0].add(dialDisc); dialDisc.receiveShadow = true; { const b = new THREE.Mesh(new THREE.CircleGeometry(15, 96), M.rhod); gDial.children[0].add(b); }
+const dialDisc = new THREE.Mesh(new THREE.CircleGeometry(15, 128), mat('#ffffff', { map: dialTex, roughness: .5 })); dialDisc.rotation.y = Math.PI; const gDial = add(new THREE.Group(), P.center, -4.0, -25); gDial.children[0].add(dialDisc); dialDisc.receiveShadow = true; { const b = new THREE.Mesh(new THREE.CircleGeometry(15, 96), M.rhod); gDial.children[0].add(b); }
 // small-seconds register sits exactly over the fourth wheel
 { const t = canvasTex(512, 512, (g, w) => { g.clearRect(0, 0, w, w); g.translate(w / 2, w / 2); g.fillStyle = '#e9edef'; g.beginPath(); g.arc(0, 0, 250, 0, TAU); g.fill(); g.strokeStyle = '#17202a'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 244, 0, TAU); g.stroke(); g.fillStyle = '#17202a'; for (let i = 0; i < 60; i++) { g.save(); g.rotate(i * 6 * D2R); g.fillRect(-(i % 5 ? 1.2 : 3), -236, i % 5 ? 2.4 : 6, i % 5 ? 18 : 32); g.restore(); } g.font = '600 46px "Josefin Sans"'; g.textAlign = 'center'; g.textBaseline = 'middle'; ['60', '15', '30', '45'].forEach((s, i) => g.fillText(s, Math.sin(i * Math.PI / 2) * 168, -Math.cos(i * Math.PI / 2) * 168)); }); const d = new THREE.Mesh(new THREE.CircleGeometry(3.1, 64), mat('#fff', { map: t, transparent: true, roughness: .5 })); d.rotation.y = Math.PI; d.position.set(P.fourth.x, P.fourth.y, -.03); gDial.children[0].add(d); }
 const handGeo = (L, w, tail) => { const s = new THREE.Shape(); s.moveTo(-w * .4, -tail); s.lineTo(w * .4, -tail); s.lineTo(w, L * .62); s.lineTo(0, L); s.lineTo(-w, L * .62); s.closePath(); return extrude(s, .16, .04, 8); };
 const hand = (L, w, tail, z, lift, p, hub) => { const g = add(cast(new THREE.Mesh(handGeo(L, w, tail), M.blue)), p, z, lift); const h = cylZ(hub, .24, M.blue, 32); g.add(h); return g; };
-const hHour = hand(8.2, .62, 1.8, -2.5, -10.2, P.center, .9), hMin = hand(12.6, .42, 2.2, -2.85, -11.6, P.center, .7), hSec = hand(2.7, .1, .9, -2.3, -9.4, P.fourth, .26);
+const hHour = hand(8.2, .62, 1.8, -4.62, -28, P.center, .9), hMin = hand(12.6, .42, 2.2, -4.97, -30, P.center, .7), hSec = hand(2.7, .1, .9, -4.3, -27, P.fourth, .26);
+{ const c = cylZ(.62, 3.4, M.steel, 28); c.position.z = 1.7; hMin.add(c); const h = cylZ(.85, 3, M.steel, 28); h.position.z = 1.5; hHour.add(h); }
+const cal = buildCalendar({ add, M, P, dial: gDial.children[0], Z }), rep = buildRepeater({ add, M, P });
 
 /* ---- motion: everything follows from the count of balance swings ---- */
-const LIFT = 26 * D2R, BEAT = 5; let speed = 1, explode = 0, goalEx = 0, amp = 270 * D2R, simT = null, lastBeat = -1;
+const LIFT = 26 * D2R, BEAT = 5; let speed = 1, explode = 0, goalEx = 0, amp = 270 * D2R, simT = null, lastBeat = -1, shown = -1;
 const secs = d => d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000;
 const aEP = ang(P.escape, P.pallet), a4E = ang(P.fourth, P.escape), a34 = ang(P.third, P.fourth), aC3 = ang(P.center, P.third), aBC = ang(P.barrel, P.center);
 export function solve(t) { // t: seconds since midnight
@@ -109,14 +112,17 @@ export function solve(t) { // t: seconds since midnight
   const fourth = esc * Z.ePin / Z.fourth, third = fourth * Z.fPin / Z.third, center = third * Z.tPin / Z.center, barrel = center * Z.cPin / Z.barrel, hour = center * Z.cannon / Z.minute * Z.mPin / Z.hour;
   return { th, V, n, esc, fourth, third, center, barrel, hour, fork: (n % 2 ? 1 : -1) * lerp(-1, 1, step), pass };
 }
-st.state.solve = solve;
-const rTime = ui.read('t', 'Movement time'), rBeat = ui.read('b', 'Beats since midnight'), rErr = ui.read('e', 'Against your clock'), rAmp = ui.read('a', 'Balance angle now');
-const spd = ui.seg('Speed', [[.04, 'Slow'], [1, 'Real time'], [60, '60×'], [720, '720×']], 1, v => { speed = v; if (v === 1) simT = null; });
+Object.assign(st.state, { solve, calendar, midnight, moonAge, strikes, LEN, MOON, DAY0 });
+const rTime = ui.read('t', 'Movement time'), rBeat = ui.read('b', 'Beats since midnight'), rErr = ui.read('e', 'Against your clock'), rAmp = ui.read('a', 'Balance angle now'), rCal = ui.read('c', 'Calendar shows'), rMoon = ui.read('m', 'Moon window');
+const spd = ui.seg('Speed', [[.04, 'Slow'], [1, 'Real time'], [60, '60×'], [720, '720×'], [86400, '1 day/s']], 1, v => { speed = v; if (v === 1) simT = null; });
 const exS = ui.slider('Take it apart', 0, 100, 1, 0, v => v + '%', (v, user) => { goalEx = v / 100; if (user) tour.pause(); });
-const snd = makeSound(st, 'Ticking');
+const iso = d => new Date(d * 864e5).toISOString().slice(0, 10), today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }; let base = today();
+const dIn = ui.date('Set the calendar to a date', iso(base), '2001-01-01', '2104-12-31', v => { tour.pause(); goTo(Date.parse(v) / 864e5); }); const goTo = d => { spd.set(720); simT = (d - base) * 86400 + 79200; };
+const snd = makeSound(st, 'Ticking'); ui.button('Chime the time', () => { snd.turnOn(); chime(); }); const clockNow = () => { const x = ((simT % 86400) + 86400) % 86400; return [Math.floor(x / 3600), Math.floor(x / 60) % 60]; }, chime = () => { if (!rep.busy) rep.start(...clockNow()); };
+const ring = k => { if (!snd.on) return; const c = snd.ctx, t = c.currentTime, f = k ? 1390 : 1040; [[1, .3, 3.2], [2.01, .12, 2.2], [2.76, .16, 1.6], [5.4, .07, .7], [8.9, .04, .35]].forEach(([m, v, l]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + l); o.connect(g).connect(snd.out); o.start(t); o.stop(t + l + .05); }); };
 
 st.onUpdate((dt, time) => {
-  const real = secs(new Date()); if (simT == null) simT = real; if (speed === 1) { const d = real - simT; simT = Math.abs(d) > .3 ? simT + d * Math.min(1, dt * 5) : real; if (Math.abs(real - simT) < .02) simT = real; } else simT += dt * speed;
+  const real = secs(new Date()); if (speed === 1 && base !== today()) base = today(); if (simT == null) simT = real; if (speed === 1) { const d = real - simT; simT = Math.abs(d) > .3 ? simT + d * Math.min(1, dt * 5) : real; if (Math.abs(real - simT) < .02) simT = real; } else simT += dt * speed;
   const q = solve(((simT % 86400) + 86400) % 86400);
   // pinions sit on the same arbor as their wheel, so each group turns as one piece
   const e = -(q.esc % (TAU * 30)) + aEP + 30 * D2R; gEsc.rotation.z = e; gEsc.pin.rotation.z = 0;
@@ -127,24 +133,31 @@ st.onUpdate((dt, time) => {
   gFork.rotation.z = q.fork * 7 * D2R; gBal.rotation.z = q.th + aPB + Math.PI; hairspring(q.th);
   gCannon.rotation.z = q.center; const a60 = 60 * D2R; gMin.rotation.z = meshAngle(q.center, Z.cannon, Z.minute, a60); gHour.rotation.z = meshAngle(gMin.rotation.z, Z.mPin, Z.hour, a60 + Math.PI);
   hSec.rotation.z = q.fourth; hMin.rotation.z = q.center; hHour.rotation.z = q.hour;
+  const day = base + Math.floor(simT / 86400), inDay = ((simT % 86400) + 86400) % 86400, cs = cal.set(day, inDay, gHour.rotation.z, speed > 5000); rep.step(dt, ring);
+  if (day !== shown) { shown = day; if (document.activeElement !== dIn) dIn.value = iso(day); const a = moonAge(day); rMoon(a.toFixed(1) + ' days old'); } rCal(`${WEEK[cs.week].slice(0, 3)} ${cs.date} ${MONTHS[cs.prog % 12].slice(0, 3)}`);
   explode += (goalEx - explode) * (1 - Math.exp(-dt * 2.6)); parts.forEach(p => { p.g.position.z = p.z + p.lift * explode; });
   if (q.V >= 0 && q.n !== lastBeat) { if (speed <= 1) snd.click(q.n % 2 ? 4200 : 3500, .025, .55, 4); lastBeat = q.n; }
-  const s = simT % 86400, hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = Math.floor(s) % 60; rTime([hh, mm, ss].map(x => String(x).padStart(2, '0')).join(':')); rBeat(Math.floor(s * BEAT).toLocaleString('en-US')); const er = simT - real; rErr(Math.abs(er) < .3 ? 'In step' : (er > 0 ? '+' : '−') + (Math.abs(er) > 90 ? Math.round(Math.abs(er) / 60) + ' min' : Math.abs(er).toFixed(1) + ' s')); rAmp(speed > 2 ? 'Blurred' : Math.round(q.th / D2R) + '°');
+  const s = inDay, hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = Math.floor(s) % 60; rTime([hh, mm, ss].map(x => String(x).padStart(2, '0')).join(':')); rBeat(Math.floor(s * BEAT).toLocaleString('en-US')); const er = simT - real; rErr(Math.abs(er) < .3 ? 'In step' : (er > 0 ? '+' : '−') + (Math.abs(er) > 172800 ? Math.round(Math.abs(er) / 86400).toLocaleString('en-US') + ' days' : Math.abs(er) > 90 ? Math.round(Math.abs(er) / 60) + ' min' : Math.abs(er).toFixed(1) + ' s')); rAmp(speed > 2 ? 'Blurred' : Math.round(q.th / D2R) + '°');
 });
 
 const W = (p, z) => { const v = new THREE.Vector3(p.x, z, -p.y); return v; };
 tag('bal', 'Balance wheel', gBal, [0, 4.3, 3.7]); tag('hair', 'Hairspring', gHair, [1.4, -1.4, .1]); tag('fork', 'Pallet fork', gFork, [0, 0, .3]); tag('esc', 'Escape wheel, 15 teeth', gEsc, [0, 0, 1.6]);
 tag('bar', 'Mainspring barrel, 72 teeth', gBarrel, [0, 0, .7]); tag('cen', 'Centre wheel, 80 teeth', gCenter, [0, 0, 2.9]); tag('thi', 'Third wheel, 75', gThird, [0, 0, 1.6]); tag('fou', 'Fourth wheel, 70', gFourth, [0, 0, 2.3]);
 tag('hou', 'Hour wheel, 40', gHour, [0, 0, -.1]); tag('min', 'Minute wheel, 36', gMin, [0, 0, 0]); tag('jew', 'Ruby bearings', parts[0].g, [P.third.x, P.third.y, 5]);
+tag('cam', '48 steps: four years of month lengths', cal.parts.cam, [2.6, 2.6, -.2]); tag('dst', 'Date star, 31 teeth', cal.parts.date, [0, 2, -.2]); tag('wst', 'Week star, 7 teeth', cal.parts.week, [0, 1.4, -.2]); tag('mwh', 'Moon wheel, 135 teeth', cal.parts.moon, [0, 3.4, -.1]); tag('lev', 'Midnight lever', cal.parts.lever, [.5, 7.5, -.2]); tag('ham', 'Hammers and gongs', rep.hammers[0].g, [0, -2, .3]);
 const C = p => [p.x, 2, -p.y];
-const sp = v => { spd.set(v); reveal(false); }, ex = v => exS.set(v);
+const sp = v => { spd.set(v); reveal(false); }, ex = v => { exS.set(v); face(true); }, face = on => { gDial.visible = hHour.visible = hMin.visible = hSec.visible = on; };
 tour.set([
   { t: 'It is telling the right time', p: 'Every wheel here is turning at its true rate, driven by the swing of the balance on the left. The movement is set to your clock and stays with it.', shot: [18, 46, 78, [0, 0, 1]], tags: [], on() { sp(1); ex(0); } },
   { t: 'Five beats a second', p: 'The balance swings back and forth, held by a hairspring thinner than a hair. Each swing takes exactly a fifth of a second, whether it is wide or narrow. That steadiness is the whole secret of a watch.', shot: [-24, 42, 27, C(P.balance)], tags: ['bal', 'hair'], on() { sp(1); ex(0); } },
   { t: 'Lock, release, push', p: 'Slowed down 25 times, with the bridges and balance rim hidden. A tooth of the escape wheel rests on a ruby. The balance knocks the fork across, the tooth slips free and gives a small push back, and the other ruby catches the next tooth.', shot: [-12, 66, 20, C({ x: -3.9, y: -6.9 })], tags: ['esc', 'fork'], dur: 15, on() { sp(.04); ex(0); reveal(true); } },
-  { t: 'Take it apart', p: 'Bridges, jewels and screws lift away in the order a watchmaker would remove them. Nothing stops: the train keeps running in mid-air.', shot: [32, 20, 92, [0, 4, 0]], tags: ['bal', 'cen', 'bar', 'jew'], dur: 13, on() { sp(1); ex(100); } },
+  { t: 'Take it apart', p: 'Bridges, jewels and screws lift away in the order a watchmaker would remove them. Nothing stops: the train keeps running in mid-air.', shot: [32, 16, 124, [0, -3, 0]], tags: ['bal', 'cen', 'dst', 'jew'], dur: 13, on() { sp(1); ex(100); } },
   { t: 'From one turn a minute to one an hour', p: 'The fourth wheel turns once a minute and carries the seconds hand. Two more pairs of gears slow that down exactly 60 times, so the centre wheel can carry the minute hand.', shot: [8, 60, 46, [1, 4, 2]], tags: ['cen', 'thi', 'fou', 'bar'], on() { sp(60); ex(38); } },
-  { t: 'The other side', p: 'Turn the watch over and it becomes familiar. Behind the dial, two last gear pairs divide by 12 for the hour hand. At 720 times real speed, a day goes past in two minutes.', shot: [172, -58, 74, [0, -1, 0]], tags: [], on() { sp(720); ex(0); } },
-  { t: 'Back in step', p: 'Real time again. The hands sweep round to rejoin your clock, and the seconds hand moves in five small steps every second, just as it does on a real 18,000-beat watch.', shot: [186, -70, 66, [0, -1, 0]], tags: [], on() { sp(1); ex(0); } },
+  { t: 'The other side', p: 'Turn the watch over and it becomes familiar. Behind the dial, two last gear pairs divide by 12 for the hour hand. The small dials show the date, the month, the weekday, the leap year and the Moon.', shot: [172, -58, 74, [0, -3, 0]], tags: [], on() { sp(720); ex(0); } },
+  { t: 'It knows about leap years', p: 'Dial off, one day a second. A lever feels the edge of a cam with 48 steps, one for each month in four years. A deep step means a short month, so the lever jumps the date straight to the 1st.', shot: [176, -66, 62, [0, -3, -1.5]], tags: ['cam', 'dst', 'wst', 'lev'], dur: 16, on() { sp(86400); ex(0); face(false); } },
+  { t: 'A Moon that stays right for 122 years', p: 'The week star turns a 16-tooth gear, and that turns a wheel of 135. The result is a month of 29.53125 days. The real one averages 29.53059, so the window drifts by one day in 122 years.', shot: [184, -62, 40, [0, -3, -7]], tags: ['mwh', 'wst'], dur: 14, on() { sp(86400); ex(0); face(true); } },
+  { t: 'It can tell you the time in the dark', p: 'Two small hammers strike two steel gongs around the movement: low notes for hours, pairs for quarters, high notes for minutes. Turn the sound on and press "Chime the time".', shot: [8, 44, 34, [0, 1, 9.5]], tags: ['ham'], dur: 15, on() { sp(1); ex(0); face(true); setTimeout(chime, 1500); } },
+  { t: 'Back in step', p: 'Real time again. The hands sweep round to rejoin your clock, and the seconds hand moves in five small steps every second, just as it does on a real 18,000-beat watch.', shot: [184, -70, 66, [0, -3, 0]], tags: [], on() { sp(1); ex(0); } },
 ]);
 st.start();
+import('./lab.js');

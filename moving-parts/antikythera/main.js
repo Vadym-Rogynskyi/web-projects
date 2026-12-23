@@ -4,13 +4,15 @@ const st = createStage({ alt: 'The Antikythera mechanism, with every gear turnin
   env: { top: '#bfe9e2', bottom: '#0b3b44', intensity: .85, panel: '#fff3dc' }, light: { power: 2.4, pos: [70, 130, 160], color: '#ffeccb' }, limits: { e: [-60, 80], r: [.25, 2] } });
 const { scene, ui, tour, tag, key } = st; const back = new THREE.DirectionalLight('#ffe2b8', 1.7); back.position.set(-60, 60, -150); scene.add(back);
 /* Tooth counts from the 2006 reconstruction by Freeth and colleagues. One module for every gear. */
-const m = .5, T = { b1: 224, b2: 64, b3: 32, a1: 48, c1: 38, c2: 48, d1: 24, d2: 127, e1: 32, e2: 32, e3: 223, e4: 188, e5: 50, e6: 50, k1: 50, k2: 50, f1: 53, f2: 30, g1: 54, l1: 38, l2: 53, m1: 96, m2: 15, m3: 27, n1: 53 };
+const m = .5, T = { b1: 224, b2: 64, b3: 32, a1: 48, c1: 38, c2: 48, d1: 24, d2: 127, e1: 32, e2: 32, e3: 223, e4: 188, e5: 50, e6: 50, k1: 50, k2: 50, f1: 53, f2: 30, g1: 54, l1: 38, l2: 53, m1: 96, m2: 15, m3: 27, n1: 53, n2: 57, o1: 60, n3: 15, p1: 60, p2: 12, q1: 60, g2: 20, h1: 60, h2: 15, i1: 60 };
 const rad = (a, b) => (T[a] + T[b]) * m / 2, A = {}; const pol = (o, r, d) => ({ x: o.x + r * Math.cos(d * D2R), y: o.y + r * Math.sin(d * D2R) }), ang = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
 A.b = { x: 0, y: 0 }; A.e = { x: 0, y: -rad('e1', 'b3') }; A.c = pol(A.b, rad('b2', 'c1'), 190); A.d = circleCircle(A.c, rad('c2', 'd1'), A.e, rad('d2', 'e2'), 1);
 A.m = pol(A.e, rad('m3', 'e3'), 90); A.l = circleCircle(A.b, rad('b2', 'l1'), A.m, rad('l2', 'm1'), -1); A.n = pol(A.m, rad('m2', 'n1'), 90); A.f = pol(A.e, rad('e4', 'f1'), -82); A.g = pol(A.f, rad('f2', 'g1'), 214);
+/* three small dials on the back, with their own finer or coarser teeth so the axles clear the big spirals */
+const mo = 43 / 58.5, mp_ = 44 / 73.5, mh = 40 / 77.5; A.o = pol(A.n, 43, 8); A.p = pol(A.n, 37.5 * mp_, 172); A.q = pol(A.p, 36 * mp_, 172); A.h = pol(A.g, 40 * mh, 12); A.i = pol(A.h, 37.5 * mh, 12);
 /* yearly turn rates, multiplied out from the tooth counts */
 const q = (...p) => p.reduce((r, [a, b]) => r * T[a] / T[b], 1);
-export const RATE = { moon: q(['b2', 'c1'], ['c2', 'd1'], ['d2', 'e2']), metonic: q(['b2', 'l1'], ['l2', 'm1'], ['m2', 'n1']), e3: q(['b2', 'l1'], ['l2', 'm1'], ['m3', 'e3']), saros: q(['b2', 'l1'], ['l2', 'm1'], ['m3', 'e3'], ['e4', 'f1'], ['f2', 'g1']) };
+export const RATE = { moon: q(['b2', 'c1'], ['c2', 'd1'], ['d2', 'e2']), metonic: q(['b2', 'l1'], ['l2', 'm1'], ['m2', 'n1']), e3: q(['b2', 'l1'], ['l2', 'm1'], ['m3', 'e3']), saros: q(['b2', 'l1'], ['l2', 'm1'], ['m3', 'e3'], ['e4', 'f1'], ['f2', 'g1']) }; RATE.games = RATE.metonic * T.n2 / T.o1; RATE.callippic = RATE.metonic * T.n3 / T.p1 * T.p2 / T.q1; RATE.exeligmos = RATE.saros * T.g2 / T.h1 * T.h2 / T.i1;
 const YEAR = 365.2422, EPOCH = Date.UTC(2000, 0, 6, 18, 14), DAY = 864e5, SYN = 29.530588861; Object.assign(st.state, { RATE, YEAR, EPOCH, SYN });
 export const gearAge = days => { const f = days / YEAR * (RATE.moon - 1); return (f - Math.floor(f)) * SYN; }; export const meanAge = days => ((days % SYN) + SYN) % SYN; Object.assign(st.state, { gearAge, meanAge });
 
@@ -21,7 +23,9 @@ mk('b1', 'b', 22, 34, B.c, 4, { rim: .12, hub: .15 }); mk('b2', 'b', 17, 24, B.a
 mk('d2', 'd', 10.4, 6, B.g, 5); mk('e2', 'e', 10.4, 6, B.b, 0); mk('m2', 'm', 10.4, 2, B.b, 0); mk('n1', 'n', 10.4, 2, B.a, 4); mk('b3', 'b', 13.8, 14, B.d, 0); mk('e1', 'e', 13.8, 14, B.d, 0);
 mk('e5', 'e', 5.6, -6, B.g, 4); mk('k1', 'e', 5.6, -6, B.g, 0); mk('k2', 'e', 7.6, -1, B.g, 0, { spokes: 0 }); mk('e6', 'e', 7.6, -1, B.c, 4);
 mk('e3', 'e', 2.6, -14, B.a, 5, { rim: .09 }); mk('m3', 'm', 2.6, -14, B.b, 0); mk('e4', 'e', -.6, -20, B.b, 5); mk('f1', 'f', -.6, -20, B.a, 4); mk('f2', 'f', -3.8, -28, B.b, 0); mk('g1', 'g', -3.8, -28, B.c, 4);
-Object.entries({ b: [-1, 26], c: [12, 19], d: [8, 16], e: [-3, 16], l: [12, 19], m: [0, 16], n: [-12, 12], f: [-6, 2], g: [-14, -2] }).forEach(([k, [a, z]]) => { const s = cylZ(1.1, z - a, B.d, 20); put(s, A[k], (a + z) / 2, 0); });
+const mkm = (n, ax, z, lift, material, spokes, md) => { G[n] = put(gear(T[n], md, 1.4, material, { spokes, rim: .12, hub: .18, add: .9, ded: 1.1, bevel: .06 }), A[ax], z, lift); G[n].ax = ax; return G[n]; };
+mkm('n2', 'n', -7, -34, B.c, 4, mo); mkm('o1', 'o', -7, -34, B.a, 4, mo); mkm('n3', 'n', -9.4, -38, B.b, 0, mp_); mkm('p1', 'p', -9.4, -38, B.g, 4, mp_); mkm('p2', 'p', -7, -34, B.b, 0, mp_); mkm('q1', 'q', -7, -34, B.a, 4, mp_); mkm('g2', 'g', -7, -34, B.b, 0, mh); mkm('h1', 'h', -7, -34, B.g, 4, mh); mkm('h2', 'h', -9.4, -38, B.b, 0, mh); mkm('i1', 'i', -9.4, -38, B.c, 4, mh);
+Object.entries({ b: [-1, 26], c: [12, 19], d: [8, 16], e: [-3, 16], l: [12, 19], m: [0, 16], n: [-12, 12], f: [-6, 2], g: [-14, -2], o: [-14, -5], p: [-11, -5], q: [-14, -5], h: [-11, -5], i: [-14, -8] }).forEach(([k, [a, z]]) => { const s = cylZ(1.1, z - a, B.d, 20); put(s, A[k], (a + z) / 2, 0); });
 /* pin and slot: k2 sits 1.1 mm off centre and is pushed by a pin 9.6 mm out on k1 */
 const pin = cylZ(.7, 4.4, metal('#ffe9bf', .2), 16); G.k1.add(pin); pin.position.set(9.6, 0, 1.4); { const slot = new THREE.Mesh(new THREE.BoxGeometry(6, 1.9, .15), mat('#0a2b30')); slot.position.set(9.6, 0, .85); G.k2.add(slot); }
 /* wooden case, seen as a frame */
@@ -42,16 +46,21 @@ st.state.solarIdx = [0, ...solar.map(([y, mo, d]) => sIdx(Date.UTC(y, mo - 1, d,
 const metDial = dialAt(A.n, 30, spiral(5, 235, 11, 27), -13, -46), sarDial = dialAt(A.g, 27, spiral(4, 223, 10, 24, st.state.solarIdx), -13, -46);
 const bp = (L) => { const p = ptr(L, 1.2, metal('#ffe0a0', .2)); p.position.z = 0; return p; }; const metP = put(bp(27), A.n, -15.6, -52), sarP = put(bp(24), A.g, -15.6, -52);
 
+const small = (p, R, items, title) => { const t = canvasTex(512, 512, (g, w) => { g.translate(w / 2, w / 2); g.fillStyle = '#c98f45'; g.beginPath(); g.arc(0, 0, 255, 0, TAU); g.fill(); g.strokeStyle = g.fillStyle = '#271405'; g.lineWidth = 5; const n = items.length; for (let i = 0; i < n; i++) { const a = i / n * TAU - Math.PI / 2; g.beginPath(); g.moveTo(40 * Math.cos(a), 40 * Math.sin(a)); g.lineTo(240 * Math.cos(a), 240 * Math.sin(a)); g.stroke(); } g.beginPath(); g.arc(0, 0, 242, 0, TAU); g.stroke(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${title}px "Cormorant Garamond"`; items.forEach((s, i) => { const a = (i + .5) / n * TAU; String(s).split('/').forEach((l, k, q) => g.fillText(l, Math.sin(a) * 140, -Math.cos(a) * 140 + (k - (q.length - 1) / 2) * title * .95)); }); }); const d = new THREE.Mesh(new THREE.CircleGeometry(R, 72), mat('#fff', { map: t, metalness: .5, roughness: .45 })); d.rotation.y = Math.PI; const g = put(d, p, -13, -46); g.add(cast(new THREE.Mesh(new THREE.TorusGeometry(R, .6, 10, 72), B.c))); const h = put(ptr(R - 1.6, .7, metal('#ffe0a0', .2)), p, -14.6, -51); return [g, h]; };
+const [gamD, gamP] = small(A.o, 10.5, ['ΙΣΘΜΙΑ/ΟΛΥΜΠΙΑ', 'ΝΕΜΕΑ/ΝΑΑ', 'ΙΣΘΜΙΑ/ΠΥΘΙΑ', 'ΝΕΜΕΑ/ΑΛΙΕΙΑ'], 46), [calD, calP] = small(A.q, 10.5, ['I', 'II', 'III', 'IV'], 90), [exeD, exeP] = small(A.i, 9.5, ['0', '8', '16'], 96);
 /* ---- time ---- */
 let days = (Date.now() - EPOCH) / DAY, rate = 0, goalRate = 0, ex = 0, goalEx = 0, live = true; const FMT = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-const rD = ui.read('d', 'Date'), rP = ui.read('p', 'Moon'), rG = ui.read('g', 'Moon age, by the gears'), rM = ui.read('m', 'Moon age, modern mean'), rS = ui.read('s', 'Month of the eclipse cycle');
-const spd = ui.seg('Turn the handle', [['now', 'Today'], [10, '10 days/s'], [60, '2 months/s'], [365, '1 year/s']], 'now', v => { live = v === 'now'; goalRate = live ? 0 : v; });
+const rD = ui.read('d', 'Date'), rP = ui.read('p', 'Moon'), rG = ui.read('g', 'Moon age, by the gears'), rM = ui.read('m', 'Moon age, modern mean'), rS = ui.read('s', 'Month of the eclipse cycle'), rO = ui.read('o', 'Year of the Olympiad');
+const spd = ui.seg('Turn the handle', [['now', 'Today'], [10, '10 days/s'], [60, '2 months/s'], [365, '1 year/s']], 'now', v => { live = v === 'now'; goalRate = live || v === 'hold' ? 0 : v; target = null; });
+const dI = ui.date('Turn to a date: try your birthday', new Date().toISOString().slice(0, 10), '1900-01-01', '2100-12-31', v => { tour.pause(); spd.set('hold'); target = (Date.parse(v + 'T12:00:00Z') - EPOCH) / DAY; }); let target = null;
 const exS = ui.slider('Open the case', 0, 100, 1, 0, v => v + '%', (v, u) => { goalEx = v / 100; if (u) tour.pause(); });
 const moonName = f => f < .02 || f > .98 ? 'New' : f < .23 ? 'Waxing crescent' : f < .27 ? 'First quarter' : f < .48 ? 'Waxing gibbous' : f < .52 ? 'Full' : f < .73 ? 'Waning gibbous' : f < .77 ? 'Last quarter' : 'Waning crescent';
 const set = (n, a) => { G[n].rotation.z = a; }, mesh = (from, to, a) => meshAngle(a, T[from], T[to], ang(A[G[from].ax], A[G[to].ax]));
 const L0 = 285.9 * D2R; // the Sun's place on the zodiac at the starting new moon
+/* Olympiads began in the summer of 776 BC and ran in four-year turns. 0 to 4, new year on 1 July. */
+export const yearOf = d => { const t = new Date(EPOCH + d * DAY), Y = t.getUTCFullYear(), f = (t - Date.UTC(Y, 0, 1)) / DAY / 365.25 - .5; return (((Y + 775 + f) % 4) + 4) % 4; }; Object.assign(st.state, { yearOf, SR0, T, solar, goTo(d) { dI.value = new Date(d).toISOString().slice(0, 10); dI.onchange(); } });
 st.onUpdate((dt) => {
-  rate += (goalRate - rate) * (1 - Math.exp(-dt * 2.5)); const now = (Date.now() - EPOCH) / DAY; if (live) days += (now - days) * (1 - Math.exp(-dt * 2.2)); else days += rate * dt; if (days > 73000) days = now;
+  rate += (goalRate - rate) * (1 - Math.exp(-dt * 2.5)); const now = (Date.now() - EPOCH) / DAY; if (live) days += (now - days) * (1 - Math.exp(-dt * 2.2)); else if (target != null) days += (target - days) * (1 - Math.exp(-dt * 1.6)); else days += rate * dt; if (days > 73000) days = now;
   const y = days / YEAR, a = y * TAU;
   // front: seen from +z, the zodiac runs anticlockwise
   const sL = L0 + a, mean = L0 + a * RATE.moon, an = a * RATE.moon - a * RATE.e3; // anomaly comes from the slowly turning carrier e3
@@ -62,11 +71,13 @@ st.onUpdate((dt) => {
   // epicycle carried round on e3
   const car = e3, K = 25, kp = { x: A.e.x + K * Math.cos(car), y: A.e.y + K * Math.sin(car) }, rel = e2 - car; G.k1.position.x = kp.x; G.k1.position.y = kp.y; set('e5', e2); const k1 = meshAngle(e2, 50, 50, car); set('k1', k1);
   const ox = 1.1, kx = kp.x + ox * Math.cos(car), ky = kp.y + ox * Math.sin(car); G.k2.position.x = kx; G.k2.position.y = ky; const px = kp.x + 9.6 * Math.cos(k1) - kx, py = kp.y + 9.6 * Math.sin(k1) - ky, k2 = Math.atan2(py, px); set('k2', k2); set('e6', meshAngle(k2, 50, 50, car + Math.PI)); set('e1', G.e6.rotation.z); set('b3', mesh('e1', 'b3', G.e1.rotation.z));
+  const nA = G.n1.rotation.z, gA = G.g1.rotation.z; set('n2', nA); set('n3', nA); set('g2', gA); set('o1', mesh('n2', 'o1', nA)); set('p1', mesh('n3', 'p1', nA)); set('p2', -nA * 15 / 60); set('q1', mesh('p2', 'q1', G.p2.rotation.z)); set('h1', mesh('g2', 'h1', gA)); set('h2', -gA * 20 / 60); set('i1', mesh('h2', 'i1', G.h2.rotation.z));
+  const oly = yearOf(days); gamP.rotation.z = Math.PI / 2 + oly / 4 * TAU; calP.rotation.z = Math.PI / 2 + ((y * RATE.callippic) % 1 + 1) % 1 * TAU; const sQ = (days * DAY + EPOCH - SR0) / DAY / SYN / 223; exeP.rotation.z = Math.PI / 2 + ((sQ / 3) % 1 + 1) % 1 * TAU;
   metP.rotation.z = Math.PI / 2 + ((y * RATE.metonic) % 1) * TAU; const sM = ((((days * DAY + EPOCH - SR0) / DAY / SYN) % 223) + 223) % 223; sarP.rotation.z = Math.PI / 2 + sM / 223 * 4 * TAU;
   ex += (goalEx - ex) * (1 - Math.exp(-dt * 2.4)); parts.forEach(p => p.g.position.z = p.z + p.lift * ex); frame.visible = ex < .75 && G.b1.visible; frame.children.forEach((b, i) => b.position.z = 7); 
-  rD(FMT.format(new Date(EPOCH + days * DAY))); rP(moonName(ph)); rG(gearAge(days).toFixed(1) + ' days'); rM(meanAge(days).toFixed(1) + ' days'); rS(Math.floor(sM) + 1 + ' of 223');
+  rD(FMT.format(new Date(EPOCH + days * DAY))); rP(moonName(ph)); rG(gearAge(days).toFixed(1) + ' days'); rM(meanAge(days).toFixed(1) + ' days'); rS(Math.floor(sM) + 1 + ' of 223'); rO(Math.floor(oly) + 1 + ' of 4');
 });
-tag('b1', 'Main wheel: one turn, one year', G.b1, [0, 40, 1]); tag('d2', '127 teeth: half of 254', G.d2, [0, 0, 1]); tag('b2', '64 teeth, one turn a year', G.b2, [0, 0, 1]); tag('c2', '48', G.c2, [0, 0, 1]); tag('sun', 'Sun', sun, [33, 0, 3]); tag('moon', 'Moon, with its phase', moon, [24, 0, 7]); tag('zod', 'Greek zodiac', ring, [0, FR * .9, 0]); tag('e3', '223 teeth: the eclipse cycle', G.e3, [-40, -20, 0]); tag('ps', 'Pin and slot', G.k2, [9.6, 0, 1]); tag('met', '19-year calendar', metDial, [0, 0, -4]); tag('sar', '18-year eclipse dial', sarDial, [0, 0, -4]);
+tag('b1', 'Main wheel: one turn, one year', G.b1, [0, 40, 1]); tag('d2', '127 teeth: half of 254', G.d2, [0, 0, 1]); tag('b2', '64 teeth, one turn a year', G.b2, [0, 0, 1]); tag('c2', '48', G.c2, [0, 0, 1]); tag('sun', 'Sun', sun, [33, 0, 3]); tag('moon', 'Moon, with its phase', moon, [24, 0, 7]); tag('zod', 'Greek zodiac', ring, [0, FR * .9, 0]); tag('e3', '223 teeth: the eclipse cycle', G.e3, [-40, -20, 0]); tag('ps', 'Pin and slot', G.k2, [9.6, 0, 1]); tag('met', '19-year calendar', metDial, [0, 0, -4]); tag('sar', '18-year eclipse dial', sarDial, [0, 0, -4]); tag('gam', 'Four-year Games dial', gamD, [0, 0, -4]); tag('cal', '76-year calendar', calD, [0, 0, -4]); tag('exe', '54-year eclipse dial', exeD, [0, 0, -4]);
 const S = (r, x, only) => () => { spd.set(r); exS.set(x); parts.forEach(p => p.g.visible = !only || only.includes(p.g)); };
 const train = ['b2', 'c1', 'c2', 'd1', 'd2', 'e2'].map(k => G[k]), lunar = ['e3', 'e5', 'k1', 'k2', 'e6', 'e1', 'b3', 'e2'].map(k => G[k]);
 tour.set([
@@ -76,5 +87,7 @@ tour.set([
   { t: 'A fraction made of metal', p: 'The Greeks knew that 19 years contain 254 trips of the Moon around the zodiac. A 254-tooth gear would be too big, so they used 127 and doubled it: 64/38 × 48/24 × 127/32 = 254/19.', shot: [-24, 12, 250, [-14, 2, 20]], tags: ['d2', 'b2', 'c2'], dur: 14, on: S(10, 30, train) },
   { t: 'The Moon does not keep a steady pace', p: 'It moves faster when it is nearer to us. A pin on one gear pushes a slot in another that is set 1.1 millimetres off centre, so the pointer speeds up and slows down. Nothing this clever is known again for over a thousand years.', shot: [16, 16, 210, [4, -18, 4]], tags: ['ps'], dur: 14, on: S(10, 40, lunar) },
   { t: 'It predicts eclipses', p: 'On the back, a four-turn spiral counts 223 months. Eclipses repeat after that. The one on 22 July 2009 comes round again on 2 August 2027, and red dots mark every solar eclipse in between.', shot: [166, 4, 500, [0, -12, 0]], tags: ['sar', 'met'], dur: 14, on: S(60, 0) },
+  { t: 'It even kept track of the Games', p: 'A small dial beside the calendar turns once in four years and names the great athletic festivals, the Olympics among them. Two more gears do it: 5/19 of a turn a year × 57/60 is exactly one quarter.', shot: [172, 6, 250, [18, 48, -8]], tags: ['gam', 'cal'], dur: 14, on: S(365, 0) },
 ]);
 st.start();
+import('./lab.js').then(m => m.default(st));

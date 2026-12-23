@@ -6,7 +6,7 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const $ = (s, r = document) => r.querySelector(s);
-const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+export const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 if (new URLSearchParams(location.search).has('cover')) document.documentElement.classList.add('cover');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
@@ -75,6 +75,19 @@ export function beltPath(circles, step = 6) {
   const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const x of q) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], x) <= 0) h.pop(); h.push(x); } h.pop(); return h; };
   return [...half(p), ...half([...p].reverse())];
 }
+/* ---------- controls: used by the stage and by the lab below it ---------- */
+export const makeUI = (ctl, rd) => {
+  const ui = {
+    slider(label, min, max, step, value, fmt, on) { const w = el('label', 'c-slide'), t = el('span', 'l', label), out = el('output', '', fmt(value)), i = el('input'); Object.assign(i, { type: 'range', min, max, step, value }); i.value = value; w.append(t, out, i); ctl.append(w); const fill = () => i.style.setProperty('--f', ((i.value - min) / (max - min) * 100) + '%'); fill(); i.oninput = () => { out.textContent = fmt(+i.value); fill(); on(+i.value, true); }; return { set(x, fire = true) { i.value = x; out.textContent = fmt(+i.value); fill(); fire && on(+i.value); }, get value() { return +i.value; } }; },
+    seg(label, opts, value, on) { const w = el('div', 'c-seg'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', label); w.append(el('span', 'l', label)); const r = el('div', 'r'); w.append(r); ctl.append(w); const bs = opts.map(([v, t]) => { const b = el('button', '', t); b.onclick = () => { set(v); }; r.append(b); return [v, b]; }); const set = (x, fire = true) => { bs.forEach(([v, b]) => b.setAttribute('aria-pressed', v === x)); fire && on(x); }; set(value, false); return { set }; },
+    button(label, on) { const b = el('button', 'c-btn', label); b.onclick = () => on(b); ctl.append(b); return b; },
+    text(label, value, on, max = 24) { const w = el('label', 'c-text'), i = el('input'); i.type = 'text'; i.maxLength = max; i.value = value; w.append(el('span', 'l', label), i); ctl.append(w); i.oninput = () => on(i.value); return i; },
+    date(label, value, min, max, on) { const w = el('label', 'c-date'), i = el('input'); Object.assign(i, { type: 'date', min, max }); i.value = value; w.append(el('span', 'l', label), i); ctl.append(w); i.onchange = () => { if (i.value && i.value >= min && i.value <= max) on(i.value); }; return i; },
+    read(key, label) { const d = el('div', 'rd'); d.append(el('dt', '', label), el('dd', '', '')); rd.append(d); const dd = d.lastChild; let last; return x => { if (x !== last) { dd.textContent = x; last = x; } }; },
+    canvas(label, w, h, cls = '') { const f = el('figure', 'plot ' + cls), c = el('canvas'); const k = Math.min(2, devicePixelRatio || 1); c.width = w * k; c.height = h * k; c.style.aspectRatio = `${w}/${h}`; f.append(c, el('figcaption', '', label)); rd.append(f); const g = c.getContext('2d'); g.scale(k, k); return { g, w, h, f }; }
+  };
+  return ui;
+};
 /* ---------- stage ---------- */
 export function createStage(o = {}) {
   const view = $('#view'), small = () => innerWidth < 860;
@@ -157,15 +170,7 @@ export function createStage(o = {}) {
   addEventListener('keydown', ev => { if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(ev.target.tagName)) return; if (ev.key === 'ArrowRight') tour.go(idx + 1); if (ev.key === 'ArrowLeft') tour.go(idx - 1); if (ev.key === ' ' && scrollY < innerHeight * .4) { ev.preventDefault(); playing ? tour.pause() : tour.play(); } });
 
   /* controls and readouts */
-  const ctl = $('#ctl'), rd = $('#read');
-  const ui = {
-    slider(label, min, max, step, value, fmt, on) { const w = el('label', 'c-slide'), t = el('span', 'l', label), out = el('output', '', fmt(value)), i = el('input'); Object.assign(i, { type: 'range', min, max, step, value }); i.value = value; w.append(t, out, i); ctl.append(w); const fill = () => i.style.setProperty('--f', ((i.value - min) / (max - min) * 100) + '%'); fill(); i.oninput = () => { out.textContent = fmt(+i.value); fill(); on(+i.value, true); }; return { set(x, fire = true) { i.value = x; out.textContent = fmt(+i.value); fill(); fire && on(+i.value); }, get value() { return +i.value; } }; },
-    seg(label, opts, value, on) { const w = el('div', 'c-seg'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', label); w.append(el('span', 'l', label)); const r = el('div', 'r'); w.append(r); ctl.append(w); const bs = opts.map(([v, t]) => { const b = el('button', '', t); b.onclick = () => { set(v); }; r.append(b); return [v, b]; }); const set = (x, fire = true) => { bs.forEach(([v, b]) => b.setAttribute('aria-pressed', v === x)); fire && on(x); }; set(value, false); return { set }; },
-    button(label, on) { const b = el('button', 'c-btn', label); b.onclick = () => on(b); ctl.append(b); return b; },
-    text(label, value, on, max = 24) { const w = el('label', 'c-text'), i = el('input'); i.type = 'text'; i.maxLength = max; i.value = value; w.append(el('span', 'l', label), i); ctl.append(w); i.oninput = () => on(i.value); return i; },
-    read(key, label) { const d = el('div', 'rd'); d.append(el('dt', '', label), el('dd', '', '')); rd.append(d); const dd = d.lastChild; let last; return x => { if (x !== last) { dd.textContent = x; last = x; } }; },
-    canvas(label, w, h, cls = '') { const f = el('figure', 'plot ' + cls), c = el('canvas'); const k = Math.min(2, devicePixelRatio || 1); c.width = w * k; c.height = h * k; c.style.aspectRatio = `${w}/${h}`; f.append(c, el('figcaption', '', label)); rd.append(f); const g = c.getContext('2d'); g.scale(k, k); return { g, w, h, f }; }
-  };
+  const ui = makeUI($('#ctl'), $('#read'));
   const zi = el('div', 'zoom'); const zb = (t, l, f) => { const b = el('button', '', t); b.setAttribute('aria-label', l); b.onclick = f; zi.append(b); };
   zb('+', 'Zoom in', () => setZoom(zoom * .8)); zb('−', 'Zoom out', () => setZoom(zoom * 1.25)); view.appendChild(zi);
 
@@ -192,7 +197,7 @@ export function createStage(o = {}) {
 /* ---------- sound (off until asked) ---------- */
 export function makeSound(stage, label = 'Sound') {
   let ctx, out, noise; const s = { on: false, get ctx() { return ctx; }, get out() { return out; }, now: () => ctx ? ctx.currentTime : 0 };
-  const b = stage.ui.button(label + ' off', () => { if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; s.init && s.init(ctx, out); } s.on = !s.on; ctx.resume(); out.gain.setTargetAtTime(s.on ? .5 : 0, ctx.currentTime, .03); b.textContent = `${label} ${s.on ? 'on' : 'off'}`; b.setAttribute('aria-pressed', s.on); }); b.setAttribute('aria-pressed', false);
+  const b = stage.ui.button(label + ' off', () => { if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; s.init && s.init(ctx, out); } s.on = !s.on; ctx.resume(); out.gain.setTargetAtTime(s.on ? .5 : 0, ctx.currentTime, .03); b.textContent = `${label} ${s.on ? 'on' : 'off'}`; b.setAttribute('aria-pressed', s.on); }); b.setAttribute('aria-pressed', false); s.turnOn = () => { if (!s.on) b.onclick(); };
   s.click = (freq = 3000, dur = .02, vol = .5, q = 3) => { if (!s.on) return; const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime; n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); n.connect(f).connect(g).connect(out); n.start(t, Math.random() * .8, dur + .02); };
   return s;
 }
