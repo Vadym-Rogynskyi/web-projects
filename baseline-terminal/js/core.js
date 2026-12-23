@@ -4,7 +4,7 @@ export const C = { up: '#35a98a', dn: '#e5654a', acc: '#7f8df5', pale: '#cdd3ff'
 export const F = 'Archivo,Arial,sans-serif', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const store = { get(k, d = null) { try { return JSON.parse(localStorage.getItem('bt.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('bt.' + k, JSON.stringify(v)); } catch {} } };
-export const num = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+export const num = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-(?=[0.,]*$)/, '').replace('-', '−');
 export const sg = (v, d = 2, u = '') => (Math.abs(v) < .5 * 10 ** -d ? '' : v > 0 ? '+' : '−') + num(Math.abs(v), d) + u;
 export const ud = v => v > 0 ? 'u' : v < 0 ? 'd' : '';
 export const chg = (v, d = 2) => `<span class="${ud(v)}">${num(Math.abs(v), d)}%</span>`;
@@ -37,7 +37,7 @@ export const toast = (t, k = '', act) => { const d = document.createElement('div
 /* ---- small controls ---- */
 export const seg = (id, o, cur, fn) => { const el = $(id); el.innerHTML = Object.entries(o).map(([k, v]) => `<button data-k="${esc(k)}" aria-pressed="${k == cur}">${v}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of el.children) x.setAttribute('aria-pressed', x === b); fn(b.dataset.k); }; };
 /* Rolls a number to its new value and flashes the direction it moved */
-export function roll(el, v, f) { const a = el._v; el._v = v; if (a == null || a === v || calm) { el.textContent = f(v); return; } el.classList.remove('fu', 'fd'); void el.offsetWidth; el.classList.add(v > a ? 'fu' : 'fd'); const t0 = performance.now(); cancelAnimationFrame(el._r); (function s(t) { const k = Math.min(1, (t - t0) / 500), q = 1 - (1 - k) ** 3; el.textContent = f(a + (v - a) * q); if (k < 1) el._r = requestAnimationFrame(s); })(t0); }
+export function roll(el, v, f) { const a = el._v; el._v = v; if (a == null || a === v || calm) { el.textContent = f(v); return; } el.classList.remove('fu', 'fd'); void el.offsetWidth; el.classList.add(v > a ? 'fu' : 'fd'); const t0 = performance.now(); cancelAnimationFrame(el._r); (function s(t) { const k = Math.max(0, Math.min(1, (t - t0) / 500)), q = 1 - (1 - k) ** 3; el.textContent = f(a + (v - a) * q); if (k < 1) el._r = requestAnimationFrame(s); })(t0); }
 
 /* ---- charts ---- */
 export const svg = (id, f) => { const el = typeof id === 'string' ? $(id) : id, w = el?.clientWidth, h = +el?.getAttribute('height'); if (w > 40) el.innerHTML = f(w, h, el) || ''; };
@@ -85,7 +85,7 @@ export function surface(id) {
     g.textAlign = side * cs > 0 ? 'left' : 'right'; yl.forEach(([j, t]) => { const p = P(side * 1.1, Yy(j), 0); g.fillText(t, Math.min(p[0], g.textAlign === 'left' ? w - g.measureText(t).width - 2 : w), p[1] + 4); });
     g.textAlign = 'left'; g.fillStyle = C.ink; g.fillText('High ' + fmt(hi), 4, 16); g.fillStyle = C.mute; g.fillText('Low ' + fmt(lo), 4, 34);
   };
-  const loop = t => { if (!vis) return; requestAnimationFrame(loop); if (t - last < 33) return; last = t; if (Z0) { const k = Math.min(1, (t - t0) / 800), e = 1 - (1 - k) ** 3; Z = D.Z.map((r, j) => r.map((v, i) => Z0[j][i] + (v - Z0[j][i]) * e)); if (k >= 1) { Z0 = null; Z = D.Z; } } if (!drag && !calm && t > idle) yaw = base + Math.sin((t - idle) / 5200) * .3; draw(); };
+  const loop = t => { if (!vis) return; requestAnimationFrame(loop); if (t - last < 33) return; last = t; if (Z0) { const k = Math.max(0, Math.min(1, (t - t0) / 800)), e = 1 - (1 - k) ** 3; Z = D.Z.map((r, j) => r.map((v, i) => Z0[j][i] + (v - Z0[j][i]) * e)); if (k >= 1) { Z0 = null; Z = D.Z; } } if (!drag && !calm && t > idle) yaw = base + Math.sin((t - idle) / 5200) * .3; draw(); };
   cv.onpointerdown = e => { drag = [e.clientX, e.clientY, yaw, pit]; cv.setPointerCapture(e.pointerId); }; cv.onpointerup = cv.onpointercancel = () => { drag = null; base = yaw; idle = performance.now() + 5000; }; cv.onpointerleave = () => showTip();
   cv.onpointermove = e => { if (drag) { yaw = drag[2] - (e.clientX - drag[0]) * .009; if (e.pointerType === 'mouse') pit = Math.max(.15, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * .006)); showTip(); return; } pick(e); }; cv.addEventListener('click', e => { idle = performance.now() + 5000; base = yaw; pick(e); });
   const pick = e => { if (!D) return; idle = performance.now() + 2500; base = yaw; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = 700, k; pts.forEach((r, j) => r.forEach((p, i) => { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2 + p[2] * 40; if (d < m) { m = d; k = [j, i]; } })); showTip(k && D.read(...k), e.clientX, e.clientY); };

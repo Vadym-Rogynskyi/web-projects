@@ -12,7 +12,7 @@ export const html = `
 <div class="pan"><h2 id="qt-vh">Realized volatility</h2><p class="m">Annualized volatility by look-back window, over the past year.</p><canvas id="qt-v" class="s3" role="img" aria-label="3D realized volatility surface"></canvas></div></div>
 <div class="pan"><div class="top"><h2 id="qt-ch">What moves together</h2><div class="seg" id="qt-cw"></div></div><p class="m">Correlation of daily returns. Periwinkle moves together, coral moves opposite.</p><div class="scroll"><table class="cm" id="qt-c"></table></div></div>
 <div class="grid two"><div class="pan"><h2>Speculator positioning</h2><p class="m" id="qt-pm"></p><div class="cot" id="qt-p"></div></div>
-<div class="pan"><h2 id="qt-th">Fear by horizon</h2><p class="m">Cboe implied volatility for the S&P 500 at 9 days, 30 days and 3 months. Short above long signals stress.</p><svg id="qt-t" height="250"></svg><table id="qt-r"></table></div></div>`;
+<div class="pan"><h2 id="qt-th">Fear by horizon</h2><p class="m">Cboe implied volatility for the S&P 500 at 9 days, 30 days and 3 months, as of the last close. Short above long signals stress.</p><svg id="qt-t" height="250"></svg><table id="qt-r"></table></div></div>`;
 const mlab = d => MON[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4);
 function dist() {
   const a = H.b, r0 = rets(a.c).map(v => v * 100), n = a.c.length, q = Q[s]; if (q && a.t[n - 1] >= new Date(q.t * 1e3).toISOString().slice(0, 10)) r0[n - 1] = (q.p / q.prev - 1) * 100; const k = win === '10' ? 1 : a.t.findIndex(t => t > (+a.t.at(-1).slice(0, 4) - win) + a.t.at(-1).slice(4)), r = r0.slice(Math.max(1, k)).filter(v => v), m = mean(r), sg1 = sd(r), z = r.map(x => (x - m) / sg1), L = r.at(-1);
