@@ -1,4 +1,4 @@
-const NAME='ember-72823da49f',CORE=['./','manifest.webmanifest','icons/192.png','icons/512.png'];
+const NAME='ember-565795eacd',CORE=['./','manifest.webmanifest','icons/192.png','icons/512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 // other sites share this address, so only Ember's own old caches are cleared
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ember-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
