@@ -28,13 +28,16 @@ for (let i = 0; i < NB; i++) { const az = new THREE.Group(); az.rotation.y = i *
 const TN = 160, tp = new Float32Array(TN * 3), tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(tp, 3)); const tipLine = new THREE.LineLoop(tg, new THREE.LineBasicMaterial({ color: '#e0322b' })); tipLine.frustumCulled = false; craft.add(tipLine);
 const disc = new THREE.Mesh(new THREE.CircleGeometry(Rr, 96), new THREE.MeshBasicMaterial({ color: '#2f7fd1', transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false })); craft.add(disc);
 const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, .2, 0), 3, '#e0322b', .4, .24); craft.add(arrow);
+/* angle-of-attack map painted on the disc, from the lab */
+const discPlain = disc.material, discMap = new THREE.MeshBasicMaterial({ transparent: true, opacity: .78, side: THREE.DoubleSide, depthWrite: false }); let flyV = 0;
+st.state.fly = (v, canvas) => { if (discMap.map) discMap.map.dispose(); const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; discMap.map = t; discMap.needsUpdate = true; disc.material = discMap; flyV = v; tour.pause(); st.setShot([-30, 34, 24, [.4, -.4, 0]]); dir.set('f'); disc.material = discMap; };
 /* clouds for a sense of motion */
 const clouds = []; { const cm = mat('#ffffff', { roughness: 1 }); cm.transparent = true; cm.opacity = .9; const g = new THREE.IcosahedronGeometry(1, 3); for (let i = 0; i < 11; i++) { const c = new THREE.Group(); for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(g, cm); s.position.set((k - 2.5) * 1.5, Math.sin(k * 2.1) * .4, Math.cos(k * 1.7)); s.scale.setScalar(1.3 + Math.sin(k * 1.3 + i) * .5); s.scale.y *= .5; s.scale.multiplyScalar(1.7); c.add(s); } c.position.set((i / 11 - .5) * 120, -17 - (i % 4) * 5, -22 + (i * 17) % 44); scene.add(c); clouds.push(c); } }
 
 let col = HOVER, cx = 0, cy = 0, psi = 0, slow = 24, g = { col: HOVER, cx: 0, cy: 0 }, auto = true, tt = 0, vx = 0, vz = 0, yv = 0; const MAXC = 9 * D2R;
 const rC = ui.read('c', 'Collective pitch'), rL = ui.read('l', 'Lift against weight'), rA = ui.read('a', 'Blade 1 pitch now'), rF = ui.read('f', 'Going'); const pl = ui.canvas('Pitch of a blade through one turn. Dots are the four blades now.', 300, 96);
 const sC = ui.slider('Collective: up and down', 0, 100, 1, 50, v => v + '%', (v, u) => { g.col = lerp(HOVER - .07, HOVER + .07, v / 100); if (u) { auto = false; tour.pause(); } });
-const dir = ui.seg('Cyclic: which way', [['f', 'Forward'], ['b', 'Back'], ['l', 'Left'], ['r', 'Right'], ['0', 'Hover']], '0', v => { auto = false; const m = { f: [-1, 0], b: [1, 0], l: [0, 1], r: [0, -1], 0: [0, 0] }[v]; g.cx = m[0] * MAXC * .8; g.cy = m[1] * MAXC * .8; });
+const dir = ui.seg('Cyclic: which way', [['f', 'Forward'], ['b', 'Back'], ['l', 'Left'], ['r', 'Right'], ['0', 'Hover']], '0', v => { auto = false; disc.material = discPlain; flyV = 0; const m = { f: [-1, 0], b: [1, 0], l: [0, 1], r: [0, -1], 0: [0, 0] }[v]; g.cx = m[0] * MAXC * .8; g.cy = m[1] * MAXC * .8; });
 const snd = makeSound(st, 'Rotor sound');
 // nose points to -x. cx > 0 tilts the disc back (+x side down); cy > 0 tilts it towards +z, the pilot's left.
 const plateY = (a) => -(cx * Math.cos(a) + cy * -Math.sin(a)); // slope of the tilted plane at angle a (0 = tail, 90 = -z)
@@ -51,7 +54,7 @@ st.onUpdate((dt) => {
   for (let i = 0; i < TN; i++) { const a = i / TN * TAU, f = cone + plateY(a), R = Rr - HX; tp[i * 3] = Math.cos(a) * (HX + R * Math.cos(f)); tp[i * 3 + 1] = R * Math.sin(f); tp[i * 3 + 2] = -Math.sin(a) * (HX + R * Math.cos(f)); } tg.attributes.position.needsUpdate = true;
   const dn = new THREE.Vector3(cx, 1, cy).normalize(); disc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dn); disc.position.y = (Rr - HX) * Math.sin(cone); arrow.setDirection(dn); arrow.setLength(1.2 + 2 * ratio, .4, .24);
   // the airframe follows its rotor
-  vx += (cx * 34 - vx) * dt * .5; vz += (cy * 34 - vz) * dt * .5; yv += ((ratio - 1) * 9 - yv) * dt * 1.2; craft.rotation.z = lerp(craft.rotation.z, -cx * .7, k * .5); craft.rotation.x = lerp(craft.rotation.x, cy * .7, k * .5); craft.position.y = lerp(craft.position.y, clamp((ratio - 1) * 2.4, -1.2, 1.2), k * .4) + Math.sin(tt * 1.1) * .0015;
+  vx += ((flyV ? -flyV * .5 : cx * 34) - vx) * dt * .5; vz += (cy * 34 - vz) * dt * .5; yv += ((ratio - 1) * 9 - yv) * dt * 1.2; craft.rotation.z = lerp(craft.rotation.z, -cx * .7, k * .5); craft.rotation.x = lerp(craft.rotation.x, cy * .7, k * .5); craft.position.y = lerp(craft.position.y, clamp((ratio - 1) * 2.4, -1.2, 1.2), k * .4) + Math.sin(tt * 1.1) * .0015;
   clouds.forEach(c => { c.position.x -= vx * dt; c.position.z -= vz * dt; c.position.y -= yv * dt; if (c.position.x > 60) c.position.x -= 120; if (c.position.x < -60) c.position.x += 120; if (c.position.z > 40) c.position.z -= 80; if (c.position.z < -40) c.position.z += 80; if (c.position.y > -13) c.position.y -= 24; if (c.position.y < -38) c.position.y += 24; });
   if (snd.on && Math.floor(psi / (TAU / NB)) !== Math.floor(prev / (TAU / NB))) snd.click(95, .22, 1.4, 1.2);
   const d = x => (x / D2R).toFixed(1) + '°'; rC(d(col)); rL(Math.round(ratio * 100) + '%'); rA(d(first)); rF(Math.hypot(cx, cy) < .02 ? (ratio > 1.04 ? 'Up' : ratio < .96 ? 'Down' : 'Hovering') : Math.abs(cx) > Math.abs(cy) ? (cx < 0 ? 'Forward' : 'Back') : cy > 0 ? 'Left' : 'Right');
@@ -68,3 +71,4 @@ tour.set([
   { t: 'Any direction you like', p: 'Lean the disc left and the helicopter slides left. No wheels, no rudder in the air stream: only the angle of four blades, corrected on every turn.', shot: [-90, 10, 23, [0, -.8, 0]], tags: ['td'], dur: 11, on: S(54, 'l') },
 ]);
 st.start();
+import('./lab.js').then(m => m.default(st));

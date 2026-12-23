@@ -58,6 +58,7 @@ const puffT = canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 
 let th = 0, rpm = 0, goal = 60, h = .9, gh = .9, dist = 0, ev = events(.9), lastH = .9, prev = [0, 0];
 const rS = ui.read('s', 'Speed'), rC = ui.read('c', 'Steam let in for'), rB = ui.read('b', 'Chuffs a second'), rF = ui.read('f', 'Pull when starting'); rF(Math.round(.85 * PBAR * 1e5 * BOREC ** 2 * 2 * CR / (2 * RW) / 1000) + ' kN'); const pl = ui.canvas('Orange: steam enters. Blue: steam leaves. One turn of the wheel, front of the cylinder.', 300, 92);
 const sR = ui.slider('Regulator', 0, 220, 1, 60, v => v + ' rpm', v => { goal = v; }), sH = ui.slider('Reverser', -100, 100, 1, 90, v => (v > 4 ? v + '% forward' : v < -4 ? -v + '% back' : 'Middle'), v => { gh = v / 100; }); const snd = makeSound(st, 'Chuffing');
+st.state.drive = (q, k) => { tour.pause(); sH.set(q * 100); sR.set(Math.round(k / 3.6 / (Math.PI * 2 * RW) * 60)); };
 const COLD = new THREE.Color('#5aa2d8'), HOT = new THREE.Color('#ff5a2a'); let cutS = ev.cut;
 st.onUpdate((dt) => {
   h += (gh - h) * (1 - Math.exp(-dt * 2.4)); const dirn = Math.abs(h) < .05 ? 0 : Math.sign(h); rpm += (goal * dirn - rpm) * (1 - Math.exp(-dt * .9)); const w = rpm / 60 * TAU; th -= w * dt; const v = w * RW; dist += v * dt;
@@ -86,3 +87,4 @@ tour.set([
   { t: 'Four chuffs a turn', p: 'Each chuff is one cylinder-end letting its steam out through the chimney. Two cylinders, two ends each, set a quarter turn apart: four evenly spaced beats. At speed they blur into a roar.', shot: [42, 9, 23, [1, 2.0, 0]], dur: 13, on: S(190, 45) },
 ]);
 st.start();
+import('./lab.js').then(m => m.default(st));
