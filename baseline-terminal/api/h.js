@@ -1,11 +1,13 @@
 // Bars for one symbol of any kind Yahoo lists: stocks, ETFs, indices, futures, FX, crypto.
 import { get, feed, bad, SYM, r6 } from './_lib.js';
 const R = { '1d': '5m', '5d': '15m', '1mo': '60m', '6mo': '1d', '1y': '1d', '2y': '1d', '5y': '1d', '10y': '1d', max: '1wk' };
+// Longer runs of short bars, for the bots
+const B = { b5: ['5d', '5m'], b15: ['1mo', '15m'], b60: ['6mo', '60m'] };
 export default (req, res) => {
-  const intra = /[?&]r=(1d|5d|1mo)(&|$)/.test(req.url);
+  const intra = /[?&]r=(1d|5d|1mo|b5|b15|b60)(&|$)/.test(req.url);
   return feed(intra ? 20 : 300, 900, async ({ s = '', r = '1y' }) => {
-    if (!SYM.test(s) || !R[r]) throw bad('Unknown symbol or range');
-    let j; try { j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${r}&interval=${R[r]}`); } catch (e) { if (e.status === 404) throw bad(`No market called ${s}`); throw e; }
+    const [rg, iv] = B[r] || [r, R[r]]; if (!SYM.test(s) || !iv) throw bad('Unknown symbol or range');
+    let j; try { j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${rg}&interval=${iv}`); } catch (e) { if (e.status === 404) throw bad(`No market called ${s}`); throw e; }
     const x = j.chart.result?.[0], q = x?.indicators?.quote?.[0]; if (!x?.timestamp || !q) throw bad(`No prices for ${s}`);
     const m = x.meta, off = m.gmtoffset || 0, daily = !intra, b = { t: [], o: [], h: [], l: [], c: [], v: [] };
     x.timestamp.forEach((t, i) => {
