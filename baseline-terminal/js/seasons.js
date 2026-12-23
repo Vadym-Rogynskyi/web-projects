@@ -1,0 +1,20 @@
+import { $, esc, C, MON, num, sg, api, seg, lines, bars, oops, store } from './core.js';
+import { name, learn } from './live.js'; import { mean, rets } from './engine.js';
+const MK = { '^NDX': 'Nasdaq 100', '^GSPC': 'S&P 500', 'GC=F': 'Gold', 'BTC-USD': 'Bitcoin', 'CL=F': 'WTI crude' }; let s = store.get('ss', '^NDX'), H;
+export const html = `
+<div class="top"><h1 id="sn-h">Seasonality</h1><button class="btn" id="sn-f">Pick another market</button></div><div class="seg" id="sn-i"></div>
+<div class="grid wide"><div class="pan"><h2 id="sn-ph"></h2><svg id="sn-p" height="300"></svg></div><div class="pan"><h2>Average move by month</h2><svg id="sn-m" height="300"></svg></div></div>
+<div class="pan"><h2>Every month on record</h2><div class="scroll"><table class="hm" id="sn-t"></table></div></div>
+<div class="pan"><h2>Average move by weekday</h2><svg id="sn-w" height="170"></svg><p class="m">About ten years is a small sample. Treat these averages as context and not as a signal.</p></div>`;
+function draw() {
+  const { t, c } = H.b, ends = new Map; t.forEach((d, i) => ends.set(d.slice(0, 7), c[i])); const ks = [...ends.keys()], R = {}; ks.forEach((k, i) => { if (!i) return; const p = ends.get(ks[i - 1]); (R[k.slice(0, 4)] ??= Array(12).fill(null))[+k.slice(5) - 1] = p > 0 ? (ends.get(k) / p - 1) * 100 : null; });
+  const yrs = Object.keys(R), ty = yrs.at(-1), lm = +ks.at(-1).slice(5) - 1, past = yrs.slice(0, -1), col = i => past.map(y => R[y][i]).filter(v => v != null), avg = MON.map((_, i) => col(i).length ? mean(col(i)) : 0), win = MON.map((_, i) => col(i).filter(v => v > 0).length), best = avg.indexOf(Math.max(...avg));
+  $('sn-h').textContent = `${name(s)} has done best in ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][best]}: ${sg(avg[best], 1, '%')} on average`; const cum = v => { let x = 1; return [0, ...v.map(r => r == null ? null : ((x *= 1 + r / 100) - 1) * 100)]; }; $('sn-ph').textContent = `${ty} against the average of the ${past.length} years before it`;
+  lines('sn-p', ['Start', ...MON], [{ n: 'Average', v: cum(avg), c: C.acc, w: 2.5 }, { n: ty, v: [...cum(R[ty].slice(0, lm + 1)), ...Array(11 - lm).fill(null)], c: '#ffffff', w: 2.5 }], { zero: 1, pad: [14, 64, 26, 46], xt: (innerWidth < 600 ? [1, 4, 7, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map(i => [i, MON[i - 1]]), fmt: v => sg(v, v % 1 ? 1 : 0, '%') || '0%' });
+  bars('sn-m', MON, avg, { hl: lm, note: MON.map((_, i) => `Up in ${win[i]} of ${col(i).length} years`) }); const f = Math.max(4, 1.6 * mean(past.flatMap(y => R[y].filter(v => v != null).map(Math.abs)))), cell = v => v == null ? '<td>' : `<td style="background:rgba(${v < 0 ? '229,101,74' : '53,169,138'},${(.1 + .75 * Math.min(1, Math.abs(v) / f)).toFixed(2)})">${num(v, 1)}`;
+  $('sn-t').innerHTML = '<tr><th>Year' + MON.map(m => `<th>${m}`).join('') + '<th>Year</tr>' + yrs.slice().reverse().map(y => `<tr><td>${y}` + R[y].map(cell).join('') + `<td style="font-weight:600">${sg((R[y].reduce((x, v) => x * (1 + (v || 0) / 100), 1) - 1) * 100, 1)}</tr>`).join('');
+  const r = rets(c), W = [[], [], [], [], [], [], []]; t.forEach((d, i) => { if (!i || !r[i]) return; const [y, m, x] = d.split('-'); W[new Date(y, m - 1, x).getDay()].push(r[i] * 100); }); const di = W[0].length > 100 ? [1, 2, 3, 4, 5, 6, 0] : [1, 2, 3, 4, 5], dn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; bars('sn-w', di.map(i => dn[i]), di.map(i => W[i].length ? mean(W[i]) : 0), { fmt: v => sg(v, 3, '%'), note: di.map(i => num(W[i].length) + ' sessions') });
+}
+const load = async () => { try { H = await api(`h?s=${encodeURIComponent(s)}&r=10y`, 6e5); draw(); } catch (e) { oops('sn-ph', e, load); } }, tabs = () => seg('sn-i', MK[s] ? MK : { ...MK, [s]: esc(name(s)) }, s, k => { s = k; store.set('ss', k); load(); });
+export const use = (x, n) => { learn(x, n); s = x; store.set('ss', x); tabs(); load(); };
+export function init() { tabs(); $('sn-f').onclick = () => dispatchEvent(new CustomEvent('palette', { detail: 'seasons' })); } export const show = load; export const tour = () => $('sn-h').textContent;
