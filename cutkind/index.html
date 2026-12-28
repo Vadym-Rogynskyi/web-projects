@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CutKind • Classroom paper planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#143e36;font:16px Arial,sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #d5d9cf}strong{font-size:27px;letter-spacing:-1px}strong i{background:#ffb694;padding:5px 9px;border-radius:12px;margin-right:9px}button,a,input{font:inherit;color:inherit}button,a{font-weight:bold;cursor:pointer;border:1px solid #abc2b4;background:transparent;border-radius:25px;padding:10px 17px;text-decoration:none}button:hover,a:hover{background:#d4edc6}.primary{background:#143e36;color:white}.primary:hover{background:#236252}main{display:grid;grid-template-columns:330px 1fr;gap:24px}h1{font:normal 44px/1 Georgia;margin:6px 0 12px;letter-spacing:-2px}p{line-height:1.45;margin:8px 0 16px}fieldset{border:none;padding:0;margin:18px 0}legend,small{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase}legend{margin-bottom:8px}label{display:block;flex:1;font-size:14px}input{width:100%;display:block;background:white;border:1px solid #b6c5bb;border-radius:10px;padding:9px;margin-top:5px;font-size:18px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c34a28}section{background:#143e36;color:#fff;border-radius:24px;overflow:hidden}#stats{display:flex;gap:8%;padding:18px 26px}b{display:block;font-size:34px;color:#d6f899}.desk{background-color:#dfebe1;background-image:radial-gradient(#afcabc 1px,transparent 1px);background-size:15px 15px;text-align:center;color:#143e36;padding:16px}svg{height:335px;width:100%;filter:drop-shadow(3px 5px 4px #153c3425)}#note{padding:16px 24px;line-height:1.45}#tabs{margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}button[aria-pressed=true]{background:#143e36;color:white}footer{font-size:14px;padding-top:0}#guide{line-height:1.6}summary{cursor:pointer;font-weight:bold}aside button{padding:7px 13px} @media(max-width:800px){main{grid-template-columns:1fr}header{flex-wrap:wrap}a,button{font-size:14px}#stats{gap:5%;padding:15px}small{font-size:10px}svg{height:290px}}@media print{header,aside,#tabs,footer{display:none}main{display:block}section,#stats,b{color:black}svg{height:50vh;filter:none}*{print-color-adjust:exact}}
+</style>
+<header><strong><i>✂</i>CutKind</strong><div class=row><a href="demo.html">Watch demo</a><button class=primary onclick="print()">Print guide</button></div></header>
+<main><aside><h1>Make every<br>sheet count.</h1><p>Turn spare paper into learning cards. Measure the usable rectangle in millimeters.</p>
+<div class=row><button onclick="preset(210,297)">A4</button><button onclick="preset(216,279)">US Letter ≈</button><button onclick="preset(165,225)">Offcut</button></div>
+<form id=controls>
+<fieldset><legend>01 / Sheet · mm</legend><div class=row><label>Width<input type=number min=1 max=3000 required value=210></label><label>Height<input type=number min=1 max=3000 required value=297></label></div></fieldset>
+<fieldset><legend>02 / Card · mm</legend><div class=row><label>Width<input type=number min=1 max=3000 required value=80></label><label>Height<input type=number min=1 max=3000 required value=50></label></div></fieldset>
+<fieldset><legend>03 / Class</legend><div class=row><label>Students<input type=number min=1 max=5000 required value=25></label><label>Cards per student<input type=number min=1 max=100 required value=1></label></div></fieldset></form>
+<button onclick="controls.reset();draw()">Reset example</button></aside>
+<section><div id=stats aria-live=polite></div><div class=desk><div id=map></div><div id=tabs></div></div><div id=note></div></section></main>
+<footer><details open><summary>Cutting instructions</summary><div id=guide></div></details><p>Diagram only. Measure on the sheet itself. Assumes straight cuts with no blade loss or gaps. Compares parallel strips in both directions, not every possible packing. No student names or uploads needed.</p></footer>
+<script>
+const fields=[...document.querySelectorAll('input')], el=id=>document.getElementById(id)
+function preset(w,h){fields[0].value=w;fields[1].value=h;draw()}
+function solve(W,H,w,h){
+ let best={n:0}
+ for(let swap of [false,true]){
+ let [X,Y]=swap?[H,W]:[W,H],a=Math.floor(X/w),b=Math.floor(X/h)
+ for(let i=0;i*h<=Y;i++){
+ let j=Math.floor((Y-i*h)/w),n=a*i+b*j
+ if(n>best.n)best={n,swap,rows:[[a,i,w,h],[b,j,h,w]]}
+ }}return best
+}
+function draw(last=false){
+ const [W,H,w,h,s,c]=fields.map(x=>+x.value),total=s*c
+ for(let k of ['map','guide','tabs','stats','note'])el(k).replaceChildren()
+ if(fields.some(x=>!x.validity.valid)){el('stats').textContent='Enter whole numbers within the field limits.';return}
+ let {n,rows,swap}=solve(W,H,w,h)
+ if(!n){el('stats').textContent='No card fits. Try a smaller card or larger sheet.';return}
+ let sheets=Math.ceil(total/n),base=Math.floor(W/w)*Math.floor(H/h),saved=base?Math.ceil(total/base)-sheets:0
+ let left=last?total-(sheets-1)*n:Math.min(n,total),used=left,y=0,rects='',steps=[],idx=0
+ el('stats').innerHTML=[['Cards needed',total],['Cards per sheet',n],['Sheets needed',sheets]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('')
+ for(let [count,times,dx,dy] of rows){
+ if(!count||!times||!left)continue
+ let amount=Math.min(count*times,left),num=Math.ceil(amount/count),partial=amount%count
+ steps.push('Cut '+num+' '+(swap?'vertical':'horizontal')+' strip'+(num===1?'':'s')+' of '+dy+' mm. Divide each into '+Math.min(count,amount)+' × '+dx+' mm'+(partial&&num>1?' (only '+partial+' on the last strip)':'')+'.')
+ for(let r=0;r<num;r++){
+ let take=Math.min(count,left)
+ if(used>400)rects+='<rect width="'+take*dx+'" height="'+dy+'" y="'+y+'" fill="#9ad6bc"/>'
+ else for(let q=0;q<take;q++){
+ let [x1,y1,A,B]=swap?[y,q*dx,dy,dx]:[q*dx,y,dx,dy],f=Math.min(A/3,B/3,10)
+ rects+='<rect x="'+x1+'" y="'+y1+'" width="'+A+'" height="'+B+'" fill="'+(dx===w?'#ffb694':'#a9dbbe')+'" stroke="#143e36" stroke-width=".5"/><text x="'+(x1+A/2)+'" y="'+(y1+B/2+f*.33)+'" font-size="'+f+'" text-anchor="middle" fill="#143e36">'+(++idx)+'</text>'
+ }left-=take;y+=dy
+ }}
+ let desc=W+' × '+H+' mm sheet · '+used+' cards of '+w+' × '+h+' mm'
+ el('map').innerHTML='<svg role="img" aria-label="'+desc+'" viewBox="-1 -1 '+(W+2)+' '+(H+2)+'"><rect width="'+W+'" height="'+H+'" fill="white" stroke="#143e36" stroke-width=".6"/><g transform="'+(used>400&&swap?'matrix(0 1 1 0 0 0)':'')+'">'+rects+'</g></svg><div>'+desc+(used>400?' · grouped strips':'')+'</div>'
+ if(sheets>1)el('tabs').innerHTML='<button aria-pressed="'+!last+'" onclick="draw()">Full sheet</button><button aria-pressed="'+last+'" onclick="draw(true)">Last sheet · '+(total-(sheets-1)*n)+' cards</button>'
+ el('note').textContent=(base?(saved?'Save '+saved+' sheet'+(saved===1?'':'s')+' compared with':'Same sheet count as')+' a fixed grid of '+base+' cards per sheet.':'Rotating makes a fit possible.')+' '+(100*total*w*h/(sheets*W*H)).toFixed(1)+'% of all paper goes into cards. White areas are reusable.'
+ el('guide').textContent=(sheets===1?'Sheet 1':last?'Sheet '+sheets:'Sheets 1–'+(sheets-1))+' · '+desc+'. '+steps.join(' ')
+}
+el('controls').oninput=()=>draw();el('controls').onsubmit=e=>e.preventDefault();draw()
+</script></html>
