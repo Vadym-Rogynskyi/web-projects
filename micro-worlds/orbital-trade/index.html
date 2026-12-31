@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital Trade</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#02040a;color:#e0ddd5;font-family:Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0}.ui{position:fixed;inset:0;z-index:10;pointer-events:none;padding:2rem;display:flex;flex-direction:column;justify-content:space-between}
+.ui>*{pointer-events:auto}.brand{font-family:'Instrument Serif',serif;font-size:1.7rem}.brand span{color:#fb923c}
+.tag{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#64748b;margin-top:.3rem}
+.info{max-width:280px;background:rgba(2,4,10,.8);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.1rem 1.25rem;font-size:.82rem;line-height:1.5;color:#a8a59c}
+.info h2{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#e0ddd5;margin-bottom:.4rem;font-weight:400}
+</style></head>
+<body>
+<div id="c"></div>
+<div class="ui">
+<header><div><div class="brand">Orbital <span>Trade</span></div><div class="tag">Interplanetary Logistics</div></div></header>
+<div class="info"><h2>Resource Routes</h2><p>Watch cargo streams flow between planetary nodes. Trade routes pulse with activity. The network self-organizes around demand.</p></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,120);camera.position.set(0,18,28);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.getElementById('c').appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.2;
+
+scene.add(new THREE.AmbientLight(0x0a1520,0.5));
+const sunLight=new THREE.PointLight(0xfbbf24,2,50);sunLight.position.set(0,0,0);scene.add(sunLight);
+
+// Stars
+const starPos=new Float32Array(2000*3);for(let i=0;i<2000;i++){starPos[i*3]=(Math.random()-0.5)*150;starPos[i*3+1]=(Math.random()-0.5)*150;starPos[i*3+2]=(Math.random()-0.5)*150;}
+const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:0.1,transparent:true,opacity:0.6})));
+
+// Sun
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.4,32,32),new THREE.MeshStandardMaterial({color:0xfbbf24,emissive:0xf59e0b,emissiveIntensity:0.9})));
+
+// Planets
+const planets=[];
+const planetData=[{r:5,size:0.5,color:0x94a3b8},{r:8,size:0.7,color:0x38bdf8},{r:12,size:0.6,color:0x4ade80},{r:16,size:0.9,color:0xfb923c}];
+planetData.forEach((d,i)=>{
+  const p=new THREE.Mesh(new THREE.SphereGeometry(d.size,24,24),new THREE.MeshStandardMaterial({color:d.color,roughness:0.6}));
+  p.userData={radius:d.r,speed:0.15/(i+1),angle:Math.random()*6.28};scene.add(p);planets.push(p);
+  // orbit ring
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(d.r,0.02,8,64),new THREE.MeshBasicMaterial({color:0x334155,transparent:true,opacity:0.4}));
+  ring.rotation.x=Math.PI/2;scene.add(ring);
+});
+
+// Cargo particles along routes
+const cargoN=120;const cargoPos=new Float32Array(cargoN*3);const cargoData=[];
+for(let i=0;i<cargoN;i++){
+  const from=Math.floor(Math.random()*4),to=(from+1+Math.floor(Math.random()*3))%4;
+  cargoData.push({from,to,t:Math.random(),speed:0.003+Math.random()*0.004});
+}
+const cargoGeo=new THREE.BufferGeometry();cargoGeo.setAttribute('position',new THREE.BufferAttribute(cargoPos,3));
+scene.add(new THREE.Points(cargoGeo,new THREE.PointsMaterial({color:0xfb923c,size:0.15,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending})));
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  planets.forEach(p=>{p.userData.angle+=p.userData.speed*0.016;p.position.set(Math.cos(p.userData.angle)*p.userData.radius,0,Math.sin(p.userData.angle)*p.userData.radius);});
+  cargoData.forEach((c,i)=>{
+    c.t=(c.t+c.speed)%1;
+    const a=planets[c.from].position,b=planets[c.to].position;
+    cargoPos[i*3]=a.x+(b.x-a.x)*c.t;cargoPos[i*3+1]=a.y+(b.y-a.y)*c.t+Math.sin(c.t*Math.PI)*1.5;cargoPos[i*3+2]=a.z+(b.z-a.z)*c.t;
+  });
+  cargoGeo.attributes.position.needsUpdate=true;
+  controls.update();renderer.render(scene,camera);
+}
+animate();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>

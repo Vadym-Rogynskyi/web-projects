@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Morphogen — Living Forms</title>
+  <meta name="description" content="Interactive 3D morphogenesis engine. Real-time reaction-diffusion and organic growth systems. Procedural living forms." />
+  <meta name="theme-color" content="#0b1222" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1222; color: #f4ede0; font-family: 'Inter', system-ui, sans-serif; }
+    #canvas-container { position: fixed; inset: 0; z-index: 1; }
+    canvas { display: block; }
+    .ui { position: fixed; z-index: 10; pointer-events: none; }
+    .ui * { pointer-events: auto; }
+    header { top: 0; left: 0; right: 0; padding: 28px 40px; display: flex; justify-content: space-between; align-items: flex-start; background: linear-gradient(to bottom, rgba(11,18,34,0.85) 0%, transparent 100%); }
+    .brand { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.65rem; letter-spacing: 0.04em; color: #f4ede0; }
+    .brand span { color: #c9a96e; font-weight: 400; font-style: italic; margin-left: 6px; }
+    .tagline { font-size: 0.72rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,237,224,0.55); margin-top: 6px; }
+    .controls { display: flex; gap: 12px; }
+    button { background: transparent; border: 1px solid rgba(201,169,110,0.35); color: #c9a96e; font-family: 'Inter', sans-serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 10px 18px; cursor: pointer; transition: all 0.25s ease; border-radius: 2px; }
+    button:hover { background: rgba(201,169,110,0.12); border-color: #c9a96e; }
+    button.active { background: rgba(201,169,110,0.18); border-color: #c9a96e; color: #f4ede0; }
+    .panel { position: fixed; right: 0; top: 0; bottom: 0; width: 280px; background: linear-gradient(to left, rgba(11,18,34,0.92) 0%, rgba(11,18,34,0.7) 70%, transparent 100%); padding: 110px 32px 40px 40px; display: flex; flex-direction: column; gap: 28px; z-index: 10; pointer-events: none; }
+    .panel > * { pointer-events: auto; }
+    .panel h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.1rem; color: #c9a96e; letter-spacing: 0.06em; }
+    .param { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .param label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,237,224,0.5); display: flex; justify-content: space-between; }
+    .param label span { color: #c9a96e; }
+    input[type=range] { -webkit-appearance: none; width: 100%; height: 2px; background: rgba(201,169,110,0.25); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #c9a96e; cursor: pointer; }
+    .info { position: fixed; bottom: 0; left: 0; right: 0; padding: 24px 40px 28px; background: linear-gradient(to top, rgba(11,18,34,0.9) 0%, transparent 100%); display: flex; justify-content: space-between; align-items: flex-end; z-index: 10; pointer-events: none; }
+    .info p { font-size: 0.78rem; font-weight: 300; line-height: 1.5; color: rgba(244,237,224,0.65); max-width: 420px; }
+    .status { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(201,169,110,0.7); }
+    .hint { position: fixed; bottom: 90px; left: 40px; font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(244,237,224,0.35); z-index: 10; pointer-events: none; }
+    @media (max-width: 900px) { .panel { display: none; } header { padding: 20px 24px; } .info { padding: 16px 24px 20px; } }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <header class="ui">
+    <div>
+      <div class="brand">Morphogen<span>living forms</span></div>
+      <div class="tagline">Morphogenesis Engine</div>
+    </div>
+    <div class="controls">
+      <button id="btn-reset">Reset</button>
+      <button id="btn-pause" class="active">Running</button>
+      <button id="btn-seed">New Seed</button>
+    </div>
+  </header>
+  <aside class="panel ui">
+    <div>
+      <h3>Growth</h3>
+      <div class="param"><label>Diffusion A <span id="val-da">1.00</span></label><input type="range" id="da" min="0.2" max="1.6" step="0.01" value="1.0" /></div>
+      <div class="param"><label>Diffusion B <span id="val-db">0.50</span></label><input type="range" id="db" min="0.1" max="1.0" step="0.01" value="0.5" /></div>
+      <div class="param"><label>Feed Rate <span id="val-f">0.055</span></label><input type="range" id="f" min="0.01" max="0.1" step="0.001" value="0.055" /></div>
+      <div class="param"><label>Kill Rate <span id="val-k">0.062</span></label><input type="range" id="k" min="0.04" max="0.08" step="0.001" value="0.062" /></div>
+    </div>
+    <div>
+      <h3>Form</h3>
+      <div class="param"><label>Scale <span id="val-scale">1.40</span></label><input type="range" id="scale" min="0.6" max="2.4" step="0.05" value="1.4" /></div>
+      <div class="param"><label>Complexity <span id="val-comp">0.70</span></label><input type="range" id="comp" min="0.2" max="1.5" step="0.05" value="0.7" /></div>
+      <div class="param"><label>Glow <span id="val-glow">0.85</span></label><input type="range" id="glow" min="0.2" max="1.5" step="0.05" value="0.85" /></div>
+    </div>
+  </aside>
+  <div class="info ui">
+    <p>Reaction-diffusion systems generate the patterns that shape living tissue, coral, and neural folds. Adjust the parameters and watch form emerge from pure mathematics.</p>
+    <div class="status" id="status">Step 0 · Seed A7F2</div>
+  </div>
+  <div class="hint">Drag to orbit · Scroll to zoom · Double-click to focus</div>
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const GRID = 80;
+    const STEPS_PER_FRAME = 3;
+    let running = true;
+    let stepCount = 0;
+    let seed = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+    let params = { da: 1.0, db: 0.5, f: 0.055, k: 0.062, scale: 1.4, complexity: 0.7, glow: 0.85 };
+
+    let A = new Float32Array(GRID * GRID);
+    let B = new Float32Array(GRID * GRID);
+    let nextA = new Float32Array(GRID * GRID);
+    let nextB = new Float32Array(GRID * GRID);
+
+    function idx(x, y) { return ((y + GRID) % GRID) * GRID + ((x + GRID) % GRID); }
+
+    function seedPattern(type = 'spots') {
+      A.fill(1.0); B.fill(0.0);
+      const cx = GRID / 2 | 0, cy = GRID / 2 | 0;
+      if (type === 'spots') {
+        for (let i = 0; i < 14; i++) {
+          const x = (cx + (Math.random() - 0.5) * 32) | 0;
+          const y = (cy + (Math.random() - 0.5) * 32) | 0;
+          for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx*dx + dy*dy < 6) B[idx(x+dx, y+dy)] = 1.0;
+        }
+      } else if (type === 'ring') {
+        for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) {
+          const d = Math.hypot(x - cx, y - cy);
+          if (d > 10 && d < 13) B[idx(x,y)] = 1.0;
+        }
+      } else {
+        for (let i = 0; i < 30; i++) B[idx(Math.random()*GRID|0, Math.random()*GRID|0)] = 1.0;
+      }
+      stepCount = 0;
+      seed = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      updateStatus();
+    }
+
+    function react() {
+      const { da, db, f, k } = params;
+      for (let y = 0; y < GRID; y++) {
+        for (let x = 0; x < GRID; x++) {
+          const i = idx(x, y);
+          const a = A[i], b = B[i];
+          const lapA = (A[idx(x-1,y)] + A[idx(x+1,y)] + A[idx(x,y-1)] + A[idx(x,y+1)] + 0.5*(A[idx(x-1,y-1)]+A[idx(x+1,y-1)]+A[idx(x-1,y+1)]+A[idx(x+1,y+1)]) - 6*a) / 1.5;
+          const lapB = (B[idx(x-1,y)] + B[idx(x+1,y)] + B[idx(x,y-1)] + B[idx(x,y+1)] + 0.5*(B[idx(x-1,y-1)]+B[idx(x+1,y-1)]+B[idx(x-1,y+1)]+B[idx(x+1,y+1)]) - 6*b) / 1.5;
+          const abb = a * b * b;
+          nextA[i] = Math.max(0, Math.min(1, a + (da * lapA - abb + f * (1 - a))));
+          nextB[i] = Math.max(0, Math.min(1, b + (db * lapB + abb - (k + f) * b)));
+        }
+      }
+      let tmp = A; A = nextA; nextA = tmp;
+      tmp = B; B = nextB; nextB = tmp;
+      stepCount++;
+    }
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1222);
+    scene.fog = new THREE.FogExp2(0x0b1222, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(0, 8, 22);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 8;
+    controls.maxDistance = 50;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.35;
+
+    scene.add(new THREE.AmbientLight(0x1a2438, 0.4));
+    const key = new THREE.DirectionalLight(0xf4ede0, 1.1);
+    key.position.set(12, 18, 10);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc9a96e, 0.35);
+    fill.position.set(-10, 6, -8);
+    scene.add(fill);
+    const rim = new THREE.PointLight(0xc9a96e, 1.4, 40);
+    rim.position.set(0, 4, -6);
+    scene.add(rim);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.4, 0.85);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+
+    const geo = new THREE.PlaneGeometry(16, 16, GRID - 1, GRID - 1);
+    geo.rotateX(-Math.PI / 2);
+    const colors = new Float32Array(geo.attributes.position.count * 3);
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.22, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const particleCount = 900;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(particleCount * 3);
+    const pCol = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      pPos[i*3] = (Math.random() - 0.5) * 18;
+      pPos[i*3+1] = Math.random() * 6;
+      pPos[i*3+2] = (Math.random() - 0.5) * 18;
+      const t = Math.random();
+      pCol[i*3] = 0.78 + t * 0.2; pCol[i*3+1] = 0.66 + t * 0.15; pCol[i*3+2] = 0.43 + t * 0.1;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(particles);
+
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x0b1222, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.7 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.02;
+    scene.add(ground);
+
+    const cream = new THREE.Color(0xf4ede0);
+    const gold = new THREE.Color(0xc9a96e);
+    const deep = new THREE.Color(0x1a2740);
+    const mid = new THREE.Color(0x3a4a62);
+
+    function updateMesh() {
+      const pos = geo.attributes.position;
+      const col = geo.attributes.color;
+      const s = params.scale;
+      for (let y = 0; y < GRID; y++) {
+        for (let x = 0; x < GRID; x++) {
+          const i = y * GRID + x;
+          const b = B[i], a = A[i];
+          const h = b * 3.8 * s * (0.7 + 0.3 * Math.sin(x * 0.15 + stepCount * 0.01));
+          pos.setY(i, h);
+          const t = Math.pow(b, 0.7);
+          let r, g, bl;
+          if (t < 0.3) {
+            deep.lerp(mid, t / 0.3);
+            r = deep.r; g = deep.g; bl = deep.b;
+          } else {
+            gold.lerp(cream, (t - 0.3) / 0.7 * 0.6);
+            r = gold.r; g = gold.g; bl = gold.b;
+          }
+          const sat = 0.6 + params.complexity * 0.4;
+          col.setXYZ(i, r * sat + (1-sat)*0.5, g * sat + (1-sat)*0.5, bl * sat + (1-sat)*0.55);
+        }
+      }
+      pos.needsUpdate = true;
+      col.needsUpdate = true;
+      geo.computeVertexNormals();
+      const p = particles.geometry.attributes.position;
+      for (let i = 0; i < particleCount; i++) {
+        const px = p.getX(i), pz = p.getZ(i);
+        const gx = Math.floor((px + 8) / 16 * GRID) % GRID;
+        const gz = Math.floor((pz + 8) / 16 * GRID) % GRID;
+        const bi = B[idx(gx, gz)] || 0;
+        p.setY(i, bi * 4.2 * s + Math.sin(stepCount * 0.02 + i) * 0.15);
+      }
+      p.needsUpdate = true;
+      bloom.strength = 0.35 + params.glow * 0.45;
+    }
+
+    function bind(id, key, displayId, decimals = 2) {
+      const el = document.getElementById(id);
+      const val = document.getElementById(displayId);
+      el.addEventListener('input', () => { params[key] = parseFloat(el.value); val.textContent = params[key].toFixed(decimals); });
+    }
+    bind('da', 'da', 'val-da', 2); bind('db', 'db', 'val-db', 2); bind('f', 'f', 'val-f', 3); bind('k', 'k', 'val-k', 3);
+    bind('scale', 'scale', 'val-scale', 2); bind('comp', 'complexity', 'val-comp', 2); bind('glow', 'glow', 'val-glow', 2);
+
+    document.getElementById('btn-reset').addEventListener('click', () => { seedPattern('spots'); updateMesh(); });
+    document.getElementById('btn-seed').addEventListener('click', () => { seedPattern(['spots','ring','random'][Math.floor(Math.random()*3)]); updateMesh(); });
+    const btnPause = document.getElementById('btn-pause');
+    btnPause.addEventListener('click', () => { running = !running; btnPause.textContent = running ? 'Running' : 'Paused'; btnPause.classList.toggle('active', running); });
+
+    function updateStatus() { document.getElementById('status').textContent = `Step ${stepCount.toLocaleString()} · Seed ${seed}`; }
+
+    seedPattern('spots');
+    updateMesh();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      if (running) {
+        for (let i = 0; i < STEPS_PER_FRAME; i++) react();
+        if (stepCount % 2 === 0) updateMesh();
+        if (stepCount % 30 === 0) updateStatus();
+      }
+      particles.rotation.y += 0.0008;
+      composer.render();
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+      bloom.setSize(window.innerWidth, window.innerHeight);
+    });
+    renderer.domElement.addEventListener('dblclick', () => { controls.target.set(0, 1.5, 0); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aether</title>
+<meta name="description" content="Interactive 3D geometry of the upper air, the medium between worlds and luminous atmosphere.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05070c; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #e0e8f4;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #80b0d8; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(224,232,244,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(224,232,244,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(224,232,244,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #80b0d8; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #05070c;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #80b0d8;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Entering Aether</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Aether</div>
+      <div class="title">The medium<br>between worlds</div>
+      <div class="subtitle">Luminous atmosphere and upper air. Click to expand the field. Presence changes the density of light.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to expand
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">Aether is not empty space. It is the substance that carries light between one world and another.</div>
+    <div class="status" id="status">Still</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05070c, 0.02);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 1.5, 14);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.8, 0.45, 0.7);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 24;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.12;
+
+scene.add(new THREE.AmbientLight(0x0a1525, 0.35));
+const key = new THREE.DirectionalLight(0xb0d0f0, 0.85);
+key.position.set(4, 8, 5);
+scene.add(key);
+const aetherLight = new THREE.PointLight(0x80b0d8, 1.6, 20);
+scene.add(aetherLight);
+
+// Central luminous core
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(0.7, 32, 32),
+  new THREE.MeshStandardMaterial({
+    color: 0x80b0d8,
+    metalness: 0.3,
+    roughness: 0.2,
+    emissive: 0x80b0d8,
+    emissiveIntensity: 0.6,
+    transparent: true,
+    opacity: 0.85
+  })
+);
+scene.add(core);
+
+// Atmospheric shells
+const shells = [];
+for (let i = 0; i < 5; i++) {
+  const geo = new THREE.SphereGeometry(1.4 + i * 0.5, 32, 24);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0x80b0d8,
+    metalness: 0.05,
+    roughness: 0.2,
+    transmission: 0.75,
+    thickness: 0.4,
+    transparent: true,
+    opacity: 0.12 + i * 0.02,
+    side: THREE.DoubleSide,
+    emissive: 0x406080,
+    emissiveIntensity: 0.08
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh);
+  shells.push({ mesh, index: i, baseScale: 1 + i * 0.05 });
+}
+
+// Orbiting light motes
+const motes = [];
+for (let i = 0; i < 16; i++) {
+  const geo = new THREE.SphereGeometry(0.06, 8, 8);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x80b0d8,
+    metalness: 0.4,
+    roughness: 0.3,
+    emissive: 0x80b0d8,
+    emissiveIntensity: 0.55
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  const a = (i / 16) * Math.PI * 2;
+  const r = 2.5 + Math.random() * 1.2;
+  mesh.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 2, Math.sin(a) * r);
+  scene.add(mesh);
+  motes.push({ mesh, angle: a, radius: r, phase: i * 0.4, speed: 0.15 + Math.random() * 0.2 });
+}
+
+// Soft particle field
+const pCount = 700;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 1.5 + Math.random() * 7;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0x80b0d8,
+  size: 0.028,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+let expand = 0;
+const statusEl = document.getElementById('status');
+const states = ['Still', 'Expanding', 'Luminous', 'Aether', 'Dense'];
+
+function onPointerDown() {
+  expand = 1;
+  aetherLight.intensity = 4;
+  controls.autoRotateSpeed = 0.45;
+  statusEl.textContent = states[Math.floor(Math.random() * states.length)];
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  expand *= 0.96;
+  aetherLight.intensity += (1.6 + expand * 2.2 - aetherLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.12 - controls.autoRotateSpeed) * 0.03;
+
+  // Core
+  core.scale.setScalar(1 + expand * 0.3 + Math.sin(t * 1.2) * 0.05);
+  core.material.emissiveIntensity = 0.5 + expand * 0.4 + Math.sin(t * 1.5) * 0.15;
+
+  // Shells expand
+  shells.forEach((s, i) => {
+    s.mesh.rotation.y = t * (0.04 + i * 0.01) * (i % 2 ? 1 : -1);
+    const open = 1 + expand * (0.2 + i * 0.06);
+    s.mesh.scale.setScalar(s.baseScale * open);
+    s.mesh.material.opacity = 0.1 + i * 0.015 + expand * 0.08;
+    s.mesh.material.emissiveIntensity = 0.06 + expand * 0.12 + Math.sin(t * 1.2 + i) * 0.04;
+  });
+
+  // Motes
+  motes.forEach((m) => {
+    const a = m.angle + t * m.speed;
+    m.mesh.position.x = Math.cos(a) * m.radius;
+    m.mesh.position.z = Math.sin(a) * m.radius;
+    m.mesh.position.y = Math.sin(t * 0.7 + m.phase) * 1.2;
+    m.mesh.material.emissiveIntensity = 0.45 + expand * 0.35 + Math.sin(t * 2 + m.phase) * 0.15;
+  });
+
+  particles.rotation.y = t * 0.02;
+  pMat.opacity = 0.25 + expand * 0.25 + Math.sin(t * 0.6) * 0.1;
+
+  if (expand < 0.05) statusEl.textContent = 'Still';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

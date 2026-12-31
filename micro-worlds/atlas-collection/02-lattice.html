@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lattice — Crystal Symmetry</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+  .title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+  .sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+  .hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+  #loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}
+  #loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Growing the lattice</div></div>
+<div id="ui">
+  <div><div class="brand">Lattice</div><div class="title">Crystal<br>symmetry</div><div class="sub">Bravais lattices breathing. Atoms linked by invisible forces. Click to change the system.</div></div>
+  <div class="hint">Drag to orbit · Scroll to zoom<br>Click to mutate lattice</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.045);
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 50);
+camera.position.set(4.5, 3.5, 6.5);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.65, 0.35, 0.68);
+composer.addPass(bloom);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.3;
+controls.minDistance = 3; controls.maxDistance = 14;
+
+scene.add(new THREE.AmbientLight(0x0a1520, 0.45));
+const key = new THREE.DirectionalLight(0xd0e8f0, 0.75); key.position.set(5,7,4); scene.add(key);
+const accent = new THREE.PointLight(0x3dbea5, 1.5, 12); scene.add(accent);
+
+const group = new THREE.Group(); scene.add(group);
+let atoms = [], bonds = [], latticeType = 0;
+const types = ['simple cubic', 'body-centered', 'face-centered', 'hexagonal'];
+
+function buildLattice(type) {
+  while(group.children.length) group.remove(group.children[0]);
+  atoms = []; bonds = [];
+  const spacing = 1.15;
+  const positions = [];
+  if (type === 0) { // simple cubic
+    for (let x=-2;x<=2;x++) for (let y=-2;y<=2;y++) for (let z=-2;z<=2;z++)
+      positions.push(new THREE.Vector3(x,y,z).multiplyScalar(spacing));
+  } else if (type === 1) { // BCC
+    for (let x=-2;x<=2;x++) for (let y=-2;y<=2;y++) for (let z=-2;z<=2;z++) {
+      positions.push(new THREE.Vector3(x,y,z).multiplyScalar(spacing));
+      if (x<2 && y<2 && z<2) positions.push(new THREE.Vector3(x+0.5,y+0.5,z+0.5).multiplyScalar(spacing));
+    }
+  } else if (type === 2) { // FCC
+    for (let x=-2;x<=2;x++) for (let y=-2;y<=2;y++) for (let z=-2;z<=2;z++) {
+      positions.push(new THREE.Vector3(x,y,z).multiplyScalar(spacing));
+      if (x<2 && y<2) positions.push(new THREE.Vector3(x+0.5,y+0.5,z).multiplyScalar(spacing));
+      if (x<2 && z<2) positions.push(new THREE.Vector3(x+0.5,y,z+0.5).multiplyScalar(spacing));
+      if (y<2 && z<2) positions.push(new THREE.Vector3(x,y+0.5,z+0.5).multiplyScalar(spacing));
+    }
+  } else { // hexagonal-ish
+    for (let i=-3;i<=3;i++) for (let j=-3;j<=3;j++) for (let k=-2;k<=2;k++) {
+      const x = (i + (j%2)*0.5) * spacing;
+      const y = j * spacing * 0.866;
+      const z = k * spacing * 0.8;
+      positions.push(new THREE.Vector3(x,y,z));
+    }
+  }
+
+  const atomGeo = new THREE.SphereGeometry(0.14, 16, 16);
+  const atomMat = new THREE.MeshStandardMaterial({ color: 0x1a2835, metalness: 0.85, roughness: 0.2, emissive: 0x3dbea5, emissiveIntensity: 0.35 });
+  positions.forEach(p => {
+    const m = new THREE.Mesh(atomGeo, atomMat.clone());
+    m.position.copy(p);
+    group.add(m);
+    atoms.push(m);
+  });
+
+  // bonds for nearby
+  const bondMat = new THREE.MeshStandardMaterial({ color: 0x3dbea5, metalness: 0.6, roughness: 0.3, transparent: true, opacity: 0.35, emissive: 0x3dbea5, emissiveIntensity: 0.15 });
+  for (let i=0; i<positions.length; i++) {
+    for (let j=i+1; j<positions.length; j++) {
+      const d = positions[i].distanceTo(positions[j]);
+      if (d < spacing * 1.15 && d > 0.1) {
+        const dir = new THREE.Vector3().subVectors(positions[j], positions[i]);
+        const len = dir.length();
+        const cyl = new THREE.CylinderGeometry(0.018, 0.018, len, 6);
+        const bond = new THREE.Mesh(cyl, bondMat);
+        bond.position.copy(positions[i]).add(dir.clone().multiplyScalar(0.5));
+        bond.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize());
+        group.add(bond);
+        bonds.push(bond);
+      }
+    }
+  }
+}
+
+buildLattice(0);
+
+window.addEventListener('pointerdown', () => {
+  latticeType = (latticeType + 1) % 4;
+  buildLattice(latticeType);
+  accent.intensity = 3.5;
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  accent.intensity += (1.4 - accent.intensity) * 0.05;
+  atoms.forEach((a,i) => {
+    a.material.emissiveIntensity = 0.3 + 0.15 * Math.sin(t * 1.8 + i * 0.3);
+    a.scale.setScalar(1 + 0.04 * Math.sin(t * 2 + i));
+  });
+  group.rotation.y = t * 0.08;
+  controls.update();
+  composer.render();
+}
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); bloom.setSize(innerWidth,innerHeight);
+});
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 600);
+animate();
+</script>
+</body>
+</html>

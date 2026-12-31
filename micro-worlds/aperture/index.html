@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aperture</title>
+<meta name="description" content="Interactive 3D optical instrument of focus and attention. Concentric diaphragms and light that open and close.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #04050a; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #e8eef8;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #8ab4ff; font-weight: 500; opacity: 0.9;
+  }
+  .title {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.12; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(232,238,248,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(232,238,248,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(232,238,248,0.3);
+    max-width: 320px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #8ab4ff; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #04050a;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #8ab4ff;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Focusing</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Aperture</div>
+      <div class="title">What is allowed<br>to pass through</div>
+      <div class="subtitle">An interactive optical instrument. Concentric diaphragms open and close. Light is measured, focused, and released. Attention made mechanical.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to open / close
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">The aperture controls exposure. In this instrument it also controls presence.</div>
+    <div class="status" id="status">f/2.8</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x04050a, 0.03);
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 2.5, 11);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.7, 0.4, 0.8);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 22;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.2;
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x0a1220, 0.4));
+const key = new THREE.DirectionalLight(0xc8d8ff, 0.9);
+key.position.set(5, 8, 4);
+scene.add(key);
+const coreLight = new THREE.PointLight(0x8ab4ff, 2.2, 14);
+scene.add(coreLight);
+
+// Central iris / aperture mechanism
+const blades = [];
+const bladeCount = 12;
+const bladeGroup = new THREE.Group();
+scene.add(bladeGroup);
+
+for (let i = 0; i < bladeCount; i++) {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(1.8, 0.15);
+  shape.lineTo(1.8, -0.15);
+  shape.lineTo(0, 0);
+
+  const geo = new THREE.ShapeGeometry(shape);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x121820,
+    metalness: 0.9,
+    roughness: 0.2,
+    side: THREE.DoubleSide,
+    emissive: 0x2040a0,
+    emissiveIntensity: 0.15
+  });
+  const blade = new THREE.Mesh(geo, mat);
+  const angle = (i / bladeCount) * Math.PI * 2;
+  blade.position.set(0, 0, 0);
+  blade.rotation.z = angle;
+  bladeGroup.add(blade);
+  blades.push({ mesh: blade, baseAngle: angle });
+}
+
+// Concentric precision rings
+const rings = [];
+const ringData = [
+  { r: 2.3, tube: 0.025, speed: 0.08 },
+  { r: 2.7, tube: 0.018, speed: -0.06 },
+  { r: 3.15, tube: 0.014, speed: 0.04 },
+  { r: 3.65, tube: 0.012, speed: -0.03 }
+];
+
+ringData.forEach((d, i) => {
+  const geo = new THREE.TorusGeometry(d.r, d.tube, 12, 100);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x1a2438,
+    metalness: 0.9,
+    roughness: 0.18,
+    emissive: 0x4060c0,
+    emissiveIntensity: 0.2
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = Math.PI / 2;
+  scene.add(mesh);
+  rings.push({ mesh, speed: d.speed });
+});
+
+// Light core
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(0.35, 32, 32),
+  new THREE.MeshBasicMaterial({ color: 0xc0d8ff })
+);
+scene.add(core);
+
+// Light rays (subtle lines radiating)
+const rayPos = [];
+for (let i = 0; i < 24; i++) {
+  const a = (i / 24) * Math.PI * 2;
+  rayPos.push(0, 0, 0, Math.cos(a) * 4.5, Math.sin(a) * 0.3, Math.sin(a) * 4.5);
+}
+const rayGeo = new THREE.BufferGeometry();
+rayGeo.setAttribute('position', new THREE.Float32BufferAttribute(rayPos, 3));
+const rays = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({
+  color: 0x8ab4ff,
+  transparent: true,
+  opacity: 0.15,
+  blending: THREE.AdditiveBlending
+}));
+scene.add(rays);
+
+// Outer particle dust
+const pCount = 600;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 4 + Math.random() * 4;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+  color: 0x8ab4ff,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+}));
+scene.add(particles);
+
+// Aperture state
+let openAmount = 0.65; // 0 = closed, 1 = fully open
+let targetOpen = 0.65;
+const statusEl = document.getElementById('status');
+const fStops = ['f/16', 'f/11', 'f/8', 'f/5.6', 'f/4', 'f/2.8', 'f/2', 'f/1.4'];
+
+function onPointerDown() {
+  targetOpen = targetOpen > 0.5 ? 0.15 : 0.85;
+  controls.autoRotateSpeed = 0.8;
+  coreLight.intensity = 4;
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // Smooth aperture
+  openAmount += (targetOpen - openAmount) * 0.04;
+  coreLight.intensity += (1.8 + openAmount * 1.5 - coreLight.intensity) * 0.05;
+  controls.autoRotateSpeed += (0.2 - controls.autoRotateSpeed) * 0.03;
+
+  // Blades rotate and scale with openAmount
+  blades.forEach((b, i) => {
+    const offset = (1 - openAmount) * 0.55;
+    b.mesh.rotation.z = b.baseAngle + offset;
+    b.mesh.position.x = Math.cos(b.baseAngle) * (0.4 + openAmount * 0.9);
+    b.mesh.position.y = Math.sin(b.baseAngle) * (0.4 + openAmount * 0.9);
+    b.mesh.material.emissiveIntensity = 0.1 + openAmount * 0.25;
+  });
+
+  // Rings
+  rings.forEach(r => {
+    r.mesh.rotation.z = t * r.speed;
+  });
+
+  // Core
+  core.scale.setScalar(0.6 + openAmount * 0.7 + Math.sin(t * 1.5) * 0.03);
+  core.material.color.setHSL(0.6, 0.4, 0.6 + openAmount * 0.3);
+
+  // Rays opacity
+  rays.material.opacity = 0.05 + openAmount * 0.2;
+  rays.rotation.z = t * 0.05;
+
+  // Particles
+  particles.rotation.y = t * 0.02;
+  particles.material.opacity = 0.2 + openAmount * 0.25;
+
+  // Status
+  const stopIndex = Math.min(7, Math.floor(openAmount * 8));
+  statusEl.textContent = fStops[stopIndex];
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

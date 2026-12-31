@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spires — Gothic Verticality</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+  .title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+  .sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+  .hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+  #loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}
+  #loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Raising the stone</div></div>
+<div id="ui">
+  <div><div class="brand">Spires</div><div class="title">Gothic<br>verticality</div><div class="sub">Procedural cathedral geometry. Pointed arches reaching for light. Click to rebuild.</div></div>
+  <div class="hint">Drag to orbit · Scroll to zoom<br>Click to rebuild</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.035);
+const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.1, 60);
+camera.position.set(6, 5, 9);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.5, 0.3, 0.6));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.18;
+controls.minDistance = 5; controls.maxDistance = 20; controls.target.set(0, 2, 0);
+
+scene.add(new THREE.AmbientLight(0x0a1520, 0.45));
+const key = new THREE.DirectionalLight(0xd0e0e8, 0.8); key.position.set(5,10,4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x3dbea5, 0.3); rim.position.set(-4,3,-3); scene.add(rim);
+
+const group = new THREE.Group(); scene.add(group);
+const mat = new THREE.MeshStandardMaterial({ color: 0x1a2430, metalness: 0.4, roughness: 0.55, emissive: 0x0a1820, emissiveIntensity: 0.2 });
+const accentMat = new THREE.MeshStandardMaterial({ color: 0x3dbea5, metalness: 0.7, roughness: 0.25, emissive: 0x3dbea5, emissiveIntensity: 0.4, transparent: true, opacity: 0.7 });
+
+function spire(x, z, h, base) {
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(base*0.15, base*0.4, h*0.7, 6), mat);
+  shaft.position.set(x, h*0.35, z); group.add(shaft);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(base*0.18, h*0.4, 6), mat);
+  tip.position.set(x, h*0.7 + h*0.2, z); group.add(tip);
+  // light at top
+  const light = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), accentMat);
+  light.position.set(x, h*0.95, z); group.add(light);
+}
+
+function build() {
+  while(group.children.length) group.remove(group.children[0]);
+  // central
+  spire(0, 0, 5.5 + Math.random()*1.5, 1.2);
+  // surrounding
+  for (let i=0; i<7; i++) {
+    const a = (i/7)*Math.PI*2 + Math.random()*0.2;
+    const r = 2.2 + Math.random()*1.2;
+    spire(Math.cos(a)*r, Math.sin(a)*r, 2.5 + Math.random()*2.5, 0.6 + Math.random()*0.4);
+  }
+  // flying buttress suggestion
+  for (let i=0; i<5; i++) {
+    const a = (i/5)*Math.PI*2;
+    const p1 = new THREE.Vector3(Math.cos(a)*0.8, 1.5, Math.sin(a)*0.8);
+    const p2 = new THREE.Vector3(Math.cos(a)*2.4, 0.3, Math.sin(a)*2.4);
+    const geo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+    group.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x3dbea5, transparent: true, opacity: 0.25 })));
+  }
+}
+build();
+
+window.addEventListener('pointerdown', build);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  group.rotation.y = t * 0.04;
+  controls.update();
+  composer.render();
+}
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+});
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+animate();
+</script>
+</body>
+</html>

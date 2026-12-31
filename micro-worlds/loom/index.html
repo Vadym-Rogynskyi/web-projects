@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loom</title>
+<meta name="description" content="Interactive 3D generative weaving of light. Threads of geometry that continuously form and reform patterns.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #06070b; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #e8e4f0;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #a0b0e0; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(232,228,240,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(232,228,240,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(232,228,240,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #a0b0e0; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #06070b;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #a0b0e0;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Threading the Loom</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Loom</div>
+      <div class="title">Weaving light<br>into pattern</div>
+      <div class="subtitle">Threads of geometry that continuously form and reform. Click to shift the weave. Presence changes the cloth.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to reweave
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">A loom turns separate threads into a single cloth. Here the geometry itself is the weave.</div>
+    <div class="status" id="status">Weaving</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x06070b, 0.03);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 2.5, 12);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.7, 0.4, 0.75);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 22;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.18;
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x0c1020, 0.4));
+const key = new THREE.DirectionalLight(0xd0d8f0, 0.9);
+key.position.set(4, 8, 5);
+scene.add(key);
+const loomLight = new THREE.PointLight(0xa0b0e0, 1.8, 18);
+scene.add(loomLight);
+
+// Warp threads (vertical)
+const warps = [];
+for (let i = 0; i < 18; i++) {
+  const x = (i - 8.5) * 0.35;
+  const points = [];
+  for (let j = 0; j <= 40; j++) {
+    const y = (j / 40) * 6 - 3;
+    points.push(new THREE.Vector3(x, y, 0));
+  }
+  const curve = new THREE.CatmullRomCurve3(points);
+  const geo = new THREE.TubeGeometry(curve, 40, 0.015, 5, false);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xa0b0e0,
+    metalness: 0.7,
+    roughness: 0.3,
+    emissive: 0xa0b0e0,
+    emissiveIntensity: 0.25,
+    transparent: true,
+    opacity: 0.7
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh);
+  warps.push({ mesh, x, phase: i * 0.3 });
+}
+
+// Weft threads (horizontal, animated)
+const wefts = [];
+for (let i = 0; i < 14; i++) {
+  const y = (i - 6.5) * 0.4;
+  const points = [];
+  for (let j = 0; j <= 50; j++) {
+    const t = j / 50;
+    const x = (t - 0.5) * 7;
+    points.push(new THREE.Vector3(x, y, Math.sin(t * Math.PI * 4) * 0.15));
+  }
+  const curve = new THREE.CatmullRomCurve3(points);
+  const geo = new THREE.TubeGeometry(curve, 50, 0.018, 5, false);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xc0c8e8,
+    metalness: 0.6,
+    roughness: 0.3,
+    emissive: 0xa0b0e0,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.75
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh);
+  wefts.push({ mesh, y, phase: i * 0.4, points });
+}
+
+// Floating nodes at intersections
+const nodes = [];
+for (let i = 0; i < 12; i++) {
+  const geo = new THREE.SphereGeometry(0.08, 12, 12);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x101828,
+    metalness: 0.9,
+    roughness: 0.15,
+    emissive: 0xa0b0e0,
+    emissiveIntensity: 0.5
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 1);
+  scene.add(mesh);
+  nodes.push({ mesh, phase: i * 0.6 });
+}
+
+// Soft particles
+const pCount = 500;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  pPos[i*3] = (Math.random() - 0.5) * 10;
+  pPos[i*3+1] = (Math.random() - 0.5) * 8;
+  pPos[i*3+2] = (Math.random() - 0.5) * 6;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xa0b0e0,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interaction
+let reweave = 0;
+const statusEl = document.getElementById('status');
+const states = ['Weaving', 'Warp', 'Weft', 'Pattern', 'Cloth'];
+
+function onPointerDown() {
+  reweave = 1;
+  loomLight.intensity = 4.5;
+  controls.autoRotateSpeed = 0.6;
+  statusEl.textContent = states[Math.floor(Math.random() * states.length)];
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  reweave *= 0.96;
+  loomLight.intensity += (1.8 + reweave * 2.5 - loomLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.18 - controls.autoRotateSpeed) * 0.03;
+
+  // Warp threads sway
+  warps.forEach((w, i) => {
+    w.mesh.position.z = Math.sin(t * 0.6 + w.phase) * 0.12 + reweave * Math.sin(i) * 0.3;
+    w.mesh.material.emissiveIntensity = 0.2 + reweave * 0.4 + Math.sin(t * 1.2 + w.phase) * 0.1;
+  });
+
+  // Weft threads undulate
+  wefts.forEach((w, i) => {
+    w.mesh.position.z = Math.sin(t * 0.5 + w.phase) * 0.15;
+    w.mesh.rotation.z = Math.sin(t * 0.3 + w.phase) * 0.03;
+    w.mesh.material.emissiveIntensity = 0.25 + reweave * 0.4 + Math.sin(t * 1.4 + w.phase) * 0.12;
+    w.mesh.material.opacity = 0.65 + reweave * 0.2;
+  });
+
+  // Nodes pulse
+  nodes.forEach((n, i) => {
+    n.mesh.position.y += Math.sin(t * 0.8 + n.phase) * 0.002;
+    n.mesh.material.emissiveIntensity = 0.4 + reweave * 0.5 + Math.sin(t * 2 + n.phase) * 0.2;
+    n.mesh.scale.setScalar(1 + Math.sin(t * 1.5 + n.phase) * 0.15);
+  });
+
+  // Particles
+  particles.rotation.y = t * 0.02;
+  pMat.opacity = 0.25 + reweave * 0.2 + Math.sin(t * 0.7) * 0.1;
+
+  if (reweave < 0.05) statusEl.textContent = 'Weaving';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper Lattice</title>
+<style>*{margin:0;padding:0}body{background:#04040a;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#e8e0f0;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#c0a0e0;opacity:.8}.title{font-size:28px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.4}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Vesper Lattice</div><div class="title">Reforming stars</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 0, 16);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.9, 0.45, 0.6));
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.15;
+
+// Lattice points
+const N = 9;
+const spacing = 1.6;
+const points = [];
+const positions = [];
+for(let x=0;x<N;x++) for(let y=0;y<N;y++) for(let z=0;z<N;z++){
+  const px = (x-(N-1)/2)*spacing;
+  const py = (y-(N-1)/2)*spacing;
+  const pz = (z-(N-1)/2)*spacing;
+  positions.push(px,py,pz);
+  points.push({x:px,y:py,z:pz});
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+const pMat = new THREE.PointsMaterial({color:0xd0b0ff, size:0.08, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false});
+const stars = new THREE.Points(pGeo, pMat);
+scene.add(stars);
+
+// Connecting lines (sparse)
+const linePos = [];
+for(let i=0;i<points.length;i++){
+  for(let j=i+1;j<points.length;j++){
+    const dx = points[i].x-points[j].x;
+    const dy = points[i].y-points[j].y;
+    const dz = points[i].z-points[j].z;
+    const d = Math.sqrt(dx*dx+dy*dy+dz*dz);
+    if(d < spacing*1.15 && Math.random()>0.3){
+      linePos.push(points[i].x,points[i].y,points[i].z, points[j].x,points[j].y,points[j].z);
+    }
+  }
+}
+const lGeo = new THREE.BufferGeometry();
+lGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos,3));
+const lMat = new THREE.LineBasicMaterial({color:0x8060c0, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending});
+const lines = new THREE.LineSegments(lGeo, lMat);
+scene.add(lines);
+
+scene.add(new THREE.AmbientLight(0x100818, 0.4));
+
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  stars.rotation.y = t*0.04;
+  lines.rotation.y = t*0.04;
+  stars.rotation.x = Math.sin(t*0.08)*0.1;
+  lines.rotation.x = Math.sin(t*0.08)*0.1;
+  pMat.opacity = 0.7 + Math.sin(t*0.7)*0.2;
+  controls.update();
+  composer.render();
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script>
+</body></html>

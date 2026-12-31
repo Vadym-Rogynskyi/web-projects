@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noir Lattice</title>
+<style>*{margin:0;padding:0}body{background:#050508;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#e0e0e8;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8088a0;opacity:.85}.title{font-size:26px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.35}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Noir Lattice</div><div class="title">Dark structure</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,60);
+camera.position.set(0,4,12);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.45,0.35,0.85));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.15;
+const N=6;const spacing=1.4;const points=[];
+for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){
+  points.push(new THREE.Vector3((x-(N-1)/2)*spacing,(y-(N-1)/2)*spacing,(z-(N-1)/2)*spacing));
+}
+const pGeo=new THREE.BufferGeometry().setFromPoints(points);
+const nodes=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x6080c0,size:0.08,transparent:true,opacity:0.8}));
+scene.add(nodes);
+const linePos=[];
+for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+  if(points[i].distanceTo(points[j])<spacing*1.1){linePos.push(points[i].x,points[i].y,points[i].z,points[j].x,points[j].y,points[j].z);}
+}
+const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePos,3));
+scene.add(new THREE.LineSegments(lGeo,new THREE.LineBasicMaterial({color:0x303848,transparent:true,opacity:0.4})));
+scene.add(new THREE.AmbientLight(0x0a0c12,0.5));
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+nodes.rotation.y=t*0.05;nodes.rotation.x=Math.sin(t*0.1)*0.1;
+nodes.material.opacity=0.6+Math.sin(t*0.8)*0.2;
+controls.update();composer.render();}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetheris Collection — 11 Generative 3D Experiences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --cream: #f2ebe0;
+      --gold: #c9a96e;
+      --muted: rgba(242,235,224,0.5);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 3rem 2rem 5rem;
+    }
+    header {
+      max-width: 900px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    h1 span { color: var(--gold); }
+    .sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,169,110,0.15);
+      padding: 1.6rem 1.4rem;
+      transition: all 0.35s ease;
+    }
+    a.card:hover {
+      background: rgba(201,169,110,0.08);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    a.card.flagship {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(10,14,23,0.4));
+      border-color: rgba(201,169,110,0.35);
+      padding: 2rem;
+    }
+    .label {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    .desc {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 900px;
+      margin: 4rem auto 0;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aether<span>is</span> Collection</h1>
+    <p class="sub">11 Generative 3D Experiences</p>
+  </header>
+
+  <div class="grid">
+    <a class="card flagship" href="./aetheris/">
+      <div class="label">Flagship</div>
+      <div class="title">Aetheris — Generative Photonic Habitats</div>
+      <div class="desc">Cinematic orbital habitat generator with procedural architecture, bloom lighting, and editorial interface. Best showcase piece.</div>
+    </a>
+
+    <a class="card" href="./quantum-foam/">
+      <div class="label">Field</div>
+      <div class="title">Quantum Foam</div>
+      <div class="desc">Vacuum fluctuation particle visualization</div>
+    </a>
+    <a class="card" href="./mycelial/">
+      <div class="label">Organic</div>
+      <div class="title">Mycelial</div>
+      <div class="desc">Living network growth simulation</div>
+    </a>
+    <a class="card" href="./tidal-cities/">
+      <div class="label">Architecture</div>
+      <div class="title">Tidal Cities</div>
+      <div class="desc">Submerged modular habitats</div>
+    </a>
+    <a class="card" href="./neural-lattices/">
+      <div class="label">Cognitive</div>
+      <div class="title">Neural Lattices</div>
+      <div class="desc">Cognitive architecture visualization</div>
+    </a>
+    <a class="card" href="./orbital-forge/">
+      <div class="label">Industry</div>
+      <div class="title">Orbital Forge</div>
+      <div class="desc">Zero-gravity manufacturing</div>
+    </a>
+    <a class="card" href="./crystalline/">
+      <div class="label">Growth</div>
+      <div class="title">Crystalline</div>
+      <div class="desc">Procedural crystal algorithms</div>
+    </a>
+    <a class="card" href="./echo-fields/">
+      <div class="label">Acoustic</div>
+      <div class="title">Echo Fields</div>
+      <div class="desc">Acoustic wave architecture</div>
+    </a>
+    <a class="card" href="./plasma-veins/">
+      <div class="label">Energy</div>
+      <div class="title">Plasma Veins</div>
+      <div class="desc">Energy circulation systems</div>
+    </a>
+    <a class="card" href="./gravitic/">
+      <div class="label">Physics</div>
+      <div class="title">Gravitic</div>
+      <div class="desc">Gravitational field topology</div>
+    </a>
+    <a class="card" href="./lumen-cores/">
+      <div class="label">Photonic</div>
+      <div class="title">Lumen Cores</div>
+      <div class="desc">Photonic engine visualization</div>
+    </a>
+  </div>
+
+  <footer>
+    Open any site → interact → screenshot or record → share
+  </footer>
+</body>
+</html>

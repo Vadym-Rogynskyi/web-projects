@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Tesserae — Living Mosaic</title>
+  <meta name="description" content="Interactive 3D adaptive mosaic. Tiles that reconfigure, pulse and form emergent patterns." />
+  <meta name="theme-color" content="#0b1222" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@300;400&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;background:#0b1222;color:#f4ede0;font-family:Inter,system-ui,sans-serif}
+    #c{position:fixed;inset:0;z-index:1}
+    .ui{position:fixed;z-index:10;pointer-events:none}
+    .ui *{pointer-events:auto}
+    header{top:0;left:0;right:0;padding:26px 36px;display:flex;justify-content:space-between;background:linear-gradient(to bottom,rgba(11,18,34,.9),transparent)}
+    .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;letter-spacing:.04em}
+    .brand span{color:#c9a96e;font-style:italic;margin-left:6px}
+    .tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,237,224,.5);margin-top:4px}
+    button{background:transparent;border:1px solid rgba(201,169,110,.35);color:#c9a96e;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;cursor:pointer;transition:.25s;border-radius:2px}
+    button:hover,.active{background:rgba(201,169,110,.15);border-color:#c9a96e}
+    .panel{position:fixed;right:0;top:0;bottom:0;width:260px;background:linear-gradient(to left,rgba(11,18,34,.94),rgba(11,18,34,.7) 80%,transparent);padding:100px 28px 32px 36px;display:flex;flex-direction:column;gap:22px}
+    .panel h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#c9a96e;letter-spacing:.05em}
+    .param{display:flex;flex-direction:column;gap:7px}
+    .param label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,237,224,.48);display:flex;justify-content:space-between}
+    .param label span{color:#c9a96e}
+    input[type=range]{-webkit-appearance:none;width:100%;height:2px;background:rgba(201,169,110,.25);outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#c9a96e;cursor:pointer}
+    .info{position:fixed;bottom:0;left:0;right:0;padding:22px 36px 26px;background:linear-gradient(to top,rgba(11,18,34,.92),transparent);display:flex;justify-content:space-between;align-items:flex-end}
+    .info p{font-size:.76rem;font-weight:300;line-height:1.5;color:rgba(244,237,224,.62);max-width:400px}
+    .status{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,169,110,.68)}
+    .hint{position:fixed;bottom:86px;left:36px;font-size:.62rem;letter-spacing:.08em;color:rgba(244,237,224,.32)}
+    @media(max-width:860px){.panel{display:none}}
+  </style>
+</head>
+<body>
+  <div id="c"></div>
+  <header class="ui">
+    <div><div class="brand">Tesserae<span>living mosaic</span></div><div class="tag">Adaptive Tile System</div></div>
+    <div style="display:flex;gap:10px">
+      <button id="reset">Reset</button>
+      <button id="pause" class="active">Running</button>
+      <button id="reseed">Reseed</button>
+    </div>
+  </header>
+  <aside class="panel ui">
+    <div>
+      <h3>Dynamics</h3>
+      <div class="param" style="margin-top:14px"><label>Cohesion <span id="v-coh">0.65</span></label><input type="range" id="coh" min="0.1" max="1.2" step="0.02" value="0.65"></div>
+      <div class="param"><label>Chaos <span id="v-cha">0.35</span></label><input type="range" id="cha" min="0" max="1" step="0.02" value="0.35"></div>
+      <div class="param"><label>Pulse <span id="v-pul">0.80</span></label><input type="range" id="pul" min="0.1" max="1.5" step="0.05" value="0.8"></div>
+    </div>
+    <div>
+      <h3>Form</h3>
+      <div class="param" style="margin-top:14px"><label>Scale <span id="v-sca">1.10</span></label><input type="range" id="sca" min="0.6" max="1.8" step="0.05" value="1.1"></div>
+      <div class="param"><label>Glow <span id="v-glo">0.85</span></label><input type="range" id="glo" min="0.2" max="1.5" step="0.05" value="0.85"></div>
+    </div>
+  </aside>
+  <div class="info ui">
+    <p>A field of adaptive tiles that continuously reconfigure. Cohesion pulls them into ordered lattices; chaos introduces variation. Emergent patterns form without a central plan.</p>
+    <div class="status" id="st">t = 0.00</div>
+  </div>
+  <div class="hint">Drag · Scroll · Double-click center</div>
+
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const N = 14;
+    let running = true, t = 0;
+    let P = { coh:0.65, cha:0.35, pul:0.8, sca:1.1, glo:0.85 };
+
+    const tiles = [];
+    for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+      tiles.push({
+        x: (x-(N-1)/2)*1.15,
+        z: (y-(N-1)/2)*1.15,
+        h: Math.random()*0.6,
+        targetH: Math.random()*0.8,
+        phase: Math.random()*Math.PI*2,
+        hue: Math.random()
+      });
+    }
+
+    const cont = document.getElementById('c');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1222);
+    scene.fog = new THREE.FogExp2(0x0b1222, 0.017);
+
+    const cam = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.1, 80);
+    cam.position.set(0, 14, 18);
+
+    const ren = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    ren.setSize(innerWidth, innerHeight);
+    ren.setPixelRatio(Math.min(devicePixelRatio,2));
+    ren.toneMapping = THREE.ACESFilmicToneMapping;
+    ren.toneMappingExposure = 1.05;
+    cont.appendChild(ren.domElement);
+
+    const ctr = new OrbitControls(cam, ren.domElement);
+    ctr.enableDamping = true; ctr.dampingFactor = 0.06;
+    ctr.minDistance = 8; ctr.maxDistance = 36;
+    ctr.target.set(0,0.5,0); ctr.autoRotate = true; ctr.autoRotateSpeed = 0.3;
+
+    scene.add(new THREE.AmbientLight(0x1a2438, 0.4));
+    const key = new THREE.DirectionalLight(0xf4ede0, 1.0); key.position.set(9,15,8); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc9a96e, 0.3); fill.position.set(-8,4,-6); scene.add(fill);
+    const rim = new THREE.PointLight(0xc9a96e, 1.2, 30); rim.position.set(0,3,-4); scene.add(rim);
+
+    const comp = new EffectComposer(ren);
+    comp.addPass(new RenderPass(scene, cam));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.55, 0.4, 0.85);
+    comp.addPass(bloom); comp.addPass(new OutputPass());
+
+    const geo = new THREE.BoxGeometry(0.95, 0.18, 0.95);
+    const mat = new THREE.MeshStandardMaterial({ roughness:0.35, metalness:0.25 });
+    const mesh = new THREE.InstancedMesh(geo, mat, N*N);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(mesh);
+
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+    const cream = new THREE.Color(0xf4ede0);
+    const gold = new THREE.Color(0xc9a96e);
+    const deep = new THREE.Color(0x1a2740);
+
+    const cols = new Float32Array(N*N * 3);
+    mesh.instanceColor = new THREE.InstancedBufferAttribute(cols, 3);
+
+    function updateTiles(dt){
+      for(let i=0;i<tiles.length;i++){
+        const tile = tiles[i];
+        const gx = i % N, gy = (i/N)|0;
+        let avg = 0, cnt = 0;
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+          if(dx===0&&dy===0) continue;
+          const nx=gx+dx, ny=gy+dy;
+          if(nx>=0&&nx<N&&ny>=0&&ny<N){ avg += tiles[ny*N+nx].h; cnt++; }
+        }
+        if(cnt) avg /= cnt;
+        tile.targetH = avg * P.coh + Math.sin(t*1.4 + tile.phase)*0.35*P.pul + (Math.random()-0.5)*P.cha*0.6;
+        tile.h += (tile.targetH - tile.h) * Math.min(1, dt*3.5);
+        tile.h = Math.max(0.05, Math.min(1.8, tile.h));
+      }
+
+      for(let i=0;i<tiles.length;i++){
+        const tile = tiles[i];
+        const h = tile.h * P.sca;
+        dummy.position.set(tile.x, h*0.5, tile.z);
+        dummy.scale.set(1, Math.max(0.2, h / 0.18), 1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+
+        const n = Math.min(1, h / 1.4);
+        if(n < 0.35) deep.lerp(gold, n/0.35, color);
+        else gold.lerp(cream, (n-0.35)/0.65, color);
+        mesh.setColorAt(i, color);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      if(mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      bloom.strength = 0.35 + P.glo * 0.4;
+    }
+
+    function bind(id,key,vid,d=2){
+      const el=document.getElementById(id), val=document.getElementById(vid);
+      el.oninput=()=>{P[key]=+el.value; val.textContent=P[key].toFixed(d)};
+    }
+    bind('coh','coh','v-coh'); bind('cha','cha','v-cha'); bind('pul','pul','v-pul');
+    bind('sca','sca','v-sca'); bind('glo','glo','v-glo');
+
+    document.getElementById('reset').onclick=()=>{t=0; tiles.forEach(ti=>{ti.h=Math.random()*0.5; ti.targetH=ti.h; ti.phase=Math.random()*6.28})};
+    document.getElementById('reseed').onclick=()=>{tiles.forEach(ti=>{ti.h=Math.random()*1.2; ti.targetH=ti.h; ti.phase=Math.random()*6.28})};
+    const bp=document.getElementById('pause');
+    bp.onclick=()=>{running=!running; bp.textContent=running?'Running':'Paused'; bp.classList.toggle('active',running)};
+
+    let last=performance.now();
+    function loop(now){
+      requestAnimationFrame(loop);
+      const dt=Math.min((now-last)/1000,0.05); last=now;
+      ctr.update();
+      if(running){ t+=dt; updateTiles(dt); document.getElementById('st').textContent=`t = ${t.toFixed(2)}`; }
+      comp.render();
+    }
+    updateTiles(0.016);
+    loop(performance.now());
+
+    addEventListener('resize',()=>{
+      cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+      ren.setSize(innerWidth,innerHeight); comp.setSize(innerWidth,innerHeight); bloom.setSize(innerWidth,innerHeight);
+    });
+    ren.domElement.ondblclick=()=>ctr.target.set(0,0.5,0);
+  </script>
+</body>
+</html>

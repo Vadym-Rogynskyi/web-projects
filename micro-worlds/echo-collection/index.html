@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #080a0e; color: #e4eaf0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #90c0e0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(228,234,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c12; border: 1px solid rgba(144,192,224,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(144,192,224,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #90c0e0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(228,234,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(228,234,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Echo Collection</div>
+  <h1>Twenty studies of<br>returning form</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring pulse, resonance, delay, reflection and the architecture of what comes back. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="pulse.html"><div class="num">01</div><div class="name">Pulse</div><div class="desc">The originating signal</div></a>
+    <a class="card" href="return.html"><div class="num">02</div><div class="name">Return</div><div class="desc">What comes back</div></a>
+    <a class="card" href="resonance.html"><div class="num">03</div><div class="name">Resonance</div><div class="desc">Sustained vibration</div></a>
+    <a class="card" href="reflection.html"><div class="num">04</div><div class="name">Reflection</div><div class="desc">Mirrored form</div></a>
+    <a class="card" href="decay.html"><div class="num">05</div><div class="name">Decay</div><div class="desc">Fading energy</div></a>
+    <a class="card" href="harmonic.html"><div class="num">06</div><div class="name">Harmonic</div><div class="desc">Overtones of the original</div></a>
+    <a class="card" href="delay.html"><div class="num">07</div><div class="name">Delay</div><div class="desc">Time between signal and answer</div></a>
+    <a class="card" href="phase.html"><div class="num">08</div><div class="name">Phase</div><div class="desc">Alignment and offset</div></a>
+    <a class="card" href="feedback.html"><div class="num">09</div><div class="name">Feedback</div><div class="desc">Self-reinforcing loop</div></a>
+    <a class="card" href="silence.html"><div class="num">10</div><div class="name">Silence</div><div class="desc">The space after the echo</div></a>
+    <a class="card" href="ripple.html"><div class="num">11</div><div class="name">Ripple</div><div class="desc">Expanding disturbance</div></a>
+    <a class="card" href="mirror.html"><div class="num">12</div><div class="name">Mirror</div><div class="desc">Exact yet inverted return</div></a>
+    <a class="card" href="trail.html"><div class="num">13</div><div class="name">Trail</div><div class="desc">Residual path of the signal</div></a>
+    <a class="card" href="node.html"><div class="num">14</div><div class="name">Node</div><div class="desc">Point of reinforcement</div></a>
+    <a class="card" href="wave.html"><div class="num">15</div><div class="name">Wave</div><div class="desc">Continuous propagating form</div></a>
+    <a class="card" href="offset.html"><div class="num">16</div><div class="name">Offset</div><div class="desc">Spatial displacement</div></a>
+    <a class="card" href="sustain.html"><div class="num">17</div><div class="name">Sustain</div><div class="desc">Held presence</div></a>
+    <a class="card" href="fade.html"><div class="num">18</div><div class="name">Fade</div><div class="desc">Gradual disappearance</div></a>
+    <a class="card" href="loop.html"><div class="num">19</div><div class="name">Loop</div><div class="desc">Closed cycle of return</div></a>
+    <a class="card" href="origin.html"><div class="num">20</div><div class="name">Origin</div><div class="desc">The first impulse</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Echo</footer>
+</div>
+</body>
+</html>

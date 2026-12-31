@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mycelium — Living Network</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+  .title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+  .sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+  .hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+  #loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}
+  #loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Spreading hyphae</div></div>
+<div id="ui">
+  <div><div class="brand">Mycelium</div><div class="title">Living<br>network</div><div class="sub">Fungal threads explore and connect. Growth is local, intelligence is collective. Click to reseeds.</div></div>
+  <div class="hint">Drag to orbit · Scroll to zoom<br>Click to reseed</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.05);
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 40);
+camera.position.set(0, 3, 7);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.6, 0.4, 0.7));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.2;
+controls.minDistance = 3; controls.maxDistance = 14;
+
+scene.add(new THREE.AmbientLight(0x0a1510, 0.5));
+const key = new THREE.DirectionalLight(0xa0d0c0, 0.6); key.position.set(3,6,2); scene.add(key);
+const glow = new THREE.PointLight(0x3dbea5, 1.2, 10); scene.add(glow);
+
+const tips = [];
+const segments = [];
+const maxTips = 80;
+const group = new THREE.Group(); scene.add(group);
+
+function seed() {
+  while(group.children.length) group.remove(group.children[0]);
+  tips.length = 0; segments.length = 0;
+  for (let i=0; i<6; i++) {
+    const a = (i/6)*Math.PI*2;
+    tips.push({ pos: new THREE.Vector3(Math.cos(a)*0.3, 0, Math.sin(a)*0.3), dir: new THREE.Vector3(Math.cos(a), 0.2, Math.sin(a)).normalize(), age: 0 });
+  }
+}
+
+function grow() {
+  if (tips.length > maxTips) return;
+  const newTips = [];
+  tips.forEach(tip => {
+    tip.age++;
+    const step = 0.12 + Math.random()*0.08;
+    const next = tip.pos.clone().add(tip.dir.clone().multiplyScalar(step));
+    // curve
+    tip.dir.x += (Math.random()-0.5)*0.4;
+    tip.dir.y += (Math.random()-0.5)*0.25;
+    tip.dir.z += (Math.random()-0.5)*0.4;
+    tip.dir.normalize();
+    // draw segment
+    const geo = new THREE.BufferGeometry().setFromPoints([tip.pos.clone(), next]);
+    const mat = new THREE.LineBasicMaterial({ color: 0x3dbea5, transparent: true, opacity: 0.55 });
+    const line = new THREE.Line(geo, mat);
+    group.add(line);
+    segments.push(line);
+    tip.pos.copy(next);
+    if (Math.random() < 0.18 && tips.length + newTips.length < maxTips) {
+      const branchDir = tip.dir.clone().applyAxisAngle(new THREE.Vector3(0,1,0), (Math.random()-0.5)*1.2);
+      newTips.push({ pos: next.clone(), dir: branchDir, age: 0 });
+    }
+  });
+  tips.push(...newTips);
+}
+
+seed();
+
+window.addEventListener('pointerdown', () => { seed(); glow.intensity = 3; });
+
+const clock = new THREE.Clock();
+let growTimer = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  growTimer += 0.016;
+  if (growTimer > 0.08) { grow(); growTimer = 0; }
+  glow.intensity += (1.1 - glow.intensity)*0.04;
+  group.rotation.y = t * 0.05;
+  controls.update();
+  composer.render();
+}
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+});
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+animate();
+</script>
+</body>
+</html>

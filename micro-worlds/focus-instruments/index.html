@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Instruments</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05060c; color: #e8eef8;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8ab4ff; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(232,238,248,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c14; border: 1px solid rgba(138,180,255,0.1);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(138,180,255,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #8ab4ff; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(232,238,248,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(232,238,248,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Focus Instruments</div>
+  <h1>Ten generative<br>3D instruments</h1>
+  <p class="intro">Pure single-file Three.js experiences. Each one is a complete atmosphere — click to enter.</p>
+  <div class="grid">
+    <a class="card" href="threshold.html"><div class="num">01</div><div class="name">Threshold</div><div class="desc">A doorway of light that never fully opens</div></a>
+    <a class="card" href="cadence.html"><div class="num">02</div><div class="name">Cadence</div><div class="desc">Rhythmic geometric pulses in perfect time</div></a>
+    <a class="card" href="ivory-signal.html"><div class="num">03</div><div class="name">Ivory Signal</div><div class="desc">Clean pale forms transmitting quiet data</div></a>
+    <a class="card" href="noir-lattice.html"><div class="num">04</div><div class="name">Noir Lattice</div><div class="desc">Dark structural grid with occasional light</div></a>
+    <a class="card" href="holding-pattern.html"><div class="num">05</div><div class="name">The Holding Pattern</div><div class="desc">Forms locked in elegant endless orbits</div></a>
+    <a class="card" href="soft-machine.html"><div class="num">06</div><div class="name">Soft Machine</div><div class="desc">Organic mechanisms turning without sound</div></a>
+    <a class="card" href="chromatic-field.html"><div class="num">07</div><div class="name">Chromatic Field</div><div class="desc">Color that drifts and separates in space</div></a>
+    <a class="card" href="quiet-interval.html"><div class="num">08</div><div class="name">Quiet Interval</div><div class="desc">The space between events made visible</div></a>
+    <a class="card" href="edge-condition.html"><div class="num">09</div><div class="name">Edge Condition</div><div class="desc">Boundaries that glow under pressure</div></a>
+    <a class="card" href="presence-mark.html"><div class="num">10</div><div class="name">Presence Mark</div><div class="desc">A form that exists only while observed</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Aperture</footer>
+</div>
+</body>
+</html>

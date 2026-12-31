@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phi Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08060a; color: #f4ede0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #c9a96e; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(244,237,224,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #100e14; border: 1px solid rgba(201,169,110,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(201,169,110,0.45);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #c9a96e; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(244,237,224,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(244,237,224,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Phi Collection</div>
+  <h1>Ten studies of<br>the golden ratio</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring φ in form, motion and light. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="golden-spiral.html"><div class="num">01</div><div class="name">Golden Spiral</div><div class="desc">Pure logarithmic spiral in continuous expansion</div></a>
+    <a class="card" href="nested-rectangles.html"><div class="num">02</div><div class="name">Nested Rectangles</div><div class="desc">Classic golden rectangle cascade</div></a>
+    <a class="card" href="fibonacci-bloom.html"><div class="num">03</div><div class="name">Fibonacci Bloom</div><div class="desc">Phyllotaxis flower of light</div></a>
+    <a class="card" href="divine-grid.html"><div class="num">04</div><div class="name">Divine Grid</div><div class="desc">Self-similar lattice based on φ</div></a>
+    <a class="card" href="ratio-field.html"><div class="num">05</div><div class="name">Ratio Field</div><div class="desc">Particles orbiting at golden distances</div></a>
+    <a class="card" href="unfolding.html"><div class="num">06</div><div class="name">Unfolding</div><div class="desc">Geometric form that opens through golden steps</div></a>
+    <a class="card" href="sacred-core.html"><div class="num">07</div><div class="name">Sacred Core</div><div class="desc">Icosahedral core with φ-scaled shells</div></a>
+    <a class="card" href="proportion.html"><div class="num">08</div><div class="name">Proportion</div><div class="desc">Dual forms locked in the golden ratio</div></a>
+    <a class="card" href="infinite-descent.html"><div class="num">09</div><div class="name">Infinite Descent</div><div class="desc">Recursive frames vanishing into depth</div></a>
+    <a class="card" href="living-phi.html"><div class="num">10</div><div class="name">Living Phi</div><div class="desc">Organic interpretation of the divine proportion</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Phi</footer>
+</div>
+</body>
+</html>

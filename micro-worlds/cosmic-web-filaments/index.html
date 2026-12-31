@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cosmic Web Filaments</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300&display=swap');
+*{margin:0;padding:0}body{overflow:hidden;background:#02030a;font-family:Inter,system-ui;color:#e0e8ff}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between}
+header{padding:24px 30px}.logo{font-family:Orbitron;font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(90deg,#8af,#a8f,#faf);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:.65rem;opacity:.5;margin-top:4px}footer{padding:16px 30px;font-size:.65rem;opacity:.4;display:flex;justify-content:space-between}
+.stats{font-family:Orbitron;font-size:.55rem;background:rgba(0,0,0,.4);padding:7px 11px;border-radius:8px}</style></head>
+<body><div id="ui"><header><div class="logo">COSMIC WEB</div><div class="tag">Large-Scale Structure • Dark Matter Filaments</div></header>
+<footer><div class="stats">NODES: 60 • FILAMENTS: 90</div><div>Vadym Rogynskyi • 2026</div></footer></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x02030a,0.012);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,150);cam.position.set(0,15,45);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(ren.domElement);
+const ctrl=new OrbitControls(cam,ren.domElement);ctrl.enableDamping=true;ctrl.autoRotate=true;ctrl.autoRotateSpeed=0.2;
+const comp=new EffectComposer(ren);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.3,0.5,0.1));
+const g=new THREE.Group();scene.add(g);
+const nodes=[];
+for(let i=0;i<60;i++){
+  const p=new THREE.Vector3((Math.random()-0.5)*50,(Math.random()-0.5)*30,(Math.random()-0.5)*50);
+  const m=new THREE.Mesh(new THREE.SphereGeometry(0.3+Math.random()*0.5,12,12),new THREE.MeshPhysicalMaterial({color:0xaaccff,emissive:0x224466,metalness:0.4,roughness:0.3,clearcoat:1}));
+  m.position.copy(p);g.add(m);nodes.push(m);
+}
+for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+  if(nodes[i].position.distanceTo(nodes[j].position)<14 && Math.random()>0.6){
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([nodes[i].position,nodes[j].position]),new THREE.LineBasicMaterial({color:0x6688cc,transparent:true,opacity:0.3}));
+    g.add(line);
+  }
+}
+const pCount=2000;const pp=new Float32Array(pCount*3);
+for(let i=0;i<pCount*3;i++)pp[i]=(Math.random()-0.5)*80;
+const pts=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(pp,3)),new THREE.PointsMaterial({size:0.08,color:0x88aaff,transparent:true,opacity:0.4}));
+scene.add(pts);
+scene.add(new THREE.AmbientLight(0x112233,0.4));const l=new THREE.PointLight(0x88aaff,2,60);l.position.set(10,20,15);scene.add(l);
+function anim(t){requestAnimationFrame(anim);const time=t*0.001;ctrl.update();g.rotation.y=time*0.04;pts.rotation.y=time*0.01;comp.render();}
+window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);});
+anim(0);
+</script></body></html>

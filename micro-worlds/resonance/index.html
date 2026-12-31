@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Resonance — Harmonic Fields</title>
+  <meta name="description" content="Interactive 3D standing-wave and harmonic interference engine. Real-time procedural wave fields." />
+  <meta name="theme-color" content="#0b1222" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1222; color: #f4ede0; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    #canvas-container { position: fixed; inset: 0; z-index: 1; }
+    canvas { display: block; }
+    .ui { position: fixed; z-index: 10; pointer-events: none; }
+    .ui * { pointer-events: auto; }
+    header { top: 0; left: 0; right: 0; padding: 28px 40px; display: flex; justify-content: space-between; align-items: flex-start; background: linear-gradient(to bottom, rgba(11,18,34,0.88) 0%, transparent 100%); }
+    .brand { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.65rem; letter-spacing: 0.04em; color: #f4ede0; }
+    .brand span { color: #c9a96e; font-weight: 400; font-style: italic; margin-left: 6px; }
+    .tagline { font-size: 0.72rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,237,224,0.55); margin-top: 6px; }
+    .controls { display: flex; gap: 12px; align-items: center; }
+    button { background: transparent; border: 1px solid rgba(201,169,110,0.35); color: #c9a96e; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; padding: 10px 18px; cursor: pointer; transition: all 0.25s ease; border-radius: 2px; }
+    button:hover { background: rgba(201,169,110,0.12); border-color: #c9a96e; }
+    button.active { background: rgba(201,169,110,0.18); border-color: #c9a96e; color: #f4ede0; }
+    .panel { position: fixed; right: 0; top: 0; bottom: 0; width: 280px; background: linear-gradient(to left, rgba(11,18,34,0.93) 0%, rgba(11,18,34,0.72) 70%, transparent 100%); padding: 110px 32px 40px 40px; display: flex; flex-direction: column; gap: 26px; z-index: 10; pointer-events: none; }
+    .panel > * { pointer-events: auto; }
+    .panel h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.1rem; color: #c9a96e; letter-spacing: 0.06em; margin-bottom: 2px; }
+    .param { display: flex; flex-direction: column; gap: 8px; }
+    .param label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,237,224,0.5); display: flex; justify-content: space-between; }
+    .param label span { color: #c9a96e; font-variant-numeric: tabular-nums; }
+    input[type=range] { -webkit-appearance: none; width: 100%; height: 2px; background: rgba(201,169,110,0.25); outline: none; border-radius: 1px; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #c9a96e; cursor: pointer; border: none; }
+    .info { position: fixed; bottom: 0; left: 0; right: 0; padding: 24px 40px 28px; background: linear-gradient(to top, rgba(11,18,34,0.92) 0%, transparent 100%); display: flex; justify-content: space-between; align-items: flex-end; z-index: 10; pointer-events: none; }
+    .info p { font-size: 0.78rem; font-weight: 300; line-height: 1.55; color: rgba(244,237,224,0.65); max-width: 440px; }
+    .status { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(201,169,110,0.7); font-variant-numeric: tabular-nums; }
+    .hint { position: fixed; bottom: 92px; left: 40px; font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(244,237,224,0.35); z-index: 10; pointer-events: none; }
+    @media (max-width: 900px) { .panel { display: none; } header { padding: 20px 24px; } .info { padding: 16px 24px 20px; } .hint { left: 24px; bottom: 80px; } }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <header class="ui">
+    <div>
+      <div class="brand">Resonance<span>harmonic fields</span></div>
+      <div class="tagline">Standing Wave Engine</div>
+    </div>
+    <div class="controls">
+      <button id="btn-reset">Reset</button>
+      <button id="btn-pause" class="active">Running</button>
+      <button id="btn-mode">Mode</button>
+    </div>
+  </header>
+  <aside class="panel ui">
+    <div>
+      <h3>Frequencies</h3>
+      <div class="param" style="margin-top:16px">
+        <label>Wave A <span id="val-fa">2.40</span></label>
+        <input type="range" id="fa" min="0.5" max="6" step="0.05" value="2.4" />
+      </div>
+      <div class="param">
+        <label>Wave B <span id="val-fb">3.70</span></label>
+        <input type="range" id="fb" min="0.5" max="6" step="0.05" value="3.7" />
+      </div>
+      <div class="param">
+        <label>Wave C <span id="val-fc">1.80</span></label>
+        <input type="range" id="fc" min="0.5" max="6" step="0.05" value="1.8" />
+      </div>
+    </div>
+    <div>
+      <h3>Field</h3>
+      <div class="param" style="margin-top:16px">
+        <label>Amplitude <span id="val-amp">1.25</span></label>
+        <input type="range" id="amp" min="0.3" max="2.2" step="0.05" value="1.25" />
+      </div>
+      <div class="param">
+        <label>Damping <span id="val-damp">0.15</span></label>
+        <input type="range" id="damp" min="0" max="0.6" step="0.01" value="0.15" />
+      </div>
+      <div class="param">
+        <label>Glow <span id="val-glow">0.90</span></label>
+        <input type="range" id="glow" min="0.2" max="1.6" step="0.05" value="0.9" />
+      </div>
+    </div>
+  </aside>
+  <div class="info ui">
+    <p>Three coherent wave sources interfere in real time. Standing waves, nodes and antinodes emerge automatically. Adjust frequencies to sculpt the harmonic field.</p>
+    <div class="status" id="status">t = 0.00 · Mode: Interference</div>
+  </div>
+  <div class="hint">Drag to orbit · Scroll to zoom · Double-click to center</div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const RES = 96;
+    let running = true;
+    let t = 0;
+    let mode = 0;
+    const modes = ['Interference', 'Radial', 'Traveling'];
+
+    let params = {
+      fa: 2.4, fb: 3.7, fc: 1.8,
+      amp: 1.25, damp: 0.15, glow: 0.9
+    };
+
+    const sources = [
+      { x: -0.55, z: -0.4 },
+      { x:  0.5,  z: -0.35 },
+      { x:  0.05, z:  0.55 }
+    ];
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1222);
+    scene.fog = new THREE.FogExp2(0x0b1222, 0.016);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 11, 19);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.minDistance = 7;
+    controls.maxDistance = 42;
+    controls.target.set(0, 0.8, 0);
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.28;
+
+    scene.add(new THREE.AmbientLight(0x1a2438, 0.38));
+    const key = new THREE.DirectionalLight(0xf4ede0, 1.05);
+    key.position.set(10, 16, 9);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc9a96e, 0.32);
+    fill.position.set(-9, 5, -7);
+    scene.add(fill);
+    const rim = new THREE.PointLight(0xc9a96e, 1.3, 36);
+    rim.position.set(0, 3.5, -5);
+    scene.add(rim);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.6, 0.42, 0.82);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+
+    const geo = new THREE.PlaneGeometry(15.5, 15.5, RES - 1, RES - 1);
+    geo.rotateX(-Math.PI / 2);
+    const colors = new Float32Array(geo.attributes.position.count * 3);
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.32,
+      metalness: 0.28,
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const PC = 1100;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(PC * 3);
+    const pCol = new Float32Array(PC * 3);
+    for (let i = 0; i < PC; i++) {
+      pPos[i*3]     = (Math.random() - 0.5) * 16;
+      pPos[i*3 + 1] = Math.random() * 5;
+      pPos[i*3 + 2] = (Math.random() - 0.5) * 16;
+      const u = Math.random();
+      pCol[i*3]     = 0.79 + u * 0.18;
+      pCol[i*3 + 1] = 0.66 + u * 0.14;
+      pCol[i*3 + 2] = 0.43 + u * 0.12;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      size: 0.042, vertexColors: true, transparent: true, opacity: 0.58,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    scene.add(particles);
+
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(13.5, 64),
+      new THREE.MeshStandardMaterial({ color: 0x0b1222, roughness: 0.92, metalness: 0.04, transparent: true, opacity: 0.72 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.03;
+    scene.add(ground);
+
+    const sourceMeshes = sources.map(s => {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xc9a96e, emissive: 0xc9a96e, emissiveIntensity: 0.6, roughness: 0.25, metalness: 0.5 })
+      );
+      m.position.set(s.x * 7.5, 0.15, s.z * 7.5);
+      scene.add(m);
+      return m;
+    });
+
+    const cream = new THREE.Color(0xf4ede0);
+    const gold  = new THREE.Color(0xc9a96e);
+    const deep  = new THREE.Color(0x152033);
+    const mid   = new THREE.Color(0x2e3d55);
+
+    function field(x, z, time) {
+      let v = 0;
+      const freqs = [params.fa, params.fb, params.fc];
+      if (mode === 0) {
+        for (let i = 0; i < 3; i++) {
+          const dx = x - sources[i].x;
+          const dz = z - sources[i].z;
+          const r = Math.sqrt(dx*dx + dz*dz) + 0.001;
+          const phase = freqs[i] * 6.0 * r - time * (1.8 + i * 0.35);
+          v += Math.sin(phase) / (1 + r * 1.8 * (0.4 + params.damp));
+        }
+      } else if (mode === 1) {
+        const r = Math.sqrt(x*x + z*z);
+        v = Math.sin(r * params.fa * 8 - time * 1.6) * Math.cos(r * params.fb * 5.5)
+          + 0.6 * Math.sin(r * params.fc * 11 - time * 2.1);
+        v *= Math.exp(-r * (0.8 + params.damp * 2));
+      } else {
+        v = Math.sin(x * params.fa * 7 + time * 1.4)
+          + Math.sin(z * params.fb * 6.5 - time * 1.7)
+          + 0.7 * Math.sin((x + z) * params.fc * 5 + time * 1.1);
+        v *= 0.55 * Math.exp(-(x*x + z*z) * (0.6 + params.damp));
+      }
+      return v * params.amp;
+    }
+
+    function updateField() {
+      const pos = geo.attributes.position;
+      const col = geo.attributes.color;
+      const half = (RES - 1) / 2;
+
+      for (let iy = 0; iy < RES; iy++) {
+        for (let ix = 0; ix < RES; ix++) {
+          const i = iy * RES + ix;
+          const x = (ix - half) / half;
+          const z = (iy - half) / half;
+          const h = field(x, z, t);
+          pos.setY(i, h * 2.1);
+
+          const n = (h + 1.4) / 2.8;
+          let r, g, b;
+          if (n < 0.4) {
+            deep.lerp(mid, n / 0.4);
+            r = deep.r; g = deep.g; b = deep.b;
+          } else {
+            const tt = (n - 0.4) / 0.6;
+            gold.lerp(cream, tt * 0.75);
+            r = gold.r; g = gold.g; b = gold.b;
+          }
+          const sat = 0.72 + Math.abs(h) * 0.18;
+          col.setXYZ(i, r * sat + (1-sat)*0.45, g * sat + (1-sat)*0.48, b * sat + (1-sat)*0.52);
+        }
+      }
+      pos.needsUpdate = true;
+      col.needsUpdate = true;
+      geo.computeVertexNormals();
+
+      const p = particles.geometry.attributes.position;
+      for (let i = 0; i < PC; i++) {
+        const px = p.getX(i);
+        const pz = p.getZ(i);
+        const nx = px / 7.75;
+        const nz = pz / 7.75;
+        const h = field(nx, nz, t);
+        p.setY(i, Math.max(0.05, h * 2.3 + 0.4 + Math.sin(t * 1.2 + i * 0.3) * 0.12));
+      }
+      p.needsUpdate = true;
+
+      sourceMeshes.forEach((m, i) => {
+        m.position.y = 0.15 + Math.sin(t * (1.5 + i * 0.4)) * 0.08;
+        m.scale.setScalar(1 + Math.sin(t * 2 + i) * 0.15);
+      });
+
+      bloom.strength = 0.38 + params.glow * 0.42;
+    }
+
+    function bind(id, key, displayId, dec = 2) {
+      const el = document.getElementById(id);
+      const val = document.getElementById(displayId);
+      el.addEventListener('input', () => {
+        params[key] = parseFloat(el.value);
+        val.textContent = params[key].toFixed(dec);
+      });
+    }
+    bind('fa', 'fa', 'val-fa', 2);
+    bind('fb', 'fb', 'val-fb', 2);
+    bind('fc', 'fc', 'val-fc', 2);
+    bind('amp', 'amp', 'val-amp', 2);
+    bind('damp', 'damp', 'val-damp', 2);
+    bind('glow', 'glow', 'val-glow', 2);
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      t = 0;
+      params = { fa: 2.4, fb: 3.7, fc: 1.8, amp: 1.25, damp: 0.15, glow: 0.9 };
+      ['fa','fb','fc','amp','damp','glow'].forEach(k => {
+        document.getElementById(k).value = params[k];
+        document.getElementById('val-' + k).textContent = params[k].toFixed(2);
+      });
+      updateField();
+    });
+
+    const btnPause = document.getElementById('btn-pause');
+    btnPause.addEventListener('click', () => {
+      running = !running;
+      btnPause.textContent = running ? 'Running' : 'Paused';
+      btnPause.classList.toggle('active', running);
+    });
+
+    document.getElementById('btn-mode').addEventListener('click', () => {
+      mode = (mode + 1) % 3;
+      document.getElementById('status').textContent = `t = ${t.toFixed(2)} · Mode: ${modes[mode]}`;
+    });
+
+    function updateStatus() {
+      document.getElementById('status').textContent = `t = ${t.toFixed(2)} · Mode: ${modes[mode]}`;
+    }
+
+    updateField();
+
+    let last = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      controls.update();
+      if (running) {
+        t += dt * 1.15;
+        updateField();
+        if (Math.floor(t * 10) % 5 === 0) updateStatus();
+      }
+      particles.rotation.y += 0.0006;
+      composer.render();
+    }
+    animate(performance.now());
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+      bloom.setSize(window.innerWidth, window.innerHeight);
+    });
+    renderer.domElement.addEventListener('dblclick', () => { controls.target.set(0, 0.8, 0); });
+  </script>
+</body>
+</html>

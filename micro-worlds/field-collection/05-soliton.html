@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soliton — Solitary Waves</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+.brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+.title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+.hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+#loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}#loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Launching solitons</div></div>
+<div id="ui"><div><div class="brand">Soliton</div><div class="title">Solitary<br>waves</div><div class="sub">Waves that keep their shape forever. They pass through each other unchanged. Click to add more.</div></div><div class="hint">Drag to orbit · Scroll to zoom<br>Click to add soliton</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x07080d,0.04);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,40);camera.position.set(0,4,7);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.55,0.35,0.65));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.15;controls.minDistance=3;controls.maxDistance=14;
+scene.add(new THREE.AmbientLight(0x0a1520,0.5));const key=new THREE.DirectionalLight(0xc0e0e8,0.6);key.position.set(3,6,3);scene.add(key);
+const res=80;const geo=new THREE.PlaneGeometry(10,4,res,30);const mat=new THREE.MeshStandardMaterial({color:0x121c28,metalness:0.45,roughness:0.4,emissive:0x3dbea5,emissiveIntensity:0.12,side:THREE.DoubleSide,vertexColors:true});
+const plane=new THREE.Mesh(geo,mat);plane.rotation.x=-Math.PI/2;scene.add(plane);
+let solitons=[{x:-3,v:0.8,a:0.7},{x:1,v:-0.5,a:0.5}];
+function update(t){const pos=geo.attributes.position;const colors=new Float32Array(pos.count*3);
+for(let i=0;i<pos.count;i++){const x=pos.getX(i);let h=0;solitons.forEach(s=>{const xi=x-(s.x+s.v*t);h+=s.a/(Math.cosh(xi*1.8)**2);});pos.setZ(i,h);const v=Math.min(1,h*1.2);colors[i*3]=0.05+v*0.1;colors[i*3+1]=0.2+v*0.55;colors[i*3+2]=0.25+v*0.4;}
+pos.needsUpdate=true;geo.setAttribute('color',new THREE.BufferAttribute(colors,3));geo.computeVertexNormals();}
+window.addEventListener('pointerdown',()=>{solitons.push({x:(Math.random()-0.5)*6,v:(Math.random()-0.5)*1.5,a:0.4+Math.random()*0.5});if(solitons.length>6)solitons.shift();});
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);update(clock.getElapsedTime());controls.update();composer.render();}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+setTimeout(()=>document.getElementById('loader').classList.add('hidden'),500);animate();
+</script></body></html>

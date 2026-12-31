@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cipher Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #07080c; color: #e0e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #70c8a0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(224,232,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c12; border: 1px solid rgba(112,200,160,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(112,200,160,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #70c8a0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(224,232,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(224,232,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Cipher Collection</div>
+  <h1>Ten studies of<br>encoded form</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring keys, shifts, masks and the architecture of hidden meaning. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="key.html"><div class="num">01</div><div class="name">Key</div><div class="desc">The transforming element</div></a>
+    <a class="card" href="encode.html"><div class="num">02</div><div class="name">Encode</div><div class="desc">Structure becoming message</div></a>
+    <a class="card" href="shift.html"><div class="num">03</div><div class="name">Shift</div><div class="desc">Displacement of form</div></a>
+    <a class="card" href="mask.html"><div class="num">04</div><div class="name">Mask</div><div class="desc">Concealment through geometry</div></a>
+    <a class="card" href="resolve.html"><div class="num">05</div><div class="name">Resolve</div><div class="desc">Decoding into clarity</div></a>
+    <a class="card" href="bit.html"><div class="num">06</div><div class="name">Bit</div><div class="desc">Atomic unit of information</div></a>
+    <a class="card" href="stream.html"><div class="num">07</div><div class="name">Stream</div><div class="desc">Continuous flow of code</div></a>
+    <a class="card" href="hash.html"><div class="num">08</div><div class="name">Hash</div><div class="desc">Irreversible transformation</div></a>
+    <a class="card" href="salt.html"><div class="num">09</div><div class="name">Salt</div><div class="desc">Randomness that protects</div></a>
+    <a class="card" href="plaintext.html"><div class="num">10</div><div class="name">Plaintext</div><div class="desc">The revealed message</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Cipher</footer>
+</div>
+</body>
+</html>

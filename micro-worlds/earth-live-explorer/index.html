@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Live · Interactive Planet Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: rgba(7, 14, 30, 0.78);
+      --border: rgba(56, 189, 248, 0.15);
+      --blue: #38bdf8;
+      --green: #4ade80;
+      --text: #e0f2fe;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(14,165,233,0.2), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34,197,94,0.1), transparent);
+    }
+    .app { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(2,6,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 17px;
+    }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      display: grid; place-items: center; font-size: 16px;
+      box-shadow: 0 0 20px rgba(14,165,233,0.5);
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .logo span { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 4px; font-family: Inter; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(14,165,233,0.15); color: #7dd3fc; border-color: rgba(14,165,233,0.3);
+    }
+    main { flex: 1; padding: 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .view { display: none; animation: fade 0.35s ease; }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .hero { text-align: center; padding: 30px 10px 24px; }
+    .hero h1 {
+      font-family: 'Orbitron'; font-size: clamp(26px, 4.5vw, 38px);
+      background: linear-gradient(135deg, #e0f2fe, #38bdf8, #4ade80);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto 20px; font-size: 14px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; cursor: pointer; transition: all 0.25s; position: relative;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,165,233,0.12); }
+    .card-icon { font-size: 26px; margin-bottom: 8px; }
+    .card h3 { font-size: 14px; margin-bottom: 4px; }
+    .card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .globe-wrap {
+      position: relative; height: 420px; border-radius: 18px;
+      background: radial-gradient(circle at 40% 40%, #0c4a6e 0%, #020617 70%);
+      border: 1px solid var(--border); overflow: hidden; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .globe {
+      width: 260px; height: 260px; border-radius: 50%;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 40%),
+        linear-gradient(160deg, #0ea5e9 0%, #0369a1 40%, #14532d 70%, #166534 100%);
+      box-shadow: 
+        inset -20px -20px 40px rgba(0,0,0,0.4),
+        0 0 60px rgba(14,165,233,0.35),
+        0 0 100px rgba(34,197,94,0.15);
+      position: relative; animation: rotateGlobe 40s linear infinite;
+      overflow: hidden;
+    }
+    @keyframes rotateGlobe {
+      from { background-position: 0 0; }
+      to { background-position: 200% 0; }
+    }
+    .globe::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: 50%;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 30%, rgba(255,255,255,0.12), transparent),
+        radial-gradient(circle at 70% 60%, rgba(34,197,94,0.4) 0%, transparent 25%),
+        radial-gradient(circle at 30% 70%, rgba(14,165,233,0.3) 0%, transparent 20%);
+      animation: continents 30s linear infinite;
+    }
+    @keyframes continents {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .globe::after {
+      content: '';
+      position: absolute; inset: -2px; border-radius: 50%;
+      border: 1px solid rgba(56,189,248,0.2);
+      box-shadow: 0 0 20px rgba(56,189,248,0.15);
+    }
+    .atmosphere {
+      position: absolute; width: 290px; height: 290px; border-radius: 50%;
+      border: 8px solid rgba(56,189,248,0.08);
+      box-shadow: 0 0 40px rgba(56,189,248,0.1);
+    }
+    .info-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px;
+    }
+    .info-panel h2 { font-size: 16px; margin-bottom: 8px; }
+    .fact { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .stat {
+      background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px 14px; min-width: 110px;
+    }
+    .stat .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .val { font-family: 'JetBrains Mono'; font-size: 14px; font-weight: 600; color: var(--blue); }
+    .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .layers { grid-template-columns: 1fr; } }
+    .layer-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; transition: all 0.2s;
+    }
+    .layer-card:hover { border-color: rgba(56,189,248,0.35); }
+    .layer-card h3 { font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .layer-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .climate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+      margin-top: 12px;
+    }
+    .clim-box {
+      background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; text-align: center;
+    }
+    .clim-box .icon { font-size: 22px; margin-bottom: 4px; }
+    .clim-box .name { font-size: 12px; font-weight: 600; }
+    .clim-box .temp { font-family: 'JetBrains Mono'; font-size: 13px; color: var(--blue); }
+    .tectonic {
+      height: 280px; border-radius: 14px; border: 1px solid var(--border);
+      background: #0a1628; position: relative; overflow: hidden; margin-bottom: 14px;
+    }
+    .plate {
+      position: absolute; border: 1px dashed rgba(56,189,248,0.3);
+      border-radius: 8px; background: rgba(14,165,233,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--blue); font-weight: 600;
+      transition: all 0.4s;
+    }
+    .plate:hover { background: rgba(14,165,233,0.2); border-style: solid; }
+    footer {
+      text-align: center; padding: 14px; font-size: 11px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">🌍</div>
+        EARTH LIVE
+        <span>Interactive Planet Explorer</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="globe">Globe</button>
+        <button class="nav-btn" data-view="layers">Layers</button>
+        <button class="nav-btn" data-view="climate">Climate</button>
+        <button class="nav-btn" data-view="tectonics">Tectonics</button>
+        <button class="nav-btn" data-view="facts">Key Facts</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="view active" id="view-home">
+        <div class="hero">
+          <h1>Our Living Planet</h1>
+          <p>Explore Earth’s systems — atmosphere, oceans, crust, climate and the forces that shape the surface we live on.</p>
+        </div>
+        <div class="grid">
+          <div class="card" data-goto="globe">
+            <div class="card-icon">🌐</div>
+            <h3>3D-style Globe</h3>
+            <p>Animated rotating Earth with atmosphere glow and continental highlights.</p>
+          </div>
+          <div class="card" data-goto="layers">
+            <div class="card-icon">🪨</div>
+            <h3>Internal Layers</h3>
+            <p>Crust, mantle, outer core, inner core — structure and temperatures.</p>
+          </div>
+          <div class="card" data-goto="climate">
+            <div class="card-icon">🌡️</div>
+            <h3>Climate Zones</h3>
+            <p>Major climate types from polar to tropical with typical temperatures.</p>
+          </div>
+          <div class="card" data-goto="tectonics">
+            <div class="card-icon">💥</div>
+            <h3>Plate Tectonics</h3>
+            <p>Interactive plate map — hover major plates and learn how they move.</p>
+          </div>
+          <div class="card" data-goto="facts">
+            <div class="card-icon">📊</div>
+            <h3>Key Numbers</h3>
+            <p>Radius, mass, age, gravity, orbital data and more at a glance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-globe">
+        <h2 style="font-family:Orbitron;margin-bottom:10px">Earth Globe</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:14px">A stylized rotating model of our planet. The blue glow represents the atmosphere that makes life possible.</p>
+        <div class="globe-wrap">
+          <div class="atmosphere"></div>
+          <div class="globe"></div>
+        </div>
+        <div class="info-panel">
+          <h2>The Blue Marble</h2>
+          <div class="fact">Earth is the only known planet with liquid water on the surface and an oxygen-rich atmosphere that supports complex life. About 71% of the surface is covered by oceans.</div>
+          <div class="stats">
+            <div class="stat"><div class="lbl">Diameter</div><div class="val">12,742 km</div></div>
+            <div class="stat"><div class="lbl">Surface gravity</div><div class="val">9.81 m/s²</div></div>
+            <div class="stat"><div class="lbl">Atmosphere</div><div class="val">N₂ 78% · O₂ 21%</div></div>
+            <div class="stat"><div class="lbl">Axial tilt</div><div class="val">23.4°</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-layers">
+        <h2 style="font-family:Orbitron;margin-bottom:10px">Internal Structure</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Earth is layered like an onion. Heat from the core drives mantle convection and plate tectonics.</p>
+        <div class="layers">
+          <div class="layer-card">
+            <h3>🟤 Crust</h3>
+            <p>5–70 km thick. Continental crust is thicker and granitic; oceanic crust is thinner and basaltic. Home to all life and most of the rocks we see.</p>
+          </div>
+          <div class="layer-card">
+            <h3>🟠 Mantle</h3>
+            <p>~2,900 km thick. Solid but slowly flowing rock. Convection currents here move the tectonic plates.</p>
+          </div>
+          <div class="layer-card">
+            <h3>🟡 Outer Core</h3>
+            <p>~2,200 km of liquid iron-nickel. Its motion generates Earth’s magnetic field (the geodynamo).</p>
+          </div>
+          <div class="layer-card">
+            <h3>⚪ Inner Core</h3>
+            <p>~1,220 km radius solid iron-nickel sphere. Temperature ≈ 5,400–6,000 °C — as hot as the surface of the Sun.</p>
+          </div>
+        </div>
+        <div class="info-panel" style="margin-top:14px">
+          <div class="stats">
+            <div class="stat"><div class="lbl">Core temp</div><div class="val">~5,500 °C</div></div>
+            <div class="stat"><div class="lbl">Pressure at center</div><div class="val">~360 GPa</div></div>
+            <div class="stat"><div class="lbl">Age of Earth</div><div class="val">4.54 billion yr</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-climate">
+        <h2 style="font-family:Orbitron;margin-bottom:10px">Climate Zones</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Earth’s climate is driven by solar energy, atmospheric circulation, ocean currents and latitude.</p>
+        <div class="climate-grid">
+          <div class="clim-box"><div class="icon">❄️</div><div class="name">Polar</div><div class="temp">−40 to 0 °C</div></div>
+          <div class="clim-box"><div class="icon">🌲</div><div class="name">Subarctic</div><div class="temp">−20 to 15 °C</div></div>
+          <div class="clim-box"><div class="icon">🌿</div><div class="name">Temperate</div><div class="temp">0 to 25 °C</div></div>
+          <div class="clim-box"><div class="icon">🏜️</div><div class="name">Arid / Desert</div><div class="temp">10 to 45 °C</div></div>
+          <div class="clim-box"><div class="icon">🌴</div><div class="name">Tropical</div><div class="temp">20 to 35 °C</div></div>
+          <div class="clim-box"><div class="icon">🌧️</div><div class="name">Equatorial</div><div class="temp">24 to 30 °C</div></div>
+        </div>
+        <div class="info-panel" style="margin-top:16px">
+          <h2>Why seasons exist</h2>
+          <div class="fact">Earth’s 23.4° axial tilt causes the amount of sunlight each hemisphere receives to change throughout the year. Distance from the Sun varies only slightly and is not the main cause of seasons.</div>
+        </div>
+      </div>
+
+      <div class="view" id="view-tectonics">
+        <h2 style="font-family:Orbitron;margin-bottom:10px">Plate Tectonics</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Hover the plates. Earth’s lithosphere is broken into large plates that slowly move, creating earthquakes, volcanoes and mountain ranges.</p>
+        <div class="tectonic" id="tectonic">
+          <div class="plate" style="left:8%;top:15%;width:22%;height:35%">Pacific</div>
+          <div class="plate" style="left:32%;top:12%;width:18%;height:28%">N. American</div>
+          <div class="plate" style="left:52%;top:18%;width:20%;height:30%">Eurasian</div>
+          <div class="plate" style="left:28%;top:48%;width:16%;height:32%">S. American</div>
+          <div class="plate" style="left:48%;top:52%;width:14%;height:28%">African</div>
+          <div class="plate" style="left:68%;top:45%;width:18%;height:30%">Indo-Aus</div>
+          <div class="plate" style="left:12%;top:55%;width:14%;height:25%">Nazca</div>
+          <div class="plate" style="left:75%;top:18%;width:12%;height:22%">Philippine</div>
+        </div>
+        <div class="info-panel">
+          <div class="fact">Plates move a few centimeters per year — about as fast as fingernails grow. At divergent boundaries new crust forms; at convergent boundaries crust is destroyed or mountains rise.</div>
+        </div>
+      </div>
+
+      <div class="view" id="view-facts">
+        <h2 style="font-family:Orbitron;margin-bottom:12px">Key Facts about Earth</h2>
+        <div class="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+          <div class="stat"><div class="lbl">Mean radius</div><div class="val">6,371 km</div></div>
+          <div class="stat"><div class="lbl">Mass</div><div class="val">5.97 × 10²⁴ kg</div></div>
+          <div class="stat"><div class="lbl">Age</div><div class="val">4.54 billion years</div></div>
+          <div class="stat"><div class="lbl">Orbital period</div><div class="val">365.25 days</div></div>
+          <div class="stat"><div class="lbl">Rotation period</div><div class="val">23 h 56 min</div></div>
+          <div class="stat"><div class="lbl">Surface area</div><div class="val">510 million km²</div></div>
+          <div class="stat"><div class="lbl">Ocean coverage</div><div class="val">~71%</div></div>
+          <div class="stat"><div class="lbl">Highest point</div><div class="val">Everest 8,849 m</div></div>
+          <div class="stat"><div class="lbl">Deepest point</div><div class="val">Challenger Deep ~11 km</div></div>
+          <div class="stat"><div class="lbl">Magnetic field</div><div class="val">Protects from solar wind</div></div>
+          <div class="stat"><div class="lbl">Moon</div><div class="val">1 natural satellite</div></div>
+          <div class="stat"><div class="lbl">Avg surface temp</div><div class="val">~15 °C</div></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Earth Live · Educational interactive explorer · Approximate data for illustration · Enjoy our home planet
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+    document.querySelectorAll('[data-goto]').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelector(`.nav-btn[data-view="${c.dataset.goto}"]`).click();
+      });
+    });
+  </script>
+</body>
+</html>

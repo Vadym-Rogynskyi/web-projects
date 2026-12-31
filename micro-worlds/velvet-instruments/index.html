@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Instruments</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08070c; color: #f0ebe6;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #c9a96e; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(240,235,230,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0e0c14; border: 1px solid rgba(201,169,110,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #c9a96e; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(240,235,230,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(240,235,230,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Velvet Instruments</div>
+  <h1>Ten generative<br>3D instruments</h1>
+  <p class="intro">Pure single-file Three.js experiences. Each one is a complete atmosphere — click to enter.</p>
+  <div class="grid">
+    <a class="card" href="vellum.html"><div class="num">01</div><div class="name">Vellum</div><div class="desc">Folding paper-like geometries that never fully settle</div></a>
+    <a class="card" href="aureole.html"><div class="num">02</div><div class="name">Aureole</div><div class="desc">Living personal aura that expands and contracts</div></a>
+    <a class="card" href="quiet-ledger.html"><div class="num">03</div><div class="name">Quiet Ledger</div><div class="desc">Floating accounts of light and shadow</div></a>
+    <a class="card" href="sable-thread.html"><div class="num">04</div><div class="name">Sable Thread</div><div class="desc">Dark threads weaving temporary structures</div></a>
+    <a class="card" href="lumen-fold.html"><div class="num">05</div><div class="name">Lumen Fold</div><div class="desc">Light that creases and unfolds in space</div></a>
+    <a class="card" href="ash-script.html"><div class="num">06</div><div class="name">Ash Script</div><div class="desc">Characters of ash that form and disperse</div></a>
+    <a class="card" href="copper-veil.html"><div class="num">07</div><div class="name">Copper Veil</div><div class="desc">Warm metallic membranes in slow motion</div></a>
+    <a class="card" href="null-compass.html"><div class="num">08</div><div class="name">Null Compass</div><div class="desc">An instrument that points nowhere and everywhere</div></a>
+    <a class="card" href="breath-mark.html"><div class="num">09</div><div class="name">Breath Mark</div><div class="desc">Forms that expand and contract like respiration</div></a>
+    <a class="card" href="gilt-edge.html"><div class="num">10</div><div class="name">Gilt Edge</div><div class="desc">Gold-lined fractures in dark matter</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Palimpsest</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threshold Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05060c; color: #e0e8f8;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #7eb0ff; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(224,232,248,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c16; border: 1px solid rgba(126,176,255,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(126,176,255,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #7eb0ff; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(224,232,248,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(224,232,248,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Threshold Collection</div>
+  <h1>Ten studies of<br>the space between</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring gateways, transitions and liminal states. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="gateway.html"><div class="num">01</div><div class="name">Gateway</div><div class="desc">The classic portal frame</div></a>
+    <a class="card" href="crossing.html"><div class="num">02</div><div class="name">Crossing</div><div class="desc">Energy gathering at the moment of transition</div></a>
+    <a class="card" href="liminal.html"><div class="num">03</div><div class="name">Liminal</div><div class="desc">Soft space between defined states</div></a>
+    <a class="card" href="portal-ring.html"><div class="num">04</div><div class="name">Portal Ring</div><div class="desc">Circular threshold of light</div></a>
+    <a class="card" href="between.html"><div class="num">05</div><div class="name">Between</div><div class="desc">Dual realities overlapping</div></a>
+    <a class="card" href="edge-state.html"><div class="num">06</div><div class="name">Edge State</div><div class="desc">Standing at the boundary</div></a>
+    <a class="card" href="passage.html"><div class="num">07</div><div class="name">Passage</div><div class="desc">Corridor of shifting planes</div></a>
+    <a class="card" href="veil.html"><div class="num">08</div><div class="name">Veil</div><div class="desc">The thin membrane between sides</div></a>
+    <a class="card" href="summon.html"><div class="num">09</div><div class="name">Summon</div><div class="desc">Calling the gateway into being</div></a>
+    <a class="card" href="return.html"><div class="num">10</div><div class="name">Return</div><div class="desc">The other side looking back</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Threshold</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dispersion — Spectral Instruments</title>
+<style>*{margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#05060a}canvas{display:block}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.1, 60);
+camera.position.set(0, 1.5, 9);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.3;
+
+scene.add(new THREE.AmbientLight(0x101218, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 0.8); key.position.set(0,8,4); scene.add(key);
+
+// Central white core that splits
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), new THREE.MeshBasicMaterial({color:0xffffff}));
+scene.add(core);
+
+// Spectral rays — fan of colored filaments
+const rayGroup = new THREE.Group(); scene.add(rayGroup);
+const hues = [0.0, 0.08, 0.15, 0.22, 0.45, 0.55, 0.65, 0.75];
+const rays = [];
+for (let i = 0; i < 24; i++) {
+  const hue = hues[i % hues.length];
+  const pts = [];
+  const angle = (i / 24) * Math.PI * 2;
+  for (let s = 0; s <= 30; s++) {
+    const t = s/30;
+    const r = 0.8 + t * 5.5;
+    const spread = t * t * 1.8;
+    pts.push(new THREE.Vector3(
+      Math.cos(angle)*r + (Math.random()-0.5)*spread*0.3,
+      (t-0.3)*1.2 + Math.sin(t*4 + i)*0.15,
+      Math.sin(angle)*r + (Math.random()-0.5)*spread*0.3
+    ));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const geo = new THREE.TubeGeometry(curve, 30, 0.025, 5, false);
+  const mat = new THREE.MeshBasicMaterial({color: new THREE.Color().setHSL(hue, 0.9, 0.6), transparent:true, opacity:0.75, blending:THREE.AdditiveBlending, depthWrite:false});
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.userData = {baseAngle: angle, phase: i*0.3};
+  rayGroup.add(mesh); rays.push(mesh);
+}
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 1.0, 0.45, 0.55);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+window.addEventListener('resize', () => { camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  controls.update();
+  core.rotation.y = t*0.4; core.rotation.x = t*0.15;
+  core.scale.setScalar(0.95 + 0.08*Math.sin(t*2));
+  rays.forEach((r,i) => {
+    r.material.opacity = 0.5 + 0.35*Math.sin(t*1.2 + r.userData.phase);
+  });
+  rayGroup.rotation.y = t*0.08;
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

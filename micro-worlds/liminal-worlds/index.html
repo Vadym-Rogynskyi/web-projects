@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liminal Worlds</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #07070a; color: #f4ede0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: #c9a96e; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 48px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 16px; color: rgba(244,237,224,0.55);
+    max-width: 520px; line-height: 1.6; margin-bottom: 56px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0e0e14; border: 1px solid rgba(201,169,110,0.12);
+    border-radius: 12px; padding: 28px 24px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(201,169,110,0.45);
+    transform: translateY(-3px);
+  }
+  .num {
+    font-size: 11px; letter-spacing: 0.18em; color: #c9a96e;
+    margin-bottom: 10px;
+  }
+  .name {
+    font-size: 20px; font-weight: 400; margin-bottom: 8px;
+  }
+  .desc {
+    font-size: 13px; color: rgba(244,237,224,0.45); line-height: 1.5;
+  }
+  footer {
+    margin-top: 80px; font-size: 12px; color: rgba(244,237,224,0.3);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Liminal Worlds</div>
+  <h1>Ten generative<br>3D micro-worlds</h1>
+  <p class="intro">Pure single-file Three.js experiences. Each one is a complete atmosphere — click to enter.</p>
+  <div class="grid">
+    <a class="card" href="tideglass.html"><div class="num">01</div><div class="name">Tideglass</div><div class="desc">Refractive glass ocean under an impossible moon</div></a>
+    <a class="card" href="ember-veil.html"><div class="num">02</div><div class="name">Ember Veil</div><div class="desc">Ash and embers that form temporary architectures</div></a>
+    <a class="card" href="null-garden.html"><div class="num">03</div><div class="name">Null Garden</div><div class="desc">Empty space slowly growing delicate geometric flora</div></a>
+    <a class="card" href="chrono-loom.html"><div class="num">04</div><div class="name">Chrono Loom</div><div class="desc">Threads of time weaving and unweaving</div></a>
+    <a class="card" href="prism-drift.html"><div class="num">05</div><div class="name">Prism Drift</div><div class="desc">Floating prisms that split and recombine light</div></a>
+    <a class="card" href="ashen-choir.html"><div class="num">06</div><div class="name">Ashen Choir</div><div class="desc">Resonant forms pulsing like a silent choir</div></a>
+    <a class="card" href="lumen-drift.html"><div class="num">07</div><div class="name">Lumen Drift</div><div class="desc">Soft volumetric light clouds you can part</div></a>
+    <a class="card" href="fracture-bloom.html"><div class="num">08</div><div class="name">Fracture Bloom</div><div class="desc">Cracks that bloom into floral geometries</div></a>
+    <a class="card" href="echo-vault.html"><div class="num">09</div><div class="name">Echo Vault</div><div class="desc">Infinite reflective chambers of memory</div></a>
+    <a class="card" href="vesper-lattice.html"><div class="num">10</div><div class="name">Vesper Lattice</div><div class="desc">Evening-sky lattice of reforming stars</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Kintsugi Continuum</footer>
+</div>
+</body>
+</html>

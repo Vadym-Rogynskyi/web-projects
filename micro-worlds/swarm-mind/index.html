@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swarm Mind — Emergent 3D Flocking Intelligence</title>
+  <meta name="description" content="Thousands of agents self-organize into coherent living patterns through simple local rules. Interactive 3D swarm intelligence." />
+  <meta property="og:title" content="Swarm Mind — Emergent 3D Flocking" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;background:#06080c;font-family:'JetBrains Mono',monospace;color:#b0c4d8}
+    canvas{display:block}
+    #ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px}
+    .brand h1{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(1.4rem,3vw,2.1rem);color:#e2eef8;letter-spacing:-0.02em}
+    .brand p{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:#6a8aa8;margin-top:4px}
+    .stats{text-align:right;font-size:0.68rem;line-height:1.65;color:#7a9ab8;background:rgba(6,10,16,0.6);backdrop-filter:blur(10px);padding:10px 14px;border:1px solid rgba(80,120,160,0.2);border-radius:4px}
+    .stats span{color:#c8dce8}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+    button{font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:#a0c0d8;background:rgba(16,28,40,0.75);border:1px solid rgba(80,130,180,0.35);padding:9px 14px;border-radius:3px;cursor:pointer;transition:all .2s}
+    button:hover,button.active{background:rgba(30,55,80,0.9);border-color:rgba(120,180,230,0.55);color:#e0f0ff}
+    .legend{font-size:0.62rem;color:#5a7a98;max-width:260px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div class="brand"><h1>Swarm Mind</h1><p>Emergent Flocking Intelligence</p></div>
+      <div class="stats">Agents <span id="count">0</span><br>Cohesion <span id="coh">—</span><br>Mode <span id="mode">flock</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div class="controls">
+        <button id="btn-flock" class="active">Flock</button>
+        <button id="btn-scatter">Scatter</button>
+        <button id="btn-orbit">Orbit</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div class="legend">Simple local rules produce complex global order. Drag to orbit · Scroll to zoom</div>
+    </div>
+  </div>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+    const N = 900;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x06080c);
+    scene.fog = new THREE.FogExp2(0x06080c, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 500);
+    camera.position.set(0, 35, 70);
+
+    const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minDistance = 20;
+    controls.maxDistance = 160;
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.35, 0.75);
+    composer.addPass(bloom);
+
+    scene.add(new THREE.AmbientLight(0x203040, 0.6));
+    const dir = new THREE.DirectionalLight(0x88aacc, 0.4);
+    dir.position.set(30, 50, 20);
+    scene.add(dir);
+
+    const positions = new Float32Array(N * 3);
+    const velocities = new Float32Array(N * 3);
+    const colors = new Float32Array(N * 3);
+
+    for (let i = 0; i < N; i++) {
+      positions[i*3] = (Math.random()-0.5)*40;
+      positions[i*3+1] = (Math.random()-0.5)*25;
+      positions[i*3+2] = (Math.random()-0.5)*40;
+      velocities[i*3] = (Math.random()-0.5)*0.4;
+      velocities[i*3+1] = (Math.random()-0.5)*0.3;
+      velocities[i*3+2] = (Math.random()-0.5)*0.4;
+      colors[i*3] = 0.4 + Math.random()*0.4;
+      colors[i*3+1] = 0.6 + Math.random()*0.3;
+      colors[i*3+2] = 0.85 + Math.random()*0.15;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const mat = new THREE.PointsMaterial({
+      size: 0.55, vertexColors: true, transparent: true, opacity: 0.92,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    const center = new THREE.Vector3(0, 0, 0);
+    let mode = 'flock';
+
+    const sepDist = 2.2, alignDist = 6, cohDist = 9;
+    const maxSpeed = 0.55, maxForce = 0.035;
+
+    function limit(v, max) {
+      const l = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+      if (l > max) { v[0]=v[0]/l*max; v[1]=v[1]/l*max; v[2]=v[2]/l*max; }
+    }
+
+    function updateSwarm() {
+      for (let i = 0; i < N; i++) {
+        let sx=0,sy=0,sz=0, sc=0;
+        let ax=0,ay=0,az=0, ac=0;
+        let cx=0,cy=0,cz=0, cc=0;
+
+        const px=positions[i*3], py=positions[i*3+1], pz=positions[i*3+2];
+        const vx=velocities[i*3], vy=velocities[i*3+1], vz=velocities[i*3+2];
+
+        for (let j = 0; j < N; j++) {
+          if (i===j) continue;
+          const dx = positions[j*3]-px, dy=positions[j*3+1]-py, dz=positions[j*3+2]-pz;
+          const d = Math.sqrt(dx*dx+dy*dy+dz*dz);
+          if (d < sepDist && d > 0.01) {
+            sx -= dx/d; sy -= dy/d; sz -= dz/d; sc++;
+          } else if (d < alignDist) {
+            ax += velocities[j*3]; ay += velocities[j*3+1]; az += velocities[j*3+2]; ac++;
+          }
+          if (d < cohDist) {
+            cx += positions[j*3]; cy += positions[j*3+1]; cz += positions[j*3+2]; cc++;
+          }
+        }
+
+        let fx=0, fy=0, fz=0;
+        if (sc > 0) { fx += sx/sc * 1.4; fy += sy/sc * 1.4; fz += sz/sc * 1.4; }
+        if (ac > 0) { fx += (ax/ac - vx)*0.9; fy += (ay/ac - vy)*0.9; fz += (az/ac - vz)*0.9; }
+        if (cc > 0) { fx += (cx/cc - px)*0.012; fy += (cy/cc - py)*0.012; fz += (cz/cc - pz)*0.012; }
+
+        if (mode === 'scatter') {
+          fx += (px)*0.002; fy += (py)*0.002; fz += (pz)*0.002;
+        } else if (mode === 'orbit') {
+          const ox = -pz * 0.008, oz = px * 0.008;
+          fx += ox; fz += oz;
+          fy += (0 - py) * 0.008;
+        } else {
+          fx += (center.x - px) * 0.0015;
+          fy += (center.y - py) * 0.0015;
+          fz += (center.z - pz) * 0.0015;
+        }
+
+        if (Math.abs(px) > 38) fx -= Math.sign(px)*0.08;
+        if (Math.abs(py) > 22) fy -= Math.sign(py)*0.08;
+        if (Math.abs(pz) > 38) fz -= Math.sign(pz)*0.08;
+
+        const f = [fx,fy,fz];
+        limit(f, maxForce);
+        velocities[i*3] += f[0];
+        velocities[i*3+1] += f[1];
+        velocities[i*3+2] += f[2];
+        limit([velocities[i*3],velocities[i*3+1],velocities[i*3+2]], maxSpeed);
+
+        positions[i*3] += velocities[i*3];
+        positions[i*3+1] += velocities[i*3+1];
+        positions[i*3+2] += velocities[i*3+2];
+      }
+      geo.attributes.position.needsUpdate = true;
+    }
+
+    document.getElementById('btn-flock').onclick = () => { mode='flock'; setActive('btn-flock'); };
+    document.getElementById('btn-scatter').onclick = () => { mode='scatter'; setActive('btn-scatter'); };
+    document.getElementById('btn-orbit').onclick = () => { mode='orbit'; setActive('btn-orbit'); };
+    document.getElementById('btn-reset').onclick = () => {
+      for (let i=0;i<N;i++) {
+        positions[i*3]=(Math.random()-0.5)*40;
+        positions[i*3+1]=(Math.random()-0.5)*25;
+        positions[i*3+2]=(Math.random()-0.5)*40;
+        velocities[i*3]=(Math.random()-0.5)*0.3;
+        velocities[i*3+1]=(Math.random()-0.5)*0.2;
+        velocities[i*3+2]=(Math.random()-0.5)*0.3;
+      }
+      geo.attributes.position.needsUpdate = true;
+    };
+    function setActive(id) {
+      document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('mode').textContent = mode;
+    }
+
+    document.getElementById('count').textContent = N;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      updateSwarm();
+      controls.update();
+      let avgD = 0;
+      for (let i=0;i<40;i++) {
+        const a=Math.floor(Math.random()*N), b=Math.floor(Math.random()*N);
+        const dx=positions[a*3]-positions[b*3], dy=positions[a*3+1]-positions[b*3+1], dz=positions[a*3+2]-positions[b*3+2];
+        avgD += Math.sqrt(dx*dx+dy*dy+dz*dz);
+      }
+      document.getElementById('coh').textContent = (avgD/40).toFixed(1);
+      composer.render();
+    }
+    animate();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth/innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+      composer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesper Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0810; color: #f0e4e8;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #e0a0b0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(240,228,232,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #100c16; border: 1px solid rgba(224,160,176,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(224,160,176,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #e0a0b0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(240,228,232,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(240,228,232,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Vesper Collection</div>
+  <h1>Ten studies of<br>evening light</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring dusk, twilight, residual glow and the quiet of night. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="dusk.html"><div class="num">01</div><div class="name">Dusk</div><div class="desc">The first soft darkening</div></a>
+    <a class="card" href="twilight.html"><div class="num">02</div><div class="name">Twilight</div><div class="desc">Balanced light and shadow</div></a>
+    <a class="card" href="evening-star.html"><div class="num">03</div><div class="name">Evening Star</div><div class="desc">Single luminous point</div></a>
+    <a class="card" href="horizon.html"><div class="num">04</div><div class="name">Horizon</div><div class="desc">The line between day and night</div></a>
+    <a class="card" href="lantern.html"><div class="num">05</div><div class="name">Lantern</div><div class="desc">Soft contained glow</div></a>
+    <a class="card" href="veil.html"><div class="num">06</div><div class="name">Veil</div><div class="desc">Translucent evening curtains</div></a>
+    <a class="card" href="last-light.html"><div class="num">07</div><div class="name">Last Light</div><div class="desc">Final radiance before dark</div></a>
+    <a class="card" href="nightfall.html"><div class="num">08</div><div class="name">Nightfall</div><div class="desc">Descent into quiet</div></a>
+    <a class="card" href="afterglow.html"><div class="num">09</div><div class="name">Afterglow</div><div class="desc">Residual warmth</div></a>
+    <a class="card" href="still.html"><div class="num">10</div><div class="name">Still</div><div class="desc">Complete quiet of night</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Vesper</footer>
+</div>
+</body>
+</html>

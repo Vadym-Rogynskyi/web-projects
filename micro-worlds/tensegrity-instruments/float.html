@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Float — Tensegrity Instruments</title>
+<style>*{margin:0;padding:0}body{overflow:hidden;background:#050508}#t{position:fixed;top:24px;left:24px;color:rgba(240,235,220,.8);font:12px/1 system-ui;letter-spacing:.25em;text-transform:uppercase}</style>
+</head>
+<body>
+<div id="t">Float</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050508,0.03);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,60);camera.position.set(0,2,10);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.2;
+scene.add(new THREE.AmbientLight(0x1a1a28,0.5));
+const key=new THREE.DirectionalLight(0xfff5e0,1.1);key.position.set(5,8,3);scene.add(key);
+const mat=new THREE.MeshPhysicalMaterial({color:0xc9a96e,metalness:0.8,roughness:0.25,emissive:0x2a2010,emissiveIntensity:0.15,transparent:true,opacity:0.9});
+const group=new THREE.Group();scene.add(group);
+const pieces=[];
+for(let i=0;i<9;i++){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(0.5+Math.random()*0.4,0.12,0.5+Math.random()*0.4),mat.clone());
+  mesh.position.set((Math.random()-0.5)*5,(Math.random()-0.5)*4,(Math.random()-0.5)*5);
+  mesh.rotation.set(Math.random()*0.4,Math.random()*Math.PI,Math.random()*0.4);
+  group.add(mesh);
+  pieces.push({mesh,baseY:mesh.position.y,phase:Math.random()*Math.PI*2,speed:0.4+Math.random()*0.5});
+}
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.5,0.4,0.85));
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+pieces.forEach(p=>{p.mesh.position.y=p.baseY+Math.sin(t*p.speed+p.phase)*0.35;p.mesh.rotation.y+=0.002});
+group.rotation.y=t*0.04;controls.update();composer.render()}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+animate();
+</script></body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #080a10; color: #e8eef6;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #90b0d0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(232,238,246,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c14; border: 1px solid rgba(144,176,208,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(144,176,208,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #90b0d0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(232,238,246,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(232,238,246,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Zenith Collection</div>
+  <h1>Fifteen studies of<br>ascent and peak</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring height, rise, summit and the architecture of the highest point. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="peak.html"><div class="num">01</div><div class="name">Peak</div><div class="desc">The highest point</div></a>
+    <a class="card" href="ascent.html"><div class="num">02</div><div class="name">Ascent</div><div class="desc">Continuous rising</div></a>
+    <a class="card" href="apex.html"><div class="num">03</div><div class="name">Apex</div><div class="desc">Tip of the form</div></a>
+    <a class="card" href="summit.html"><div class="num">04</div><div class="name">Summit</div><div class="desc">Top of the structure</div></a>
+    <a class="card" href="rise.html"><div class="num">05</div><div class="name">Rise</div><div class="desc">Upward motion</div></a>
+    <a class="card" href="altitude.html"><div class="num">06</div><div class="name">Altitude</div><div class="desc">Measure of height</div></a>
+    <a class="card" href="crest.html"><div class="num">07</div><div class="name">Crest</div><div class="desc">Upper edge</div></a>
+    <a class="card" href="height.html"><div class="num">08</div><div class="name">Height</div><div class="desc">Vertical extent</div></a>
+    <a class="card" href="climb.html"><div class="num">09</div><div class="name">Climb</div><div class="desc">Progressive elevation</div></a>
+    <a class="card" href="pinnacle.html"><div class="num">10</div><div class="name">Pinnacle</div><div class="desc">Highest achievement</div></a>
+    <a class="card" href="crown.html"><div class="num">11</div><div class="name">Crown</div><div class="desc">Topmost form</div></a>
+    <a class="card" href="sky.html"><div class="num">12</div><div class="name">Sky</div><div class="desc">Space above</div></a>
+    <a class="card" href="lift.html"><div class="num">13</div><div class="name">Lift</div><div class="desc">Upward force</div></a>
+    <a class="card" href="spire.html"><div class="num">14</div><div class="name">Spire</div><div class="desc">Tall slender peak</div></a>
+    <a class="card" href="top.html"><div class="num">15</div><div class="name">Top</div><div class="desc">The upper limit</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Zenith</footer>
+</div>
+</body>
+</html>

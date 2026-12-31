@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kintsugi Continuum</title>
+<meta name="description" content="Interactive 3D living sculpture of fractured geometries that break and heal with luminous gold veins. Resilience made visible.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #050508; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px 32px; color: #f4ede0;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand {
+    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #c9a96e; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(28px, 4vw, 42px); font-weight: 300; letter-spacing: -0.02em;
+    line-height: 1.1; margin-top: 8px; max-width: 420px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(244,237,224,0.55); margin-top: 12px;
+    max-width: 360px; line-height: 1.5;
+  }
+  .controls {
+    font-size: 12px; color: rgba(244,237,224,0.4); letter-spacing: 0.04em;
+    text-align: right;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(244,237,224,0.35);
+    max-width: 280px; line-height: 1.45;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #c9a96e; opacity: 0.7;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #050508;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #c9a96e;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Forming Continuum</div></div>
+<div id="ui">
+  <div class="top">
+    <div>
+      <div class="brand">Kintsugi Continuum</div>
+      <div class="title">What breaks<br>can become gold</div>
+      <div class="subtitle">An interactive living sculpture. Fracture the form. Watch the gold seams grow. Resilience rendered in real time.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to fracture
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">The system continuously heals. Your fractures leave permanent golden traces of intervention.</div>
+    <div class="status" id="status">Integrity · 100%</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x050508, 0.035);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 2.8, 9.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.4, 0.85);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 4;
+controls.maxDistance = 22;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.35;
+
+// Lighting
+const ambient = new THREE.AmbientLight(0x1a1520, 0.4);
+scene.add(ambient);
+const key = new THREE.DirectionalLight(0xfff0d0, 1.1);
+key.position.set(5, 8, 4);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xc9a96e, 0.6);
+rim.position.set(-4, 2, -6);
+scene.add(rim);
+const goldPoint = new THREE.PointLight(0xc9a96e, 1.8, 18);
+goldPoint.position.set(0, 0, 0);
+scene.add(goldPoint);
+
+// Core geometry — icosahedron base that we will fracture conceptually
+const coreGeo = new THREE.IcosahedronGeometry(2.4, 3);
+const coreMat = new THREE.MeshStandardMaterial({
+  color: 0x12101a,
+  metalness: 0.85,
+  roughness: 0.25,
+  flatShading: false,
+  emissive: 0x0a0812,
+  emissiveIntensity: 0.3
+});
+const core = new THREE.Mesh(coreGeo, coreMat);
+scene.add(core);
+
+// Gold seam network — line segments that represent healed fractures
+const seamPositions = [];
+const seamColors = [];
+const seamCount = 180;
+const tempV = new THREE.Vector3();
+const tempV2 = new THREE.Vector3();
+
+for (let i = 0; i < seamCount; i++) {
+  // Random points on sphere surface
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  const r = 2.42;
+  tempV.setFromSphericalCoords(r, phi, theta);
+  
+  // Nearby point for short gold vein
+  const offset = 0.15 + Math.random() * 0.55;
+  const theta2 = theta + (Math.random() - 0.5) * 0.9;
+  const phi2 = phi + (Math.random() - 0.5) * 0.6;
+  tempV2.setFromSphericalCoords(r, phi2, theta2);
+  
+  seamPositions.push(tempV.x, tempV.y, tempV.z, tempV2.x, tempV2.y, tempV2.z);
+  const intensity = 0.4 + Math.random() * 0.6;
+  seamColors.push(intensity, intensity * 0.78, intensity * 0.35, intensity, intensity * 0.78, intensity * 0.35);
+}
+
+const seamGeo = new THREE.BufferGeometry();
+seamGeo.setAttribute('position', new THREE.Float32BufferAttribute(seamPositions, 3));
+seamGeo.setAttribute('color', new THREE.Float32BufferAttribute(seamColors, 3));
+const seamMat = new THREE.LineBasicMaterial({
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.85,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const seams = new THREE.LineSegments(seamGeo, seamMat);
+scene.add(seams);
+
+// Gold particle field
+const particleCount = 900;
+const pPositions = new Float32Array(particleCount * 3);
+const pVelocities = [];
+const pLife = new Float32Array(particleCount);
+
+for (let i = 0; i < particleCount; i++) {
+  const r = 2.5 + Math.random() * 3.5;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  pPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+  pPositions[i * 3 + 2] = r * Math.cos(phi);
+  pVelocities.push(new THREE.Vector3(
+    (Math.random() - 0.5) * 0.008,
+    (Math.random() - 0.5) * 0.008,
+    (Math.random() - 0.5) * 0.008
+  ));
+  pLife[i] = Math.random();
+}
+
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xc9a96e,
+  size: 0.035,
+  transparent: true,
+  opacity: 0.65,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  sizeAttenuation: true
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Outer delicate wireframe shell
+const shellGeo = new THREE.IcosahedronGeometry(3.1, 2);
+const shellMat = new THREE.MeshBasicMaterial({
+  color: 0xc9a96e,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.07
+});
+const shell = new THREE.Mesh(shellGeo, shellMat);
+scene.add(shell);
+
+// Fracture state
+let integrity = 1.0;
+let fractureForce = 0;
+const statusEl = document.getElementById('status');
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+function onPointerDown(event) {
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const hits = raycaster.intersectObject(core);
+  if (hits.length > 0) {
+    fractureForce = Math.min(1, fractureForce + 0.22);
+    integrity = Math.max(0.15, integrity - 0.08);
+    // Burst particles outward from hit
+    const hit = hits[0].point;
+    for (let i = 0; i < 40; i++) {
+      const idx = Math.floor(Math.random() * particleCount);
+      pPositions[idx * 3] = hit.x + (Math.random() - 0.5) * 0.3;
+      pPositions[idx * 3 + 1] = hit.y + (Math.random() - 0.5) * 0.3;
+      pPositions[idx * 3 + 2] = hit.z + (Math.random() - 0.5) * 0.3;
+      pVelocities[idx].set(
+        (Math.random() - 0.5) * 0.06,
+        (Math.random() - 0.5) * 0.06,
+        (Math.random() - 0.5) * 0.06
+      );
+      pLife[idx] = 1;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    // Flash gold point light
+    goldPoint.intensity = 4.5;
+    controls.autoRotateSpeed = 1.2;
+  }
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+// Animate
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const dt = clock.getDelta();
+
+  // Slow continuous healing
+  integrity = Math.min(1, integrity + 0.0008);
+  fractureForce *= 0.985;
+  goldPoint.intensity += (1.8 + fractureForce * 2.5 - goldPoint.intensity) * 0.04;
+  controls.autoRotateSpeed += (0.35 - controls.autoRotateSpeed) * 0.02;
+
+  // Core subtle breathing + fracture deformation feel
+  const breath = 1 + Math.sin(t * 0.7) * 0.012 + fractureForce * 0.04;
+  core.scale.setScalar(breath);
+  core.rotation.y = t * 0.08;
+  core.rotation.x = Math.sin(t * 0.15) * 0.08;
+
+  // Seams pulse with integrity and fracture
+  seamMat.opacity = 0.45 + integrity * 0.4 + fractureForce * 0.3;
+  seams.rotation.y = t * 0.05;
+
+  // Shell
+  shell.rotation.y = -t * 0.03;
+  shell.rotation.z = t * 0.02;
+  shellMat.opacity = 0.04 + fractureForce * 0.08;
+
+  // Particles drift and fade
+  const pos = pGeo.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    const i3 = i * 3;
+    pos[i3] += pVelocities[i].x;
+    pos[i3 + 1] += pVelocities[i].y;
+    pos[i3 + 2] += pVelocities[i].z;
+    pVelocities[i].multiplyScalar(0.992);
+    pLife[i] *= 0.997;
+
+    // Soft return toward shell
+    const dist = Math.sqrt(pos[i3]**2 + pos[i3+1]**2 + pos[i3+2]**2);
+    if (dist > 5.5 || pLife[i] < 0.05) {
+      const r = 2.6 + Math.random() * 2.2;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      pos[i3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i3 + 2] = r * Math.cos(phi);
+      pVelocities[i].set(0, 0, 0);
+      pLife[i] = 0.3 + Math.random() * 0.7;
+    }
+  }
+  pGeo.attributes.position.needsUpdate = true;
+  pMat.opacity = 0.35 + integrity * 0.3 + fractureForce * 0.4;
+
+  statusEl.textContent = `Integrity · ${Math.round(integrity * 100)}%`;
+
+  controls.update();
+  composer.render();
+}
+
+// Resize
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Hide loader
+setTimeout(() => {
+  document.getElementById('loader').classList.add('hidden');
+}, 900);
+
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliquary Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0810; color: #f0e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #d0a0c0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(240,232,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #100c18; border: 1px solid rgba(208,160,192,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(208,160,192,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #d0a0c0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(240,232,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(240,232,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Reliquary Collection</div>
+  <h1>Ten studies of<br>sacred containment</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring vessels, relics, memory and luminous geometry. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="vessel.html"><div class="num">01</div><div class="name">Vessel</div><div class="desc">The outer sacred container</div></a>
+    <a class="card" href="relic.html"><div class="num">02</div><div class="name">Relic</div><div class="desc">A single luminous geometric memory</div></a>
+    <a class="card" href="chamber.html"><div class="num">03</div><div class="name">Chamber</div><div class="desc">Interior space of the vessel</div></a>
+    <a class="card" href="orbit.html"><div class="num">04</div><div class="name">Orbit</div><div class="desc">Relics in slow sacred motion</div></a>
+    <a class="card" href="seal.html"><div class="num">05</div><div class="name">Seal</div><div class="desc">The moment before opening</div></a>
+    <a class="card" href="awaken.html"><div class="num">06</div><div class="name">Awaken</div><div class="desc">Light rising from within</div></a>
+    <a class="card" href="memory.html"><div class="num">07</div><div class="name">Memory</div><div class="desc">Forms that remember previous states</div></a>
+    <a class="card" href="offering.html"><div class="num">08</div><div class="name">Offering</div><div class="desc">Geometry presented in stillness</div></a>
+    <a class="card" href="sanctum.html"><div class="num">09</div><div class="name">Sanctum</div><div class="desc">Quiet inner architecture</div></a>
+    <a class="card" href="legacy.html"><div class="num">10</div><div class="name">Legacy</div><div class="desc">What remains after the vessel closes</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Reliquary</footer>
+</div>
+</body>
+</html>

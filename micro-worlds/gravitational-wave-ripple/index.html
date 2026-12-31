@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gravitational Wave Ripple</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300&display=swap');
+*{margin:0;padding:0}body{overflow:hidden;background:#04060e;font-family:Inter,system-ui;color:#e0e8ff}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between}
+header{padding:24px 30px}.logo{font-family:Orbitron;font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(90deg,#8af,#aaf,#8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:.65rem;opacity:.5;margin-top:4px}footer{padding:16px 30px;font-size:.65rem;opacity:.4;display:flex;justify-content:space-between}
+.stats{font-family:Orbitron;font-size:.55rem;background:rgba(0,0,0,.4);padding:7px 11px;border-radius:8px}</style></head>
+<body><div id="ui"><header><div class="logo">GRAVITATIONAL WAVE</div><div class="tag">Spacetime Distortion • Orbiting Masses</div></header>
+<footer><div class="stats">WAVES: ACTIVE</div><div>Vadym Rogynskyi • 2026</div></footer></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04060e,0.018);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,100);cam.position.set(0,12,28);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(ren.domElement);
+const ctrl=new OrbitControls(cam,ren.domElement);ctrl.enableDamping=true;ctrl.autoRotate=true;ctrl.autoRotateSpeed=0.2;
+const comp=new EffectComposer(ren);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.2,0.5,0.1));
+const g=new THREE.Group();scene.add(g);
+const m1=new THREE.Mesh(new THREE.SphereGeometry(1.2,32,32),new THREE.MeshPhysicalMaterial({color:0x4488ff,emissive:0x112244,metalness:0.6,roughness:0.2,clearcoat:1}));
+const m2=new THREE.Mesh(new THREE.SphereGeometry(0.9,32,32),new THREE.MeshPhysicalMaterial({color:0xff6644,emissive:0x441100,metalness:0.6,roughness:0.2,clearcoat:1}));
+g.add(m1);g.add(m2);
+const pts=[];const count=40;
+for(let x=-count/2;x<count/2;x++)for(let z=-count/2;z<count/2;z++){
+  const p=new THREE.Mesh(new THREE.SphereGeometry(0.06,4,4),new THREE.MeshBasicMaterial({color:0x88aaff,transparent:true,opacity:0.5}));
+  p.position.set(x*0.9,0,z*0.9);g.add(p);pts.push(p);
+}
+scene.add(new THREE.AmbientLight(0x112233,0.4));const l=new THREE.PointLight(0x88aaff,2.5,50);l.position.set(0,15,0);scene.add(l);
+function anim(t){requestAnimationFrame(anim);const time=t*0.001;ctrl.update();
+const a=time*0.8;m1.position.set(Math.cos(a)*5,0,Math.sin(a)*5);m2.position.set(Math.cos(a+3.14)*4.2,0,Math.sin(a+3.14)*4.2);
+pts.forEach(p=>{const d1=p.position.distanceTo(m1.position);const d2=p.position.distanceTo(m2.position);
+p.position.y=Math.sin(d1*1.2-time*4)*0.35/(1+d1*0.15)+Math.sin(d2*1.2-time*4)*0.3/(1+d2*0.15);});
+g.rotation.y=time*0.03;comp.render();}
+window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);});
+anim(0);
+</script></body></html>

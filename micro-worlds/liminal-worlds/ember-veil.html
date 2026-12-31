@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember Veil</title>
+<style>*{margin:0;padding:0}body{background:#0a0604;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#f4e8d8;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#e8a060;opacity:.85}.title{font-size:28px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.4}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Ember Veil</div><div class="title">Ash architectures</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 80);
+camera.position.set(0, 2, 9);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.9, 0.4, 0.6));
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.3;
+
+const count = 2200;
+const positions = new Float32Array(count*3);
+const colors = new Float32Array(count*3);
+const velocities = [];
+for(let i=0;i<count;i++){
+  const r = 1.5 + Math.random()*4;
+  const theta = Math.random()*Math.PI*2;
+  const y = (Math.random()-0.5)*6;
+  positions[i*3] = Math.cos(theta)*r;
+  positions[i*3+1] = y;
+  positions[i*3+2] = Math.sin(theta)*r;
+  const heat = 0.5 + Math.random()*0.5;
+  colors[i*3] = heat; colors[i*3+1] = heat*0.45; colors[i*3+2] = heat*0.12;
+  velocities.push(new THREE.Vector3((Math.random()-0.5)*0.01, 0.008+Math.random()*0.015, (Math.random()-0.5)*0.01));
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+geo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+const mat = new THREE.PointsMaterial({size:0.045, vertexColors:true, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false});
+const embers = new THREE.Points(geo, mat);
+scene.add(embers);
+scene.add(new THREE.AmbientLight(0x1a0c06, 0.4));
+const fire = new THREE.PointLight(0xff6a20, 2.2, 20);
+scene.add(fire);
+
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const pos = geo.attributes.position.array;
+  for(let i=0;i<count;i++){
+    const i3 = i*3;
+    pos[i3] += velocities[i].x;
+    pos[i3+1] += velocities[i].y;
+    pos[i3+2] += velocities[i].z;
+    if(pos[i3+1] > 4.5){
+      pos[i3+1] = -3.5;
+      const r = 1.2 + Math.random()*3.5;
+      const theta = Math.random()*Math.PI*2;
+      pos[i3] = Math.cos(theta)*r;
+      pos[i3+2] = Math.sin(theta)*r;
+    }
+  }
+  geo.attributes.position.needsUpdate = true;
+  fire.intensity = 1.8 + Math.sin(t*3)*0.5;
+  controls.update();
+  composer.render();
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script>
+</body></html>

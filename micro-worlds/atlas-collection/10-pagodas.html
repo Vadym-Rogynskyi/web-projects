@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagodas — Stacked Harmony</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+  .title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+  .sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+  .hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+  #loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}
+  #loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Stacking the tiers</div></div>
+<div id="ui">
+  <div><div class="brand">Pagodas</div><div class="title">Stacked<br>harmony</div><div class="sub">Vertical rhythm. Each tier a measured breath. Click to raise a new form.</div></div>
+  <div class="hint">Drag to orbit · Scroll to zoom<br>Click to rebuild</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.04);
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 50);
+camera.position.set(5, 4, 7);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.5, 0.35, 0.65));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.22;
+controls.minDistance = 4; controls.maxDistance = 16; controls.target.set(0, 2, 0);
+
+scene.add(new THREE.AmbientLight(0x0a1520, 0.5));
+const key = new THREE.DirectionalLight(0xd0e0e8, 0.7); key.position.set(4,8,3); scene.add(key);
+const accent = new THREE.PointLight(0x3dbea5, 1.2, 10); accent.position.set(0, 4, 0); scene.add(accent);
+
+const group = new THREE.Group(); scene.add(group);
+const wood = new THREE.MeshStandardMaterial({ color: 0x1a2835, metalness: 0.3, roughness: 0.55, emissive: 0x0a1820, emissiveIntensity: 0.15 });
+const roof = new THREE.MeshStandardMaterial({ color: 0x3dbea5, metalness: 0.5, roughness: 0.35, emissive: 0x3dbea5, emissiveIntensity: 0.25, transparent: true, opacity: 0.85 });
+
+function tier(y, scale, sides) {
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(scale*0.7, scale*0.85, 0.5, sides), wood);
+  body.position.y = y; group.add(body);
+  const eave = new THREE.Mesh(new THREE.CylinderGeometry(scale*1.15, scale*0.9, 0.12, sides), roof);
+  eave.position.y = y + 0.28; group.add(eave);
+}
+
+function build() {
+  while(group.children.length) group.remove(group.children[0]);
+  const levels = 5 + Math.floor(Math.random()*4);
+  let y = 0.3;
+  for (let i=0; i<levels; i++) {
+    const scale = 1.6 - i * 0.22;
+    const sides = 6 + Math.floor(Math.random()*3);
+    tier(y, Math.max(scale, 0.4), sides);
+    y += 0.65 + Math.random()*0.15;
+  }
+  // finial
+  const finial = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.5, 6), roof);
+  finial.position.y = y + 0.1; group.add(finial);
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), roof);
+  orb.position.y = y + 0.45; group.add(orb);
+}
+build();
+
+window.addEventListener('pointerdown', build);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  group.rotation.y = t * 0.08;
+  accent.intensity = 1.0 + 0.3*Math.sin(t*1.5);
+  controls.update();
+  composer.render();
+}
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+});
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+animate();
+</script>
+</body>
+</html>

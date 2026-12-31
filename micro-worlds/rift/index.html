@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rift</title>
+<meta name="description" content="Interactive 3D geometry of fracture, opening and the space between.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #06080c; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #e4eaf0;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #d08070; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(228,234,240,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(228,234,240,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(228,234,240,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #d08070; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #06080c;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #d08070;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Opening Rift</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Rift</div>
+      <div class="title">The space<br>between</div>
+      <div class="subtitle">Fractured geometry that opens and closes. Click to widen the break. Presence changes the gap.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to open
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">A rift is not only a break. It is also a passage — the place where something new can enter.</div>
+    <div class="status" id="status">Closed</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x06080c, 0.025);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 2, 13);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.75, 0.4, 0.7);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 24;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.18;
+
+scene.add(new THREE.AmbientLight(0x0a1520, 0.35));
+const key = new THREE.DirectionalLight(0xe0c8c0, 0.9);
+key.position.set(5, 8, 4);
+scene.add(key);
+const riftLight = new THREE.PointLight(0xd08070, 1.8, 18);
+scene.add(riftLight);
+
+// Two halves of a fractured form
+const left = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.6, 1),
+  new THREE.MeshStandardMaterial({
+    color: 0x0c1018,
+    metalness: 0.85,
+    roughness: 0.2,
+    emissive: 0xd08070,
+    emissiveIntensity: 0.3,
+    flatShading: true
+  })
+);
+left.position.x = -0.4;
+scene.add(left);
+
+const right = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.6, 1),
+  new THREE.MeshStandardMaterial({
+    color: 0x0c1018,
+    metalness: 0.85,
+    roughness: 0.2,
+    emissive: 0xd08070,
+    emissiveIntensity: 0.3,
+    flatShading: true
+  })
+);
+right.position.x = 0.4;
+scene.add(right);
+
+// Energy in the gap
+const gap = new THREE.Mesh(
+  new THREE.BoxGeometry(0.15, 3.2, 0.15),
+  new THREE.MeshStandardMaterial({
+    color: 0xd08070,
+    metalness: 0.5,
+    roughness: 0.3,
+    emissive: 0xd08070,
+    emissiveIntensity: 0.6,
+    transparent: true,
+    opacity: 0.7
+  })
+);
+scene.add(gap);
+
+// Floating debris
+const debris = [];
+for (let i = 0; i < 18; i++) {
+  const geo = new THREE.TetrahedronGeometry(0.12 + Math.random() * 0.1, 0);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x0c1018,
+    metalness: 0.8,
+    roughness: 0.25,
+    emissive: 0xd08070,
+    emissiveIntensity: 0.35
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  const a = (i / 18) * Math.PI * 2;
+  const r = 2.5 + Math.random() * 1.5;
+  mesh.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 3, Math.sin(a) * r);
+  scene.add(mesh);
+  debris.push({ mesh, angle: a, radius: r, phase: i * 0.4, speed: 0.15 + Math.random() * 0.2 });
+}
+
+// Soft particles
+const pCount = 500;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 1.5 + Math.random() * 6;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xd08070,
+  size: 0.028,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+let open = 0;
+const statusEl = document.getElementById('status');
+const states = ['Closed', 'Opening', 'Rift', 'Passage', 'Wide'];
+
+function onPointerDown() {
+  open = 1;
+  riftLight.intensity = 4.5;
+  controls.autoRotateSpeed = 0.6;
+  statusEl.textContent = states[Math.floor(Math.random() * states.length)];
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  open *= 0.96;
+  riftLight.intensity += (1.8 + open * 2.5 - riftLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.18 - controls.autoRotateSpeed) * 0.03;
+
+  // Halves separate
+  const sep = 0.4 + open * 1.2;
+  left.position.x = -sep;
+  right.position.x = sep;
+  left.rotation.y = t * 0.1;
+  right.rotation.y = -t * 0.1;
+  left.material.emissiveIntensity = 0.25 + open * 0.35 + Math.sin(t * 1.5) * 0.1;
+  right.material.emissiveIntensity = 0.25 + open * 0.35 + Math.sin(t * 1.5 + 1) * 0.1;
+
+  // Gap energy
+  gap.scale.x = 1 + open * 3;
+  gap.material.emissiveIntensity = 0.5 + open * 0.5 + Math.sin(t * 2) * 0.2;
+  gap.material.opacity = 0.6 + open * 0.3;
+
+  // Debris
+  debris.forEach((d, i) => {
+    const a = d.angle + t * d.speed;
+    d.mesh.position.x = Math.cos(a) * d.radius;
+    d.mesh.position.z = Math.sin(a) * d.radius;
+    d.mesh.position.y = Math.sin(t * 0.6 + d.phase) * 1.2;
+    d.mesh.rotation.x = t * 0.4;
+    d.mesh.rotation.y = t * 0.5;
+    d.mesh.material.emissiveIntensity = 0.3 + open * 0.4 + Math.sin(t * 2 + d.phase) * 0.15;
+  });
+
+  particles.rotation.y = t * 0.025;
+  pMat.opacity = 0.25 + open * 0.25 + Math.sin(t * 0.7) * 0.1;
+
+  if (open < 0.05) statusEl.textContent = 'Closed';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

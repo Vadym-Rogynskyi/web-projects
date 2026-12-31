@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Spacetime Ripple — Gravitational Wave Observatory</title>
+  <meta name="description" content="Interactive 3D gravitational wave observatory. Watch spacetime stretch and compress as waves from merging black holes pass through a grid of test masses." />
+  <meta name="theme-color" content="#050510" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@300;400&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;background:#050510;font-family:'IBM Plex Mono',monospace;color:#b8c8e0}
+    #c{position:fixed;inset:0}
+    canvas{display:block;width:100%;height:100%}
+    #ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px}
+    .brand h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.5rem,3.2vw,2.2rem);color:#e0e8f8;letter-spacing:.03em;text-shadow:0 0 30px rgba(100,140,255,.3)}
+    .brand p{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#6a7a9a;margin-top:4px}
+    .stats{text-align:right;font-size:.68rem;line-height:1.65;color:#7a8ab0;background:rgba(5,8,20,.55);backdrop-filter:blur(10px);padding:10px 14px;border:1px solid rgba(80,100,160,.18);border-radius:3px}
+    .stats span{color:#c0d0f0}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+    button{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#a0b0d0;background:rgba(15,20,40,.75);border:1px solid rgba(80,110,180,.35);padding:9px 14px;border-radius:2px;cursor:pointer;transition:.2s}
+    button:hover,button.active{background:rgba(30,45,90,.85);border-color:rgba(120,160,255,.55);color:#e0eaff}
+    .legend{font-size:.62rem;color:#5a6a8a;max-width:260px;line-height:1.55;background:rgba(5,8,20,.45);padding:8px 12px;border-radius:3px}
+    #loader{position:fixed;inset:0;background:#050510;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity .7s}
+    #loader.hidden{opacity:0;visibility:hidden}
+    .lt{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#8090c0;letter-spacing:.12em;margin-bottom:20px}
+    .lb{width:160px;height:1px;background:rgba(60,80,140,.3);position:relative;overflow:hidden}
+    .lb::after{content:'';position:absolute;left:0;top:0;height:100%;width:35%;background:linear-gradient(90deg,transparent,#6080e0,transparent);animation:l 1.3s ease-in-out infinite}
+    @keyframes l{0%{transform:translateX(-100%)}100%{transform:translateX(380%)}}
+  </style>
+</head>
+<body>
+  <div id="loader"><div class="lt">Spacetime Ripple</div><div class="lb"></div></div>
+  <div id="c"></div>
+  <div id="ui">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div class="brand"><h1>Spacetime Ripple</h1><p>Gravitational Wave Observatory</p></div>
+      <div class="stats">Strain: <span id="strain">0.00e-21</span><br>Frequency: <span id="freq">—</span><br>Sources: <span id="src">0</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div class="controls">
+        <button id="b1" class="active">Live Waves</button>
+        <button id="b2">Inject Chirp</button>
+        <button id="b3">Reset Grid</button>
+        <button id="b4">Toggle Grid</button>
+      </div>
+      <div class="legend">Grid of free-falling test masses. Passing gravitational waves stretch and squeeze spacetime — the classic plus and cross polarizations.</div>
+    </div>
+  </div>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050510);
+    scene.fog = new THREE.FogExp2(0x050510, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 500);
+    camera.position.set(0, 35, 55);
+
+    const renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.getElementById('c').appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.minDistance = 15;
+    controls.maxDistance = 140;
+    controls.target.set(0,0,0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.7, 0.35, 0.75);
+    composer.addPass(bloom);
+
+    scene.add(new THREE.AmbientLight(0x1a1a30, 0.5));
+    const dl = new THREE.DirectionalLight(0x8090c0, 0.4);
+    dl.position.set(20,40,10);
+    scene.add(dl);
+
+    // Test mass grid
+    const N = 18;
+    const spacing = 3.2;
+    const masses = [];
+    const geo = new THREE.SphereGeometry(0.22, 12, 12);
+    const mat = new THREE.MeshStandardMaterial({color:0x90a8e0, emissive:0x203060, emissiveIntensity:0.5, roughness:0.35});
+
+    for(let i=0;i<N;i++){
+      for(let j=0;j<N;j++){
+        const x = (i-(N-1)/2)*spacing;
+        const z = (j-(N-1)/2)*spacing;
+        const m = new THREE.Mesh(geo, mat.clone());
+        m.position.set(x,0,z);
+        m.userData = {base:new THREE.Vector3(x,0,z), i, j};
+        scene.add(m);
+        masses.push(m);
+      }
+    }
+
+    // Connecting lines (spacetime fabric hint)
+    const lineMat = new THREE.LineBasicMaterial({color:0x304070, transparent:true, opacity:0.25});
+    const lineGeo = new THREE.BufferGeometry();
+    const positions = [];
+    for(let i=0;i<N;i++){
+      for(let j=0;j<N-1;j++){
+        const a = masses[i*N+j].position;
+        const b = masses[i*N+j+1].position;
+        positions.push(a.x,a.y,a.z, b.x,b.y,b.z);
+      }
+    }
+    for(let j=0;j<N;j++){
+      for(let i=0;i<N-1;i++){
+        const a = masses[i*N+j].position;
+        const b = masses[(i+1)*N+j].position;
+        positions.push(a.x,a.y,a.z, b.x,b.y,b.z);
+      }
+    }
+    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+    const lines = new THREE.LineSegments(lineGeo, lineMat);
+    scene.add(lines);
+    let showGrid = true;
+
+    // Wave sources
+    let waves = [];
+    let live = true;
+    let t = 0;
+
+    function injectChirp(){
+      waves.push({
+        x: (Math.random()-0.5)*40,
+        z: (Math.random()-0.5)*40,
+        amp: 1.8 + Math.random()*1.2,
+        freq: 0.35 + Math.random()*0.4,
+        phase: 0,
+        age: 0,
+        life: 14 + Math.random()*8
+      });
+    }
+
+    // Start with a few
+    for(let i=0;i<3;i++) injectChirp();
+
+    document.getElementById('b1').onclick = ()=>{ live=!live; document.getElementById('b1').classList.toggle('active',live); };
+    document.getElementById('b2').onclick = injectChirp;
+    document.getElementById('b3').onclick = ()=>{ waves=[]; for(let i=0;i<2;i++) injectChirp(); };
+    document.getElementById('b4').onclick = ()=>{ showGrid=!showGrid; lines.visible=showGrid; };
+
+    function animate(){
+      requestAnimationFrame(animate);
+      t += 0.016;
+      controls.update();
+
+      if(live && Math.random()<0.008) injectChirp();
+
+      // Update waves
+      waves = waves.filter(w=>{
+        w.age += 0.016;
+        w.phase += w.freq * 0.016 * 6;
+        return w.age < w.life;
+      });
+
+      // Displace masses
+      let maxStrain = 0;
+      masses.forEach(m=>{
+        const base = m.userData.base;
+        let dx=0, dy=0, dz=0;
+        waves.forEach(w=>{
+          const dist = Math.sqrt((base.x-w.x)**2 + (base.z-w.z)**2);
+          const delay = dist * 0.08;
+          const age = w.age - delay;
+          if(age>0 && age<w.life){
+            const env = Math.sin((age/w.life)*Math.PI) * Math.exp(-age*0.15);
+            const phase = w.phase - dist*0.35;
+            // + polarization
+            const hplus = Math.sin(phase) * env * w.amp * 0.35;
+            dx += hplus * (base.x-w.x)/ (dist+0.1) * 0.4;
+            dz -= hplus * (base.z-w.z)/ (dist+0.1) * 0.4;
+            dy += Math.cos(phase*1.1) * env * w.amp * 0.12;
+            maxStrain = Math.max(maxStrain, Math.abs(hplus)*1e-21*1e21);
+          }
+        });
+        m.position.x = base.x + dx;
+        m.position.y = base.y + dy;
+        m.position.z = base.z + dz;
+        const s = 1 + Math.abs(dy)*0.15;
+        m.scale.setScalar(s);
+        m.material.emissiveIntensity = 0.4 + Math.abs(dy)*1.2;
+      });
+
+      // Update line positions
+      if(showGrid){
+        const pos = lines.geometry.attributes.position.array;
+        let idx=0;
+        for(let i=0;i<N;i++){
+          for(let j=0;j<N-1;j++){
+            const a=masses[i*N+j].position, b=masses[i*N+j+1].position;
+            pos[idx++]=a.x;pos[idx++]=a.y;pos[idx++]=a.z;
+            pos[idx++]=b.x;pos[idx++]=b.y;pos[idx++]=b.z;
+          }
+        }
+        for(let j=0;j<N;j++){
+          for(let i=0;i<N-1;i++){
+            const a=masses[i*N+j].position, b=masses[(i+1)*N+j].position;
+            pos[idx++]=a.x;pos[idx++]=a.y;pos[idx++]=a.z;
+            pos[idx++]=b.x;pos[idx++]=b.y;pos[idx++]=b.z;
+          }
+        }
+        lines.geometry.attributes.position.needsUpdate = true;
+      }
+
+      document.getElementById('strain').textContent = (maxStrain*1e-21).toExponential(2);
+      document.getElementById('freq').textContent = waves.length ? (waves[0].freq*0.4).toFixed(2)+' Hz' : '—';
+      document.getElementById('src').textContent = waves.length;
+
+      composer.render();
+    }
+    animate();
+    setTimeout(()=>document.getElementById('loader').classList.add('hidden'),800);
+    addEventListener('resize',()=>{
+      camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);
+    });
+  </script>
+</body>
+</html>

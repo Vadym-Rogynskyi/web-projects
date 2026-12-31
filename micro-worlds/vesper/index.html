@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesper</title>
+<meta name="description" content="Interactive 3D twilight geometry. Quiet luminous forms at the edge of day and night.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #08060e; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #f0e4e8;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #e0a0b0; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(240,228,232,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(240,228,232,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(240,228,232,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #e0a0b0; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #08060e;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #e0a0b0;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Entering Twilight</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Vesper</div>
+      <div class="title">Light at the<br>edge of night</div>
+      <div class="subtitle">Quiet luminous geometry suspended between day and dark. Soft forms that glow when observed. Click to deepen the dusk.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to deepen
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">Vesper is the evening star — the last light before night. Here geometry itself holds the transition.</div>
+    <div class="status" id="status">Dusk</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x08060e, 0.032);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 1.8, 11);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.7, 0.45, 0.72);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 20;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.15;
+
+// Lighting — soft twilight
+scene.add(new THREE.AmbientLight(0x140c18, 0.35));
+const key = new THREE.DirectionalLight(0xf0d0d8, 0.7);
+key.position.set(3, 6, 4);
+scene.add(key);
+const duskLight = new THREE.PointLight(0xe0a0b0, 1.6, 16);
+scene.add(duskLight);
+
+// Horizon plane
+const horizon = new THREE.Mesh(
+  new THREE.PlaneGeometry(16, 16),
+  new THREE.MeshStandardMaterial({
+    color: 0x100818,
+    metalness: 0.3,
+    roughness: 0.8,
+    emissive: 0x401828,
+    emissiveIntensity: 0.08
+  })
+);
+horizon.rotation.x = -Math.PI / 2;
+horizon.position.y = -2.2;
+scene.add(horizon);
+
+// Soft floating orbs (evening stars / lanterns)
+const orbs = [];
+for (let i = 0; i < 9; i++) {
+  const geo = new THREE.SphereGeometry(0.18 + Math.random() * 0.2, 24, 24);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x1a0c14,
+    metalness: 0.6,
+    roughness: 0.3,
+    emissive: 0xe0a0b0,
+    emissiveIntensity: 0.4
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  const a = (i / 9) * Math.PI * 2;
+  const r = 1.5 + Math.random() * 2.5;
+  mesh.position.set(Math.cos(a) * r, (Math.random() - 0.3) * 2, Math.sin(a) * r);
+  scene.add(mesh);
+  orbs.push({ mesh, phase: i * 0.7, speed: 0.2 + Math.random() * 0.3, baseY: mesh.position.y });
+}
+
+// Translucent vertical veils
+const veils = [];
+for (let i = 0; i < 5; i++) {
+  const geo = new THREE.PlaneGeometry(3.5, 5);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0xe0a0b0,
+    metalness: 0.05,
+    roughness: 0.3,
+    transmission: 0.7,
+    thickness: 0.4,
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.DoubleSide,
+    emissive: 0xc08090,
+    emissiveIntensity: 0.08
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((i - 2) * 1.8, 0.5, -1 + i * 0.3);
+  mesh.rotation.y = (i - 2) * 0.15;
+  scene.add(mesh);
+  veils.push({ mesh, phase: i * 0.5 });
+}
+
+// Soft particle field
+const pCount = 650;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  pPos[i*3] = (Math.random() - 0.5) * 14;
+  pPos[i*3+1] = (Math.random() - 0.5) * 8;
+  pPos[i*3+2] = (Math.random() - 0.5) * 10;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xe0a0b0,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interaction
+let deepen = 0;
+const statusEl = document.getElementById('status');
+const states = ['Dusk', 'Twilight', 'Evening', 'Last Light', 'Nightfall'];
+
+function onPointerDown() {
+  deepen = 1;
+  duskLight.intensity = 4;
+  controls.autoRotateSpeed = 0.5;
+  statusEl.textContent = states[Math.floor(Math.random() * states.length)];
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  deepen *= 0.96;
+  duskLight.intensity += (1.6 + deepen * 2.2 - duskLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.15 - controls.autoRotateSpeed) * 0.03;
+
+  // Orbs gently float and pulse
+  orbs.forEach((o, i) => {
+    o.mesh.position.y = o.baseY + Math.sin(t * o.speed + o.phase) * 0.35;
+    o.mesh.material.emissiveIntensity = 0.3 + deepen * 0.5 + Math.sin(t * 1.4 + o.phase) * 0.2;
+    o.mesh.scale.setScalar(1 + Math.sin(t * 1.1 + o.phase) * 0.08);
+  });
+
+  // Veils sway softly
+  veils.forEach((v, i) => {
+    v.mesh.rotation.y = (i - 2) * 0.15 + Math.sin(t * 0.3 + v.phase) * 0.08;
+    v.mesh.material.emissiveIntensity = 0.06 + deepen * 0.2 + Math.sin(t * 0.9 + i) * 0.04;
+    v.mesh.material.opacity = 0.15 + deepen * 0.12 + Math.sin(t * 0.7 + i) * 0.03;
+  });
+
+  // Horizon glow
+  horizon.material.emissiveIntensity = 0.06 + deepen * 0.15 + Math.sin(t * 0.5) * 0.03;
+
+  // Particles drift
+  particles.rotation.y = t * 0.02;
+  pMat.opacity = 0.25 + deepen * 0.2 + Math.sin(t * 0.6) * 0.08;
+
+  if (deepen < 0.05) statusEl.textContent = 'Dusk';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadence Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #07080e; color: #e0e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #70c0c8; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(224,232,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0c0e16; border: 1px solid rgba(112,192,200,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(112,192,200,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #70c0c8; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(224,232,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(224,232,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Cadence Collection</div>
+  <h1>Ten studies of<br>visible rhythm</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring pulse, tempo, measure and the geometry of time. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="pulse.html"><div class="num">01</div><div class="name">Pulse</div><div class="desc">Single beat expanding outward</div></a>
+    <a class="card" href="measure.html"><div class="num">02</div><div class="name">Measure</div><div class="desc">Structured rhythmic grid</div></a>
+    <a class="card" href="syncopation.html"><div class="num">03</div><div class="name">Syncopation</div><div class="desc">Off-beat geometric accents</div></a>
+    <a class="card" href="tempo.html"><div class="num">04</div><div class="name">Tempo</div><div class="desc">Accelerating and decelerating forms</div></a>
+    <a class="card" href="downbeat.html"><div class="num">05</div><div class="name">Downbeat</div><div class="desc">Strong accent at the start of the cycle</div></a>
+    <a class="card" href="polyrhythm.html"><div class="num">06</div><div class="name">Polyrhythm</div><div class="desc">Multiple simultaneous rhythms</div></a>
+    <a class="card" href="rest.html"><div class="num">07</div><div class="name">Rest</div><div class="desc">Quiet space between pulses</div></a>
+    <a class="card" href="crescendo.html"><div class="num">08</div><div class="name">Crescendo</div><div class="desc">Building intensity over time</div></a>
+    <a class="card" href="metronome.html"><div class="num">09</div><div class="name">Metronome</div><div class="desc">Steady unwavering beat</div></a>
+    <a class="card" href="fermata.html"><div class="num">10</div><div class="name">Fermata</div><div class="desc">Held moment of suspended time</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Cadence</footer>
+</div>
+</body>
+</html>

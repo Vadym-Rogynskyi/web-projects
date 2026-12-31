@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lighthouses 4D — Beacons Across Centuries</title>
+<meta name="description" content="Live 3D/4D atlas of the world's lighthouses. Construction years from Wikidata, plotted in space and time. Automated. Precise. Editorial.">
+<meta property="og:title" content="Lighthouses 4D">
+<meta property="og:description" content="The world's lighthouses rising across centuries — live, automated, interactive.">
+<meta name="theme-color" content="#07080d">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07080d; font-family: 'Inter', system-ui, sans-serif; color: #ebe6dc; }
+  canvas { display: block; }
+  #ui { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px; z-index: 10; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .brand { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #3dbea5; font-weight: 500; }
+  .title { font-size: clamp(26px, 3.8vw, 40px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.15; margin-top: 8px; color: #ebe6dc; }
+  .subtitle { font-size: 13px; color: rgba(235,230,220,0.45); margin-top: 12px; max-width: 380px; line-height: 1.55; }
+  .stats { text-align: right; font-size: 12px; color: rgba(235,230,220,0.4); line-height: 1.7; }
+  .stats strong { color: #3dbea5; font-weight: 500; display: block; font-size: 18px; letter-spacing: -0.02em; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; pointer-events: auto; }
+  .timeline-wrap { flex: 1; max-width: 520px; }
+  .timeline-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(235,230,220,0.35); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  #yearSlider { width: 100%; -webkit-appearance: none; height: 3px; background: rgba(235,230,220,0.12); border-radius: 2px; outline: none; cursor: pointer; }
+  #yearSlider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #3dbea5; cursor: pointer; box-shadow: 0 0 12px rgba(61,190,165,0.5); }
+  .hint { font-size: 11px; color: rgba(235,230,220,0.28); max-width: 280px; line-height: 1.5; text-align: right; }
+  #info { position: fixed; bottom: 100px; left: 32px; background: rgba(7,8,13,0.85); backdrop-filter: blur(16px); border: 1px solid rgba(61,190,165,0.15); border-radius: 12px; padding: 16px 20px; max-width: 300px; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 20; }
+  #info.visible { opacity: 1; }
+  #info .name { font-size: 15px; font-weight: 500; color: #ebe6dc; margin-bottom: 4px; }
+  #info .meta { font-size: 12px; color: rgba(235,230,220,0.5); line-height: 1.5; }
+  #info .year { color: #3dbea5; }
+  #loader { position: fixed; inset: 0; background: #07080d; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: opacity 0.8s ease; }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: #3dbea5; margin-bottom: 16px; }
+  .loader-bar { width: 120px; height: 2px; background: rgba(61,190,165,0.15); border-radius: 1px; overflow: hidden; }
+  .loader-fill { height: 100%; width: 0%; background: #3dbea5; transition: width 0.3s; }
+  .controls-hint { font-size: 11px; color: rgba(235,230,220,0.3); letter-spacing: 0.04em; text-align: right; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="loader-text">Charting the Beacons</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<div id="ui">
+  <div class="top">
+    <div>
+      <div class="brand">Lighthouses 4D</div>
+      <div class="title">Beacons across<br>centuries</div>
+      <div class="subtitle">Every lighthouse rises in the year it was first lit. Drag the timeline. Orbit the globe. Click a beacon for its story.</div>
+    </div>
+    <div>
+      <div class="stats">
+        <strong id="count">—</strong>
+        lighthouses plotted
+      </div>
+      <div class="controls-hint" style="margin-top:20px">
+        Drag to orbit<br>
+        Scroll to zoom<br>
+        Click a light
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="timeline-wrap">
+      <div class="timeline-label">
+        <span>Timeline</span>
+        <span id="yearLabel">All years</span>
+      </div>
+      <input type="range" id="yearSlider" min="0" max="2026" value="2026" step="1">
+    </div>
+    <div class="hint">Data live from Wikidata. Height encodes focal height where known. Color shifts with age.</div>
+  </div>
+</div>
+
+<div id="info">
+  <div class="name" id="infoName">—</div>
+  <div class="meta" id="infoMeta">—</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const GLOBE_RADIUS = 1.8;
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.035);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 1.2, 5.8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.35, 0.65);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 2.8;
+controls.maxDistance = 12;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.18;
+controls.enablePan = false;
+
+// Soft ambient + key
+scene.add(new THREE.AmbientLight(0x0a1218, 0.55));
+const key = new THREE.DirectionalLight(0xc8d8e0, 0.7);
+key.position.set(4, 6, 3);
+scene.add(key);
+
+// Globe
+const globeGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
+const globeMat = new THREE.MeshStandardMaterial({
+  color: 0x0c1420,
+  metalness: 0.35,
+  roughness: 0.75,
+  emissive: 0x061018,
+  emissiveIntensity: 0.4
+});
+const globe = new THREE.Mesh(globeGeo, globeMat);
+scene.add(globe);
+
+// Atmosphere shell
+const atmo = new THREE.Mesh(
+  new THREE.SphereGeometry(GLOBE_RADIUS * 1.018, 48, 48),
+  new THREE.MeshBasicMaterial({ color: 0x3dbea5, transparent: true, opacity: 0.06, side: THREE.BackSide })
+);
+scene.add(atmo);
+
+// Graticule
+const graticule = new THREE.Group();
+const lineMat = new THREE.LineBasicMaterial({ color: 0x1a2838, transparent: true, opacity: 0.45 });
+for (let lat = -60; lat <= 60; lat += 30) {
+  const pts = [];
+  for (let lon = 0; lon <= 360; lon += 4) {
+    const phi = (90 - lat) * Math.PI / 180;
+    const theta = lon * Math.PI / 180;
+    pts.push(new THREE.Vector3(
+      GLOBE_RADIUS * Math.sin(phi) * Math.cos(theta),
+      GLOBE_RADIUS * Math.cos(phi),
+      GLOBE_RADIUS * Math.sin(phi) * Math.sin(theta)
+    ));
+  }
+  graticule.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+}
+for (let lon = 0; lon < 360; lon += 30) {
+  const pts = [];
+  for (let lat = -80; lat <= 80; lat += 4) {
+    const phi = (90 - lat) * Math.PI / 180;
+    const theta = lon * Math.PI / 180;
+    pts.push(new THREE.Vector3(
+      GLOBE_RADIUS * Math.sin(phi) * Math.cos(theta),
+      GLOBE_RADIUS * Math.cos(phi),
+      GLOBE_RADIUS * Math.sin(phi) * Math.sin(theta)
+    ));
+  }
+  graticule.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+}
+scene.add(graticule);
+
+// Data containers
+let beacons = [];
+let pointsMesh = null;
+let currentYear = 2026;
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+const infoEl = document.getElementById('info');
+const infoName = document.getElementById('infoName');
+const infoMeta = document.getElementById('infoMeta');
+
+function latLonToVec3(lat, lon, r = GLOBE_RADIUS) {
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+    r * Math.cos(phi),
+    r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+function yearColor(year) {
+  // Older = warmer gold, newer = celadon
+  const t = Math.max(0, Math.min(1, (year - 1600) / 400));
+  const c1 = new THREE.Color(0xc9a96e);
+  const c2 = new THREE.Color(0x3dbea5);
+  return c1.lerp(c2, t);
+}
+
+async function fetchLighthouses() {
+  const query = `
+    SELECT ?item ?itemLabel ?coord ?inception ?height WHERE {
+      ?item wdt:P31/wdt:P279* wd:Q39715 .
+      ?item wdt:P625 ?coord .
+      OPTIONAL { ?item wdt:P571 ?inception . }
+      OPTIONAL { ?item wdt:P2048 ?height . }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    }
+    LIMIT 1200
+  `;
+  const url = 'https://query.wikidata.org/sparql?query=' + encodeURIComponent(query);
+  const res = await fetch(url, { headers: { 'Accept': 'application/sparql-results+json' } });
+  const json = await res.json();
+  const rows = json.results.bindings;
+
+  const parsed = [];
+  for (const r of rows) {
+    try {
+      const coord = r.coord.value;
+      const m = coord.match(/Point\(([-\d.]+) ([-\d.]+)\)/);
+      if (!m) continue;
+      const lon = parseFloat(m[1]);
+      const lat = parseFloat(m[2]);
+      let year = 1900;
+      if (r.inception) {
+        const y = parseInt(r.inception.value.slice(0, 4), 10);
+        if (y > 100 && y <= 2026) year = y;
+      }
+      let h = 12;
+      if (r.height) {
+        const hv = parseFloat(r.height.value);
+        if (hv > 0 && hv < 200) h = hv;
+      }
+      parsed.push({
+        name: r.itemLabel?.value || 'Lighthouse',
+        lat, lon, year, height: h,
+        pos: latLonToVec3(lat, lon)
+      });
+    } catch (e) {}
+  }
+  return parsed;
+}
+
+function buildPoints(data) {
+  beacons = data;
+  const count = data.length;
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+
+  data.forEach((b, i) => {
+    positions[i * 3] = b.pos.x;
+    positions[i * 3 + 1] = b.pos.y;
+    positions[i * 3 + 2] = b.pos.z;
+    const col = yearColor(b.year);
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
+    sizes[i] = 0.035 + Math.min(b.height, 60) * 0.0009;
+  });
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.045,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.92,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    sizeAttenuation: true
+  });
+
+  if (pointsMesh) scene.remove(pointsMesh);
+  pointsMesh = new THREE.Points(geo, mat);
+  scene.add(pointsMesh);
+
+  document.getElementById('count').textContent = count.toLocaleString();
+  updateVisibility(currentYear);
+}
+
+function updateVisibility(year) {
+  currentYear = year;
+  if (!pointsMesh) return;
+  const pos = pointsMesh.geometry.attributes.position;
+  const col = pointsMesh.geometry.attributes.color;
+  const sizes = pointsMesh.geometry.attributes.size;
+
+  for (let i = 0; i < beacons.length; i++) {
+    const b = beacons[i];
+    const visible = b.year <= year;
+    const scale = visible ? 1 : 0.001;
+    // keep positions, just shrink + dim invisible ones
+    sizes.array[i] = visible ? (0.035 + Math.min(b.height, 60) * 0.0009) : 0.001;
+    const c = yearColor(b.year);
+    col.array[i * 3] = visible ? c.r : 0.05;
+    col.array[i * 3 + 1] = visible ? c.g : 0.08;
+    col.array[i * 3 + 2] = visible ? c.b : 0.1;
+  }
+  sizes.needsUpdate = true;
+  col.needsUpdate = true;
+
+  const label = year >= 2026 ? 'All years' : `Up to ${year}`;
+  document.getElementById('yearLabel').textContent = label;
+}
+
+// Interaction
+window.addEventListener('pointermove', (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+window.addEventListener('pointerdown', (e) => {
+  if (!pointsMesh) return;
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const hits = raycaster.intersectObject(pointsMesh);
+  if (hits.length > 0) {
+    const idx = hits[0].index;
+    const b = beacons[idx];
+    if (b && b.year <= currentYear) {
+      infoName.textContent = b.name;
+      infoMeta.innerHTML = `<span class="year">${b.year}</span> · ${b.lat.toFixed(2)}°, ${b.lon.toFixed(2)}°${b.height > 12 ? ` · ~${Math.round(b.height)} m` : ''}`;
+      infoEl.classList.add('visible');
+      setTimeout(() => infoEl.classList.remove('visible'), 4500);
+    }
+  }
+});
+
+document.getElementById('yearSlider').addEventListener('input', (e) => {
+  updateVisibility(parseInt(e.target.value, 10));
+});
+
+// Soft particle field
+const pCount = 400;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 3.2 + Math.random() * 4;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i * 3 + 2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+  color: 0x3dbea5, size: 0.018, transparent: true, opacity: 0.25,
+  blending: THREE.AdditiveBlending, depthWrite: false
+}));
+scene.add(particles);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  particles.rotation.y = t * 0.02;
+  atmo.rotation.y = t * 0.01;
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Boot
+const fill = document.getElementById('loaderFill');
+fill.style.width = '15%';
+fetchLighthouses().then(data => {
+  fill.style.width = '70%';
+  buildPoints(data);
+  fill.style.width = '100%';
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 600);
+}).catch(err => {
+  console.error(err);
+  document.querySelector('.loader-text').textContent = 'Using offline sample';
+  // minimal fallback
+  const sample = [
+    { name: 'Pharos of Alexandria', lat: 31.21, lon: 29.88, year: -280, height: 100, pos: latLonToVec3(31.21, 29.88) },
+    { name: 'Tower of Hercules', lat: 43.39, lon: -8.40, year: 100, height: 55, pos: latLonToVec3(43.39, -8.40) },
+    { name: 'Eddystone', lat: 50.18, lon: -4.26, year: 1698, height: 49, pos: latLonToVec3(50.18, -4.26) },
+    { name: 'Cape Hatteras', lat: 35.25, lon: -75.53, year: 1870, height: 64, pos: latLonToVec3(35.25, -75.53) },
+    { name: 'Peggy\'s Point', lat: 44.49, lon: -63.91, year: 1868, height: 15, pos: latLonToVec3(44.49, -63.91) }
+  ];
+  buildPoints(sample);
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+});
+
+animate();
+</script>
+</body>
+</html>

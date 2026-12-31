@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hypercabinet — 4D Cabinet of Living Curiosities</title>
+  <meta name="description" content="A different kind of project space. Rotate through the fourth dimension. Living exhibits unfold." />
+  <meta property="og:title" content="Hypercabinet" />
+  <meta property="og:description" content="A 4D cabinet of living curiosities. Something different." />
+  <meta name="theme-color" content="#05040b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05040b;
+      --cream: #f4ede0;
+      --gold: #c9a96e;
+      --cyan: #7cf3ff;
+      --muted: rgba(244, 237, 224, 0.55);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .ui {
+      position: fixed; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 28px 32px; z-index: 10;
+    }
+    .top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif; font-size: 1.65rem; letter-spacing: 0.02em;
+      color: var(--cream);
+    }
+    .logo span { color: var(--gold); }
+    .hint {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-align: right; max-width: 220px; line-height: 1.5;
+    }
+
+    .center-copy {
+      position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
+      text-align: center; pointer-events: none; max-width: 520px;
+      transition: opacity 0.6s ease;
+    }
+    .center-copy h1 {
+      font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1; margin-bottom: 12px;
+    }
+    .center-copy h1 em { font-style: italic; color: var(--gold); }
+    .center-copy p {
+      font-size: 0.95rem; color: var(--muted); line-height: 1.55;
+    }
+
+    .bottom {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    }
+    .readout {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+      color: var(--muted); letter-spacing: 0.04em;
+    }
+    .readout b { color: var(--cyan); font-weight: 500; }
+
+    .controls {
+      pointer-events: auto; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    button {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(201,169,110,0.25);
+      color: var(--cream); font-family: 'Inter', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px;
+      border-radius: 999px; cursor: pointer; transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    button:hover { background: rgba(201,169,110,0.12); border-color: var(--gold); }
+    button.active { background: rgba(124,243,255,0.1); border-color: var(--cyan); color: var(--cyan); }
+
+    .exhibit-card {
+      position: fixed; right: 32px; top: 50%; transform: translateY(-50%);
+      width: min(320px, 86vw); background: rgba(8,7,16,0.82);
+      border: 1px solid rgba(201,169,110,0.18); border-radius: 16px;
+      padding: 22px; backdrop-filter: blur(16px); pointer-events: auto;
+      opacity: 0; transform: translateY(-50%) translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 20;
+    }
+    .exhibit-card.visible {
+      opacity: 1; transform: translateY(-50%) translateX(0);
+    }
+    .exhibit-card .cat {
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .exhibit-card h2 {
+      font-family: 'Instrument Serif', serif; font-size: 1.45rem; margin-bottom: 8px;
+    }
+    .exhibit-card p {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px;
+    }
+    .exhibit-card .live {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--cyan); display: flex; align-items: center; gap: 6px;
+    }
+    .exhibit-card .live::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan); animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    .fade-hint { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+      font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.7; transition: opacity 1s; }
+    .fade-hint.gone { opacity: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div class="ui">
+    <div class="top">
+      <div class="logo">Hyper<span>cabinet</span></div>
+      <div class="hint">Drag to orbit<br>Shift + drag = 4D<br>or use the buttons</div>
+    </div>
+
+    <div class="center-copy" id="intro">
+      <h1>A cabinet that<br>exists in <em>four</em> dimensions</h1>
+      <p>Rotate the object through the fourth dimension.<br>Exhibits solidify only when their higher-dimensional face turns toward you.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="readout">
+        XW <b id="xw">0.00</b> · YZ <b id="yz">0.00</b> · ZW <b id="zw">0.00</b><br>
+        Visible face <b id="face">—</b>
+      </div>
+      <div class="controls">
+        <button id="btn-auto" class="active">Auto 4D</button>
+        <button id="btn-reset">Reset</button>
+        <button id="btn-enter">Enter face</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="exhibit-card" id="card">
+    <div class="cat" id="card-cat">—</div>
+    <h2 id="card-title">—</h2>
+    <p id="card-desc">—</p>
+    <div class="live">Living exhibit · running</div>
+  </div>
+
+  <div class="fade-hint" id="fade-hint">Move the fourth dimension</div>
+
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ---------- exhibits ----------
+    const EXHIBITS = [
+      { id: 'tesseract', name: 'Tesseract Heart', cat: 'Geometry', desc: 'A pure 4D hypercube. Its edges only fully resolve when the fourth axis faces you.', color: 0xc9a96e },
+      { id: 'torus', name: 'Clifford Flow', cat: 'Geometry', desc: 'A flat torus living in 4D. Particles follow closed geodesics that have no analogue in ordinary space.', color: 0x7cf3ff },
+      { id: 'fireflies', name: 'Sync Cloud', cat: 'Living Systems', desc: 'Hundreds of oscillators that phase-lock without a conductor. Their rhythm shifts with the 4D angle.', color: 0xb6ff5c },
+      { id: 'aurora', name: 'Solar Wind', cat: 'Sky', desc: 'Charged particles guided by magnetic field lines. The curtain brightens when the W-axis opens.', color: 0x7fb2ff },
+      { id: 'chaos', name: 'Strange Attractor', cat: 'Math', desc: 'A simple differential equation drawing an infinite, never-repeating form. Sensitivity changes with orientation.', color: 0xff5fa8 },
+      { id: 'crystal', name: 'Ice Lattice', cat: 'Matter', desc: 'Water molecules arranging themselves. Growth direction is biased by the fourth coordinate.', color: 0xa8e6ff },
+      { id: 'wave', name: 'Interference Field', cat: 'Physics', desc: 'Two sources, one medium. Constructive and destructive paths rearrange as you rotate in 4D.', color: 0xffb347 },
+      { id: 'void', name: 'Hadal Drift', cat: 'Ocean', desc: 'Pressure, darkness, and slow life. Bioluminescent pulses answer the current hyper-orientation.', color: 0x3fe0d0 },
+    ];
+
+    // ---------- renderer ----------
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setClearColor(0x05040b, 1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+    camera.position.set(0, 0.4, 11);
+
+    // soft fog
+    scene.fog = new THREE.FogExp2(0x05040b, 0.028);
+
+    // lights
+    const amb = new THREE.AmbientLight(0x334455, 0.6);
+    scene.add(amb);
+    const key = new THREE.DirectionalLight(0xfff0d0, 1.1);
+    key.position.set(4, 6, 8);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x7cf3ff, 0.45);
+    rim.position.set(-5, -2, -4);
+    scene.add(rim);
+
+    // stars
+    {
+      const geo = new THREE.BufferGeometry();
+      const N = 1800;
+      const pos = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        const r = 40 + Math.random() * 60;
+        const u = Math.random() * 2 - 1;
+        const th = Math.random() * Math.PI * 2;
+        pos[i*3]   = r * Math.sqrt(1-u*u) * Math.cos(th);
+        pos[i*3+1] = r * u;
+        pos[i*3+2] = r * Math.sqrt(1-u*u) * Math.sin(th);
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({ color: 0xcfd6ff, size: 0.22, transparent: true, opacity: 0.7, depthWrite: false });
+      scene.add(new THREE.Points(geo, mat));
+    }
+
+    // ---------- 4D math ----------
+    const ang = { xw: 0.3, yz: 0.1, zw: 0.0, yw: 0.0 };
+    let auto4d = true;
+
+    function rotate4(v, a) {
+      let [x,y,z,w] = v;
+      let c, s;
+      c = Math.cos(a.xw); s = Math.sin(a.xw); [x,w] = [c*x - s*w, s*x + c*w];
+      c = Math.cos(a.yz); s = Math.sin(a.yz); [y,z] = [c*y - s*z, s*y + c*z];
+      c = Math.cos(a.zw); s = Math.sin(a.zw); [z,w] = [c*z - s*w, s*z + c*w];
+      c = Math.cos(a.yw); s = Math.sin(a.yw); [y,w] = [c*y - s*w, s*y + c*w];
+      return [x,y,z,w];
+    }
+
+    function project(v4, scale = 2.8) {
+      const [x,y,z,w] = v4;
+      const k = scale / (2.6 - w * 0.85);
+      return new THREE.Vector3(x * k, y * k, z * k);
+    }
+
+    // ---------- tesseract wireframe ----------
+    const verts4 = [];
+    for (let i = 0; i < 16; i++) {
+      verts4.push([
+        (i & 1) ? 1 : -1,
+        (i & 2) ? 1 : -1,
+        (i & 4) ? 1 : -1,
+        (i & 8) ? 1 : -1,
+      ].map(v => v * 0.9));
+    }
+    const edges = [];
+    for (let i = 0; i < 16; i++) {
+      for (let b = 0; b < 4; b++) {
+        const j = i ^ (1 << b);
+        if (i < j) edges.push([i, j]);
+      }
+    }
+
+    const tessGeo = new THREE.BufferGeometry();
+    const tessPos = new Float32Array(edges.length * 6);
+    tessGeo.setAttribute('position', new THREE.BufferAttribute(tessPos, 3));
+    const tessMat = new THREE.LineBasicMaterial({
+      color: 0xc9a96e,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const tessLines = new THREE.LineSegments(tessGeo, tessMat);
+    scene.add(tessLines);
+
+    // secondary soft glow lines
+    const glowMat = new THREE.LineBasicMaterial({
+      color: 0x7cf3ff,
+      transparent: true,
+      opacity: 0.18,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const glowLines = new THREE.LineSegments(tessGeo.clone(), glowMat);
+    scene.add(glowLines);
+
+    // ---------- exhibit nodes (small glowing spheres that appear/disappear) ----------
+    const nodes = [];
+    const nodeGroup = new THREE.Group();
+    scene.add(nodeGroup);
+
+    EXHIBITS.forEach((ex, i) => {
+      const theta = (i / EXHIBITS.length) * Math.PI * 2;
+      const phi = (i % 3) * 0.7 - 0.7;
+      // place them on a 4D hypersphere-ish layout
+      const base4 = [
+        Math.cos(theta) * 1.6,
+        Math.sin(phi) * 1.3,
+        Math.sin(theta) * 1.6,
+        Math.cos(phi) * 0.9 + (i % 2 ? 0.4 : -0.3),
+      ];
+
+      const geo = new THREE.SphereGeometry(0.12, 16, 16);
+      const mat = new THREE.MeshStandardMaterial({
+        color: ex.color,
+        emissive: ex.color,
+        emissiveIntensity: 0.6,
+        roughness: 0.3,
+        metalness: 0.2,
+        transparent: true,
+        opacity: 0.15,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      nodeGroup.add(mesh);
+
+      // outer glow sprite
+      const canvas2 = document.createElement('canvas');
+      canvas2.width = canvas2.height = 64;
+      const ctx = canvas2.getContext('2d');
+      const g = ctx.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0, 'rgba(255,255,255,0.9)');
+      g.addColorStop(0.3, 'rgba(255,255,255,0.25)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,64,64);
+      const tex = new THREE.CanvasTexture(canvas2);
+      const spriteMat = new THREE.SpriteMaterial({ map: tex, color: ex.color, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.scale.setScalar(0.9);
+      nodeGroup.add(sprite);
+
+      nodes.push({ mesh, sprite, base4, ex, visibility: 0 });
+    });
+
+    // ---------- interaction ----------
+    let isDown = false, lastX = 0, lastY = 0;
+    let rotY = 0.4, rotX = -0.25;
+    let shift = false;
+
+    window.addEventListener('keydown', e => { if (e.key === 'Shift') shift = true; });
+    window.addEventListener('keyup', e => { if (e.key === 'Shift') shift = false; });
+
+    canvas.addEventListener('pointerdown', e => {
+      isDown = true; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+      document.getElementById('intro').style.opacity = '0';
+      document.getElementById('fade-hint').classList.add('gone');
+    });
+    canvas.addEventListener('pointerup', () => { isDown = false; });
+    canvas.addEventListener('pointermove', e => {
+      if (!isDown) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (shift || e.shiftKey) {
+        auto4d = false;
+        document.getElementById('btn-auto').classList.remove('active');
+        ang.xw += dx * 0.005;
+        ang.zw += dy * 0.005;
+      } else {
+        rotY += dx * 0.005;
+        rotX += dy * 0.004;
+        rotX = Math.max(-1.2, Math.min(1.2, rotX));
+      }
+    });
+
+    // buttons
+    document.getElementById('btn-auto').addEventListener('click', () => {
+      auto4d = !auto4d;
+      document.getElementById('btn-auto').classList.toggle('active', auto4d);
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      ang.xw = 0.3; ang.yz = 0.1; ang.zw = 0; ang.yw = 0;
+      rotY = 0.4; rotX = -0.25;
+      auto4d = true;
+      document.getElementById('btn-auto').classList.add('active');
+    });
+    document.getElementById('btn-enter').addEventListener('click', () => {
+      // dramatic zoom toward the most visible node
+      const best = nodes.reduce((a, b) => a.visibility > b.visibility ? a : b);
+      if (best.visibility > 0.4) {
+        // simple camera push
+        const target = best.mesh.position.clone();
+        // animate roughly
+        const start = camera.position.clone();
+        let t = 0;
+        const anim = () => {
+          t += 0.03;
+          if (t > 1) return;
+          camera.position.lerpVectors(start, target.clone().add(new THREE.Vector3(0,0,2.2)), t*t);
+          requestAnimationFrame(anim);
+        };
+        anim();
+      }
+    });
+
+    // ---------- resize ----------
+    function resize() {
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // ---------- loop ----------
+    const tmp = new THREE.Vector3();
+    let last = performance.now();
+    let currentExhibit = null;
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      if (auto4d) {
+        ang.xw += dt * 0.18;
+        ang.yz += dt * 0.07;
+        ang.zw = Math.sin(now * 0.00035) * 0.6;
+        ang.yw += dt * 0.04;
+      }
+
+      // update tesseract
+      edges.forEach(([a, b], i) => {
+        const pa = project(rotate4(verts4[a], ang));
+        const pb = project(rotate4(verts4[b], ang));
+        tessPos.set([pa.x, pa.y, pa.z, pb.x, pb.y, pb.z], i * 6);
+      });
+      tessGeo.attributes.position.needsUpdate = true;
+      tessGeo.computeBoundingSphere();
+
+      // nodes visibility based on their W after rotation (the "facing" us in 4D)
+      let bestVis = 0, bestNode = null;
+      nodes.forEach(n => {
+        const r4 = rotate4(n.base4, ang);
+        const p = project(r4, 3.1);
+        n.mesh.position.copy(p);
+        n.sprite.position.copy(p);
+
+        // visibility: how much the point is "on our side" of the fourth dimension
+        // + a bit of distance falloff
+        const wFactor = (r4[3] + 1.4) / 2.6; // roughly 0..1
+        const dist = p.length();
+        const vis = Math.max(0, Math.min(1, wFactor * 1.3 - dist * 0.08));
+        n.visibility += (vis - n.visibility) * Math.min(1, dt * 5);
+
+        n.mesh.material.opacity = 0.08 + n.visibility * 0.85;
+        n.mesh.material.emissiveIntensity = 0.3 + n.visibility * 1.4;
+        n.sprite.material.opacity = n.visibility * 0.55;
+        n.sprite.scale.setScalar(0.6 + n.visibility * 1.1);
+
+        if (n.visibility > bestVis) { bestVis = n.visibility; bestNode = n; }
+      });
+
+      // card
+      const card = document.getElementById('card');
+      if (bestNode && bestVis > 0.45) {
+        if (currentExhibit !== bestNode.ex.id) {
+          currentExhibit = bestNode.ex.id;
+          document.getElementById('card-cat').textContent = bestNode.ex.cat;
+          document.getElementById('card-title').textContent = bestNode.ex.name;
+          document.getElementById('card-desc').textContent = bestNode.ex.desc;
+        }
+        card.classList.add('visible');
+      } else {
+        card.classList.remove('visible');
+        currentExhibit = null;
+      }
+
+      // readout
+      document.getElementById('xw').textContent = ang.xw.toFixed(2);
+      document.getElementById('yz').textContent = ang.yz.toFixed(2);
+      document.getElementById('zw').textContent = ang.zw.toFixed(2);
+      document.getElementById('face').textContent = currentExhibit ? currentExhibit : '—';
+
+      // camera
+      camera.position.x = Math.sin(rotY) * 11;
+      camera.position.z = Math.cos(rotY) * 11;
+      camera.position.y = 0.4 + rotX * 3;
+      camera.lookAt(0, 0, 0);
+
+      // gentle float of whole system
+      nodeGroup.rotation.y = Math.sin(now * 0.0002) * 0.08;
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

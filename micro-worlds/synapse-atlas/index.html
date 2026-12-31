@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synapse Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#030508;color:#e2e0d8;font-family:Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0}canvas{display:block}
+.ui{position:fixed;inset:0;z-index:10;pointer-events:none;padding:2rem 2.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.ui>*{pointer-events:auto}
+.brand{font-family:'Instrument Serif',serif;font-size:1.7rem;letter-spacing:-.02em}.brand span{color:#a78bfa}
+.tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;margin-top:.3rem}
+.info{max-width:280px;background:rgba(3,5,8,.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.1rem 1.25rem;font-size:.82rem;line-height:1.5;color:#b0ada5}
+.info h2{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#e2e0d8;margin-bottom:.4rem;font-weight:400}
+.hint{font-size:.7rem;color:#6b7280;margin-top:.6rem}
+</style>
+</head>
+<body>
+<div id="c"></div>
+<div class="ui">
+<header><div><div class="brand">Synapse <span>Atlas</span></div><div class="tag">Collective Cognitive Networks</div></div></header>
+<div class="info"><h2>Thought Propagation</h2><p>Each node is a cognitive cluster. Connections strengthen with proximity and activity. Click to inject a new idea into the network.</p><div class="hint">Drag · Scroll · Click</div></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x030508,0.028);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,100);camera.position.set(0,6,16);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('c').appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.7,0.35,0.8);composer.addPass(bloom);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.4;
+
+scene.add(new THREE.AmbientLight(0x1a1525,0.5));
+const light=new THREE.PointLight(0xa78bfa,2,40);light.position.set(0,8,0);scene.add(light);
+
+const nodes=[],links=[];
+const nodeGeo=new THREE.SphereGeometry(0.28,16,16);
+const nodeMat=new THREE.MeshStandardMaterial({color:0xa78bfa,emissive:0xa78bfa,emissiveIntensity:0.5,roughness:0.3});
+
+function addNode(x,y,z){
+  const m=new THREE.Mesh(nodeGeo,nodeMat.clone());
+  m.position.set(x,y,z);m.userData={phase:Math.random()*6.28,pulse:0.8+Math.random()*0.4};
+  scene.add(m);nodes.push(m);return m;
+}
+function connect(a,b){
+  const pts=[a.position.clone(),b.position.clone()];
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x7c3aed,transparent:true,opacity:0.25}));
+  scene.add(line);links.push({line,a,b});
+}
+
+// Seed network
+for(let i=0;i<18;i++){
+  const r=4+Math.random()*6,th=Math.random()*6.28,ph=Math.random()*3.14;
+  addNode(r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph)*0.6,r*Math.sin(ph)*Math.sin(th));
+}
+nodes.forEach((n,i)=>{if(i%3===0)connect(n,nodes[(i+1)%nodes.length]);if(i%5===0)connect(n,nodes[(i+4)%nodes.length]);});
+
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+window.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.ui'))return;
+  mouse.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(mouse,camera);
+  const p=new THREE.Vector3();ray.ray.at(12,p);
+  const n=addNode(p.x*0.7,p.y*0.5,p.z*0.7);
+  if(nodes.length>1)connect(n,nodes[Math.floor(Math.random()*(nodes.length-1))]);
+});
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  nodes.forEach(n=>{n.scale.setScalar(1+Math.sin(t*2.5+n.userData.phase)*0.12*n.userData.pulse);n.material.emissiveIntensity=0.35+Math.sin(t*3+n.userData.phase)*0.3;});
+  links.forEach(l=>{l.line.geometry.setFromPoints([l.a.position,l.b.position]);});
+  controls.update();composer.render();
+}
+animate();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script>
+</body></html>

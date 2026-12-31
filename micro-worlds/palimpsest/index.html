@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palimpsest</title>
+<meta name="description" content="Interactive 3D layered memory space. Translucent histories that can be shifted, peeled and rewritten.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #06050a; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #f0ebe6;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #c9a96e; font-weight: 500; opacity: 0.9;
+  }
+  .title {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.12; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(240,235,230,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(240,235,230,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(240,235,230,0.3);
+    max-width: 320px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #c9a96e; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #06050a;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #c9a96e;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Layering Memory</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Palimpsest</div>
+      <div class="title">What was written<br>remains visible</div>
+      <div class="subtitle">An interactive space of translucent layers. Shift them. Peel them. Rewrite them. Every previous mark stays present beneath the new.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to shift layers
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">A palimpsest is a surface written upon more than once, the earlier writing still faintly legible. This is memory as architecture.</div>
+    <div class="status" id="status">Layers · 7</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x06050a, 0.032);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 2.8, 10.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.4, 0.85);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.055;
+controls.minDistance = 5;
+controls.maxDistance = 22;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.22;
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x12101a, 0.5));
+const key = new THREE.DirectionalLight(0xf0e8d8, 0.9);
+key.position.set(5, 8, 4);
+scene.add(key);
+const gold = new THREE.PointLight(0xc9a96e, 1.4, 18);
+scene.add(gold);
+
+// Create layered translucent planes / forms
+const layers = [];
+const layerCount = 7;
+const colors = [
+  0x1a1520, 0x1e1830, 0x221c28, 0x2a2030,
+  0x1c1828, 0x241e32, 0x181420
+];
+
+for (let i = 0; i < layerCount; i++) {
+  const size = 3.2 - i * 0.18;
+  const geo = new THREE.PlaneGeometry(size * 1.6, size, 1, 1);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: colors[i],
+    metalness: 0.3,
+    roughness: 0.4,
+    transparent: true,
+    opacity: 0.18 + i * 0.04,
+    side: THREE.DoubleSide,
+    transmission: 0.35,
+    thickness: 0.4,
+    emissive: 0xc9a96e,
+    emissiveIntensity: 0.03 + i * 0.01
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.z = -i * 0.45;
+  mesh.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.08 * i;
+  scene.add(mesh);
+  layers.push({
+    mesh,
+    baseZ: -i * 0.45,
+    baseRotZ: mesh.rotation.z,
+    phase: i * 0.7,
+    targetZ: -i * 0.45
+  });
+}
+
+// Central floating glyph / mark
+const glyph = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(0.45, 0.12, 120, 16),
+  new THREE.MeshStandardMaterial({
+    color: 0x1a1520,
+    metalness: 0.85,
+    roughness: 0.2,
+    emissive: 0xc9a96e,
+    emissiveIntensity: 0.35
+  })
+);
+scene.add(glyph);
+
+// Delicate particle field representing residual marks
+const pCount = 500;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  pPos[i*3] = (Math.random() - 0.5) * 9;
+  pPos[i*3+1] = (Math.random() - 0.5) * 7;
+  pPos[i*3+2] = (Math.random() - 0.5) * 6 - 1;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xc9a96e,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.4,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interaction
+let shiftForce = 0;
+const statusEl = document.getElementById('status');
+
+function onPointerDown() {
+  shiftForce = 1;
+  // Randomly offset layer targets
+  layers.forEach((l, i) => {
+    l.targetZ = l.baseZ + (Math.random() - 0.5) * 1.8;
+    l.mesh.rotation.z = l.baseRotZ + (Math.random() - 0.5) * 0.5;
+  });
+  gold.intensity = 3.2;
+  controls.autoRotateSpeed = 0.9;
+  statusEl.textContent = 'Shifting';
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  shiftForce *= 0.97;
+  gold.intensity += (1.4 + shiftForce * 1.6 - gold.intensity) * 0.05;
+  controls.autoRotateSpeed += (0.22 - controls.autoRotateSpeed) * 0.03;
+
+  // Layers slowly return while gently breathing
+  layers.forEach((l, i) => {
+    l.mesh.position.z += (l.targetZ - l.mesh.position.z) * 0.025;
+    l.targetZ += (l.baseZ - l.targetZ) * 0.008;
+    l.mesh.rotation.z += (l.baseRotZ - l.mesh.rotation.z) * 0.02;
+    l.mesh.position.y = Math.sin(t * 0.35 + l.phase) * 0.12;
+    l.mesh.material.emissiveIntensity = 0.03 + i * 0.01 + shiftForce * 0.08 + Math.sin(t * 1.1 + l.phase) * 0.02;
+    l.mesh.material.opacity = 0.16 + i * 0.035 + shiftForce * 0.06;
+  });
+
+  // Glyph
+  glyph.rotation.x = t * 0.15;
+  glyph.rotation.y = t * 0.22;
+  glyph.scale.setScalar(1 + Math.sin(t * 1.3) * 0.04 + shiftForce * 0.1);
+  glyph.material.emissiveIntensity = 0.3 + shiftForce * 0.5 + Math.sin(t * 2) * 0.1;
+
+  // Particles
+  particles.rotation.y = t * 0.03;
+  pMat.opacity = 0.3 + shiftForce * 0.25 + Math.sin(t * 0.7) * 0.08;
+
+  if (shiftForce < 0.05) statusEl.textContent = `Layers · ${layerCount}`;
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

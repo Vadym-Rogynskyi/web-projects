@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interference — Spectral Instruments</title>
+<style>*{margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#05060a}canvas{display:block}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 70);
+camera.position.set(0, 6, 12);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.25;
+
+scene.add(new THREE.AmbientLight(0x0e1018, 0.7));
+const p1 = new THREE.PointLight(0x66aaff, 1.8, 30); p1.position.set(0,4,0); scene.add(p1);
+
+// Interference surface — grid of vertical rods whose height encodes two-wave interference
+const grid = 28;
+const spacing = 0.38;
+const rods = [];
+const rodGroup = new THREE.Group(); scene.add(rodGroup);
+for (let x = 0; x < grid; x++) {
+  for (let z = 0; z < grid; z++) {
+    const geo = new THREE.CylinderGeometry(0.04, 0.04, 1, 6);
+    const mat = new THREE.MeshBasicMaterial({color: new THREE.Color().setHSL(0.55, 0.7, 0.55), transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false});
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((x - grid/2)*spacing, 0, (z - grid/2)*spacing);
+    mesh.userData = {x: x - grid/2, z: z - grid/2};
+    rodGroup.add(mesh); rods.push(mesh);
+  }
+}
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.9, 0.4, 0.7);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+window.addEventListener('resize', () => { camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  controls.update();
+  rods.forEach(r => {
+    const u = r.userData;
+    // two circular waves
+    const d1 = Math.hypot(u.x - 6, u.z);
+    const d2 = Math.hypot(u.x + 6, u.z);
+    const wave = Math.sin(d1*0.9 - t*2.2) + Math.sin(d2*0.9 - t*1.8);
+    const h = 0.4 + wave * 0.7;
+    r.scale.y = Math.max(0.15, h);
+    r.position.y = h * 0.5;
+    const intensity = (wave + 2) / 4;
+    r.material.color.setHSL(0.55 + intensity*0.12, 0.75, 0.45 + intensity*0.25);
+    r.material.opacity = 0.4 + intensity*0.5;
+  });
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Living Fractal Mandala</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300&display=swap');
+*{margin:0;padding:0}body{overflow:hidden;background:#0a0510;font-family:Inter,system-ui;color:#f0e0ff}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between}
+header{padding:24px 30px}.logo{font-family:Orbitron;font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(90deg,#f8a,#a8f,#8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:.65rem;opacity:.5;margin-top:4px}footer{padding:16px 30px;font-size:.65rem;opacity:.4;display:flex;justify-content:space-between}
+.stats{font-family:Orbitron;font-size:.55rem;background:rgba(0,0,0,.4);padding:7px 11px;border-radius:8px}</style></head>
+<body><div id="ui"><header><div class="logo">FRACTAL MANDALA</div><div class="tag">Recursive Living Geometry • Infinite Depth</div></header>
+<footer><div class="stats">DEPTH: 6 • BRANCHES: ∞</div><div>Vadym Rogynskyi • 2026</div></footer></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a0510,0.022);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,80);cam.position.set(0,0,16);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(ren.domElement);
+const ctrl=new OrbitControls(cam,ren.domElement);ctrl.enableDamping=true;ctrl.autoRotate=true;ctrl.autoRotateSpeed=0.4;
+const comp=new EffectComposer(ren);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.4,0.5,0.15));
+const g=new THREE.Group();scene.add(g);
+function fractal(pos,dir,len,depth,max=6){
+  if(depth>max)return;
+  const next=pos.clone().add(dir.clone().multiplyScalar(len));
+  const geo=new THREE.BufferGeometry().setFromPoints([pos,next]);
+  const c=new THREE.Color().setHSL(0.75-depth*0.08,0.85,0.6);
+  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:0.85-depth*0.08}));
+  g.add(line);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.06+0.02*(max-depth),6,6),new THREE.MeshBasicMaterial({color:c}));
+  tip.position.copy(next);g.add(tip);
+  const n=3+(depth<2?1:0);
+  for(let i=0;i<n;i++){
+    const ang=(i/n)*Math.PI*2 + depth*0.4;
+    const nd=new THREE.Vector3(Math.cos(ang),Math.sin(ang)*0.6,Math.sin(ang*1.3)).normalize();
+    nd.applyAxisAngle(dir,ang*0.5);nd.normalize();
+    fractal(next,nd,len*0.62,depth+1,max);
+  }
+}
+for(let i=0;i<8;i++){
+  const a=i*Math.PI*2/8;
+  fractal(new THREE.Vector3(),new THREE.Vector3(Math.cos(a),0.15,Math.sin(a)).normalize(),3.2,0);
+}
+scene.add(new THREE.AmbientLight(0x221133,0.5));const pl=new THREE.PointLight(0xaa66ff,2,35);pl.position.set(6,8,10);scene.add(pl);
+function anim(t){requestAnimationFrame(anim);const time=t*0.001;ctrl.update();g.rotation.y=time*0.12;g.rotation.z=Math.sin(time*0.3)*0.08;comp.render();}
+window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);});
+anim(0);
+</script></body></html>

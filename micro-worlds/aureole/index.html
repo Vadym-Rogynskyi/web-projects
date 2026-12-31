@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureole</title>
+<meta name="description" content="Interactive 3D sacred geometry halo. Expanding rings of light and perfect proportion that respond to presence.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #04040a; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #f0e8f8;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #c0a0ff; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(32px, 4.5vw, 48px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.08; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(240,232,248,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(240,232,248,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(240,232,248,0.3);
+    max-width: 320px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #c0a0ff; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #04040a;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #c0a0ff;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Forming Aureole</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Aureole</div>
+      <div class="title">Sacred geometry<br>in motion</div>
+      <div class="subtitle">A living halo of expanding rings and luminous proportion. Presence expands it. Attention makes it glow.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to radiate
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">An aureole is the radiant light surrounding a sacred figure. Here it responds to you.</div>
+    <div class="status" id="status">Centered</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x04040a, 0.03);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 1.8, 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.85, 0.45, 0.7);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 4;
+controls.maxDistance = 20;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.2;
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x0c0818, 0.4));
+const key = new THREE.DirectionalLight(0xe0d0ff, 0.9);
+key.position.set(5, 8, 4);
+scene.add(key);
+const coreLight = new THREE.PointLight(0xc0a0ff, 2.0, 18);
+scene.add(coreLight);
+
+// Central core
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(0.4, 32, 32),
+  new THREE.MeshStandardMaterial({
+    color: 0x100818,
+    metalness: 0.9,
+    roughness: 0.15,
+    emissive: 0xc0a0ff,
+    emissiveIntensity: 0.5
+  })
+);
+scene.add(core);
+
+// Concentric aureole rings
+const rings = [];
+for (let i = 0; i < 8; i++) {
+  const radius = 1.0 + i * 0.55;
+  const geo = new THREE.TorusGeometry(radius, 0.018 - i * 0.0015, 12, 100);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xc0a0ff,
+    metalness: 0.7,
+    roughness: 0.25,
+    emissive: 0xc0a0ff,
+    emissiveIntensity: 0.3 - i * 0.025,
+    transparent: true,
+    opacity: 0.85 - i * 0.07
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = Math.PI / 2;
+  scene.add(mesh);
+  rings.push({ mesh, baseRadius: radius, index: i });
+}
+
+// Vertical accent rings
+const vertRings = [];
+for (let i = 0; i < 3; i++) {
+  const geo = new THREE.TorusGeometry(1.8 + i * 0.9, 0.012, 10, 80);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xa080e0,
+    transparent: true,
+    opacity: 0.25,
+    blending: THREE.AdditiveBlending
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.y = i * 0.6;
+  scene.add(mesh);
+  vertRings.push(mesh);
+}
+
+// Soft particle field
+const pCount = 800;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 2 + Math.random() * 7;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xc0a0ff,
+  size: 0.03,
+  transparent: true,
+  opacity: 0.45,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interaction
+let radiate = 0;
+const statusEl = document.getElementById('status');
+
+function onPointerDown() {
+  radiate = 1;
+  coreLight.intensity = 5;
+  controls.autoRotateSpeed = 0.8;
+  statusEl.textContent = 'Radiating';
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  radiate *= 0.96;
+  coreLight.intensity += (2.0 + radiate * 3 - coreLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.2 - controls.autoRotateSpeed) * 0.03;
+
+  // Core
+  core.rotation.y = t * 0.15;
+  core.scale.setScalar(1 + Math.sin(t * 1.4) * 0.05 + radiate * 0.2);
+  core.material.emissiveIntensity = 0.4 + radiate * 0.7 + Math.sin(t * 2) * 0.1;
+
+  // Horizontal rings expand and pulse
+  rings.forEach((r, i) => {
+    const pulse = 1 + Math.sin(t * 0.8 + i * 0.4) * 0.04 + radiate * (0.25 - i * 0.02);
+    r.mesh.scale.set(pulse, pulse, 1);
+    r.mesh.rotation.z = t * (0.05 + i * 0.01) * (i % 2 ? 1 : -1);
+    r.mesh.material.emissiveIntensity = 0.25 - i * 0.02 + radiate * 0.4 + Math.sin(t * 1.5 + i) * 0.08;
+    r.mesh.material.opacity = 0.75 - i * 0.06 + radiate * 0.15;
+  });
+
+  // Vertical rings
+  vertRings.forEach((v, i) => {
+    v.rotation.y = t * 0.08 * (i % 2 ? 1 : -1) + i;
+    v.rotation.x = Math.sin(t * 0.3 + i) * 0.15;
+    v.material.opacity = 0.2 + radiate * 0.2 + Math.sin(t + i) * 0.05;
+  });
+
+  // Particles
+  particles.rotation.y = t * 0.03;
+  particles.rotation.x = Math.sin(t * 0.1) * 0.05;
+  pMat.opacity = 0.35 + radiate * 0.3 + Math.sin(t * 0.7) * 0.1;
+
+  if (radiate < 0.05) statusEl.textContent = 'Centered';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

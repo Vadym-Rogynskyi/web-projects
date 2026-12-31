@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equilibrium — Tensegrity Instruments</title>
+<style>*{margin:0;padding:0}body{overflow:hidden;background:#050508}#t{position:fixed;top:24px;left:24px;color:rgba(240,235,220,.8);font:12px/1 system-ui;letter-spacing:.25em;text-transform:uppercase}</style>
+</head>
+<body>
+<div id="t">Equilibrium</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050508,0.04);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,50);camera.position.set(4.5,3.5,5.5);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.28;
+scene.add(new THREE.AmbientLight(0x1a1a28,0.5));
+const key=new THREE.DirectionalLight(0xfff0d0,1.3);key.position.set(4,6,3);scene.add(key);
+const strutMat=new THREE.MeshPhysicalMaterial({color:0xc9a96e,metalness:0.9,roughness:0.18,emissive:0x2a2010,emissiveIntensity:0.2});
+const nodeMat=new THREE.MeshPhysicalMaterial({color:0xf4ede0,metalness:0.4,roughness:0.12,emissive:0x222018,emissiveIntensity:0.35});
+const group=new THREE.Group();scene.add(group);
+// Classic 3-strut tensegrity prism
+const R=1.6;const H=1.8;
+const top=[];const bot=[];
+for(let i=0;i<3;i++){
+  const a=i/3*Math.PI*2;
+  top.push(new THREE.Vector3(Math.cos(a)*R,H/2,Math.sin(a)*R));
+  bot.push(new THREE.Vector3(Math.cos(a+Math.PI/3)*R,-H/2,Math.sin(a+Math.PI/3)*R));
+}
+for(let i=0;i<3;i++){
+  const p1=top[i];const p2=bot[i];
+  const mid=p1.clone().add(p2).multiplyScalar(0.5);const len=p1.distanceTo(p2);
+  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,len,12),strutMat);
+  mesh.position.copy(mid);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),p2.clone().sub(p1).normalize());
+  group.add(mesh);
+  [p1,p2].forEach(p=>{const n=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,12),nodeMat);n.position.copy(p);group.add(n)});
+}
+// tension lines
+const lineMat=new THREE.LineBasicMaterial({color:0xe8e0d0,transparent:true,opacity:0.35});
+for(let i=0;i<3;i++){
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([top[i],top[(i+1)%3]]),lineMat));
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([bot[i],bot[(i+1)%3]]),lineMat));
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([top[i],bot[(i+1)%3]]),lineMat));
+}
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.55,0.4,0.85));
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();group.rotation.y=t*0.07;group.scale.setScalar(1+Math.sin(t*0.9)*0.025);controls.update();composer.render()}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+animate();
+</script></body></html>

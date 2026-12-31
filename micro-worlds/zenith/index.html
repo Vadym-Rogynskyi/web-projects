@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith</title>
+<meta name="description" content="Interactive 3D geometry of the highest point, ascent and the peak of form.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #06080e; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #e8eef6;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #90b0d0; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(232,238,246,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(232,238,246,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(232,238,246,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #90b0d0; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #06080e;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #90b0d0;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Ascending to Zenith</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Zenith</div>
+      <div class="title">The highest<br>point of form</div>
+      <div class="subtitle">Geometry that rises. Click to push the peak higher. Presence changes the altitude.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to ascend
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">Zenith is not a destination. It is the moment when ascent becomes structure.</div>
+    <div class="status" id="status">Rising</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x06080e, 0.022);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 3, 14);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.7, 0.4, 0.75);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 24;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.15;
+
+scene.add(new THREE.AmbientLight(0x0a1020, 0.35));
+const key = new THREE.DirectionalLight(0xc0d8f0, 0.9);
+key.position.set(4, 10, 5);
+scene.add(key);
+const zenithLight = new THREE.PointLight(0x90b0d0, 1.8, 20);
+zenithLight.position.y = 4;
+scene.add(zenithLight);
+
+// Central rising form (pyramid / peak)
+const peak = new THREE.Mesh(
+  new THREE.ConeGeometry(1.4, 3.2, 4),
+  new THREE.MeshStandardMaterial({
+    color: 0x0a1018,
+    metalness: 0.85,
+    roughness: 0.18,
+    emissive: 0x90b0d0,
+    emissiveIntensity: 0.3,
+    flatShading: true
+  })
+);
+peak.position.y = 0.5;
+scene.add(peak);
+
+// Orbiting altitude rings
+const rings = [];
+for (let i = 0; i < 4; i++) {
+  const geo = new THREE.TorusGeometry(1.8 + i * 0.45, 0.025, 10, 48);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x90b0d0,
+    metalness: 0.6,
+    roughness: 0.3,
+    emissive: 0x90b0d0,
+    emissiveIntensity: 0.35,
+    transparent: true,
+    opacity: 0.6 - i * 0.1
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = Math.PI / 2;
+  mesh.position.y = -0.5 + i * 0.9;
+  scene.add(mesh);
+  rings.push({ mesh, index: i, baseY: -0.5 + i * 0.9 });
+}
+
+// Floating markers of height
+const markers = [];
+for (let i = 0; i < 10; i++) {
+  const geo = new THREE.SphereGeometry(0.07, 8, 8);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x90b0d0,
+    metalness: 0.5,
+    roughness: 0.3,
+    emissive: 0x90b0d0,
+    emissiveIntensity: 0.5
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  const a = (i / 10) * Math.PI * 2;
+  const r = 2.2 + Math.random() * 0.8;
+  mesh.position.set(Math.cos(a) * r, (Math.random() - 0.3) * 3, Math.sin(a) * r);
+  scene.add(mesh);
+  markers.push({ mesh, angle: a, radius: r, phase: i * 0.4, speed: 0.12 + Math.random() * 0.15 });
+}
+
+// Soft particle field
+const pCount = 550;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 1.5 + Math.random() * 6;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta) + 1;
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0x90b0d0,
+  size: 0.026,
+  transparent: true,
+  opacity: 0.35,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+let ascend = 0;
+const statusEl = document.getElementById('status');
+const states = ['Rising', 'Ascending', 'Peak', 'Zenith', 'Highest'];
+
+function onPointerDown() {
+  ascend = 1;
+  zenithLight.intensity = 4.5;
+  controls.autoRotateSpeed = 0.5;
+  statusEl.textContent = states[Math.floor(Math.random() * states.length)];
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  ascend *= 0.96;
+  zenithLight.intensity += (1.8 + ascend * 2.5 - zenithLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.15 - controls.autoRotateSpeed) * 0.03;
+
+  // Peak rises
+  peak.position.y = 0.5 + ascend * 1.2 + Math.sin(t * 0.8) * 0.08;
+  peak.rotation.y = t * 0.15;
+  peak.scale.setScalar(1 + ascend * 0.15);
+  peak.material.emissiveIntensity = 0.25 + ascend * 0.4 + Math.sin(t * 1.5) * 0.1;
+
+  // Rings lift
+  rings.forEach((r, i) => {
+    r.mesh.position.y = r.baseY + ascend * (0.4 + i * 0.2);
+    r.mesh.rotation.z = t * (0.05 + i * 0.02) * (i % 2 ? 1 : -1);
+    r.mesh.material.emissiveIntensity = 0.3 + ascend * 0.3 + Math.sin(t * 1.3 + i) * 0.1;
+    r.mesh.scale.setScalar(1 + ascend * 0.1);
+  });
+
+  // Markers
+  markers.forEach((m) => {
+    const a = m.angle + t * m.speed;
+    m.mesh.position.x = Math.cos(a) * m.radius;
+    m.mesh.position.z = Math.sin(a) * m.radius;
+    m.mesh.position.y = Math.sin(t * 0.6 + m.phase) * 1.5 + 0.5 + ascend * 0.8;
+    m.mesh.material.emissiveIntensity = 0.4 + ascend * 0.35 + Math.sin(t * 2 + m.phase) * 0.15;
+  });
+
+  particles.rotation.y = t * 0.02;
+  pMat.opacity = 0.25 + ascend * 0.25 + Math.sin(t * 0.6) * 0.08;
+
+  if (ascend < 0.05) statusEl.textContent = 'Rising';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

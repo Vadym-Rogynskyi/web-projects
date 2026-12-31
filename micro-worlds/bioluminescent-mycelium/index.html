@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bioluminescent Mycelium</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden;background:#020a06;font-family:Inter,system-ui;color:#e0ffe8}
+canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between}
+header{padding:26px 32px}.logo{font-family:Orbitron;font-weight:800;font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(90deg,#5f8,#af8,#5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:.68rem;opacity:.5;letter-spacing:.12em;margin-top:5px}
+footer{padding:18px 32px;font-size:.68rem;opacity:.4;display:flex;justify-content:space-between}
+.stats{font-family:Orbitron;font-size:.6rem;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="ui"><header><div class="logo">MYCELIUM NETWORK</div><div class="tag">Bioluminescent Fungal Intelligence • Living Hyphae</div></header>
+<footer><div class="stats" id="stats">HYPHAE: 0</div><div>Vadym Rogynskyi • 2026</div></footer></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x020a06,0.03);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,80);camera.position.set(0,6,18);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.25;
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.3,0.5,0.1));
+
+const group=new THREE.Group();scene.add(group);
+const tips=[],segments=[];
+const tipGeo=new THREE.SphereGeometry(0.12,8,8);
+
+function branch(pos,dir,depth,maxDepth=7){
+  if(depth>maxDepth)return;
+  const len=1.2+Math.random()*1.4;
+  const next=pos.clone().add(dir.clone().multiplyScalar(len));
+  const geo=new THREE.BufferGeometry().setFromPoints([pos,next]);
+  const hue=0.35+depth*0.04+Math.random()*0.05;
+  const mat=new THREE.LineBasicMaterial({color:new THREE.Color().setHSL(hue,0.9,0.55),transparent:true,opacity:0.7-depth*0.06});
+  const line=new THREE.Line(geo,mat);group.add(line);segments.push(line);
+  const tip=new THREE.Mesh(tipGeo,new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(hue,1,0.7)}));
+  tip.position.copy(next);group.add(tip);tips.push(tip);
+  const branches=1+(Math.random()>0.4?1:0)+(Math.random()>0.7?1:0);
+  for(let i=0;i<branches;i++){
+    const nd=dir.clone().applyAxisAngle(new THREE.Vector3(Math.random(),Math.random(),Math.random()).normalize(),(Math.random()-0.5)*1.1);
+    nd.y*=0.7;nd.normalize();
+    branch(next,nd,depth+1,maxDepth);
+  }
+}
+for(let i=0;i<5;i++){
+  const d=new THREE.Vector3((Math.random()-0.5)*2,0.6+Math.random()*0.8,(Math.random()-0.5)*2).normalize();
+  branch(new THREE.Vector3(0,0,0),d,0);
+}
+document.getElementById('stats').textContent=`HYPHAE: ${segments.length} • TIPS: ${tips.length}`;
+
+const sporeCount=400;const sPos=new Float32Array(sporeCount*3);
+for(let i=0;i<sporeCount*3;i++)sPos[i]=(Math.random()-0.5)*40;
+const spores=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(sPos,3)),new THREE.PointsMaterial({size:0.05,color:0x88ffaa,transparent:true,opacity:0.4}));
+scene.add(spores);
+
+scene.add(new THREE.AmbientLight(0x113322,0.4));
+const p=new THREE.PointLight(0x66ff99,2.2,40);p.position.set(5,10,8);scene.add(p);
+
+function animate(t){
+  requestAnimationFrame(animate);const time=t*0.001;
+  controls.update();
+  tips.forEach((tip,i)=>{tip.scale.setScalar(1+Math.sin(time*3+i)*0.25);});
+  group.rotation.y=time*0.06;
+  spores.rotation.y=time*0.015;
+  composer.render();
+}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+animate(0);
+</script>
+</body></html>

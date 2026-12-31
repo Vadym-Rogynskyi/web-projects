@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rift Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #080a0e; color: #e4eaf0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #d08070; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(228,234,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c12; border: 1px solid rgba(208,128,112,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(208,128,112,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #d08070; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(228,234,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(228,234,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Rift Collection</div>
+  <h1>Fifteen studies of<br>the break</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring fracture, gap, passage and the architecture of separation. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="fracture.html"><div class="num">01</div><div class="name">Fracture</div><div class="desc">The break itself</div></a>
+    <a class="card" href="gap.html"><div class="num">02</div><div class="name">Gap</div><div class="desc">Space that opens</div></a>
+    <a class="card" href="split.html"><div class="num">03</div><div class="name">Split</div><div class="desc">Division into parts</div></a>
+    <a class="card" href="passage.html"><div class="num">04</div><div class="name">Passage</div><div class="desc">Way through the break</div></a>
+    <a class="card" href="crack.html"><div class="num">05</div><div class="name">Crack</div><div class="desc">Fine line of separation</div></a>
+    <a class="card" href="breach.html"><div class="num">06</div><div class="name">Breach</div><div class="desc">Forced opening</div></a>
+    <a class="card" href="seam.html"><div class="num">07</div><div class="name">Seam</div><div class="desc">Line where halves meet</div></a>
+    <a class="card" href="chasm.html"><div class="num">08</div><div class="name">Chasm</div><div class="desc">Deep separation</div></a>
+    <a class="card" href="fault.html"><div class="num">09</div><div class="name">Fault</div><div class="desc">Structural break</div></a>
+    <a class="card" href="cleave.html"><div class="num">10</div><div class="name">Cleave</div><div class="desc">Clean division</div></a>
+    <a class="card" href="fissure.html"><div class="num">11</div><div class="name">Fissure</div><div class="desc">Narrow opening</div></a>
+    <a class="card" href="tear.html"><div class="num">12</div><div class="name">Tear</div><div class="desc">Irregular break</div></a>
+    <a class="card" href="divide.html"><div class="num">13</div><div class="name">Divide</div><div class="desc">Two sides</div></a>
+    <a class="card" href="open.html"><div class="num">14</div><div class="name">Open</div><div class="desc">Widened gap</div></a>
+    <a class="card" href="between.html"><div class="num">15</div><div class="name">Between</div><div class="desc">The space that remains</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Rift</footer>
+</div>
+</body>
+</html>

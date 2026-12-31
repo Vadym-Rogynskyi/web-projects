@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideglass</title>
+<style>*{margin:0;padding:0}body{background:#03050a;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#e8f0ff;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#7eb8ff;opacity:.8}.title{font-size:28px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.4}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Tideglass</div><div class="title">Refractive glass ocean</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x03050a, 0.04);
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 4.5, 11);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.7, 0.5, 0.7));
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.4;
+
+// Ocean plane with displacement feel via vertices
+const geo = new THREE.PlaneGeometry(28, 28, 96, 96);
+geo.rotateX(-Math.PI/2);
+const mat = new THREE.MeshStandardMaterial({color:0x0a1a2f, metalness:0.9, roughness:0.15, transparent:true, opacity:0.92});
+const ocean = new THREE.Mesh(geo, mat);
+scene.add(ocean);
+
+// Moon
+const moon = new THREE.Mesh(new THREE.SphereGeometry(1.4, 32, 32), new THREE.MeshBasicMaterial({color:0xc8d8ff}));
+moon.position.set(-3, 7, -8);
+scene.add(moon);
+const moonLight = new THREE.PointLight(0xa0c4ff, 2.5, 40);
+moonLight.position.copy(moon.position);
+scene.add(moonLight);
+scene.add(new THREE.AmbientLight(0x0a1525, 0.5));
+
+const pos = geo.attributes.position;
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  for(let i=0;i<pos.count;i++){
+    const x = pos.getX(i), z = pos.getZ(i);
+    const y = Math.sin(x*0.4 + t*0.8)*0.35 + Math.sin(z*0.35 + t*0.6)*0.28 + Math.sin((x+z)*0.25 + t)*0.18;
+    pos.setY(i, y);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  controls.update();
+  composer.render();
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script>
+</body></html>

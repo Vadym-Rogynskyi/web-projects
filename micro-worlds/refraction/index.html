@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refraction</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: rgba(244, 237, 224, 0.75);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px 32px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.55; }
+  .title { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .hint { font-size: 11px; letter-spacing: 0.12em; opacity: 0.4; }
+  .meta { font-size: 10px; letter-spacing: 0.16em; opacity: 0.35; text-align: right; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <div class="top">
+    <div class="brand">REFRACTION</div>
+    <div class="title">Optical Density Field</div>
+  </div>
+  <div class="bottom">
+    <div class="hint">Drag to orbit · Scroll to approach · Click to excite</div>
+    <div class="meta">Single-file · Three.js · Generative</div>
+  </div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05060a, 0.035);
+scene.background = new THREE.Color(0x05060a);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 120);
+camera.position.set(0, 2.8, 11.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.045;
+controls.minDistance = 4.5;
+controls.maxDistance = 28;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.35;
+
+// Lights
+const amb = new THREE.AmbientLight(0x1a1e2e, 0.4);
+scene.add(amb);
+const key = new THREE.DirectionalLight(0xfff5e6, 1.1);
+key.position.set(6, 10, 4);
+scene.add(key);
+const fill = new THREE.PointLight(0x6a8cff, 1.4, 40);
+fill.position.set(-5, 2, -3);
+scene.add(fill);
+const rim = new THREE.PointLight(0xff6a9e, 0.9, 30);
+rim.position.set(4, -2, 6);
+scene.add(rim);
+
+// Core refractive body — layered translucent polyhedra
+const coreGroup = new THREE.Group();
+scene.add(coreGroup);
+
+const prismMat = new THREE.MeshPhysicalMaterial({
+  color: 0xc9d4ff,
+  metalness: 0.05,
+  roughness: 0.12,
+  transmission: 0.92,
+  thickness: 1.8,
+  ior: 1.52,
+  transparent: true,
+  opacity: 0.85,
+  side: THREE.DoubleSide,
+  emissive: 0x1a2240,
+  emissiveIntensity: 0.15
+});
+
+const outerMat = new THREE.MeshPhysicalMaterial({
+  color: 0xe8f0ff,
+  metalness: 0.0,
+  roughness: 0.08,
+  transmission: 0.97,
+  thickness: 0.6,
+  ior: 1.45,
+  transparent: true,
+  opacity: 0.55,
+  side: THREE.DoubleSide
+});
+
+// Main prism cluster
+const geos = [
+  new THREE.OctahedronGeometry(1.6, 0),
+  new THREE.IcosahedronGeometry(1.1, 0),
+  new THREE.TetrahedronGeometry(1.35, 0),
+  new THREE.DodecahedronGeometry(0.95, 0)
+];
+
+for (let i = 0; i < 7; i++) {
+  const g = geos[i % geos.length].clone();
+  const m = i % 2 === 0 ? prismMat.clone() : outerMat.clone();
+  m.color = new THREE.Color().setHSL(0.58 + (i * 0.04) % 0.2, 0.55, 0.72);
+  const mesh = new THREE.Mesh(g, m);
+  const a = (i / 7) * Math.PI * 2;
+  const r = 0.9 + (i % 3) * 0.35;
+  mesh.position.set(Math.cos(a) * r, (i % 4 - 1.5) * 0.55, Math.sin(a) * r);
+  mesh.rotation.set(Math.random() * 1.2, Math.random() * 2, Math.random());
+  mesh.userData = { baseScale: 0.85 + Math.random() * 0.4, phase: 0.4 + Math.random() * 0.9, offset: Math.random() * 10 };
+  coreGroup.add(mesh);
+}
+
+// Spectral filaments — thin tubes that carry color
+const filamentGroup = new THREE.Group();
+scene.add(filamentGroup);
+const filamentCount = 48;
+const filaments = [];
+
+function makeFilament(i) {
+  const pts = [];
+  const segs = 48;
+  const radius = 2.2 + (i % 5) * 0.55;
+  const height = 3.5 + Math.random() * 2;
+  const twist = (Math.random() - 0.5) * 4;
+  for (let s = 0; s <= segs; s++) {
+    const t = s / segs;
+    const a = t * Math.PI * 2 * (1.5 + (i % 3)) + i * 0.7;
+    const x = Math.cos(a + twist * t) * radius * (0.7 + 0.3 * Math.sin(t * Math.PI));
+    const y = (t - 0.5) * height;
+    const z = Math.sin(a + twist * t) * radius * (0.7 + 0.3 * Math.sin(t * Math.PI));
+    pts.push(new THREE.Vector3(x, y, z));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const geo = new THREE.TubeGeometry(curve, segs, 0.012 + (i % 4) * 0.006, 5, false);
+  const hue = 0.55 + (i / filamentCount) * 0.35;
+  const mat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setHSL(hue, 0.75, 0.62),
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.userData = { phase: Math.random() * Math.PI * 2, speed: 0.3 + Math.random() * 0.7, hue };
+  filamentGroup.add(mesh);
+  filaments.push(mesh);
+}
+
+for (let i = 0; i < filamentCount; i++) makeFilament(i);
+
+// Particle field — spectral dust
+const particleCount = 1800;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pCol = new Float32Array(particleCount * 3);
+const pSize = new Float32Array(particleCount);
+const pPhase = new Float32Array(particleCount);
+
+for (let i = 0; i < particleCount; i++) {
+  const r = 1.5 + Math.random() * 9;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+  pPos[i * 3 + 2] = r * Math.cos(phi);
+  const h = 0.52 + Math.random() * 0.35;
+  const c = new THREE.Color().setHSL(h, 0.7, 0.65);
+  pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
+  pSize[i] = 0.8 + Math.random() * 2.2;
+  pPhase[i] = Math.random() * Math.PI * 2;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+pGeo.setAttribute('size', new THREE.BufferAttribute(pSize, 1));
+
+const pMat = new THREE.PointsMaterial({
+  size: 0.045,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  sizeAttenuation: true
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Soft outer shell rings
+const ringGroup = new THREE.Group();
+scene.add(ringGroup);
+for (let i = 0; i < 5; i++) {
+  const ringGeo = new THREE.TorusGeometry(3.2 + i * 0.85, 0.008, 8, 128);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setHSL(0.58 + i * 0.04, 0.5, 0.55),
+    transparent: true,
+    opacity: 0.22 - i * 0.03,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2 + (i % 2) * 0.25;
+  ring.rotation.y = i * 0.4;
+  ring.userData = { speed: 0.08 + i * 0.02 };
+  ringGroup.add(ring);
+}
+
+// Post-processing
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.4, 0.75);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// Interaction state
+let excite = 0;
+let targetExcite = 0;
+
+window.addEventListener('pointerdown', () => { targetExcite = 1.0; });
+window.addEventListener('pointerup', () => { targetExcite = 0.0; });
+
+// Resize
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+// Animation
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  controls.update();
+
+  excite += (targetExcite - excite) * 0.06;
+
+  // Core breathing + rotation
+  coreGroup.children.forEach((m, i) => {
+    const u = m.userData;
+    const s = u.baseScale * (1 + 0.08 * Math.sin(t * u.speed + u.offset) + excite * 0.18);
+    m.scale.setScalar(s);
+    m.rotation.x += 0.0018 * (i % 3 + 1);
+    m.rotation.y += 0.0022 * ((i + 1) % 4 + 1);
+    m.material.emissiveIntensity = 0.12 + excite * 0.45 + 0.08 * Math.sin(t * 1.5 + i);
+  });
+  coreGroup.rotation.y = t * 0.07;
+
+  // Filaments pulse
+  filaments.forEach((f, i) => {
+    const u = f.userData;
+    f.material.opacity = 0.35 + 0.35 * Math.sin(t * u.speed + u.phase) + excite * 0.25;
+    f.rotation.y = Math.sin(t * 0.15 + i * 0.1) * 0.08;
+  });
+  filamentGroup.rotation.y = t * 0.04;
+
+  // Particles drift
+  const pos = particles.geometry.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    const ix = i * 3;
+    pos[ix + 1] += Math.sin(t * 0.4 + pPhase[i]) * 0.003;
+    // gentle orbit
+    const x = pos[ix], z = pos[ix + 2];
+    const ang = 0.0008 + excite * 0.0015;
+    pos[ix] = x * Math.cos(ang) - z * Math.sin(ang);
+    pos[ix + 2] = x * Math.sin(ang) + z * Math.cos(ang);
+  }
+  particles.geometry.attributes.position.needsUpdate = true;
+  particles.rotation.y = t * 0.02;
+
+  // Rings
+  ringGroup.children.forEach((r, i) => {
+    r.rotation.z += r.userData.speed * 0.01;
+    r.material.opacity = 0.12 + 0.1 * Math.sin(t * 0.6 + i) + excite * 0.15;
+  });
+
+  // Subtle camera breathing
+  camera.position.y = 2.8 + Math.sin(t * 0.25) * 0.15;
+
+  bloom.strength = 0.75 + excite * 0.55;
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

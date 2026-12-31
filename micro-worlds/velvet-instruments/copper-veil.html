@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copper Veil</title>
+<style>*{margin:0;padding:0}body{background:#0a0706;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#f4ebe0;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#d4a574;opacity:.85}.title{font-size:26px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.35}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Copper Veil</div><div class="title">Warm membranes</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,60);
+camera.position.set(0,2,10);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.55,0.4,0.8));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.2;
+const veils=[];
+for(let i=0;i<6;i++){
+  const geo=new THREE.PlaneGeometry(8,5,40,30);
+  const mat=new THREE.MeshStandardMaterial({color:0x2a1c14,metalness:0.75,roughness:0.3,side:THREE.DoubleSide,emissive:0xd4a574,emissiveIntensity:0.08,transparent:true,opacity:0.55});
+  const mesh=new THREE.Mesh(geo,mat);
+  mesh.position.z=-i*0.7;mesh.position.y=(i%2)*0.3;
+  scene.add(mesh);
+  veils.push({mesh,phase:i*0.7});
+}
+scene.add(new THREE.AmbientLight(0x1a120e,0.5));
+const light=new THREE.DirectionalLight(0xf0d0b0,0.9);light.position.set(3,5,4);scene.add(light);
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+veils.forEach(v=>{const pos=v.mesh.geometry.attributes.position;
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);
+pos.setZ(i,Math.sin(x*0.6+t*0.7+v.phase)*0.35+Math.sin(y*0.5+t*0.5)*0.25);}
+pos.needsUpdate=true;v.mesh.geometry.computeVertexNormals();
+v.mesh.material.emissiveIntensity=0.06+Math.sin(t*0.9+v.phase)*0.06;});
+controls.update();composer.render();}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script></body></html>

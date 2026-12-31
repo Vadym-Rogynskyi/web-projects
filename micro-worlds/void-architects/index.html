@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Void Architects</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#02040a;color:#d4d2cc;font-family:Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0}.ui{position:fixed;inset:0;z-index:10;pointer-events:none;padding:2rem 2.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.ui>*{pointer-events:auto}.brand{font-family:'Instrument Serif',serif;font-size:1.7rem}.brand span{color:#38bdf8}
+.tag{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#64748b;margin-top:.3rem}
+.info{max-width:290px;background:rgba(2,4,10,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.15rem 1.3rem;font-size:.83rem;line-height:1.55;color:#a8a59c}
+.info h2{font-family:'Instrument Serif',serif;font-size:1.3rem;color:#e2e0d8;margin-bottom:.45rem;font-weight:400}
+</style></head>
+<body>
+<div id="c"></div>
+<div class="ui">
+<header><div><div class="brand">Void <span>Architects</span></div><div class="tag">Orbital Habitat Systems</div></div></header>
+<div class="info"><h2>Zero-G Spatial Design</h2><p>Explore modular habitat rings, radiation shielding, and docking corridors in free-floating space. Rotate the entire complex. Click modules to highlight systems.</p></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,200);camera.position.set(12,8,18);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('c').appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.45,0.4,0.85));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.25;
+
+scene.add(new THREE.AmbientLight(0x0a1520,0.6));
+const sun=new THREE.DirectionalLight(0x38bdf8,1.4);sun.position.set(20,15,10);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xf59e0b,0.4);fill.position.set(-10,5,-15);scene.add(fill);
+
+// Stars
+const starGeo=new THREE.BufferGeometry();const starPos=new Float32Array(2500*3);
+for(let i=0;i<2500;i++){starPos[i*3]=(Math.random()-0.5)*180;starPos[i*3+1]=(Math.random()-0.5)*180;starPos[i*3+2]=(Math.random()-0.5)*180;}
+starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:0.12,transparent:true,opacity:0.7})));
+
+const habitat=new THREE.Group();scene.add(habitat);
+
+// Central core
+const core=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,4.5,12),new THREE.MeshStandardMaterial({color:0x1e293b,metalness:0.8,roughness:0.25,emissive:0x0ea5e9,emissiveIntensity:0.15}));
+habitat.add(core);
+
+// Habitat rings
+for(let r=0;r<3;r++){
+  const radius=4+r*3.2;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,0.35,8,64),new THREE.MeshStandardMaterial({color:0x334155,metalness:0.7,roughness:0.3,emissive:0x38bdf8,emissiveIntensity:0.08}));
+  ring.rotation.x=Math.PI/2;ring.position.y=(r-1)*1.8;habitat.add(ring);
+  // modules on ring
+  for(let i=0;i<8+r*2;i++){
+    const a=i/(8+r*2)*Math.PI*2;
+    const mod=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.6,0.8),new THREE.MeshStandardMaterial({color:0x475569,metalness:0.6,roughness:0.4}));
+    mod.position.set(Math.cos(a)*radius,ring.position.y,Math.sin(a)*radius);
+    mod.lookAt(0,ring.position.y,0);habitat.add(mod);
+  }
+}
+
+// Solar arrays
+const panelMat=new THREE.MeshStandardMaterial({color:0x0c4a6e,metalness:0.9,roughness:0.15,emissive:0x0369a1,emissiveIntensity:0.2});
+for(let s=0;s<4;s++){
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(0.08,3.5,6),panelMat);
+  const a=s*Math.PI/2;panel.position.set(Math.cos(a)*9,0,Math.sin(a)*9);panel.rotation.y=a;habitat.add(panel);
+}
+
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();habitat.rotation.y=t*0.05;controls.update();composer.render();}
+animate();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script></body></html>

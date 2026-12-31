@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vorticity — Vortex Filaments</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+.brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+.title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+.hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+#loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}#loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Spinning filaments</div></div>
+<div id="ui"><div><div class="brand">Vorticity</div><div class="title">Vortex<br>filaments</div><div class="sub">Rotating fluid structures. Click to reseed the vortices.</div></div><div class="hint">Drag to orbit · Scroll to zoom<br>Click to reseed</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x07080d,0.04);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,40);camera.position.set(0,3,7);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.65,0.4,0.7));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.2;controls.minDistance=3;controls.maxDistance=14;
+scene.add(new THREE.AmbientLight(0x0a1520,0.4));
+const COUNT=600;const pos=new Float32Array(COUNT*3);const vel=new Float32Array(COUNT*3);
+let centers=[];function reseed(){centers=[];for(let i=0;i<4;i++)centers.push({x:(Math.random()-0.5)*4,z:(Math.random()-0.5)*4,s:(Math.random()>0.5?1:-1)*(0.8+Math.random())});
+for(let i=0;i<COUNT;i++){pos[i*3]=(Math.random()-0.5)*6;pos[i*3+1]=(Math.random()-0.5)*3;pos[i*3+2]=(Math.random()-0.5)*6;vel[i*3]=vel[i*3+1]=vel[i*3+2]=0;}}
+reseed();
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0x3dbea5,size:0.04,transparent:true,opacity:0.7,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(particles);
+window.addEventListener('pointerdown',reseed);
+function animate(){requestAnimationFrame(animate);
+for(let i=0;i<COUNT;i++){let fx=0,fz=0;centers.forEach(c=>{const dx=pos[i*3]-c.x,dz=pos[i*3+2]-c.z;const d=Math.hypot(dx,dz)+0.2;fx+=-c.s*dz/(d*d);fz+=c.s*dx/(d*d);});
+vel[i*3]=vel[i*3]*0.96+fx*0.08;vel[i*3+2]=vel[i*3+2]*0.96+fz*0.08;vel[i*3+1]*=0.98;
+pos[i*3]+=vel[i*3]*0.12;pos[i*3+1]+=vel[i*3+1]*0.12+(Math.random()-0.5)*0.01;pos[i*3+2]+=vel[i*3+2]*0.12;
+if(Math.abs(pos[i*3])>4)pos[i*3]*=0.9;if(Math.abs(pos[i*3+2])>4)pos[i*3+2]*=0.9;}
+geo.attributes.position.needsUpdate=true;controls.update();composer.render();}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+setTimeout(()=>document.getElementById('loader').classList.add('hidden'),500);animate();
+</script></body></html>

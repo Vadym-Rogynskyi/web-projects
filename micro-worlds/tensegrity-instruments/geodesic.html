@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geodesic — Tensegrity Instruments</title>
+<style>*{margin:0;padding:0}body{overflow:hidden;background:#050508}#t{position:fixed;top:24px;left:24px;color:rgba(240,235,220,.8);font:12px/1 system-ui;letter-spacing:.25em;text-transform:uppercase}</style>
+</head>
+<body>
+<div id="t">Geodesic</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050508,0.035);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,50);camera.position.set(0,0,8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.3;
+scene.add(new THREE.AmbientLight(0x1a1a28,0.5));
+const key=new THREE.PointLight(0xfff0d0,1.1,25);key.position.set(4,3,5);scene.add(key);
+const mat=new THREE.MeshPhysicalMaterial({color:0xc9a96e,metalness:0.7,roughness:0.3,emissive:0x2a2010,emissiveIntensity:0.15,wireframe:false});
+const geo=new THREE.IcosahedronGeometry(2.4,2);
+const mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
+const wire=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0xe8e0d0,transparent:true,opacity:0.25}));scene.add(wire);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.5,0.4,0.85));
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();mesh.rotation.y=t*0.08;mesh.rotation.x=Math.sin(t*0.3)*0.15;wire.rotation.copy(mesh.rotation);controls.update();composer.render()}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+animate();
+</script></body></html>

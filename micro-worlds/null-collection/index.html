@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Null Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #07090d; color: #d8dce8;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #7080a0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(216,220,232,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c12; border: 1px solid rgba(112,128,160,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(112,128,160,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #7080a0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(216,220,232,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(216,220,232,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Null Collection</div>
+  <h1>Fifteen studies of<br>structured absence</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring void, hollow, silence and the architecture of emptiness. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="void.html"><div class="num">01</div><div class="name">Void</div><div class="desc">Empty space with form</div></a>
+    <a class="card" href="absence.html"><div class="num">02</div><div class="name">Absence</div><div class="desc">What is not there</div></a>
+    <a class="card" href="hollow.html"><div class="num">03</div><div class="name">Hollow</div><div class="desc">Shell without interior</div></a>
+    <a class="card" href="empty.html"><div class="num">04</div><div class="name">Empty</div><div class="desc">Pure vacancy</div></a>
+    <a class="card" href="silence.html"><div class="num">05</div><div class="name">Silence</div><div class="desc">Absence of signal</div></a>
+    <a class="card" href="zero.html"><div class="num">06</div><div class="name">Zero</div><div class="desc">Origin of measure</div></a>
+    <a class="card" href="gap.html"><div class="num">07</div><div class="name">Gap</div><div class="desc">Space between things</div></a>
+    <a class="card" href="dark.html"><div class="num">08</div><div class="name">Dark</div><div class="desc">Absence of light</div></a>
+    <a class="card" href="still.html"><div class="num">09</div><div class="name">Still</div><div class="desc">Absence of motion</div></a>
+    <a class="card" href="clear.html"><div class="num">10</div><div class="name">Clear</div><div class="desc">Nothing in the way</div></a>
+    <a class="card" href="blank.html"><div class="num">11</div><div class="name">Blank</div><div class="desc">Unwritten surface</div></a>
+    <a class="card" href="edge.html"><div class="num">12</div><div class="name">Edge</div><div class="desc">Where void begins</div></a>
+    <a class="card" href="rim.html"><div class="num">13</div><div class="name">Rim</div><div class="desc">Boundary of emptiness</div></a>
+    <a class="card" href="center.html"><div class="num">14</div><div class="name">Center</div><div class="desc">The heart of nothing</div></a>
+    <a class="card" href="none.html"><div class="num">15</div><div class="name">None</div><div class="desc">Complete absence</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Null</footer>
+</div>
+</body>
+</html>

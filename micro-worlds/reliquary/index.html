@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliquary</title>
+<meta name="description" content="Interactive 3D sacred vessel. A living container of luminous geometric relics that respond to presence.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07050c; font-family: 'Inter', system-ui, sans-serif; }
+  canvas { display: block; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px 36px; color: #f0e8f0;
+  }
+  .brand {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: #d0a0c0; font-weight: 500;
+  }
+  .title {
+    font-size: clamp(30px, 4.2vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px;
+  }
+  .subtitle {
+    font-size: 14px; color: rgba(240,232,240,0.5);
+    margin-top: 14px; max-width: 400px; line-height: 1.55;
+  }
+  .controls {
+    font-size: 12px; color: rgba(240,232,240,0.35);
+    letter-spacing: 0.04em; text-align: right; line-height: 1.7;
+  }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hint {
+    font-size: 12px; color: rgba(240,232,240,0.3);
+    max-width: 340px; line-height: 1.5;
+  }
+  .status {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #d0a0c0; opacity: 0.75;
+  }
+  #loader {
+    position: fixed; inset: 0; background: #07050c;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 0.9s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-text {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #d0a0c0;
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-text">Opening Reliquary</div></div>
+<div id="ui">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="brand">Reliquary</div>
+      <div class="title">Vessel of<br>luminous relics</div>
+      <div class="subtitle">A living container of geometric memory. The relics awaken when observed. Presence opens the vessel.</div>
+    </div>
+    <div class="controls">
+      Drag to orbit<br>
+      Scroll to zoom<br>
+      Click to awaken
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="hint">A reliquary holds what is sacred. Here the geometry itself is the relic — and it responds to you.</div>
+    <div class="status" id="status">Sealed</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07050c, 0.035);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 2.2, 11);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.7, 0.42, 0.75);
+composer.addPass(bloom);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 20;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.18;
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x120c18, 0.4));
+const key = new THREE.DirectionalLight(0xf0d0e8, 0.9);
+key.position.set(4, 8, 5);
+scene.add(key);
+const vesselLight = new THREE.PointLight(0xd0a0c0, 1.8, 16);
+scene.add(vesselLight);
+
+// Outer vessel shell (octahedron cage)
+const vesselGroup = new THREE.Group();
+scene.add(vesselGroup);
+
+const shellGeo = new THREE.OctahedronGeometry(3.2, 1);
+const shellMat = new THREE.MeshStandardMaterial({
+  color: 0x180c20,
+  metalness: 0.85,
+  roughness: 0.25,
+  emissive: 0x603050,
+  emissiveIntensity: 0.15,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.55
+});
+const shell = new THREE.Mesh(shellGeo, shellMat);
+vesselGroup.add(shell);
+
+// Inner glass-like sphere
+const inner = new THREE.Mesh(
+  new THREE.SphereGeometry(1.6, 32, 32),
+  new THREE.MeshPhysicalMaterial({
+    color: 0x301828,
+    metalness: 0.1,
+    roughness: 0.1,
+    transmission: 0.7,
+    thickness: 1.2,
+    transparent: true,
+    opacity: 0.4,
+    emissive: 0xd0a0c0,
+    emissiveIntensity: 0.2
+  })
+);
+vesselGroup.add(inner);
+
+// Floating relics inside
+const relics = [];
+const relicGeos = [
+  new THREE.OctahedronGeometry(0.28, 0),
+  new THREE.TetrahedronGeometry(0.32, 0),
+  new THREE.IcosahedronGeometry(0.25, 0),
+  new THREE.DodecahedronGeometry(0.26, 0),
+  new THREE.BoxGeometry(0.35, 0.35, 0.35)
+];
+
+for (let i = 0; i < 7; i++) {
+  const geo = relicGeos[i % relicGeos.length];
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x1a0c18,
+    metalness: 0.9,
+    roughness: 0.15,
+    emissive: 0xd0a0c0,
+    emissiveIntensity: 0.4
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  const angle = (i / 7) * Math.PI * 2;
+  const radius = 0.7 + (i % 3) * 0.25;
+  mesh.position.set(Math.cos(angle) * radius, (Math.random() - 0.5) * 0.8, Math.sin(angle) * radius);
+  vesselGroup.add(mesh);
+  relics.push({ mesh, angle, radius, speed: 0.3 + Math.random() * 0.4, phase: i * 0.7 });
+}
+
+// Soft particle field around the vessel
+const pCount = 600;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  const r = 3.5 + Math.random() * 4;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i*3+2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0xd0a0c0,
+  size: 0.028,
+  transparent: true,
+  opacity: 0.4,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interaction
+let awaken = 0;
+const statusEl = document.getElementById('status');
+
+function onPointerDown() {
+  awaken = 1;
+  vesselLight.intensity = 4.5;
+  controls.autoRotateSpeed = 0.7;
+  statusEl.textContent = 'Awakened';
+}
+window.addEventListener('pointerdown', onPointerDown);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  awaken *= 0.96;
+  vesselLight.intensity += (1.8 + awaken * 2.5 - vesselLight.intensity) * 0.06;
+  controls.autoRotateSpeed += (0.18 - controls.autoRotateSpeed) * 0.03;
+
+  // Vessel breathing
+  vesselGroup.rotation.y = t * 0.08;
+  vesselGroup.scale.setScalar(1 + Math.sin(t * 0.9) * 0.02 + awaken * 0.06);
+  shell.material.emissiveIntensity = 0.12 + awaken * 0.35 + Math.sin(t * 1.4) * 0.08;
+  inner.material.emissiveIntensity = 0.15 + awaken * 0.4 + Math.sin(t * 1.6) * 0.1;
+
+  // Relics orbit and pulse
+  relics.forEach((r, i) => {
+    const a = r.angle + t * r.speed;
+    r.mesh.position.x = Math.cos(a) * r.radius;
+    r.mesh.position.z = Math.sin(a) * r.radius;
+    r.mesh.position.y = Math.sin(t * 0.7 + r.phase) * 0.4;
+    r.mesh.rotation.x = t * 0.4;
+    r.mesh.rotation.y = t * 0.5;
+    r.mesh.material.emissiveIntensity = 0.3 + awaken * 0.6 + Math.sin(t * 2 + r.phase) * 0.2;
+  });
+
+  // Particles
+  particles.rotation.y = t * 0.03;
+  pMat.opacity = 0.3 + awaken * 0.25 + Math.sin(t * 0.6) * 0.1;
+
+  if (awaken < 0.05) statusEl.textContent = 'Sealed';
+
+  controls.update();
+  composer.render();
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight);
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+animate();
+</script>
+</body>
+</html>

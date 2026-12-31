@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castles — Fortified Forms</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#07080d;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;color:#ebe6dc}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#3dbea5;font-weight:500}
+  .title{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+  .sub{font-size:13px;color:rgba(235,230,220,.45);margin-top:12px;max-width:360px;line-height:1.55}
+  .hint{font-size:11px;color:rgba(235,230,220,.28);text-align:right;line-height:1.6}
+  #loader{position:fixed;inset:0;background:#07080d;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .8s}
+  #loader.hidden{opacity:0;pointer-events:none}.lt{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#3dbea5}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lt">Raising the keep</div></div>
+<div id="ui">
+  <div><div class="brand">Castles</div><div class="title">Fortified<br>forms</div><div class="sub">Towers and walls on impossible terrain. Strength made geometry. Click to raise a new fortress.</div></div>
+  <div class="hint">Drag to orbit · Scroll to zoom<br>Click to rebuild</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x07080d, 0.04);
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 50);
+camera.position.set(7, 5, 8);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.45, 0.3, 0.6));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.2;
+controls.minDistance = 5; controls.maxDistance = 18; controls.target.set(0, 1.5, 0);
+
+scene.add(new THREE.AmbientLight(0x0a1520, 0.5));
+const key = new THREE.DirectionalLight(0xd0dce8, 0.75); key.position.set(6,8,3); scene.add(key);
+
+const group = new THREE.Group(); scene.add(group);
+const stone = new THREE.MeshStandardMaterial({ color: 0x1c2635, metalness: 0.35, roughness: 0.6, emissive: 0x0a1420, emissiveIntensity: 0.15 });
+const glow = new THREE.MeshStandardMaterial({ color: 0x3dbea5, metalness: 0.6, roughness: 0.3, emissive: 0x3dbea5, emissiveIntensity: 0.5 });
+
+function tower(x, z, h, r) {
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(r*0.7, r, h, 8), stone);
+  t.position.set(x, h/2, z); group.add(t);
+  const battlement = new THREE.Mesh(new THREE.CylinderGeometry(r*0.85, r*0.85, 0.25, 8), stone);
+  battlement.position.set(x, h + 0.1, z); group.add(battlement);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), glow);
+  light.position.set(x, h + 0.4, z); group.add(light);
+}
+
+function wall(x1, z1, x2, z2, h) {
+  const dx = x2-x1, dz = z2-z1;
+  const len = Math.sqrt(dx*dx + dz*dz);
+  const mid = new THREE.Vector3((x1+x2)/2, h/2, (z1+z2)/2);
+  const w = new THREE.Mesh(new THREE.BoxGeometry(len, h, 0.25), stone);
+  w.position.copy(mid);
+  w.rotation.y = Math.atan2(dx, dz);
+  group.add(w);
+}
+
+function build() {
+  while(group.children.length) group.remove(group.children[0]);
+  // keep
+  tower(0, 0, 3.2 + Math.random(), 0.7);
+  // outer towers
+  const n = 5 + Math.floor(Math.random()*3);
+  const pts = [];
+  for (let i=0; i<n; i++) {
+    const a = (i/n)*Math.PI*2;
+    const r = 2.8 + Math.random()*0.6;
+    const x = Math.cos(a)*r, z = Math.sin(a)*r;
+    pts.push([x, z]);
+    tower(x, z, 1.8 + Math.random()*1.2, 0.4 + Math.random()*0.15);
+  }
+  for (let i=0; i<n; i++) {
+    const a = pts[i], b = pts[(i+1)%n];
+    wall(a[0], a[1], b[0], b[1], 1.1 + Math.random()*0.4);
+  }
+}
+build();
+
+window.addEventListener('pointerdown', build);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  group.rotation.y = clock.getElapsedTime() * 0.05;
+  controls.update();
+  composer.render();
+}
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+});
+setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+animate();
+</script>
+</body>
+</html>

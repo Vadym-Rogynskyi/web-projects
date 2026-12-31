@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tensegrity Instruments</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08080c; color: #f0ebe0; font-family: 'SF Pro Display', system-ui, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 60px 24px 80px;
+  }
+  h1 { font-size: 14px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 400; margin-bottom: 12px; opacity: 0.9; }
+  p { font-size: 13px; opacity: 0.5; margin-bottom: 48px; max-width: 420px; text-align: center; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; width: 100%; max-width: 900px; }
+  a {
+    display: block; padding: 22px 20px; background: #111118; border: 1px solid #1e1e28;
+    border-radius: 6px; text-decoration: none; color: #e8e0d0; transition: all 0.25s;
+  }
+  a:hover { border-color: #c9a96e; background: #16161f; }
+  .name { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
+  .desc { font-size: 11px; opacity: 0.45; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <h1>Tensegrity Instruments</h1>
+  <p>Ten generative studies of floating structure, continuous tension and pure force balance.</p>
+  <div class="grid">
+    <a href="strut.html"><div class="name">Strut</div><div class="desc">Pure compression members</div></a>
+    <a href="cable.html"><div class="name">Cable</div><div class="desc">Continuous tension network</div></a>
+    <a href="node.html"><div class="name">Node</div><div class="desc">Connection points & junctions</div></a>
+    <a href="float.html"><div class="name">Float</div><div class="desc">Zero-gravity levitation</div></a>
+    <a href="prestress.html"><div class="name">Prestress</div><div class="desc">Internally stressed system</div></a>
+    <a href="geodesic.html"><div class="name">Geodesic</div><div class="desc">Geodesic tensegrity shell</div></a>
+    <a href="mast.html"><div class="name">Mast</div><div class="desc">Tall floating mast</div></a>
+    <a href="module.html"><div class="name">Module</div><div class="desc">Modular repeating units</div></a>
+    <a href="loadpath.html"><div class="name">Loadpath</div><div class="desc">Force visualization</div></a>
+    <a href="equilibrium.html"><div class="name">Equilibrium</div><div class="desc">Perfect static balance</div></a>
+  </div>
+</body>
+</html>

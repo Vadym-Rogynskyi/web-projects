@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Flux — Vorticity Fields</title>
+  <meta name="description" content="Interactive 3D fluid vorticity and memory field. Procedural swirling structures that evolve and remember." />
+  <meta name="theme-color" content="#0b1222" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@300;400&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;background:#0b1222;color:#f4ede0;font-family:Inter,system-ui,sans-serif}
+    #c{position:fixed;inset:0;z-index:1}
+    .ui{position:fixed;z-index:10;pointer-events:none}
+    .ui *{pointer-events:auto}
+    header{top:0;left:0;right:0;padding:26px 36px;display:flex;justify-content:space-between;background:linear-gradient(to bottom,rgba(11,18,34,.9),transparent)}
+    .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;letter-spacing:.04em}
+    .brand span{color:#c9a96e;font-style:italic;margin-left:6px}
+    .tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,237,224,.5);margin-top:4px}
+    button{background:transparent;border:1px solid rgba(201,169,110,.35);color:#c9a96e;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;cursor:pointer;transition:.25s;border-radius:2px}
+    button:hover,.active{background:rgba(201,169,110,.15);border-color:#c9a96e}
+    .panel{position:fixed;right:0;top:0;bottom:0;width:260px;background:linear-gradient(to left,rgba(11,18,34,.94),rgba(11,18,34,.7) 80%,transparent);padding:100px 28px 32px 36px;display:flex;flex-direction:column;gap:22px}
+    .panel h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#c9a96e;letter-spacing:.05em}
+    .param{display:flex;flex-direction:column;gap:7px}
+    .param label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,237,224,.48);display:flex;justify-content:space-between}
+    .param label span{color:#c9a96e}
+    input[type=range]{-webkit-appearance:none;width:100%;height:2px;background:rgba(201,169,110,.25);outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#c9a96e;cursor:pointer}
+    .info{position:fixed;bottom:0;left:0;right:0;padding:22px 36px 26px;background:linear-gradient(to top,rgba(11,18,34,.92),transparent);display:flex;justify-content:space-between;align-items:flex-end}
+    .info p{font-size:.76rem;font-weight:300;line-height:1.5;color:rgba(244,237,224,.62);max-width:400px}
+    .status{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,169,110,.68)}
+    .hint{position:fixed;bottom:86px;left:36px;font-size:.62rem;letter-spacing:.08em;color:rgba(244,237,224,.32)}
+    @media(max-width:860px){.panel{display:none}}
+  </style>
+</head>
+<body>
+  <div id="c"></div>
+  <header class="ui">
+    <div><div class="brand">Flux<span>vorticity fields</span></div><div class="tag">Fluid Memory Engine</div></div>
+    <div style="display:flex;gap:10px">
+      <button id="reset">Reset</button>
+      <button id="pause" class="active">Running</button>
+      <button id="inject">Inject</button>
+    </div>
+  </header>
+  <aside class="panel ui">
+    <div>
+      <h3>Flow</h3>
+      <div class="param" style="margin-top:14px"><label>Viscosity <span id="v-vis">0.40</span></label><input type="range" id="vis" min="0.05" max="0.9" step="0.02" value="0.4"></div>
+      <div class="param"><label>Force <span id="v-for">1.10</span></label><input type="range" id="for" min="0.2" max="2" step="0.05" value="1.1"></div>
+      <div class="param"><label>Curl <span id="v-cur">0.85</span></label><input type="range" id="cur" min="0.1" max="1.5" step="0.05" value="0.85"></div>
+    </div>
+    <div>
+      <h3>Form</h3>
+      <div class="param" style="margin-top:14px"><label>Density <span id="v-den">1.00</span></label><input type="range" id="den" min="0.4" max="1.6" step="0.05" value="1"></div>
+      <div class="param"><label>Glow <span id="v-glo">0.90</span></label><input type="range" id="glo" min="0.2" max="1.5" step="0.05" value="0.9"></div>
+    </div>
+  </aside>
+  <div class="info ui">
+    <p>A living vorticity field. Swirling structures form, persist and slowly forget. Inject new energy to watch the fluid memory rewrite itself.</p>
+    <div class="status" id="st">t = 0.00</div>
+  </div>
+  <div class="hint">Drag · Scroll · Double-click center</div>
+
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const RES = 72;
+    let running = true, t = 0;
+    let P = { vis:0.4, for:1.1, cur:0.85, den:1.0, glo:0.9 };
+
+    let field = new Float32Array(RES*RES);
+    let velX = new Float32Array(RES*RES);
+    let velZ = new Float32Array(RES*RES);
+
+    function idx(x,y){ return ((y+RES)%RES)*RES + ((x+RES)%RES); }
+
+    function injectVortex(cx, cz, strength=1){
+      for(let y=0;y<RES;y++) for(let x=0;x<RES;x++){
+        const dx = (x/RES - 0.5)*2 - cx;
+        const dz = (y/RES - 0.5)*2 - cz;
+        const r2 = dx*dx + dz*dz + 0.01;
+        const r = Math.sqrt(r2);
+        const ang = Math.atan2(dz,dx);
+        const f = strength * Math.exp(-r2*8) * P.for;
+        velX[idx(x,y)] += -Math.sin(ang) * f * P.cur;
+        velZ[idx(x,y)] +=  Math.cos(ang) * f * P.cur;
+        field[idx(x,y)] += f * 0.6;
+      }
+    }
+
+    injectVortex(-0.3, -0.2, 1.2);
+    injectVortex(0.35, 0.25, 0.9);
+    injectVortex(0.1, -0.4, 0.7);
+
+    const cont = document.getElementById('c');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1222);
+    scene.fog = new THREE.FogExp2(0x0b1222, 0.016);
+
+    const cam = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 90);
+    cam.position.set(0, 12, 17);
+
+    const ren = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    ren.setSize(innerWidth, innerHeight);
+    ren.setPixelRatio(Math.min(devicePixelRatio,2));
+    ren.toneMapping = THREE.ACESFilmicToneMapping;
+    ren.toneMappingExposure = 1.06;
+    cont.appendChild(ren.domElement);
+
+    const ctr = new OrbitControls(cam, ren.domElement);
+    ctr.enableDamping = true; ctr.dampingFactor = 0.055;
+    ctr.minDistance = 7; ctr.maxDistance = 38;
+    ctr.target.set(0,0.6,0); ctr.autoRotate = true; ctr.autoRotateSpeed = 0.25;
+
+    scene.add(new THREE.AmbientLight(0x1a2438, 0.38));
+    const key = new THREE.DirectionalLight(0xf4ede0, 1.05); key.position.set(10,16,9); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc9a96e, 0.3); fill.position.set(-9,5,-7); scene.add(fill);
+    const rim = new THREE.PointLight(0xc9a96e, 1.25, 32); rim.position.set(0,3.2,-5); scene.add(rim);
+
+    const comp = new EffectComposer(ren);
+    comp.addPass(new RenderPass(scene, cam));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.58, 0.42, 0.84);
+    comp.addPass(bloom); comp.addPass(new OutputPass());
+
+    const geo = new THREE.PlaneGeometry(15, 15, RES-1, RES-1);
+    geo.rotateX(-Math.PI/2);
+    const colors = new Float32Array(geo.attributes.position.count * 3);
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const mat = new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.34, metalness:0.26, side:THREE.DoubleSide});
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const PC = 900;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(PC*3);
+    const pCol = new Float32Array(PC*3);
+    for(let i=0;i<PC;i++){
+      pPos[i*3] = (Math.random()-0.5)*15;
+      pPos[i*3+1] = Math.random()*4;
+      pPos[i*3+2] = (Math.random()-0.5)*15;
+      const u=Math.random();
+      pCol[i*3]=0.78+u*0.18; pCol[i*3+1]=0.65+u*0.14; pCol[i*3+2]=0.42+u*0.12;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol,3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({size:0.04, vertexColors:true, transparent:true, opacity:0.55, depthWrite:false, blending:THREE.AdditiveBlending}));
+    scene.add(particles);
+
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(13,64), new THREE.MeshStandardMaterial({color:0x0b1222, roughness:0.9, metalness:0.05, transparent:true, opacity:0.7}));
+    ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; scene.add(ground);
+
+    const cream=new THREE.Color(0xf4ede0), gold=new THREE.Color(0xc9a96e), deep=new THREE.Color(0x152033), mid=new THREE.Color(0x2a3a52);
+
+    function step(dt){
+      const vis = P.vis * 0.15;
+      for(let y=0;y<RES;y++) for(let x=0;x<RES;x++){
+        const i=idx(x,y);
+        const lx = (velX[idx(x-1,y)]+velX[idx(x+1,y)]+velX[idx(x,y-1)]+velX[idx(x,y+1)]-4*velX[i])*vis;
+        const lz = (velZ[idx(x-1,y)]+velZ[idx(x+1,y)]+velZ[idx(x,y-1)]+velZ[idx(x,y+1)]-4*velZ[i])*vis;
+        velX[i] += lx; velZ[i] += lz;
+        const div = (velX[idx(x+1,y)]-velX[idx(x-1,y)] + velZ[idx(x,y+1)]-velZ[idx(x,y-1)])*0.25;
+        field[i] += -div * 0.8 * dt + (Math.random()-0.5)*0.002;
+        field[i] *= (1 - 0.08*dt);
+        field[i] = Math.max(-1.5, Math.min(1.5, field[i]));
+        velX[i] *= (1-0.12*dt); velZ[i] *= (1-0.12*dt);
+      }
+    }
+
+    function updateMesh(){
+      const pos=geo.attributes.position, col=geo.attributes.color;
+      const half=(RES-1)/2;
+      for(let y=0;y<RES;y++) for(let x=0;x<RES;x++){
+        const i=y*RES+x;
+        const h = field[idx(x,y)] * 1.9 * P.den;
+        pos.setY(i, h);
+        const n = (h+1.6)/3.2;
+        let r,g,b;
+        if(n<0.4){ deep.lerp(mid,n/0.4); r=deep.r;g=deep.g;b=deep.b; }
+        else{ gold.lerp(cream,(n-0.4)/0.6*0.75); r=gold.r;g=gold.g;b=gold.b; }
+        const sat=0.7+Math.abs(h)*0.15;
+        col.setXYZ(i, r*sat+(1-sat)*0.45, g*sat+(1-sat)*0.48, b*sat+(1-sat)*0.52);
+      }
+      pos.needsUpdate=true; col.needsUpdate=true; geo.computeVertexNormals();
+
+      const p=particles.geometry.attributes.position;
+      for(let i=0;i<PC;i++){
+        let px=p.getX(i), pz=p.getZ(i);
+        const gx = Math.floor((px/15+0.5)*RES) % RES;
+        const gz = Math.floor((pz/15+0.5)*RES) % RES;
+        const vx=velX[idx(gx,gz)]||0, vz=velZ[idx(gx,gz)]||0;
+        px += vx*0.35; pz += vz*0.35;
+        if(px>7.5)px-=15; if(px<-7.5)px+=15;
+        if(pz>7.5)pz-=15; if(pz<-7.5)pz+=15;
+        p.setX(i,px); p.setZ(i,pz);
+        const h=field[idx(gx,gz)]||0;
+        p.setY(i, Math.max(0.05, h*1.8*P.den + 0.5 + Math.sin(t*1.3+i)*0.1));
+      }
+      p.needsUpdate=true;
+      bloom.strength=0.36+P.glo*0.42;
+    }
+
+    function bind(id,key,vid,d=2){
+      const el=document.getElementById(id), val=document.getElementById(vid);
+      el.oninput=()=>{P[key]=+el.value; val.textContent=P[key].toFixed(d)};
+    }
+    bind('vis','vis','v-vis'); bind('for','for','v-for'); bind('cur','cur','v-cur');
+    bind('den','den','v-den'); bind('glo','glo','v-glo');
+
+    document.getElementById('reset').onclick=()=>{
+      field.fill(0); velX.fill(0); velZ.fill(0);
+      injectVortex(-0.3,-0.2,1.2); injectVortex(0.35,0.25,0.9); injectVortex(0.1,-0.4,0.7);
+      t=0;
+    };
+    document.getElementById('inject').onclick=()=>{
+      injectVortex((Math.random()-0.5)*1.2, (Math.random()-0.5)*1.2, 0.8+Math.random()*0.7);
+    };
+    const bp=document.getElementById('pause');
+    bp.onclick=()=>{running=!running; bp.textContent=running?'Running':'Paused'; bp.classList.toggle('active',running)};
+
+    let last=performance.now();
+    function loop(now){
+      requestAnimationFrame(loop);
+      const dt=Math.min((now-last)/1000,0.05); last=now;
+      ctr.update();
+      if(running){
+        t+=dt;
+        for(let k=0;k<2;k++) step(dt);
+        updateMesh();
+        document.getElementById('st').textContent=`t = ${t.toFixed(2)}`;
+      }
+      particles.rotation.y+=0.0005;
+      comp.render();
+    }
+    updateMesh();
+    loop(performance.now());
+
+    addEventListener('resize',()=>{
+      cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+      ren.setSize(innerWidth,innerHeight); comp.setSize(innerWidth,innerHeight); bloom.setSize(innerWidth,innerHeight);
+    });
+    ren.domElement.ondblclick=()=>ctr.target.set(0,0.6,0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dichroic — Spectral Instruments</title>
+<style>*{margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#05060a}canvas{display:block}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 50);
+camera.position.set(0, 2, 8);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
+
+scene.add(new THREE.AmbientLight(0x14161f, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4,6,5); scene.add(key);
+
+// Thin-film dichroic plates
+const plates = [];
+for (let i = 0; i < 12; i++) {
+  const geo = new THREE.PlaneGeometry(2.4, 1.6);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color().setHSL(0.1 + i*0.07, 0.8, 0.6),
+    metalness: 0.9, roughness: 0.15, transparent: true, opacity: 0.75,
+    side: THREE.DoubleSide, emissive: new THREE.Color().setHSL(0.55 + i*0.05, 0.6, 0.3), emissiveIntensity: 0.3
+  });
+  const m = new THREE.Mesh(geo, mat);
+  const a = (i/12)*Math.PI*2;
+  m.position.set(Math.cos(a)*2.8, (i%4-1.5)*0.7, Math.sin(a)*2.8);
+  m.lookAt(0, m.position.y, 0);
+  m.userData = {baseHue: 0.1 + i*0.07, phase: i};
+  scene.add(m); plates.push(m);
+}
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.8, 0.35, 0.65);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+window.addEventListener('resize', () => { camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  controls.update();
+  plates.forEach((p,i) => {
+    const viewDot = Math.abs(p.getWorldDirection(new THREE.Vector3()).dot(camera.getWorldDirection(new THREE.Vector3())));
+    const shift = viewDot * 0.25;
+    p.material.color.setHSL((p.userData.baseHue + shift + t*0.02) % 1, 0.85, 0.55);
+    p.material.emissiveIntensity = 0.2 + viewDot * 0.5;
+    p.rotation.z = Math.sin(t*0.4 + p.userData.phase)*0.15;
+  });
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

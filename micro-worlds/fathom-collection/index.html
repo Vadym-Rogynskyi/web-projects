@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fathom Collection</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #080a0e; color: #e0e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .brand {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #80b0d0; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+  }
+  .intro {
+    font-size: 15px; color: rgba(224,232,240,0.5);
+    max-width: 480px; line-height: 1.6; margin-bottom: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #0a0c12; border: 1px solid rgba(128,176,208,0.12);
+    border-radius: 12px; padding: 26px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  a.card:hover {
+    border-color: rgba(128,176,208,0.4);
+    transform: translateY(-3px);
+  }
+  .num { font-size: 11px; letter-spacing: 0.18em; color: #80b0d0; margin-bottom: 10px; }
+  .name { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .desc { font-size: 13px; color: rgba(224,232,240,0.42); line-height: 1.5; }
+  footer {
+    margin-top: 72px; font-size: 12px; color: rgba(224,232,240,0.28);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Fathom Collection</div>
+  <h1>Ten studies of<br>measured depth</h1>
+  <p class="intro">Pure single-file Three.js experiences exploring surface, pressure, distance and the architecture of understanding. Click to enter.</p>
+  <div class="grid">
+    <a class="card" href="surface.html"><div class="num">01</div><div class="name">Surface</div><div class="desc">The first layer of contact</div></a>
+    <a class="card" href="shallow.html"><div class="num">02</div><div class="name">Shallow</div><div class="desc">Near and still visible</div></a>
+    <a class="card" href="midwater.html"><div class="num">03</div><div class="name">Midwater</div><div class="desc">Suspended between extremes</div></a>
+    <a class="card" href="thermocline.html"><div class="num">04</div><div class="name">Thermocline</div><div class="desc">The boundary of change</div></a>
+    <a class="card" href="deep.html"><div class="num">05</div><div class="name">Deep</div><div class="desc">Pressure and quiet</div></a>
+    <a class="card" href="sounding.html"><div class="num">06</div><div class="name">Sounding</div><div class="desc">Measuring the distance</div></a>
+    <a class="card" href="abyss.html"><div class="num">07</div><div class="name">Abyss</div><div class="desc">The farthest reach</div></a>
+    <a class="card" href="current.html"><div class="num">08</div><div class="name">Current</div><div class="desc">Movement through depth</div></a>
+    <a class="card" href="pressure.html"><div class="num">09</div><div class="name">Pressure</div><div class="desc">Force of the column</div></a>
+    <a class="card" href="return.html"><div class="num">10</div><div class="name">Return</div><div class="desc">Ascending back to light</div></a>
+  </div>
+  <footer>Vadym Rogynskyi · 2026 · Companion to Fathom</footer>
+</div>
+</body>
+</html>

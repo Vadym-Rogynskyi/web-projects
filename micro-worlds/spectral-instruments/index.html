@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectral Instruments</title>
+<style>
+  :root {
+    --bg: #07080c;
+    --cream: #f4ede0;
+    --muted: rgba(244, 237, 224, 0.45);
+    --gold: #c9a96e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 48px 32px 80px;
+    line-height: 1.5;
+  }
+  header { max-width: 720px; margin: 0 auto 56px; }
+  .label { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
+  p { font-size: 15px; color: var(--muted); max-width: 520px; }
+  .grid {
+    max-width: 920px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+  }
+  a.card {
+    display: block; padding: 22px 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    text-decoration: none; color: inherit;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  a.card:hover { background: rgba(255,255,255,0.055); border-color: rgba(201,169,110,0.35); }
+  .card .name { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .card .desc { font-size: 12px; color: var(--muted); }
+  footer { max-width: 720px; margin: 64px auto 0; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="label">Companion Collection</div>
+  <h1>Spectral Instruments</h1>
+  <p>Ten generative micro-worlds exploring light, density, color and phase. Pure single-file Three.js. No dependencies beyond the CDN.</p>
+</header>
+<div class="grid">
+  <a class="card" href="caustic.html"><div class="name">Caustic</div><div class="desc">Concentrated light caustics across refractive surfaces</div></a>
+  <a class="card" href="dispersion.html"><div class="name">Dispersion</div><div class="desc">White light fracturing into living spectral color</div></a>
+  <a class="card" href="interference.html"><div class="name">Interference</div><div class="desc">Constructive & destructive wave fields</div></a>
+  <a class="card" href="dichroic.html"><div class="name">Dichroic</div><div class="desc">Angle-dependent iridescent shift</div></a>
+  <a class="card" href="birefringence.html"><div class="name">Birefringence</div><div class="desc">Double refraction through anisotropic media</div></a>
+  <a class="card" href="specular.html"><div class="name">Specular</div><div class="desc">Hard mirror highlights and controlled bloom</div></a>
+  <a class="card" href="umbra.html"><div class="name">Umbra</div><div class="desc">Deep shadow core and occlusion geometry</div></a>
+  <a class="card" href="penumbra.html"><div class="name">Penumbra</div><div class="desc">Soft edge gradients between light and dark</div></a>
+  <a class="card" href="chromatic.html"><div class="name">Chromatic</div><div class="desc">Pure hue fields drifting through depth</div></a>
+  <a class="card" href="wavefront.html"><div class="name">Wavefront</div><div class="desc">Expanding spherical fronts and phase lag</div></a>
+</div>
+<footer>REFRACTION · SPECTRAL INSTRUMENTS · 2026</footer>
+</body>
+</html>

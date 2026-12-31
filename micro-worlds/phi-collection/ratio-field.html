@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratio Field</title>
+<style>*{margin:0;padding:0}body{background:#08060a;overflow:hidden}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none;padding:28px 32px;color:#f4ede0;font-family:system-ui,sans-serif}.brand{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#c9a96e;opacity:.85}.title{font-size:26px;font-weight:300;margin-top:8px}.hint{position:absolute;bottom:28px;font-size:12px;opacity:.35}</style>
+</head>
+<body>
+<div id="ui"><div class="brand">Ratio Field</div><div class="title">Golden orbits</div><div class="hint">Drag to orbit · Scroll to zoom</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+const PHI=(1+Math.sqrt(5))/2;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,50);
+camera.position.set(0,2,10);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.7,0.4,0.75));
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=0.25;
+const core=new THREE.Mesh(new THREE.SphereGeometry(0.3,24,24),new THREE.MeshStandardMaterial({color:0x1a140c,metalness:0.9,roughness:0.15,emissive:0xc9a96e,emissiveIntensity:0.5}));
+scene.add(core);
+const orbiters=[];
+for(let i=0;i<8;i++){
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(0.06+i*0.008,12,12),new THREE.MeshStandardMaterial({color:0xc9a96e,metalness:0.8,roughness:0.2,emissive:0xc9a96e,emissiveIntensity:0.5}));
+  scene.add(orb);
+  orbiters.push({mesh:orb,radius:1.2*Math.pow(PHI,i*0.4),speed:0.2/(i+1),phase:i*0.9});
+}
+scene.add(new THREE.AmbientLight(0x120e08,0.4));
+const light=new THREE.PointLight(0xc9a96e,1.6,18);scene.add(light);
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+core.rotation.y=t*0.2;core.scale.setScalar(1+Math.sin(t*1.5)*0.08);
+orbiters.forEach(o=>{const a=t*o.speed+o.phase;o.mesh.position.set(Math.cos(a)*o.radius,Math.sin(a*0.6)*0.5,Math.sin(a)*o.radius);});
+controls.update();composer.render();}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+</script></body></html>

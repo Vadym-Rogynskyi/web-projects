@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wavefront — Spectral Instruments</title>
+<style>*{margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#05060a}canvas{display:block}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 60);
+camera.position.set(0, 2, 12);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.25;
+
+scene.add(new THREE.AmbientLight(0x0e121a, 0.5));
+const p1 = new THREE.PointLight(0x88bbff, 1.5, 25); p1.position.set(0,0,0); scene.add(p1);
+
+// Expanding spherical wavefronts
+const fronts = [];
+for (let i = 0; i < 9; i++) {
+  const geo = new THREE.SphereGeometry(1, 48, 32);
+  const mat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setHSL(0.55 + i*0.03, 0.7, 0.6),
+    transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, wireframe: true
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.userData = {phase: i * 0.7, speed: 0.6 + i*0.05};
+  scene.add(m); fronts.push(m);
+}
+
+// Central emitter
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 1), new THREE.MeshBasicMaterial({color:0xffffff}));
+scene.add(core);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.9, 0.4, 0.6);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+window.addEventListener('resize', () => { camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  controls.update();
+  core.rotation.y = t*0.5; core.scale.setScalar(0.9 + 0.15*Math.sin(t*3));
+  fronts.forEach((f,i) => {
+    const life = ((t * f.userData.speed + f.userData.phase) % 6);
+    const s = 0.3 + life * 1.1;
+    f.scale.setScalar(s);
+    f.material.opacity = Math.max(0, 0.45 * (1 - life/6));
+    f.rotation.y = t * 0.1 + i;
+  });
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>
